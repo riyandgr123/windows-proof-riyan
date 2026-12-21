@@ -19,7 +19,7 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b1020);
 scene.fog = new THREE.Fog(0x0b1020, 9, 18);
 const camera = new THREE.PerspectiveCamera(42, WW / HH, 0.1, 60);
 const SR = makeStickRig(THREE); if (SR.setInkRes) SR.setInkRes(WW, HH);
-const post = makePost(renderer, scene, camera, WW, HH, { outline: 1.8, bloom: 0.22, dof: false });
+const post = makePost({ renderer, scene, camera, W: WW, H: HH });
 scene.add(new THREE.HemisphereLight(0x8fb4ff, 0x1a140f, 0.85));
 const moon = new THREE.DirectionalLight(0xa9c6ff, 2.2); moon.position.set(-3.5, 4.5, 2.5); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); scene.add(moon);
 const lampLight = new THREE.PointLight(0xffb36b, 14, 7, 1.8); lampLight.position.set(2.15, 1.55, -1.55); scene.add(lampLight);
