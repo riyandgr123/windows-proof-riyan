@@ -71,8 +71,11 @@ jobs:
             mkdir -p skill/engine/assets/rigs
             cd skill
             bash scripts/fetch-assets.sh
-            echo "fetched assets under engine/assets:"
-            find engine/assets -type f -print
+            echo "fetched asset files: $(find engine/assets -type f | wc -l)"
+            ls -lh engine/assets/rigs engine/film/Anton.ttf engine/film/Inter-Black.otf
+            echo "windows gpu patch: --use-angle=metal (macOS) -> --use-angle=swiftshader in cloned render.cjs"
+            sed -i 's/--use-angle=metal/--use-angle=swiftshader/' engine/render.cjs
+            grep -n "use-angle" engine/render.cjs
             cd engine
             npm install --no-audit --no-fund
             mkdir -p out
