@@ -1,0 +1,73 @@
+name: Claude3D proof
+on:
+  workflow_dispatch:
+jobs:
+  claude3d:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Clone skill, install, fetch assets, render proof
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            set -e
+            echo "runner=$RUNNER_OS arch=$RUNNER_ARCH image=$ImageOS"
+            node --version
+            npm --version
+            python --version
+            git clone --depth 1 https://github.com/thuann-vn/claude-3d-animated-shorts skill
+            echo "skill_commit=$(git -C skill rev-parse HEAD)"
+            python -m pip install --upgrade pip Pillow
+            mkdir -p .shim
+            printf '#!/usr/bin/env bash\nexec python "$@"\n' > .shim/python3
+            chmod +x .shim/python3
+            export PATH="$PWD/.shim:/c/ProgramData/chocolatey/bin:$PATH"
+            python3 -c "import PIL; print('Pillow', PIL.__version__)"
+            if ! command -v ffmpeg >/dev/null 2>&1; then
+              choco install ffmpeg -y --no-progress
+              export PATH="/c/ProgramData/chocolatey/bin:$PATH"
+            fi
+            ffmpeg -version | sed -n '1p'
+            if [ -f "/c/Program Files/Google/Chrome/Application/chrome.exe" ]; then
+              export CHROME='C:\Program Files\Google\Chrome\Application\chrome.exe'
+            else
+              export CHROME='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+            fi
+            echo "CHROME=$CHROME"
+            cd skill
+            bash scripts/fetch-assets.sh
+            mkdir -p engine/assets
+            cp -r assets/. engine/assets/
+            echo "assets copied into engine/assets (engine loads ./assets/...):"
+            find engine/assets -type f -print
+            cd engine
+            npm install --no-audit --no-fund
+            mkdir -p out
+            export XQ='&viewer=1&skit=1'
+            echo "render: XQ=$XQ node render.cjs out/claude3d-proof.mp4 540 960 15"
+            node render.cjs out/claude3d-proof.mp4 540 960 15
+            ffmpeg -y -i out/claude3d-proof.mp4 -frames:v 1 out/claude3d-proof.png
+            ls -lh out/claude3d-proof.mp4 out/claude3d-proof.png
+            ffprobe -hide_banner -i out/claude3d-proof.mp4 2>&1 | sed -n '1,20p' || true
+            echo "claude3d proof: ok"
+          } 2>&1 | tee claude3d.log
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude3d-proof
+          if-no-files-found: warn
+          path: |
+            claude3d.log
+            skill/engine/out/claude3d-proof.mp4
+            skill/engine/out/claude3d-proof.png
