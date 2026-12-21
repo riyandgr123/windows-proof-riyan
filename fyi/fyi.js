@@ -138,7 +138,7 @@ const figure = SR.build({
   jacket: '#11131c', jacket2: '#0c0e16', armCol: '#11131c', legCol: '#0c0e16',
   shoe: '#0c0e16', sole: '#0c0e16', shoeCol: '#0c0e16', mitten: '#11131c', inkPx: 2.8,
   details: ['hoodie'], face: faceDraw('dark')
-}, V(0.62, 0.52, 0.28), -0.22);
+}, V(0.62, 0.02, 0.28), -0.22);
 console.log('fyi: figure built', !!figure.faceMesh);
 hero.root.scale.setScalar(0.84); figure.root.scale.setScalar(0.92);
 const figMats = [];
@@ -152,14 +152,14 @@ function panel(draw) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
   draw(c.getContext('2d'));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.45),
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3),
     new THREE.MeshBasicMaterial({ map: t, transparent: true }));
   m.visible = false; scene.add(m); return m;
 }
 const panelAB = panel(g => {
   g.fillStyle = 'rgba(10,14,28,0.92)'; g.fillRect(60, 240, 904, 544);
   g.strokeStyle = '#f4e9c8'; g.lineWidth = 14; g.strokeRect(60, 240, 904, 544);
-  g.textAlign = 'center'; g.fillStyle = '#ffd166'; g.font = '900 150px Anton, sans-serif';
+  g.textAlign = 'center'; g.fillStyle = '#ffd166'; g.font = '900 104px Anton, sans-serif';
   g.fillText('A  BANGUN', 512, 470); g.fillStyle = '#9fd8ff'; g.fillText('B  PURA-PURA', 512, 660);
 });
 const panelBrain = panel(g => {
@@ -170,7 +170,7 @@ const panelBrain = panel(g => {
   for (const [x, y, r] of [[420, 420, 70], [590, 400, 60], [500, 530, 75], [650, 520, 55]]) {
     g.beginPath(); g.arc(x, y, r, 0.3, 4.6); g.stroke();
   }
-  g.fillStyle = '#ffd166'; g.font = '900 120px Anton, sans-serif'; g.textAlign = 'center';
+  g.fillStyle = '#ffd166'; g.font = '900 84px Anton, sans-serif'; g.textAlign = 'center';
   g.fillText('ALARM OTAK', 512, 800);
   g.strokeStyle = '#ff5252'; g.lineWidth = 26;
   for (const a of [-0.9, -0.45, 0, 0.45, 0.9]) {
@@ -181,7 +181,7 @@ const panelBrain = panel(g => {
 const panelChart = panel(g => {
   g.fillStyle = 'rgba(10,14,28,0.92)'; g.fillRect(60, 140, 904, 744);
   g.strokeStyle = '#f4e9c8'; g.lineWidth = 14; g.strokeRect(60, 140, 904, 744);
-  g.textAlign = 'center'; g.fillStyle = '#ffd166'; g.font = '900 130px Anton, sans-serif';
+  g.textAlign = 'center'; g.fillStyle = '#ffd166'; g.font = '900 92px Anton, sans-serif';
   g.fillText('1 DARI 4 ORANG', 512, 300);
   for (let i = 0; i < 4; i++) {
     const x = 212 + i * 200, hot = i === 0;
@@ -189,7 +189,7 @@ const panelChart = panel(g => {
     g.beginPath(); g.arc(x, 480, 62, 0, 7); g.fill();
     g.fillRect(x - 58, 555, 116, 190);
   }
-  g.fillStyle = '#f4e9c8'; g.font = '900 60px Anton, sans-serif';
+  g.fillStyle = '#f4e9c8'; g.font = '900 46px Anton, sans-serif';
   g.fillText('HALUSINASI HIPNAGOGIK', 512, 840);
 });
 console.log('fyi: panels done');
@@ -212,7 +212,7 @@ function renderAt(t) {
   const sitUp = t < 2.4 ? 0.62 : t < 7.5 ? (Math.floor((t - 2.4) / 1.275) % 2 === 0 ? ease(((t - 2.4) % 1.275) / 0.5) : 1 - ease(((t - 2.4) % 1.275) / 0.5))
     : t < 29 ? 0.35 : t < 33 ? ease((t - 29) / 2) : lerp(1, 0.62, ease((t - 33) / 1.6));
   hero.root.rotation.x = lerp(-Math.PI / 2, -0.12, sitUp);
-  hero.root.position.set(-0.45, lerp(0.82, 0.62, sitUp), lerp(0.25, -0.55, sitUp));
+  hero.root.position.set(-0.45, lerp(0.42, 0.28, sitUp), lerp(0.25, -0.55, sitUp));
   hero.root.rotation.y = lerp(0, 0.35, sitUp);
   setFace(hero, t < 2.4 ? 'wide' : t < 7.5 ? (sitUp > 0.5 ? 'wide' : 'pretend')
     : t < 23 ? 'pale' : t < 29 ? 'wide' : t < 33 ? 'relief' : 'wide');
@@ -224,7 +224,7 @@ function renderAt(t) {
   else if (t >= 33) figOp = ease((t - 33) / 2.2);
   figure.root.visible = figOp > 0.01;
   figure.root.scale.setScalar(0.92 * figScale);
-  figure.root.position.set(0.62, 0.52, 0.28);
+  figure.root.position.set(0.62, 0.02, 0.28);
   figure.root.rotation.y = -0.22 + Math.sin(t * 0.7) * 0.05;
   for (const m of figMats) m.opacity = figOp;
   const dentK = figOp * (1 + 0.07 * Math.sin(t * 2.2));
@@ -238,18 +238,18 @@ function renderAt(t) {
   panelAB.visible = t >= 2.4 && t < 7.5;
   panelBrain.visible = t >= 15 && t < 23;
   panelChart.visible = t >= 23 && t < 29;
-  panelAB.position.set(0, 2.4, -1.7);
-  panelBrain.position.set(-0.55, 2.15, -1.55);
-  panelChart.position.set(-0.55, 2.15, -1.55);
+  panelAB.position.set(-0.1, 2.85, -1.7);
+  panelBrain.position.set(-0.45, 2.7, -1.55);
+  panelChart.position.set(-0.45, 2.7, -1.55);
   let cp, ct;
-  if (t < 1.2) { const k = ease(t / 1.2); cp = V(lerp(0.4, 0.15, k), lerp(2.6, 2.3, k), lerp(6.4, 5.4, k)); ct = V(0, 1.05, -0.3); }
+  if (t < 1.2) { const k = ease(t / 1.2); cp = V(lerp(0.4, 0.15, k), lerp(2.45, 2.25, k), lerp(5.6, 5.0, k)); ct = V(0, 1.15, -0.3); }
   else if (t < 2.4) { const k = ease((t - 1.2) / 1.2); cp = V(lerp(0.15, -0.1, k), lerp(2.3, 1.95, k), lerp(5.4, 3.4, k)); ct = V(-0.25, 1.0, -0.5); }
-  else if (t < 7.5) { cp = V(0.45, 2.1, 4.6); ct = V(-0.1, 1.0, -0.4); }
+  else if (t < 7.5) { cp = V(0.45, 2.2, 5.2); ct = V(-0.1, 1.15, -0.4); }
   else if (t < 15) { const k = ease((t - 7.5) / 7.5); cp = V(lerp(0.55, 0.35, k), lerp(2.0, 1.7, k), lerp(4.1, 2.35, k)); ct = V(0.1, 1.05, -0.2); }
-  else if (t < 23) { cp = V(-0.2, 1.95, 4.5); ct = V(0, 1.25, -0.6); }
-  else if (t < 29) { cp = V(-0.2, 1.9, 4.6); ct = V(0, 1.25, -0.6); }
+  else if (t < 23) { cp = V(-0.2, 2.0, 5.2); ct = V(0, 1.35, -0.6); }
+  else if (t < 29) { cp = V(-0.2, 1.95, 5.3); ct = V(0, 1.35, -0.6); }
   else if (t < 33) { cp = V(0.3, 2.05, 4.3); ct = V(-0.2, 1.0, -0.45); }
-  else { const k = ease((t - 33) / 3.07); cp = V(lerp(0.3, 0.4, k), lerp(2.05, 2.6, k), lerp(4.3, 6.4, k)); ct = V(0, 1.05, -0.3); }
+  else { const k = ease((t - 33) / 3.07); cp = V(lerp(0.3, 0.4, k), lerp(2.05, 2.45, k), lerp(4.3, 5.6, k)); ct = V(0, 1.15, -0.3); }
   camera.position.copy(cp); camera.lookAt(ct);
   for (const p of [panelAB, panelBrain, panelChart]) if (p.visible) p.lookAt(camera.position);
   SR.clipAt(hero, 'idle', 0.4 + t * 0.25); SR.clipAt(figure, 'idle', 0.4 + t * 0.18);
