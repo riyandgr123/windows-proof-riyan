@@ -10,9 +10,14 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 const lerp = (a, b, k) => a + (b - a) * k;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-for (const [fam, url] of [['Anton', './film/Anton.ttf'], ['InterB', './film/Inter-Black.otf']]) {
-  try { const f = new FontFace(fam, `url(${url})`); await f.load(); document.fonts.add(f); } catch (e) {}
-}
+console.log('fyi: start', WW, HH, SEG0, SEG1);
+try {
+  await Promise.race([
+    Promise.all([document.fonts.load('900 100px Anton'), document.fonts.load('900 100px Inter')]),
+    new Promise(r => setTimeout(r, 4000))
+  ]);
+} catch (e) {}
+console.log('fyi: fonts done');
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(WW, HH); renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -25,10 +30,11 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b1020);
 scene.fog = new THREE.Fog(0x0b1020, 9, 18);
 const camera = new THREE.PerspectiveCamera(42, WW / HH, 0.1, 60);
 const SR = await makeStickRig(scene); SR.setInkRes(WW, HH);
+console.log('fyi: rig loaded');
 const post = makePost({ renderer, scene, camera, W: WW, H: HH });
 scene.add(new THREE.HemisphereLight(0x8fb4ff, 0x1a140f, 0.9));
 const moon = new THREE.DirectionalLight(0xa9c6ff, 2.2); moon.position.set(-3.5, 4.5, 2.5);
-moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); scene.add(moon);
+moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); scene.add(moon);
 const lampLight = new THREE.PointLight(0xffb36b, 14, 7, 1.8); lampLight.position.set(2.15, 1.55, -1.55); scene.add(lampLight);
 const rim = new THREE.DirectionalLight(0xbfd4ff, 1.1); rim.position.set(2.5, 2.5, -3); scene.add(rim);
 const mat = (c, o = {}) => SR.toon(c, { rim: 0.35, kick: 0.25, flat2: true, ...o });
@@ -40,7 +46,6 @@ function cyl(rt, rb, h, c, x, y, z, seg = 28) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat(c));
   m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m;
 }
-// ---- kamar kos malam ----
 box(7, 0.12, 7, 0x4a3423, 0, -0.06, 0);
 for (let i = -3; i <= 3; i++) box(7, 0.015, 0.045, 0x2e1f14, 0, 0.008, i * 0.95);
 box(7, 4.2, 0.16, 0x2b3550, 0, 2.1, -2.35);
@@ -68,12 +73,11 @@ const handH = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.2, 0.03), mat(0x1414
 handH.geometry.translate(0, 0.08, 0); handH.position.z = 0.06; clockG.add(handH);
 const handM = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.29, 0.03), mat(0xb03030));
 handM.geometry.translate(0, 0.12, 0); handM.position.z = 0.07; clockG.add(handM);
-// kasur + lekukan jelas di tepi kanan
 box(2.15, 0.28, 3.15, 0x4b3320, -0.15, 0.22, -0.15);
 box(2.0, 0.3, 3.0, 0xb9c4d6, -0.15, 0.5, -0.15);
 box(2.02, 0.1, 3.02, 0x8fa3c4, -0.15, 0.67, -0.15);
 box(1.15, 0.22, 0.68, 0xf0eadc, -0.45, 0.78, -1.28);
-const blanket = box(1.55, 0.16, 1.75, 0x2e7d6b, -0.42, 0.76, 0.48);
+box(1.55, 0.16, 1.75, 0x2e7d6b, -0.42, 0.76, 0.48);
 box(1.55, 0.07, 0.3, 0x35937f, -0.42, 0.86, -0.32);
 const dent = new THREE.Mesh(new THREE.SphereGeometry(0.52, 36, 18),
   new THREE.MeshBasicMaterial({ color: 0x10131f, transparent: true, opacity: 0.55 }));
@@ -84,15 +88,15 @@ dentRing.rotation.x = Math.PI / 2; dentRing.scale.set(1, 1, 0.35); dentRing.posi
 const blob = new THREE.Mesh(new THREE.CircleGeometry(0.62, 40),
   new THREE.MeshBasicMaterial({ color: 0x05070d, transparent: true, opacity: 0.5 }));
 blob.rotation.x = -Math.PI / 2; blob.position.set(0.62, 0.735, 0.3); scene.add(blob);
-// ---- wajah: koordinat canvas 1024, origin di tengah (sesuai faceTex engine) ----
+console.log('fyi: room done');
 function faceDraw(kind) {
   return g => {
     g.lineCap = 'round'; g.lineJoin = 'round';
     const ink = '#17130f', wh = '#fbf7ef';
-    const eye = (x, y, rx, ry, pupil = true) => {
+    const eye = (x, y, rx, ry) => {
       g.fillStyle = wh; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill();
       g.lineWidth = 16; g.strokeStyle = ink; g.stroke();
-      if (pupil) { g.fillStyle = ink; g.beginPath(); g.arc(x + 14, y + 6, rx * 0.34, 0, 7); g.fill(); }
+      g.fillStyle = ink; g.beginPath(); g.arc(x + 14, y + 6, rx * 0.34, 0, 7); g.fill();
     };
     const brow = (x, y, a) => { g.strokeStyle = ink; g.lineWidth = 30; g.beginPath(); g.moveTo(x - 85, y + a); g.lineTo(x + 85, y - a); g.stroke(); };
     if (kind === 'sleep' || kind === 'pretend') {
@@ -109,7 +113,7 @@ function faceDraw(kind) {
     } else if (kind === 'relief') {
       eye(-150, -80, 78, 96); eye(150, -80, 78, 96);
       g.strokeStyle = ink; g.lineWidth = 34; g.beginPath(); g.arc(0, 95, 105, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
-    } else { // dark: mata putih kecil di kepala hitam
+    } else {
       g.fillStyle = wh;
       for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 135, -70, 44, 62, 0, 0, 7); g.fill(); }
       g.strokeStyle = wh; g.lineWidth = 26; g.beginPath(); g.arc(0, 210, 95, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke();
@@ -117,23 +121,25 @@ function faceDraw(kind) {
   };
 }
 const FACES = {};
-for (const k of ['sleep', 'pretend', 'wide', 'pale', 'relief', 'dark']) FACES[k] = SR.faceTex(faceDraw(k), false, true);
+for (const k of ['sleep', 'pretend', 'wide', 'pale', 'relief', 'dark']) FACES[k] = SR.faceTex(faceDraw(k), false, false);
+console.log('fyi: faces done');
 function setFace(c, k) {
   if (c && c.faceMesh && c.faceMesh.material) { c.faceMesh.material.map = FACES[k]; c.faceMesh.material.needsUpdate = true; }
 }
-// ---- karakter: mode rick engine asli, opsi lengkap ----
 const hero = SR.build({
   rick: true, clip: 'idle', at: 0.4, headCol: '#f6f2ea', headR: 0.37, bodyW: 1.55, limbK: 1.05,
   jacket: '#2e7d5b', jacket2: '#256b4d', armCol: '#2e7d5b', legCol: '#26324d',
   shoe: '#e8e2d4', sole: '#f4f1ea', shoeCol: '#e8e2d4', mitten: true, inkPx: 2.6,
   details: ['hoodie', 'pocket', 'strings'], face: faceDraw('wide')
 }, V(-0.45, 0.82, 0.25), 0);
+console.log('fyi: hero built', !!hero.faceMesh);
 const figure = SR.build({
   rick: true, clip: 'idle', at: 0.4, headR: 0.44, bodyW: 2.05, limbK: 1.2,
   jacket: '#11131c', jacket2: '#0c0e16', armCol: '#11131c', legCol: '#0c0e16',
   shoe: '#0c0e16', sole: '#0c0e16', shoeCol: '#0c0e16', mitten: '#11131c', inkPx: 2.8,
   details: ['hoodie'], face: faceDraw('dark')
 }, V(0.62, 0.18, 0.28), -0.22);
+console.log('fyi: figure built', !!figure.faceMesh);
 hero.root.scale.setScalar(0.84); figure.root.scale.setScalar(1.02);
 const figMats = [];
 figure.root.traverse(m => {
@@ -142,7 +148,6 @@ figure.root.traverse(m => {
   }
 });
 setFace(hero, 'wide'); setFace(figure, 'dark');
-// ---- panel diagram ----
 function panel(draw) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
   draw(c.getContext('2d'));
@@ -187,14 +192,13 @@ const panelChart = panel(g => {
   g.fillStyle = '#f4e9c8'; g.font = '900 74px Anton, sans-serif';
   g.fillText('HALUSINASI HIPNAGOGIK', 512, 840);
 });
-// ---- overlay teks ----
+console.log('fyi: panels done');
 function caption(t) {
   og.clearRect(0, 0, WW, HH); og.textAlign = 'center';
   og.fillStyle = 'rgba(5,8,18,0.55)'; og.fillRect(0, 70, WW, 92);
   og.fillStyle = '#ffd166'; og.font = '900 54px Anton, sans-serif';
   og.fillText('HOROR TUBUH #3', WW / 2, 135);
-  const title = (t < 2.4) || (t >= 34.2);
-  if (title) {
+  if (t < 2.4 || t >= 34.2) {
     og.font = '900 118px Anton, sans-serif'; og.lineWidth = 18; og.strokeStyle = '#0a0d18';
     og.fillStyle = '#ffffff';
     og.strokeText('KASURMU DIDUDUKI', WW / 2, 330); og.fillText('KASURMU DIDUDUKI', WW / 2, 330);
@@ -213,7 +217,6 @@ function caption(t) {
     og.fillStyle = '#ffffff'; og.strokeText(cap, WW / 2, HH - 170); og.fillText(cap, WW / 2, HH - 170);
   }
 }
-// ---- timeline 36.07 detik ----
 function renderAt(t) {
   const sitUp = t < 2.4 ? 0 : t < 7.5 ? (Math.floor((t - 2.4) / 1.275) % 2 === 0 ? ease(((t - 2.4) % 1.275) / 0.5) : 1 - ease(((t - 2.4) % 1.275) / 0.5))
     : t < 29 ? 0.12 : t < 33 ? ease((t - 29) / 2) : 1 - ease((t - 33) / 1.6);
@@ -247,7 +250,6 @@ function renderAt(t) {
   panelAB.position.set(1.15, 2.15, -1.7);
   panelBrain.position.set(1.05, 2.0, -1.55);
   panelChart.position.set(1.05, 2.0, -1.55);
-  // kamera: wide -> ECU -> medium -> push-in -> OTS -> medium -> wide loop
   let cp, ct;
   if (t < 1.2) { const k = ease(t / 1.2); cp = V(lerp(0.4, 0.1, k), lerp(2.5, 2.15, k), lerp(5.6, 4.7, k)); ct = V(-0.1, 1.0, -0.3); }
   else if (t < 2.4) { const k = ease((t - 1.2) / 1.2); cp = V(lerp(0.1, -0.05, k), lerp(2.15, 1.75, k), lerp(4.7, 1.15, k)); ct = V(-0.4, 0.95, -0.75); }
@@ -267,11 +269,13 @@ function renderAt(t) {
 const comp = document.createElement('canvas'); comp.width = WW; comp.height = HH;
 const cg = comp.getContext('2d');
 window.DUR = SEG1 - SEG0;
+let firstFrame = true;
 window.frame = t => {
+  if (firstFrame) { console.log('fyi: first frame', t); firstFrame = false; }
   renderAt(SEG0 + t);
   cg.drawImage(renderer.domElement, 0, 0, WW, HH);
   cg.drawImage(overlay, 0, 0, WW, HH);
   return comp.toDataURL('image/jpeg', 0.96);
 };
-renderAt(SEG0);
+console.log('fyi: ready');
 window.__ready = true;
