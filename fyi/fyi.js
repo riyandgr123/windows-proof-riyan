@@ -80,10 +80,10 @@ box(1.15, 0.22, 0.68, 0xf0eadc, -0.45, 0.78, -1.28);
 box(1.55, 0.16, 1.75, 0x2e7d6b, -0.42, 0.76, 0.48);
 box(1.55, 0.07, 0.3, 0x35937f, -0.42, 0.86, -0.32);
 const dent = new THREE.Mesh(new THREE.SphereGeometry(0.52, 36, 18),
-  new THREE.MeshBasicMaterial({ color: 0x10131f, transparent: true, opacity: 0.55 }));
+  new THREE.MeshBasicMaterial({ color: 0x10131f, transparent: true, opacity: 0.75 }));
 dent.scale.set(1, 0.16, 1); dent.position.set(0.58, 0.74, 0.28); scene.add(dent);
 const dentRing = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.035, 10, 48),
-  new THREE.MeshBasicMaterial({ color: 0x2a3350 }));
+  new THREE.MeshBasicMaterial({ color: 0x54628c }));
 dentRing.rotation.x = Math.PI / 2; dentRing.scale.set(1, 1, 0.35); dentRing.position.set(0.58, 0.75, 0.28); scene.add(dentRing);
 const blob = new THREE.Mesh(new THREE.CircleGeometry(0.62, 40),
   new THREE.MeshBasicMaterial({ color: 0x05070d, transparent: true, opacity: 0.5 }));
@@ -138,9 +138,9 @@ const figure = SR.build({
   jacket: '#11131c', jacket2: '#0c0e16', armCol: '#11131c', legCol: '#0c0e16',
   shoe: '#0c0e16', sole: '#0c0e16', shoeCol: '#0c0e16', mitten: '#11131c', inkPx: 2.8,
   details: ['hoodie'], face: faceDraw('dark')
-}, V(0.62, 0.18, 0.28), -0.22);
+}, V(0.62, 0.52, 0.28), -0.22);
 console.log('fyi: figure built', !!figure.faceMesh);
-hero.root.scale.setScalar(0.84); figure.root.scale.setScalar(1.02);
+hero.root.scale.setScalar(0.84); figure.root.scale.setScalar(0.92);
 const figMats = [];
 figure.root.traverse(m => {
   if (m.isMesh && m.material && m.material.isMaterial) {
@@ -152,7 +152,7 @@ function panel(draw) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
   draw(c.getContext('2d'));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7),
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.45),
     new THREE.MeshBasicMaterial({ map: t, transparent: true }));
   m.visible = false; scene.add(m); return m;
 }
@@ -189,37 +189,28 @@ const panelChart = panel(g => {
     g.beginPath(); g.arc(x, 480, 62, 0, 7); g.fill();
     g.fillRect(x - 58, 555, 116, 190);
   }
-  g.fillStyle = '#f4e9c8'; g.font = '900 74px Anton, sans-serif';
+  g.fillStyle = '#f4e9c8'; g.font = '900 60px Anton, sans-serif';
   g.fillText('HALUSINASI HIPNAGOGIK', 512, 840);
 });
 console.log('fyi: panels done');
 function caption(t) {
   og.clearRect(0, 0, WW, HH); og.textAlign = 'center';
+  const fit=(txt,base,maxW)=>{let s=base;og.font='900 '+s+'px Anton, sans-serif';while(og.measureText(txt).width>maxW&&s>30){s-=4;og.font='900 '+s+'px Anton, sans-serif';}return s;};
   og.fillStyle = 'rgba(5,8,18,0.55)'; og.fillRect(0, 70, WW, 92);
   og.fillStyle = '#ffd166'; og.font = '900 54px Anton, sans-serif';
   og.fillText('HOROR TUBUH #3', WW / 2, 135);
   if (t < 2.4 || t >= 34.2) {
-    og.font = '900 118px Anton, sans-serif'; og.lineWidth = 18; og.strokeStyle = '#0a0d18';
+    og.lineWidth = 18; og.strokeStyle = '#0a0d18';
     og.fillStyle = '#ffffff';
-    og.strokeText('KASURMU DIDUDUKI', WW / 2, 330); og.fillText('KASURMU DIDUDUKI', WW / 2, 330);
+    fit('KASURMU DIDUDUKI',104,980); og.strokeText('KASURMU DIDUDUKI', WW / 2, 330); og.fillText('KASURMU DIDUDUKI', WW / 2, 330);
     og.fillStyle = '#ff5252';
-    og.strokeText('PADAHAL SENDIRIAN', WW / 2, 470); og.fillText('PADAHAL SENDIRIAN', WW / 2, 470);
+    fit('PADAHAL SENDIRIAN',104,980); og.strokeText('PADAHAL SENDIRIAN', WW / 2, 470); og.fillText('PADAHAL SENDIRIAN', WW / 2, 470);
   }
-  let cap = '';
-  if (t >= 2.4 && t < 7.5) cap = 'BANGUN... ATAU PURA-PURA TIDUR?';
-  else if (t >= 7.5 && t < 15) cap = 'OTAKMU SETENGAH TIDUR';
-  else if (t >= 15 && t < 23) cap = 'ALARM OTAK BERBUNYI';
-  else if (t >= 23 && t < 29) cap = '1 DARI 4 ORANG MENGALAMINYA';
-  else if (t >= 29 && t < 33) cap = 'CUMA HALUSINASI... KAN?';
-  else if (t >= 33 && t < 34.2) cap = 'TAPI KASURNYA...';
-  if (cap) {
-    og.font = '900 72px Anton, sans-serif'; og.lineWidth = 14; og.strokeStyle = '#0a0d18';
-    og.fillStyle = '#ffffff'; og.strokeText(cap, WW / 2, HH - 170); og.fillText(cap, WW / 2, HH - 170);
-  }
+
 }
 function renderAt(t) {
-  const sitUp = t < 2.4 ? 0 : t < 7.5 ? (Math.floor((t - 2.4) / 1.275) % 2 === 0 ? ease(((t - 2.4) % 1.275) / 0.5) : 1 - ease(((t - 2.4) % 1.275) / 0.5))
-    : t < 29 ? 0.12 : t < 33 ? ease((t - 29) / 2) : 1 - ease((t - 33) / 1.6);
+  const sitUp = t < 2.4 ? 0.62 : t < 7.5 ? (Math.floor((t - 2.4) / 1.275) % 2 === 0 ? ease(((t - 2.4) % 1.275) / 0.5) : 1 - ease(((t - 2.4) % 1.275) / 0.5))
+    : t < 29 ? 0.35 : t < 33 ? ease((t - 29) / 2) : lerp(1, 0.62, ease((t - 33) / 1.6));
   hero.root.rotation.x = lerp(-Math.PI / 2, -0.12, sitUp);
   hero.root.position.set(-0.45, lerp(0.82, 0.62, sitUp), lerp(0.25, -0.55, sitUp));
   hero.root.rotation.y = lerp(0, 0.35, sitUp);
@@ -232,8 +223,8 @@ function renderAt(t) {
   else if (t >= 29 && t < 33) figOp = 0;
   else if (t >= 33) figOp = ease((t - 33) / 2.2);
   figure.root.visible = figOp > 0.01;
-  figure.root.scale.setScalar(1.02 * figScale);
-  figure.root.position.set(0.62, 0.18, 0.28);
+  figure.root.scale.setScalar(0.92 * figScale);
+  figure.root.position.set(0.62, 0.52, 0.28);
   figure.root.rotation.y = -0.22 + Math.sin(t * 0.7) * 0.05;
   for (const m of figMats) m.opacity = figOp;
   const dentK = figOp * (1 + 0.07 * Math.sin(t * 2.2));
@@ -247,18 +238,18 @@ function renderAt(t) {
   panelAB.visible = t >= 2.4 && t < 7.5;
   panelBrain.visible = t >= 15 && t < 23;
   panelChart.visible = t >= 23 && t < 29;
-  panelAB.position.set(1.15, 2.15, -1.7);
-  panelBrain.position.set(1.05, 2.0, -1.55);
-  panelChart.position.set(1.05, 2.0, -1.55);
+  panelAB.position.set(0, 2.4, -1.7);
+  panelBrain.position.set(-0.55, 2.15, -1.55);
+  panelChart.position.set(-0.55, 2.15, -1.55);
   let cp, ct;
-  if (t < 1.2) { const k = ease(t / 1.2); cp = V(lerp(0.4, 0.1, k), lerp(2.5, 2.15, k), lerp(5.6, 4.7, k)); ct = V(-0.1, 1.0, -0.3); }
-  else if (t < 2.4) { const k = ease((t - 1.2) / 1.2); cp = V(lerp(0.1, -0.05, k), lerp(2.15, 1.75, k), lerp(4.7, 1.15, k)); ct = V(-0.4, 0.95, -0.75); }
-  else if (t < 7.5) { cp = V(0.55, 2.0, 4.1); ct = V(-0.15, 0.95, -0.4); }
+  if (t < 1.2) { const k = ease(t / 1.2); cp = V(lerp(0.4, 0.15, k), lerp(2.6, 2.3, k), lerp(6.4, 5.4, k)); ct = V(0, 1.05, -0.3); }
+  else if (t < 2.4) { const k = ease((t - 1.2) / 1.2); cp = V(lerp(0.15, -0.1, k), lerp(2.3, 1.95, k), lerp(5.4, 3.4, k)); ct = V(-0.25, 1.0, -0.5); }
+  else if (t < 7.5) { cp = V(0.45, 2.1, 4.6); ct = V(-0.1, 1.0, -0.4); }
   else if (t < 15) { const k = ease((t - 7.5) / 7.5); cp = V(lerp(0.55, 0.35, k), lerp(2.0, 1.7, k), lerp(4.1, 2.35, k)); ct = V(0.1, 1.05, -0.2); }
-  else if (t < 23) { cp = V(-1.55, 1.95, 2.6); ct = V(0.55, 1.35, -0.9); }
-  else if (t < 29) { cp = V(-1.35, 1.9, 3.1); ct = V(0.5, 1.3, -0.85); }
+  else if (t < 23) { cp = V(-0.2, 1.95, 4.5); ct = V(0, 1.25, -0.6); }
+  else if (t < 29) { cp = V(-0.2, 1.9, 4.6); ct = V(0, 1.25, -0.6); }
   else if (t < 33) { cp = V(0.3, 2.05, 4.3); ct = V(-0.2, 1.0, -0.45); }
-  else { const k = ease((t - 33) / 3.07); cp = V(lerp(0.3, 0.4, k), lerp(2.05, 2.5, k), lerp(4.3, 5.6, k)); ct = V(-0.1, 1.0, -0.3); }
+  else { const k = ease((t - 33) / 3.07); cp = V(lerp(0.3, 0.4, k), lerp(2.05, 2.6, k), lerp(4.3, 6.4, k)); ct = V(0, 1.05, -0.3); }
   camera.position.copy(cp); camera.lookAt(ct);
   for (const p of [panelAB, panelBrain, panelChart]) if (p.visible) p.lookAt(camera.position);
   SR.clipAt(hero, 'idle', 0.4 + t * 0.25); SR.clipAt(figure, 'idle', 0.4 + t * 0.18);
