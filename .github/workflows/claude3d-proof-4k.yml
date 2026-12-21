@@ -4,7 +4,7 @@ on:
 jobs:
   claude3d4k:
     runs-on: windows-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - name: Set up Node.js
@@ -15,7 +15,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Clone skill, fetch assets, render native, upscale 4K master
+      - name: Clone skill, fetch assets, render native 4K, master and QC
         shell: bash
         run: |
           set -o pipefail
@@ -73,24 +73,37 @@ jobs:
             bash scripts/fetch-assets.sh
             echo "fetched asset files: $(find engine/assets -type f | wc -l)"
             ls -lh engine/assets/rigs engine/film/Anton.ttf engine/film/Inter-Black.otf
-            echo "windows gpu patch: --use-angle=metal (macOS) -> --use-angle=swiftshader in cloned render.cjs"
+            echo "sharpness patches: swiftshader, antialias true, SMAA ULTRA, jpeg 0.98, native crf12 medium"
             sed -i 's/--use-angle=metal/--use-angle=swiftshader/' engine/render.cjs
+            sed -i 's/antialias: false/antialias: true/' engine/main.js
+            sed -i "s|toDataURL('image/jpeg', 0.92)|toDataURL('image/jpeg', 0.98)|" engine/main.js
+            sed -i 's/SMAAPreset.HIGH/SMAAPreset.ULTRA/' engine/post.js
+            sed -i "s/'veryfast'/'medium'/" engine/render.cjs
+            sed -i "s/'-crf', '20'/'-crf', '12'/" engine/render.cjs
             grep -n "use-angle" engine/render.cjs
+            grep -n "antialias\|toDataURL" engine/main.js
+            grep -n "SMAAPreset" engine/post.js
+            grep -n "crf" engine/render.cjs
             cd engine
             npm install --no-audit --no-fund
             mkdir -p out
             export XQ='&viewer=1&skit=1'
-            echo "native render: XQ=$XQ node render.cjs out/claude3d-proof-native-1080x1920.mp4 1080 1920 24"
-            node render.cjs out/claude3d-proof-native-1080x1920.mp4 1080 1920 24
+            echo "native render (no upscale from 540): XQ=$XQ node render.cjs out/claude3d-proof-native-2160x3840.mp4 2160 3840 24"
+            node render.cjs out/claude3d-proof-native-2160x3840.mp4 2160 3840 24
             cd ../..
-            echo "upscale master: lanczos 2160x3840 + unsharp ringan, libx264 CRF15 preset slow, metadata bersih"
-            ffmpeg -y -i skill/engine/out/claude3d-proof-native-1080x1920.mp4 -vf "scale=2160:3840:flags=lanczos,unsharp=luma_msize_x=5:luma_msize_y=5:luma_amount=0.6:chroma_msize_x=5:chroma_msize_y=5:chroma_amount=0.0" -r 24 -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -c:a copy -map_metadata -1 -movflags +faststart claude3d-proof-4k-master.mp4
+            echo "master: native 2160x3840 lanczos scale + unsharp ringan 0.4 (anti-halo), libx264 CRF15 preset slow, metadata bersih"
+            ffmpeg -y -i skill/engine/out/claude3d-proof-native-2160x3840.mp4 -vf "scale=2160:3840:flags=lanczos,unsharp=luma_msize_x=5:luma_msize_y=5:luma_amount=0.4:chroma_msize_x=5:chroma_msize_y=5:chroma_amount=0.0" -r 24 -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -c:a copy -map_metadata -1 -movflags +faststart claude3d-proof-4k-master.mp4
             echo "preview ringan: 540x960 CRF23"
             ffmpeg -y -i claude3d-proof-4k-master.mp4 -vf "scale=540:960:flags=lanczos" -r 24 -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -c:a aac -b:a 96k -map_metadata -1 -movflags +faststart claude3d-proof-4k-preview.mp4
-            ls -lh skill/engine/out/claude3d-proof-native-1080x1920.mp4 claude3d-proof-4k-master.mp4 claude3d-proof-4k-preview.mp4
+            echo "QC close-up frames from master (crop karakter 1620x2160)"
+            ffmpeg -y -ss 2 -i claude3d-proof-4k-master.mp4 -vf "crop=1620:2160:270:500" -frames:v 1 claude3d-qc-closeup-t2.png
+            ffmpeg -y -ss 5 -i claude3d-proof-4k-master.mp4 -vf "crop=1620:2160:270:500" -frames:v 1 claude3d-qc-closeup-t5.png
+            ffmpeg -y -ss 8 -i claude3d-proof-4k-master.mp4 -vf "crop=1620:2160:270:500" -frames:v 1 claude3d-qc-closeup-t8.png
+            ffmpeg -y -ss 5 -i claude3d-proof-4k-master.mp4 -frames:v 1 claude3d-qc-frame-full-t5.png
+            ls -lh skill/engine/out/claude3d-proof-native-2160x3840.mp4 claude3d-proof-4k-master.mp4 claude3d-proof-4k-preview.mp4 claude3d-qc-closeup-t2.png claude3d-qc-closeup-t5.png claude3d-qc-closeup-t8.png claude3d-qc-frame-full-t5.png
             {
-              echo "=== native 1080x1920 24fps ==="
-              ffprobe -hide_banner -show_format -show_streams skill/engine/out/claude3d-proof-native-1080x1920.mp4
+              echo "=== native 2160x3840 24fps ==="
+              ffprobe -hide_banner -show_format -show_streams skill/engine/out/claude3d-proof-native-2160x3840.mp4
               echo "=== master 2160x3840 CRF15 ==="
               ffprobe -hide_banner -show_format -show_streams claude3d-proof-4k-master.mp4
               echo "=== preview 540x960 CRF23 ==="
@@ -108,5 +121,9 @@ jobs:
           path: |
             claude3d-proof-4k-master.mp4
             claude3d-proof-4k-preview.mp4
+            claude3d-qc-closeup-t2.png
+            claude3d-qc-closeup-t5.png
+            claude3d-qc-closeup-t8.png
+            claude3d-qc-frame-full-t5.png
             ffprobe.log
             claude3d-4k.log
