@@ -27,12 +27,12 @@ jobs:
             python --version
             git clone --depth 1 https://github.com/thuann-vn/claude-3d-animated-shorts skill
             echo "skill_commit=$(git -C skill rev-parse HEAD)"
-            python -m pip install --upgrade pip Pillow
+            python -m pip install --upgrade pip Pillow fonttools
             mkdir -p .shim
             printf '#!/usr/bin/env bash\nexec python "$@"\n' > .shim/python3
             chmod +x .shim/python3
             export PATH="$PWD/.shim:/c/ProgramData/chocolatey/bin:$PATH"
-            python3 -c "import PIL; print('Pillow', PIL.__version__)"
+            python3 -c "import PIL, fontTools; print('Pillow', PIL.__version__, 'fonttools', fontTools.version)"
             if ! command -v ffmpeg >/dev/null 2>&1; then
               choco install ffmpeg -y --no-progress
               export PATH="/c/ProgramData/chocolatey/bin:$PATH"
@@ -44,11 +44,10 @@ jobs:
               export CHROME='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
             fi
             echo "CHROME=$CHROME"
+            mkdir -p skill/engine/assets/rigs skill/engine/assets/fonts
             cd skill
             bash scripts/fetch-assets.sh
-            mkdir -p engine/assets
-            cp -r assets/. engine/assets/
-            echo "assets copied into engine/assets (engine loads ./assets/...):"
+            echo "fetched assets under engine/assets:"
             find engine/assets -type f -print
             cd engine
             npm install --no-audit --no-fund
