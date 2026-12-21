@@ -279,3 +279,4 @@ window.frame = t => {
 };
 console.log('fyi: ready');
 window.__ready = true;
+window.ready = true;
