@@ -1,0 +1,126 @@
+name: Bayangan pilot roblox (Cerita Sebelum Tidur ID)
+
+# Gerbang: run mode=stills dulu -> QC independen >=85 -> baru mode=full.
+# Native render 1080x1920 (komposisi kit 720x1280 --scale=1.5), master
+# upscale lanczos 2160x3840 + caption ASS di resolusi final, preview 540x960.
+# Tanpa data pribadi, token read-only, setup kit tidak pernah dijalankan.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills = gerbang 3 still saja; full = segmen paralel + merge"
+        type: choice
+        options: [stills, full]
+        default: stills
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bayangan-pilot
+  cancel-in-progress: false
+
+env:
+  PROJECT: ${{ github.workspace }}\.tmp\bayangan-project
+  SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
+  COMP: Bayangan
+  TOTAL_FRAMES: "1850"
+  STILL_FRAMES: "611,6,1104"
+
+jobs:
+  stills:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup
+      - name: Render gerbang 3 still (hero+bayangan tertinggal, papan aturan, festival padam)
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, stills | Out-Null
+          foreach ($fr in $env:STILL_FRAMES.Split(',')) {
+            npx remotion still src/index.ts $env:COMP "stills/f$fr.png" --frame=$fr --scale=1.5 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+            if ($LASTEXITCODE -ne 0) { throw "still frame $fr gagal" }
+          }
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bayangan-3-stills
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}\.tmp\bayangan-project\kit-extract\**\stills\*.png
+            ${{ github.workspace }}\.tmp\bayangan-project\audit.log
+
+  segments:
+    if: inputs.mode == 'full'
+    needs: stills
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults: { run: { shell: pwsh } }
+    strategy:
+      fail-fast: false
+      matrix:
+        seg: 
+          - { n: 1, range: "0-308" }
+          - { n: 2, range: "309-617" }
+          - { n: 3, range: "618-926" }
+          - { n: 4, range: "927-1235" }
+          - { n: 5, range: "1236-1544" }
+          - { n: 6, range: "1545-1849" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup
+      - name: Render segmen ${{ matrix.seg.n }} frame ${{ matrix.seg.range }}
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, out | Out-Null
+          npx remotion render src/index.ts $env:COMP "out/seg-${{ matrix.seg.n }}.mp4" --frames=${{ matrix.seg.range }} --scale=1.5 --codec=h264 --crf=16 --timeout=240000 --concurrency=3 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+          if ($LASTEXITCODE -ne 0) { throw "segmen ${{ matrix.seg.n }} gagal" }
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bayangan-seg-${{ matrix.seg.n }}
+          retention-days: 7
+          path: ${{ github.workspace }}\.tmp\bayangan-project\kit-extract\**\out\seg-*.mp4
+
+  merge:
+    if: inputs.mode == 'full'
+    needs: segments
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: bayangan-seg-*, path: segs, merge-multiple: true }
+      - name: Gabung segmen, master 2160x3840 + caption, preview ringan
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          $files = Get-ChildItem segs\seg-*.mp4 | Sort-Object Name
+          Write-Host "segmen: $($files.Count) (expect 6)"
+          if ($files.Count -ne 6) { throw "jumlah segmen $($files.Count) != 6" }
+          $files | ForEach-Object { "file '$($_.FullName)'" } | Set-Content concat.txt -Encoding ascii
+          New-Item -ItemType Directory -Force out | Out-Null
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy out\joined-1080x1920.mp4
+          ffmpeg -y -i out\joined-1080x1920.mp4 -i bayangan\audio\vo.m4a `
+            -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=bayangan/caption.ass" `
+            -map 0:v -map 1:a -c:v libx264 -crf 15 -preset medium -pix_fmt yuv420p -r 24 `
+            -c:a aac -b:a 192k -shortest -map_metadata -1 -movflags +faststart `
+            out\bayangan-master-2160x3840.mp4
+          ffmpeg -y -i out\bayangan-master-2160x3840.mp4 -vf "scale=540:960" `
+            -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p -c:a aac -b:a 96k `
+            -map_metadata -1 -movflags +faststart out\bayangan-preview.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 out\bayangan-master-2160x3840.mp4
+          ffprobe -v error -show_entries stream=width,height -show_entries format=duration,size -of default=noprint_wrappers=1 out\bayangan-preview.mp4
+          ffmpeg -y -v error -i out\bayangan-master-2160x3840.mp4 -vf "select='eq(n\,611)+eq(n\,6)+eq(n\,1104)',tile=3x1" -frames:v 1 out\qc-sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bayangan-pilot-proof
+          retention-days: 7
+          path: out\*
