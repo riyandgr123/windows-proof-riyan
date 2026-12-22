@@ -169,7 +169,7 @@ const panelRobek = panel(g => {
   // bekuan gelap menyumbat lumen kanan
   g.fillStyle = '#2b0a12'; g.beginPath(); g.ellipse(745, 480, 105, 68, 0.15, 0, 7); g.fill();
   g.beginPath(); g.ellipse(690, 445, 55, 40, 0, 0, 7); g.fill();
-  g.fillStyle = '#ffffff'; g.fillText('BEKUAN', 745, 700);
+  
   // panah aliran dari kiri berhenti + tanda X besar di sumbatan
   g.strokeStyle = '#ffd166'; g.lineWidth = 26; g.lineCap = 'round';
   g.beginPath(); g.moveTo(140, 480); g.lineTo(300, 480); g.stroke();
@@ -179,7 +179,7 @@ const panelRobek = panel(g => {
   g.beginPath(); g.moveTo(660, 395); g.lineTo(835, 565); g.stroke();
   g.beginPath(); g.moveTo(835, 395); g.lineTo(660, 565); g.stroke();
   g.fillStyle = '#ff8a5c'; g.font = '900 46px Anton, sans-serif';
-  g.fillText('ALIRAN KE OTAK TERSUMBAT', 512, 830);
+  g.fillText('ALIRAN TERSUMBAT!', 512, 830);
 }, 1.7, 1.7);
 const panelGejala = panel(g => {
   g.fillStyle = 'rgba(60,10,10,0.95)'; g.fillRect(60, 170, 904, 684);
@@ -414,7 +414,7 @@ function renderAt(t) {
     frX = lerp(0.35, 2.9, out); frZ = lerp(-0.05, 0.45, out); frVisible = out < 0.99;
   } else if (f >= B.gejala) {                // masuk dari kanan, berhenti saat di-STOP hero
     const frIn = ease((f - B.gejala) / 0.05);
-    frX = lerp(2.9, 0.85, frIn); frZ = 0.45; frVisible = frIn > 0.01;
+    frX = lerp(2.9, 0.72, frIn); frZ = 0.45; frVisible = frIn > 0.01;
   } else { frX = 6.5; frZ = 0.45; frVisible = false; }
   friend.root.visible = frVisible;
   friend.root.position.set(frX, Math.abs(Math.sin(t * 5.6)) * 0.025, frZ);
@@ -424,7 +424,7 @@ function renderAt(t) {
   setFace(friend, f < B.hook ? 'normal' : 'relief');
   // --- tangan teman memegang SISI kepala hero hanya saat hook (wajah tidak tertutup) ---
   const grabK = 1 - ease((f - B.hook) / 0.02);
-  grabL.visible = grabR.visible = grabK > 0.01;
+  grabL.visible = grabR.visible = false;
   if (grabL.visible) {
     const squeeze = Math.sin(t * 9) * 0.02;
     grabL.position.set(hx - 0.44 + squeeze, headY, hz + 0.02);
@@ -441,7 +441,7 @@ function renderAt(t) {
   arteryGlow.scale.set(pulse, 1, pulse);
   arteryGlow.material.opacity = 0.22 + Math.abs(Math.sin(t * 6.5)) * 0.25;
   // --- tanda larangan di atas hero: hook + proses robek ---
-  noSign.visible = f < B.hook || (f >= B.diag && f < B.robek);
+  noSign.visible = f < B.hook;
   noSign.position.set(hx + 1.0, 2.28 + Math.sin(t * 3.2) * 0.04, hz - 0.1);
   noSign.rotation.z = Math.sin(t * 3.2) * 0.06;
   const noS = f < B.hook ? 0.72 : 0.55;
@@ -450,7 +450,7 @@ function renderAt(t) {
   stars.forEach((s, i) => {
     s.visible = f >= B.robek && f < B.gejala;
     const a = t * 2.6 + i * (Math.PI * 2 / 5);
-    s.position.set(hx + Math.cos(a) * 0.48, headY + 0.52 + Math.sin(t * 4 + i) * 0.05, hz + Math.sin(a) * 0.3);
+    s.position.set(hx + Math.cos(a) * 0.38, headY + 0.4 + Math.sin(t * 4 + i) * 0.05, hz + Math.sin(a) * 0.3);
     s.rotation.set(t * 3 + i, t * 4, 0);
   });
   // --- kompres hangat + uap (share/loop), wajah bebas ---
