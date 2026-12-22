@@ -71,8 +71,8 @@ box(0.32, 2.0, 0.08, 0xc96f4a, -2.82, 2.45, -2.18); box(0.32, 2.0, 0.08, 0xc96f4
 box(1.1, 0.07, 0.3, 0x7a4f2a, 2.45, 2.5, -2.2);
 for (let i = 0; i < 5; i++) box(0.13, 0.42, 0.22, [0xc94f4f, 0x4f7dc9, 0x53a05a, 0xe0a83c, 0x8a5fb0][i], 2.1 + i * 0.17, 2.75, -2.2);
 // lampu lantai kanan
-cyl(0.17, 0.21, 0.07, 0x4a3423, 2.5, 0.035, -1.45); cyl(0.035, 0.035, 1.45, 0x4a3423, 2.5, 0.78, -1.45);
-const shade = cyl(0.2, 0.29, 0.38, 0xffc98a, 2.5, 1.68, -1.45);
+cyl(0.17, 0.21, 0.07, 0x4a3423, 3.0, 0.035, -1.45); cyl(0.035, 0.035, 1.45, 0x4a3423, 3.0, 0.78, -1.45);
+const shade = cyl(0.2, 0.29, 0.38, 0xffc98a, 3.0, 1.68, -1.45);
 shade.material = new THREE.MeshBasicMaterial({ color: 0xffd9a0 });
 // tanaman pojok kiri
 cyl(0.2, 0.15, 0.34, 0xb3543f, -2.7, 0.17, -1.5);
@@ -117,7 +117,7 @@ const poster = panel(g => {
   g.fillStyle = '#17130f'; g.font = '900 54px Anton, sans-serif';
   g.fillText('ARTERI KE OTAK', 512, 905);
 }, 1.25, 1.25);
-poster.visible = true; poster.position.set(1.5, 3.05, -2.3);
+poster.visible = false; poster.position.set(1.5, 3.05, -2.3);
 const panelAB = panel(g => {
   g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(40, 250, 944, 524);
   g.strokeStyle = '#ffd166'; g.lineWidth = 16; g.strokeRect(40, 250, 944, 524);
@@ -125,7 +125,7 @@ const panelAB = panel(g => {
   g.fillStyle = '#ff8a5c'; g.font = '900 104px Anton, sans-serif';
   g.fillText('A  PIJAT KERAS', 512, 475);
   g.fillStyle = '#9fd8ff'; g.fillText('B  KOMPRES HANGAT', 512, 660);
-}, 2.3, 2.3);
+}, 1.65, 1.65);
 const panelDiag = panel(g => {
   g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(30, 90, 964, 844);
   g.strokeStyle = '#ffd166'; g.lineWidth = 16; g.strokeRect(30, 90, 964, 844);
@@ -149,7 +149,7 @@ const panelDiag = panel(g => {
     g.fillStyle = '#ff2e2e';
     g.beginPath(); g.moveTo(512 + sx, 462); g.lineTo(512 + sx - 30, 522); g.lineTo(512 + sx + 30, 522); g.closePath(); g.fill();
   }
-}, 2.4, 2.4);
+}, 1.7, 1.7);
 const panelRobek = panel(g => {
   g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(30, 90, 964, 844);
   g.strokeStyle = '#ff8a5c'; g.lineWidth = 16; g.strokeRect(30, 90, 964, 844);
@@ -180,7 +180,7 @@ const panelRobek = panel(g => {
   g.beginPath(); g.moveTo(835, 395); g.lineTo(660, 565); g.stroke();
   g.fillStyle = '#ff8a5c'; g.font = '900 64px Anton, sans-serif';
   g.fillText('ALIRAN KE OTAK TERSUMBAT', 512, 830);
-}, 2.4, 2.4);
+}, 1.7, 1.7);
 const panelGejala = panel(g => {
   g.fillStyle = 'rgba(60,10,10,0.95)'; g.fillRect(60, 170, 904, 684);
   g.strokeStyle = '#ff2e2e'; g.lineWidth = 18; g.strokeRect(60, 170, 904, 684);
@@ -189,7 +189,7 @@ const panelGejala = panel(g => {
   g.fillText('PUSING?', 512, 530);
   g.fillStyle = '#ffd166'; g.font = '900 140px Anton, sans-serif';
   g.fillText('KE IGD!', 512, 740);
-}, 2.25, 2.25);
+}, 1.65, 1.65);
 console.log('fyi: panels done');
 // ---------- WAJAH ----------
 function faceDraw(kind) {
@@ -271,8 +271,8 @@ function grabHand(side) {
   const grp = new THREE.Group();
   const palm = new THREE.Mesh(new THREE.SphereGeometry(0.135, 24, 18), mat(0xf2d5b8));
   palm.scale.set(0.72, 1.15, 1.05); palm.castShadow = true; grp.add(palm);
-  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.105, 0.62, 18), mat(0xc94f4f));
-  sleeve.position.set(side * 0.34, -0.1, -0.22); sleeve.rotation.z = side * 1.15; sleeve.rotation.x = 0.5;
+  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.105, 0.38, 18), mat(0xc94f4f));
+  sleeve.position.set(side * 0.2, -0.12, -0.3); sleeve.rotation.z = side * 1.15; sleeve.rotation.x = 0.5;
   sleeve.castShadow = true; grp.add(sleeve);
   scene.add(grp); return grp;
 }
@@ -301,7 +301,7 @@ for (let i = 0; i < 5; i++) {
   s.visible = false; scene.add(s); stars.push(s);
 }
 // kompres hangat: handuk oranye melingkari leher bawah, wajah bebas + uap hangat
-const compress = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.095, 16, 40), mat(0xe07b39));
+const compress = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.12, 16, 40), mat(0xe07b39));
 compress.rotation.x = Math.PI / 2 - 0.18; compress.castShadow = true; compress.visible = false;
 scene.add(compress);
 const steam = [];
@@ -443,9 +443,9 @@ function renderAt(t) {
   arteryGlow.material.opacity = 0.22 + Math.abs(Math.sin(t * 6.5)) * 0.25;
   // --- tanda larangan di atas hero: hook + proses robek ---
   noSign.visible = f < B.hook || (f >= B.diag && f < B.robek);
-  noSign.position.set(hx + 0.15, 2.62 + Math.sin(t * 3.2) * 0.04, hz - 0.1);
+  noSign.position.set(hx + 1.0, 2.28 + Math.sin(t * 3.2) * 0.04, hz - 0.1);
   noSign.rotation.z = Math.sin(t * 3.2) * 0.06;
-  const noS = f < B.hook ? 1 : 0.72;
+  const noS = f < B.hook ? 0.72 : 0.55;
   noSign.scale.setScalar(noS * (1 + Math.sin(t * 6.5) * 0.03));
   // --- bintang pusing berputar di atas kepala (gejala) ---
   stars.forEach((s, i) => {
@@ -457,7 +457,7 @@ function renderAt(t) {
   // --- kompres hangat + uap (share/loop), wajah bebas ---
   const compK = ease((f - 0.885) / 0.03);
   compress.visible = compK > 0.01;
-  compress.position.set(hx, neckY - 0.04, hz + 0.03);
+  compress.position.set(hx, neckY + 0.1, hz + 0.03);
   compress.scale.setScalar(Math.max(0.01, compK));
   steam.forEach((s, i) => {
     s.visible = compress.visible;
@@ -472,13 +472,13 @@ function renderAt(t) {
   stopHand.rotation.set(0, 0.35, Math.sin(t * 5) * 0.06);
   // --- panel: atas/belakang, tidak pernah menutup wajah hero ---
   panelAB.visible = f >= B.hook && f < B.ab;
-  panelAB.position.set(-0.15, 3.0, -1.55);
+  panelAB.position.set(-0.15, 2.8, -1.7);
   panelDiag.visible = f >= B.ab && f < B.diag;
-  panelDiag.position.set(0.05, 2.95, -1.55);
+  panelDiag.position.set(-0.15, 2.8, -1.7);
   panelRobek.visible = f >= B.diag && f < B.robek;
-  panelRobek.position.set(0.05, 2.95, -1.55);
+  panelRobek.position.set(-0.15, 2.8, -1.7);
   panelGejala.visible = f >= B.robek && f < B.gejala;
-  panelGejala.position.set(0.1, 3.0, -1.6);
+  panelGejala.position.set(-0.15, 2.8, -1.7);
   camAt(f);
   for (const p of [panelAB, panelDiag, panelRobek, panelGejala]) if (p.visible) p.lookAt(camera.position);
   noSign.lookAt(camera.position);
