@@ -1,0 +1,127 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,150,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,120,120,520,1
+Style: Hook,Arial,200,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,14,6,8,90,90,240,1
+Style: Label,Arial,110,&H0000D8FF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,8,90,90,240,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.80,Hook,,0,0,0,,BERKASNYA DIBAKAR\N{\c&H3D3DFF&}7 KOTAK SELAMAT!
+Dialogue: 1,0:00:47.86,0:00:53.36,Label,,0,0,0,,TEORI — BELUM TERBUKTI
+Dialogue: 0,0:00:00.00,0:00:00.66,Cap,,0,0,0,,{\c&H3DD8FF&}Berkasnya{\c&HFFFFFF&} dibakar semua,
+Dialogue: 0,0:00:00.66,0:00:01.08,Cap,,0,0,0,,Berkasnya {\c&H3DD8FF&}dibakar{\c&HFFFFFF&} semua,
+Dialogue: 0,0:00:01.08,0:00:01.38,Cap,,0,0,0,,Berkasnya dibakar {\c&H3DD8FF&}semua,{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.92,0:00:02.34,Cap,,0,0,0,,{\c&H3DD8FF&}kecuali{\c&HFFFFFF&} tujuh kotak
+Dialogue: 0,0:00:02.34,0:00:02.64,Cap,,0,0,0,,kecuali {\c&H3DD8FF&}tujuh{\c&HFFFFFF&} kotak
+Dialogue: 0,0:00:02.64,0:00:02.94,Cap,,0,0,0,,kecuali tujuh {\c&H3DD8FF&}kotak{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.94,0:00:03.08,Cap,,0,0,0,,{\c&H3DD8FF&}yang{\c&HFFFFFF&} lupa dimusnahkan.
+Dialogue: 0,0:00:03.08,0:00:03.30,Cap,,0,0,0,,yang {\c&H3DD8FF&}lupa{\c&HFFFFFF&} dimusnahkan.
+Dialogue: 0,0:00:03.30,0:00:03.92,Cap,,0,0,0,,yang lupa {\c&H3DD8FF&}dimusnahkan.{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.74,0:00:05.24,Cap,,0,0,0,,{\c&H3DD8FF&}Tahun{\c&HFFFFFF&} 1953, CIA
+Dialogue: 0,0:00:05.24,0:00:06.20,Cap,,0,0,0,,Tahun {\c&H3DD8FF&}1953,{\c&HFFFFFF&} CIA
+Dialogue: 0,0:00:07.18,0:00:07.58,Cap,,0,0,0,,Tahun 1953, {\c&H3DD8FF&}CIA{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.58,0:00:08.10,Cap,,0,0,0,,{\c&H3DD8FF&}memulai{\c&HFFFFFF&} MKUltra, program
+Dialogue: 0,0:00:08.10,0:00:08.80,Cap,,0,0,0,,memulai {\c&H3DD8FF&}MKUltra,{\c&HFFFFFF&} program
+Dialogue: 0,0:00:09.22,0:00:09.48,Cap,,0,0,0,,memulai MKUltra, {\c&H3DD8FF&}program{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.48,0:00:09.94,Cap,,0,0,0,,{\c&H3DD8FF&}rahasia{\c&HFFFFFF&} mengendalikan perilaku
+Dialogue: 0,0:00:09.94,0:00:10.50,Cap,,0,0,0,,rahasia {\c&H3DD8FF&}mengendalikan{\c&HFFFFFF&} perilaku
+Dialogue: 0,0:00:10.50,0:00:10.90,Cap,,0,0,0,,rahasia mengendalikan {\c&H3DD8FF&}perilaku{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.90,0:00:11.40,Cap,,0,0,0,,{\c&H3DD8FF&}manusia,{\c&HFFFFFF&} obat, hipnosis
+Dialogue: 0,0:00:11.94,0:00:12.38,Cap,,0,0,0,,manusia, {\c&H3DD8FF&}obat,{\c&HFFFFFF&} hipnosis
+Dialogue: 0,0:00:12.68,0:00:13.06,Cap,,0,0,0,,manusia, obat, {\c&H3DD8FF&}hipnosis{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.46,0:00:13.58,Cap,,0,0,0,,{\c&H3DD8FF&}dan{\c&HFFFFFF&} eksperimen psikologis
+Dialogue: 0,0:00:13.58,0:00:14.12,Cap,,0,0,0,,dan {\c&H3DD8FF&}eksperimen{\c&HFFFFFF&} psikologis
+Dialogue: 0,0:00:14.12,0:00:14.68,Cap,,0,0,0,,dan eksperimen {\c&H3DD8FF&}psikologis{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.68,0:00:15.04,Cap,,0,0,0,,{\c&H3DD8FF&}diuji,{\c&HFFFFFF&} sebagian pada
+Dialogue: 0,0:00:15.44,0:00:15.88,Cap,,0,0,0,,diuji, {\c&H3DD8FF&}sebagian{\c&HFFFFFF&} pada
+Dialogue: 0,0:00:15.88,0:00:16.06,Cap,,0,0,0,,diuji, sebagian {\c&H3DD8FF&}pada{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.06,0:00:16.32,Cap,,0,0,0,,{\c&H3DD8FF&}orang{\c&HFFFFFF&} yang tidak
+Dialogue: 0,0:00:16.32,0:00:16.56,Cap,,0,0,0,,orang {\c&H3DD8FF&}yang{\c&HFFFFFF&} tidak
+Dialogue: 0,0:00:16.56,0:00:16.78,Cap,,0,0,0,,orang yang {\c&H3DD8FF&}tidak{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.78,0:00:17.04,Cap,,0,0,0,,{\c&H3DD8FF&}tahu{\c&HFFFFFF&} apa-apa. Itu
+Dialogue: 0,0:00:17.04,0:00:17.42,Cap,,0,0,0,,tahu {\c&H3DD8FF&}apa-apa.{\c&HFFFFFF&} Itu
+Dialogue: 0,0:00:18.04,0:00:18.50,Cap,,0,0,0,,tahu apa-apa. {\c&H3DD8FF&}Itu{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.50,0:00:18.74,Cap,,0,0,0,,{\c&H3DD8FF&}bukan{\c&HFFFFFF&} teori, itu
+Dialogue: 0,0:00:18.74,0:00:19.08,Cap,,0,0,0,,bukan {\c&H3DD8FF&}teori,{\c&HFFFFFF&} itu
+Dialogue: 0,0:00:19.66,0:00:19.86,Cap,,0,0,0,,bukan teori, {\c&H3DD8FF&}itu{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.86,0:00:20.26,Cap,,0,0,0,,{\c&H3DD8FF&}diakui{\c&HFFFFFF&} direktur CIA
+Dialogue: 0,0:00:20.26,0:00:20.68,Cap,,0,0,0,,diakui {\c&H3DD8FF&}direktur{\c&HFFFFFF&} CIA
+Dialogue: 0,0:00:20.68,0:00:20.98,Cap,,0,0,0,,diakui direktur {\c&H3DD8FF&}CIA{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.98,0:00:21.20,Cap,,0,0,0,,{\c&H3DD8FF&}di{\c&HFFFFFF&} sidang Senat
+Dialogue: 0,0:00:21.20,0:00:21.46,Cap,,0,0,0,,di {\c&H3DD8FF&}sidang{\c&HFFFFFF&} Senat
+Dialogue: 0,0:00:21.46,0:00:21.70,Cap,,0,0,0,,di sidang {\c&H3DD8FF&}Senat{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.70,0:00:22.08,Cap,,0,0,0,,{\c&H3DD8FF&}Amerika,{\c&HFFFFFF&} 3 Agustus
+Dialogue: 0,0:00:22.56,0:00:22.76,Cap,,0,0,0,,Amerika, {\c&H3DD8FF&}3{\c&HFFFFFF&} Agustus
+Dialogue: 0,0:00:22.76,0:00:23.22,Cap,,0,0,0,,Amerika, 3 {\c&H3DD8FF&}Agustus{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.22,0:00:24.12,Cap,,0,0,0,,{\c&H3DD8FF&}1977.{\c&HFFFFFF&} Faktanya tercatat,
+Dialogue: 0,0:00:25.08,0:00:25.82,Cap,,0,0,0,,1977. {\c&H3DD8FF&}Faktanya{\c&HFFFFFF&} tercatat,
+Dialogue: 0,0:00:25.82,0:00:26.32,Cap,,0,0,0,,1977. Faktanya {\c&H3DD8FF&}tercatat,{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.58,0:00:27.76,Cap,,0,0,0,,{\c&H3DD8FF&}149{\c&HFFFFFF&} subproyek, 80
+Dialogue: 0,0:00:27.76,0:00:28.30,Cap,,0,0,0,,149 {\c&H3DD8FF&}subproyek,{\c&HFFFFFF&} 80
+Dialogue: 0,0:00:28.64,0:00:28.94,Cap,,0,0,0,,149 subproyek, {\c&H3DD8FF&}80{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.94,0:00:29.60,Cap,,0,0,0,,{\c&H3DD8FF&}institusi{\c&HFFFFFF&} terlibat. Tahun
+Dialogue: 0,0:00:29.60,0:00:30.08,Cap,,0,0,0,,institusi {\c&H3DD8FF&}terlibat.{\c&HFFFFFF&} Tahun
+Dialogue: 0,0:00:30.52,0:00:31.06,Cap,,0,0,0,,institusi terlibat. {\c&H3DD8FF&}Tahun{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.06,0:00:32.06,Cap,,0,0,0,,{\c&H3DD8FF&}1973,{\c&HFFFFFF&} berkasnya diperintah
+Dialogue: 0,0:00:32.92,0:00:33.44,Cap,,0,0,0,,1973, {\c&H3DD8FF&}berkasnya{\c&HFFFFFF&} diperintah
+Dialogue: 0,0:00:33.44,0:00:33.90,Cap,,0,0,0,,1973, berkasnya {\c&H3DD8FF&}diperintah{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.90,0:00:34.48,Cap,,0,0,0,,{\c&H3DD8FF&}dimusnahkan.{\c&HFFFFFF&} Tapi 1977,
+Dialogue: 0,0:00:34.96,0:00:35.26,Cap,,0,0,0,,dimusnahkan. {\c&H3DD8FF&}Tapi{\c&HFFFFFF&} 1977,
+Dialogue: 0,0:00:35.26,0:00:36.22,Cap,,0,0,0,,dimusnahkan. Tapi {\c&H3DD8FF&}1977,{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.20,0:00:37.48,Cap,,0,0,0,,{\c&H3DD8FF&}tujuh{\c&HFFFFFF&} kotak catatan
+Dialogue: 0,0:00:37.48,0:00:37.76,Cap,,0,0,0,,tujuh {\c&H3DD8FF&}kotak{\c&HFFFFFF&} catatan
+Dialogue: 0,0:00:37.76,0:00:38.10,Cap,,0,0,0,,tujuh kotak {\c&H3DD8FF&}catatan{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.10,0:00:38.50,Cap,,0,0,0,,{\c&H3DD8FF&}keuangan{\c&HFFFFFF&} ditemukan terselip
+Dialogue: 0,0:00:38.50,0:00:38.92,Cap,,0,0,0,,keuangan {\c&H3DD8FF&}ditemukan{\c&HFFFFFF&} terselip
+Dialogue: 0,0:00:38.92,0:00:39.40,Cap,,0,0,0,,keuangan ditemukan {\c&H3DD8FF&}terselip{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.40,0:00:39.50,Cap,,0,0,0,,{\c&H3DD8FF&}di{\c&HFFFFFF&} gudang arsip
+Dialogue: 0,0:00:39.50,0:00:39.74,Cap,,0,0,0,,di {\c&H3DD8FF&}gudang{\c&HFFFFFF&} arsip
+Dialogue: 0,0:00:39.74,0:00:40.08,Cap,,0,0,0,,di gudang {\c&H3DD8FF&}arsip{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.50,0:00:40.86,Cap,,0,0,0,,{\c&H3DD8FF&}isinya{\c&HFFFFFF&} bukti pembayaran,
+Dialogue: 0,0:00:40.86,0:00:41.20,Cap,,0,0,0,,isinya {\c&H3DD8FF&}bukti{\c&HFFFFFF&} pembayaran,
+Dialogue: 0,0:00:41.20,0:00:41.64,Cap,,0,0,0,,isinya bukti {\c&H3DD8FF&}pembayaran,{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.00,0:00:42.26,Cap,,0,0,0,,{\c&H3DD8FF&}bukan{\c&HFFFFFF&} hasil eksperimennya.
+Dialogue: 0,0:00:42.26,0:00:42.62,Cap,,0,0,0,,bukan {\c&H3DD8FF&}hasil{\c&HFFFFFF&} eksperimennya.
+Dialogue: 0,0:00:42.62,0:00:43.28,Cap,,0,0,0,,bukan hasil {\c&H3DD8FF&}eksperimennya.{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.86,0:00:44.36,Cap,,0,0,0,,{\c&H3DD8FF&}Pertanyaan{\c&HFFFFFF&} gelapnya, apa
+Dialogue: 0,0:00:44.36,0:00:44.74,Cap,,0,0,0,,Pertanyaan {\c&H3DD8FF&}gelapnya,{\c&HFFFFFF&} apa
+Dialogue: 0,0:00:45.18,0:00:45.38,Cap,,0,0,0,,Pertanyaan gelapnya, {\c&H3DD8FF&}apa{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.38,0:00:45.58,Cap,,0,0,0,,{\c&H3DD8FF&}yang{\c&HFFFFFF&} sebenarnya terjadi
+Dialogue: 0,0:00:45.58,0:00:46.00,Cap,,0,0,0,,yang {\c&H3DD8FF&}sebenarnya{\c&HFFFFFF&} terjadi
+Dialogue: 0,0:00:46.00,0:00:46.34,Cap,,0,0,0,,yang sebenarnya {\c&H3DD8FF&}terjadi{\c&HFFFFFF&}
+Dialogue: 0,0:00:46.34,0:00:46.56,Cap,,0,0,0,,{\c&H3DD8FF&}pada{\c&HFFFFFF&} para subjek
+Dialogue: 0,0:00:46.56,0:00:46.76,Cap,,0,0,0,,pada {\c&H3DD8FF&}para{\c&HFFFFFF&} subjek
+Dialogue: 0,0:00:46.76,0:00:47.06,Cap,,0,0,0,,pada para {\c&H3DD8FF&}subjek{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.06,0:00:47.26,Cap,,0,0,0,,{\c&H3DD8FF&}itu?{\c&HFFFFFF&} Teorinya, hasil
+Dialogue: 0,0:00:47.86,0:00:48.38,Cap,,0,0,0,,itu? {\c&H3DD8FF&}Teorinya,{\c&HFFFFFF&} hasil
+Dialogue: 0,0:00:48.80,0:00:49.02,Cap,,0,0,0,,itu? Teorinya, {\c&H3DD8FF&}hasil{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.02,0:00:49.20,Cap,,0,0,0,,{\c&H3DD8FF&}paling{\c&HFFFFFF&} berbahaya ikut
+Dialogue: 0,0:00:49.20,0:00:49.66,Cap,,0,0,0,,paling {\c&H3DD8FF&}berbahaya{\c&HFFFFFF&} ikut
+Dialogue: 0,0:00:49.66,0:00:49.96,Cap,,0,0,0,,paling berbahaya {\c&H3DD8FF&}ikut{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.96,0:00:50.30,Cap,,0,0,0,,{\c&H3DD8FF&}terbakar{\c&HFFFFFF&} selamanya, tapi
+Dialogue: 0,0:00:50.30,0:00:50.74,Cap,,0,0,0,,terbakar {\c&H3DD8FF&}selamanya,{\c&HFFFFFF&} tapi
+Dialogue: 0,0:00:51.06,0:00:51.42,Cap,,0,0,0,,terbakar selamanya, {\c&H3DD8FF&}tapi{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.42,0:00:51.70,Cap,,0,0,0,,{\c&H3DD8FF&}teori{\c&HFFFFFF&} tetap teori.
+Dialogue: 0,0:00:51.70,0:00:51.98,Cap,,0,0,0,,teori {\c&H3DD8FF&}tetap{\c&HFFFFFF&} teori.
+Dialogue: 0,0:00:51.98,0:00:52.28,Cap,,0,0,0,,teori tetap {\c&H3DD8FF&}teori.{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.28,0:00:52.88,Cap,,0,0,0,,{\c&H3DD8FF&}Belum{\c&HFFFFFF&} terbukti, menurutmu,
+Dialogue: 0,0:00:52.88,0:00:53.28,Cap,,0,0,0,,Belum {\c&H3DD8FF&}terbukti,{\c&HFFFFFF&} menurutmu,
+Dialogue: 0,0:00:53.66,0:00:54.24,Cap,,0,0,0,,Belum terbukti, {\c&H3DD8FF&}menurutmu,{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.54,0:00:54.76,Cap,,0,0,0,,{\c&H3DD8FF&}yang{\c&HFFFFFF&} dibakar itu
+Dialogue: 0,0:00:54.76,0:00:55.12,Cap,,0,0,0,,yang {\c&H3DD8FF&}dibakar{\c&HFFFFFF&} itu
+Dialogue: 0,0:00:55.12,0:00:55.26,Cap,,0,0,0,,yang dibakar {\c&H3DD8FF&}itu{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.26,0:00:55.62,Cap,,0,0,0,,{\c&H3DD8FF&}sekadar{\c&HFFFFFF&} berkas, atau
+Dialogue: 0,0:00:55.62,0:00:55.94,Cap,,0,0,0,,sekadar {\c&H3DD8FF&}berkas,{\c&HFFFFFF&} atau
+Dialogue: 0,0:00:56.18,0:00:56.50,Cap,,0,0,0,,sekadar berkas, {\c&H3DD8FF&}atau{\c&HFFFFFF&}
+Dialogue: 0,0:00:56.50,0:00:56.94,Cap,,0,0,0,,{\c&H3DD8FF&}kebenaran{\c&HFFFFFF&} yang tidak
+Dialogue: 0,0:00:56.94,0:00:57.12,Cap,,0,0,0,,kebenaran {\c&H3DD8FF&}yang{\c&HFFFFFF&} tidak
+Dialogue: 0,0:00:57.12,0:00:57.30,Cap,,0,0,0,,kebenaran yang {\c&H3DD8FF&}tidak{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.30,0:00:57.52,Cap,,0,0,0,,{\c&H3DD8FF&}boleh{\c&HFFFFFF&} kita tahu.
+Dialogue: 0,0:00:57.52,0:00:57.72,Cap,,0,0,0,,boleh {\c&H3DD8FF&}kita{\c&HFFFFFF&} tahu.
+Dialogue: 0,0:00:57.72,0:00:57.96,Cap,,0,0,0,,boleh kita {\c&H3DD8FF&}tahu.{\c&HFFFFFF&}
