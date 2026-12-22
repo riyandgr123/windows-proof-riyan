@@ -1,0 +1,139 @@
+name: Muse AI Animation stickman 3 stills
+
+# Proof gate only: render 3 stills from the kit example on a Windows runner.
+# setup.sh from the kit is audited as text and NEVER executed; missing pieces
+# (three.js r160, vendor toon.ts, mix.py) are completed inside the runner
+# project folder only. No personal data, no secrets, read-only token.
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Comma-separated frame numbers for the 3 stills"
+        required: false
+        default: "5,150,300"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: muse-ai-animation-stickman-stills
+  cancel-in-progress: false
+
+jobs:
+  stills:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PROJECT: ${{ runner.temp }}\muse-anim-project
+      SRC: ${{ runner.temp }}\muse-ai-animation-skill
+      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}\muse-anim-project\.pw-browsers
+    steps:
+      - name: Checkout proof repo (package files only)
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Clone skill repo on runner and record provenance
+        run: |
+          git clone --depth 1 https://github.com/riyenz30/muse-ai-animation-skill.git "$env:SRC"
+          git -C "$env:SRC" rev-parse HEAD
+          New-Item -ItemType Directory -Force "$env:PROJECT" | Out-Null
+          $zip = "$env:SRC\kits\stickman\cartoon-short-kit.zip"
+          Get-FileHash $zip -Algorithm SHA256 | Format-List
+          Expand-Archive $zip -DestinationPath "$env:PROJECT\kit-extract" -Force
+          Get-ChildItem -Recurse "$env:PROJECT\kit-extract" | Select-Object FullName, Length
+
+      - name: Audit setup.sh as text and assemble project (setup.sh NOT run)
+        run: |
+          python muse-anim/prep.py --kit "$env:PROJECT\kit-extract\cartoon-short-kit" --project "$env:PROJECT"
+          Copy-Item muse-anim/mix.py "$env:PROJECT\mix.py"
+          Get-Content "$env:PROJECT\audit.log"
+
+      - name: Complete three.js r160 inside project folder
+        run: |
+          $lib = "$env:PROJECT\web\lib"
+          New-Item -ItemType Directory -Force $lib | Out-Null
+          Push-Location $lib
+          npm pack three@0.160.0
+          tar -xf three-0.160.0.tgz package/build/three.module.js
+          Move-Item package/build/three.module.js "$lib\three.module.js" -Force
+          Copy-Item "$lib\three.module.js" "$env:PROJECT\web\three.module.js" -Force
+          Pop-Location
+          Get-Item "$lib\three.module.js" | Select-Object FullName, Length
+
+      - name: Complete vendor toon.ts inside project folder (audit, strip types)
+        run: |
+          git clone --depth 1 https://github.com/mromidev/claude-animated-shorts.git "$env:PROJECT\vendor-src"
+          git -C "$env:PROJECT\vendor-src" rev-parse HEAD
+          $toon = Get-ChildItem -Recurse "$env:PROJECT\vendor-src" -Filter toon.ts |
+            Select-Object -First 1
+          if (-not $toon) { throw "toon.ts not found in vendor repo" }
+          Write-Host "toon.ts: $($toon.FullName) $($toon.Length) bytes"
+          Select-String -Path $toon.FullName -Pattern "fetch\(|https?://|credential|password|token|process\.env" |
+            ForEach-Object { Write-Host "AUDIT-HIT: $($_.Line.Trim())" }
+          node muse-anim/strip-toon.mjs $toon.FullName "$env:PROJECT\web\toonbase.js"
+          $roman = "$env:PROJECT\web\roman.js"
+          if (Test-Path $roman) {
+            Get-Content "$env:PROJECT\web\toonbase.js", $roman |
+              Set-Content "$env:PROJECT\web\toon.js" -Encoding utf8
+            Write-Host "web/toon.js = toonbase.js + roman.js"
+          } else {
+            Copy-Item "$env:PROJECT\web\toonbase.js" "$env:PROJECT\web\toon.js"
+            Write-Host "WARN: roman.js missing, toon.js = toonbase only"
+          }
+          Get-ChildItem "$env:PROJECT\web" | Select-Object Name, Length
+
+      - name: Install project-local deps (playwright, numpy, Pillow)
+        run: |
+          Push-Location $env:PROJECT
+          npm init -y | Out-Null
+          npm install playwright
+          node node_modules/playwright-core/cli.js install chromium
+          Pop-Location
+          python -m pip install --target "$env:PROJECT\.pydeps" numpy Pillow
+
+      - name: Render 3 stills (kit example soldier)
+        env:
+          FRAMES: ${{ inputs.frames }}
+        run: |
+          Push-Location $env:PROJECT
+          New-Item -ItemType Directory -Force stills/a | Out-Null
+          node render.mjs stills/a "$env:FRAMES"
+          Get-ChildItem -Recurse stills | Select-Object FullName, Length
+          Pop-Location
+
+      - name: Contact sheet and still dimensions
+        if: always()
+        run: |
+          $env:PYTHONPATH = "$env:PROJECT\.pydeps"
+          Push-Location $env:PROJECT
+          if (Test-Path stills/a) {
+            python sheet.py stills/a stills/sheet_a.jpg
+            python -c "from PIL import Image; import glob; [print(f, Image.open(f).size) for f in sorted(glob.glob('stills/a/*'))]"
+          } else {
+            Write-Host "no stills/a directory; render step failed, see log above"
+          }
+          Pop-Location
+
+      - name: Upload stills and audit artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-3-stills
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}\muse-anim-project\stills\**
+            ${{ runner.temp }}\muse-anim-project\audit.log
