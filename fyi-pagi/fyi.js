@@ -95,7 +95,7 @@ box(1.0, 0.1, 0.74, 0x4f8a7d, -1.75, 0.58, -1.8);
 box(0.42, 0.13, 0.55, 0xffffff, -2.48, 0.6, -1.8);
 box(0.09, 0.85, 0.8, 0x6e4525, -2.68, 0.55, -1.8);
 // ---------- JAM DINDING: selalu kecepatan NORMAL (kontras kalender ngebut) ----------
-const clockG = new THREE.Group(); clockG.position.set(0.15, 3.35, -2.28); scene.add(clockG);
+const clockG = new THREE.Group(); clockG.position.set(-0.15, 3.3, -2.28); scene.add(clockG);
 const clockRim = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.07, 40), mat(0x8a5a34));
 clockRim.rotation.x = Math.PI / 2; clockG.add(clockRim);
 const clockFace = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.08, 40), mat(0xfbf7ef));
@@ -110,7 +110,7 @@ handH.geometry.translate(0, 0.08, 0); handH.position.z = 0.06; clockG.add(handH)
 const handM = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.3, 0.03), mat(0xb03030));
 handM.geometry.translate(0, 0.12, 0); handM.position.z = 0.07; clockG.add(handM);
 // ---------- KALENDER RAKSASA kanan: halaman beterbangan ----------
-const calG = new THREE.Group(); calG.position.set(1.45, 2.15, -2.05); scene.add(calG);
+const calG = new THREE.Group(); calG.position.set(1.02, 2.0, -2.05); scene.add(calG);
 const calBack = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.5, 0.06), mat(0xfbf7ef));
 calBack.castShadow = true; calG.add(calBack);
 const calHead = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.34, 0.08), mat(0xc0392b));
@@ -248,7 +248,7 @@ const panelAB = panel(g => {
   g.fillStyle = '#ff8a5c'; g.font = '900 104px Anton, sans-serif';
   g.fillText('A  NGEBUT BANGET', 512, 475);
   g.fillStyle = '#9fd8ff'; g.fillText('B  BIASA AJA', 512, 660);
-}, 2.3, 2.3);
+}, 1.55, 1.55);
 const panelProp = panel(g => {
   g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(30, 120, 964, 784);
   g.strokeStyle = '#ffd166'; g.lineWidth = 16; g.strokeRect(30, 120, 964, 784);
@@ -267,7 +267,7 @@ const panelProp = panel(g => {
   g.fillStyle = '#4f9dc9'; g.fillRect(90, 690, 844 * 0.025 * 4, 92);
   g.fillStyle = '#ffffff'; g.font = '900 150px Anton, sans-serif'; g.textAlign = 'right';
   g.fillText('2,5%', 934, 860);
-}, 2.4, 2.4);
+}, 1.6, 1.6);
 const panelRutin = panel(g => {
   g.fillStyle = 'rgba(30,30,34,0.94)'; g.fillRect(90, 300, 844, 424);
   g.strokeStyle = '#9a958c'; g.lineWidth = 14; g.strokeRect(90, 300, 844, 424);
@@ -275,7 +275,7 @@ const panelRutin = panel(g => {
   g.fillText('HARI YANG SAMA', 512, 490);
   g.fillStyle = '#8f8a80'; g.font = '900 84px Anton, sans-serif';
   g.fillText('LAGI... LAGI... LAGI', 512, 630);
-}, 2.2, 2.2);
+}, 1.5, 1.5);
 const panelBubble = panel(g => {
   g.fillStyle = '#fbf7ef';
   g.beginPath(); g.roundRect(60, 300, 904, 330, 70); g.fill();
@@ -285,7 +285,7 @@ const panelBubble = panel(g => {
   g.textAlign = 'center'; g.fillStyle = '#17130f'; g.font = '900 108px Anton, sans-serif';
   g.fillText('KOK SUDAH', 512, 455);
   g.fillStyle = '#c0392b'; g.fillText('DESEMBER?!', 512, 585);
-}, 1.85, 1.85);
+}, 1.25, 1.25);
 console.log('fyi: panels done');
 // ---------- OVERLAY: teks utuh auto-fit maxW 980, zona aman atas ----------
 function caption(t) {
@@ -301,12 +301,12 @@ function caption(t) {
     og.fillStyle = col; og.strokeText(txt, WW / 2, y); og.fillText(txt, WW / 2, y);
   };
   og.fillStyle = 'rgba(24,16,10,0.55)'; og.fillRect(0, 64, WW, 88);
-  og.fillStyle = '#ffd166'; og.font = '900 52px Anton, sans-serif';
+  og.fillStyle = '#ffd166'; fit('KENAPA SETAHUN TERASA NGEBUT?', 52, 940);
   og.fillText('KENAPA SETAHUN TERASA NGEBUT?', WW / 2, 126);
   if (f < B.hook || f >= B.share) {           // hook frame 0 + loop akhir, ditahan
     line('SETAHUNMU MENYUSUT!', 320, 108, '#ffffff');
     line('JAMNYA TIDAK BERUBAH', 462, 108, '#ffd166');
-  } else if (f >= B.libur && f < B.share) {
+  } else if (f >= B.rutin && f < B.libur) {
     line('HAL BARU = INGATAN BARU', 320, 96, '#ffffff');
   }
 }
@@ -329,15 +329,15 @@ const SHOTS = [
 function camAt(f) {
   const s = SHOTS.find(s => f >= s[0] && f < s[1]) || SHOTS[SHOTS.length - 1];
   const k = ease((f - s[0]) / Math.max(0.0001, s[1] - s[0]));
-  camera.position.lerpVectors(s[2], s[3], k);
+  camera.position.lerpVectors(s[2], s[3], k); camera.position.z += 1.15; camera.position.x *= 0.7;
   camera.lookAt(s[4].clone().lerp(s[5], k));
 }
 // posisi hero per fraksi (x, z, rotY) diinterpolasi halus antar-keyframe
 const HERO_KEYS = [
-  [0.00, -0.85, 0.55, 0.18], [0.07, -0.85, 0.55, 0.1], [0.20, -0.85, 0.55, 0],
+  [0.00, -0.62, 0.55, 0.18], [0.07, -0.62, 0.55, 0.1], [0.20, -0.62, 0.55, 0],
   [0.24, -0.3, 0.5, -0.15], [0.38, -0.3, 0.5, -0.1], [0.42, -0.85, 0.45, 0],
   [0.58, -0.85, 0.5, 0.05], [0.62, -0.8, 0.55, 0.15], [0.72, -0.9, 0.55, 0.3],
-  [0.88, -0.9, 0.55, 0.25], [0.93, -0.85, 0.55, 0.18], [1.00, -0.85, 0.55, 0.18],
+  [0.88, -0.68, 0.55, 0.25], [0.93, -0.62, 0.55, 0.18], [1.00, -0.62, 0.55, 0.18],
 ];
 function heroKeyAt(f) {
   for (let i = 0; i < HERO_KEYS.length - 1; i++) {
@@ -389,22 +389,22 @@ function renderAt(t) {
   const kidK = ease((f - 0.20) / 0.03) * (1 - ease((f - 0.355) / 0.025));
   kid.root.visible = kidK > 0.01;
   kid.root.scale.setScalar(0.52 * Math.max(0.01, kidK));
-  kid.root.position.set(-1.7, Math.abs(Math.sin(t * 4.2)) * 0.02, 0.35);
+  kid.root.position.set(kidK > 0.01 ? -1.45 : 12, Math.abs(Math.sin(t * 4.2)) * 0.02, 0.35);
   kid.root.rotation.set(0, 0.25 + Math.sin(t * 1.8) * 0.1, Math.sin(t * 4.2) * 0.04);
   kidBlob.visible = kid.root.visible;
-  kidBlob.position.set(-1.7, 0.045, 0.35); kidBlob.scale.setScalar(Math.max(0.01, kidK));
+  kidBlob.position.set(-1.45, 0.045, 0.35); kidBlob.scale.setScalar(Math.max(0.01, kidK));
   // --- teman: masuk kanan beat share, keluar saat loop ---
   const frIn = ease((f - 0.72) / 0.04), frOut = ease((f - 0.885) / 0.03);
-  const frX = lerp(2.8, 0.95, frIn) + frOut * 1.9;
+  const frX = lerp(2.8, 0.72, frIn) + frOut * 1.9;
   friend.root.visible = frIn > 0.01 && frOut < 0.99;
-  friend.root.position.set(frX, Math.abs(Math.sin(t * 5.6)) * 0.025 * (frIn < 1 || frOut > 0 ? 1 : 0.3), 0.45);
+  friend.root.position.set(friend.root.visible ? frX : 12, Math.abs(Math.sin(t * 5.6)) * 0.025 * (frIn < 1 || frOut > 0 ? 1 : 0.3), 0.45);
   friend.root.rotation.set(0, -0.32, Math.sin(t * 2.6) * 0.03);
   friendBlob.visible = friend.root.visible;
   friendBlob.position.set(frX, 0.045, 0.45);
   setFace(friend, f < 0.80 ? 'wide' : 'think');
   // --- koper + kartu liburan (kartu hanya zona atas y>2.1) ---
   suit.visible = f >= 0.565 && f < B.libur + 0.01;
-  suit.position.set(0.55, Math.abs(Math.sin(t * 3.4)) * 0.02, 0.35);
+  suit.position.set(0.38, Math.abs(Math.sin(t * 3.4)) * 0.02, 0.35);
   suit.rotation.y = -0.25 + Math.sin(t * 1.7) * 0.06;
   cards.forEach((c, i) => {
     c.visible = liburK > 0.02;
@@ -415,13 +415,13 @@ function renderAt(t) {
   });
   // --- panel: atas/belakang, tidak pernah menutup wajah hero ---
   panelAB.visible = f >= B.hook && f < B.ab;
-  panelAB.position.set(-0.15, 3.0, -1.55);
+  panelAB.position.set(0, 2.85, -1.7);
   panelProp.visible = f >= B.ab && f < B.prop;
-  panelProp.position.set(0.05, 2.95, -1.55);
+  panelProp.position.set(0, 2.8, -1.7);
   panelRutin.visible = f >= 0.42 && f < 0.56;
-  panelRutin.position.set(0.1, 3.05, -1.6);
+  panelRutin.position.set(0, 2.9, -1.7);
   panelBubble.visible = f >= 0.755 && f < B.share;
-  panelBubble.position.set(0.95, 3.05, -0.55); // di atas kepala teman, ekor menunjuk dia
+  panelBubble.position.set(0.45, 2.95, -0.7); // di atas kepala teman, ekor menunjuk dia
   camAt(f);
   for (const p of [panelAB, panelProp, panelRutin, panelBubble]) if (p.visible) p.lookAt(camera.position);
   SR.clipAt(hero, 'idle', 0.4 + t * 0.25);
