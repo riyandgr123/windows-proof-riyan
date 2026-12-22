@@ -28,9 +28,9 @@ jobs:
       run:
         shell: pwsh
     env:
-      PROJECT: ${{ runner.temp }}\muse-anim-project
-      SRC: ${{ runner.temp }}\muse-ai-animation-skill
-      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}\muse-anim-project\.pw-browsers
+      PROJECT: ${{ github.workspace }}\.tmp\muse-anim-project
+      SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}\.tmp\muse-anim-project\.pw-browsers
     steps:
       - name: Checkout proof repo (package files only)
         uses: actions/checkout@v4
@@ -135,5 +135,5 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
           path: |
-            ${{ runner.temp }}\muse-anim-project\stills\**
-            ${{ runner.temp }}\muse-anim-project\audit.log
+            ${{ github.workspace }}\.tmp\muse-anim-project\stills\**
+            ${{ github.workspace }}\.tmp\muse-anim-project\audit.log
