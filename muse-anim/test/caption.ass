@@ -1,0 +1,84 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,150,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,120,120,520,1
+Style: Hook,Arial,190,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,12,5,8,100,100,260,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.60,Hook,,0,0,0,,JARIMU KERIPUT\N{\c&H3DD8FF&}BUKAN KARENA AIR!
+Dialogue: 0,0:00:00.00,0:00:00.88,Cap,,0,0,0,,{\c&H3DD8FF&}Jarimu{\c&HFFFFFF&} keriput bukan
+Dialogue: 0,0:00:00.88,0:00:01.38,Cap,,0,0,0,,Jarimu {\c&H3DD8FF&}keriput{\c&HFFFFFF&} bukan
+Dialogue: 0,0:00:01.38,0:00:02.05,Cap,,0,0,0,,Jarimu keriput {\c&H3DD8FF&}bukan{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.90,0:00:02.30,Cap,,0,0,0,,{\c&H3DD8FF&}karena{\c&HFFFFFF&} air masuk
+Dialogue: 0,0:00:02.30,0:00:02.70,Cap,,0,0,0,,karena {\c&H3DD8FF&}air{\c&HFFFFFF&} masuk
+Dialogue: 0,0:00:02.70,0:00:03.15,Cap,,0,0,0,,karena air {\c&H3DD8FF&}masuk{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.00,0:00:03.16,Cap,,0,0,0,,{\c&H3DD8FF&}ke{\c&HFFFFFF&} kulitmu! Itu
+Dialogue: 0,0:00:03.16,0:00:04.08,Cap,,0,0,0,,ke {\c&H3DD8FF&}kulitmu!{\c&HFFFFFF&} Itu
+Dialogue: 0,0:00:04.08,0:00:04.63,Cap,,0,0,0,,ke kulitmu! {\c&H3DD8FF&}Itu{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.48,0:00:05.08,Cap,,0,0,0,,{\c&H3DD8FF&}perintah{\c&HFFFFFF&} otakmu sendiri.
+Dialogue: 0,0:00:05.08,0:00:05.50,Cap,,0,0,0,,perintah {\c&H3DD8FF&}otakmu{\c&HFFFFFF&} sendiri.
+Dialogue: 0,0:00:05.50,0:00:06.01,Cap,,0,0,0,,perintah otakmu {\c&H3DD8FF&}sendiri.{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.56,0:00:07.02,Cap,,0,0,0,,{\c&H3DD8FF&}Saraf{\c&HFFFFFF&} di jarimu
+Dialogue: 0,0:00:07.02,0:00:07.14,Cap,,0,0,0,,Saraf {\c&H3DD8FF&}di{\c&HFFFFFF&} jarimu
+Dialogue: 0,0:00:07.14,0:00:07.71,Cap,,0,0,0,,Saraf di {\c&H3DD8FF&}jarimu{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.56,0:00:08.54,Cap,,0,0,0,,{\c&H3DD8FF&}melapor:{\c&HFFFFFF&} basah lama.
+Dialogue: 0,0:00:08.54,0:00:09.02,Cap,,0,0,0,,melapor: {\c&H3DD8FF&}basah{\c&HFFFFFF&} lama.
+Dialogue: 0,0:00:09.02,0:00:09.51,Cap,,0,0,0,,melapor: basah {\c&H3DD8FF&}lama.{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.20,0:00:10.60,Cap,,0,0,0,,{\c&H3DD8FF&}Otak{\c&HFFFFFF&} lalu menyempitkan
+Dialogue: 0,0:00:10.60,0:00:10.82,Cap,,0,0,0,,Otak {\c&H3DD8FF&}lalu{\c&HFFFFFF&} menyempitkan
+Dialogue: 0,0:00:10.82,0:00:11.53,Cap,,0,0,0,,Otak lalu {\c&H3DD8FF&}menyempitkan{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.38,0:00:11.70,Cap,,0,0,0,,{\c&H3DD8FF&}pembuluh{\c&HFFFFFF&} darah kecil
+Dialogue: 0,0:00:11.70,0:00:11.96,Cap,,0,0,0,,pembuluh {\c&H3DD8FF&}darah{\c&HFFFFFF&} kecil
+Dialogue: 0,0:00:11.96,0:00:12.45,Cap,,0,0,0,,pembuluh darah {\c&H3DD8FF&}kecil{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.30,0:00:12.44,Cap,,0,0,0,,{\c&H3DD8FF&}di{\c&HFFFFFF&} ujung jari.
+Dialogue: 0,0:00:12.44,0:00:12.66,Cap,,0,0,0,,di {\c&H3DD8FF&}ujung{\c&HFFFFFF&} jari.
+Dialogue: 0,0:00:12.66,0:00:13.13,Cap,,0,0,0,,di ujung {\c&H3DD8FF&}jari.{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.52,0:00:13.88,Cap,,0,0,0,,{\c&H3DD8FF&}Kulit{\c&HFFFFFF&} di atasnya
+Dialogue: 0,0:00:13.88,0:00:13.98,Cap,,0,0,0,,Kulit {\c&H3DD8FF&}di{\c&HFFFFFF&} atasnya
+Dialogue: 0,0:00:13.98,0:00:14.51,Cap,,0,0,0,,Kulit di {\c&H3DD8FF&}atasnya{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.36,0:00:14.90,Cap,,0,0,0,,{\c&H3DD8FF&}tertarik{\c&HFFFFFF&} ke dalam,
+Dialogue: 0,0:00:14.90,0:00:15.00,Cap,,0,0,0,,tertarik {\c&H3DD8FF&}ke{\c&HFFFFFF&} dalam,
+Dialogue: 0,0:00:15.00,0:00:15.39,Cap,,0,0,0,,tertarik ke {\c&H3DD8FF&}dalam,{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.64,0:00:16.16,Cap,,0,0,0,,{\c&H3DD8FF&}jadilah{\c&HFFFFFF&} keriput. Gunanya?
+Dialogue: 0,0:00:16.16,0:00:17.10,Cap,,0,0,0,,jadilah {\c&H3DD8FF&}keriput.{\c&HFFFFFF&} Gunanya?
+Dialogue: 0,0:00:17.10,0:00:17.77,Cap,,0,0,0,,jadilah keriput. {\c&H3DD8FF&}Gunanya?{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.04,0:00:18.58,Cap,,0,0,0,,{\c&H3DD8FF&}Peganganmu{\c&HFFFFFF&} jadi lebih
+Dialogue: 0,0:00:18.58,0:00:18.76,Cap,,0,0,0,,Peganganmu {\c&H3DD8FF&}jadi{\c&HFFFFFF&} lebih
+Dialogue: 0,0:00:18.76,0:00:19.11,Cap,,0,0,0,,Peganganmu jadi {\c&H3DD8FF&}lebih{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.96,0:00:19.32,Cap,,0,0,0,,{\c&H3DD8FF&}kesat{\c&HFFFFFF&} di benda
+Dialogue: 0,0:00:19.32,0:00:19.46,Cap,,0,0,0,,kesat {\c&H3DD8FF&}di{\c&HFFFFFF&} benda
+Dialogue: 0,0:00:19.46,0:00:19.79,Cap,,0,0,0,,kesat di {\c&H3DD8FF&}benda{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.64,0:00:20.32,Cap,,0,0,0,,{\c&H3DD8FF&}basah,{\c&HFFFFFF&} seperti alur ban
+Dialogue: 0,0:00:20.32,0:00:20.82,Cap,,0,0,0,,basah, {\c&H3DD8FF&}seperti{\c&HFFFFFF&} alur ban
+Dialogue: 0,0:00:20.82,0:00:21.39,Cap,,0,0,0,,basah, seperti {\c&H3DD8FF&}alur ban{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.24,0:00:21.42,Cap,,0,0,0,,{\c&H3DD8FF&}di{\c&HFFFFFF&} jalan licin.
+Dialogue: 0,0:00:21.42,0:00:21.68,Cap,,0,0,0,,di {\c&H3DD8FF&}jalan{\c&HFFFFFF&} licin.
+Dialogue: 0,0:00:21.68,0:00:22.23,Cap,,0,0,0,,di jalan {\c&H3DD8FF&}licin.{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.60,0:00:23.02,Cap,,0,0,0,,{\c&H3DD8FF&}Jadi{\c&HFFFFFF&} keriput itu
+Dialogue: 0,0:00:23.02,0:00:23.50,Cap,,0,0,0,,Jadi {\c&H3DD8FF&}keriput{\c&HFFFFFF&} itu
+Dialogue: 0,0:00:23.50,0:00:23.85,Cap,,0,0,0,,Jadi keriput {\c&H3DD8FF&}itu{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.70,0:00:23.92,Cap,,0,0,0,,{\c&H3DD8FF&}bukan{\c&HFFFFFF&} rusak. Itu
+Dialogue: 0,0:00:23.92,0:00:24.66,Cap,,0,0,0,,bukan {\c&H3DD8FF&}rusak.{\c&HFFFFFF&} Itu
+Dialogue: 0,0:00:24.66,0:00:25.11,Cap,,0,0,0,,bukan rusak. {\c&H3DD8FF&}Itu{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.96,0:00:25.26,Cap,,0,0,0,,{\c&H3DD8FF&}mode{\c&HFFFFFF&} cengkeram yang
+Dialogue: 0,0:00:25.26,0:00:25.68,Cap,,0,0,0,,mode {\c&H3DD8FF&}cengkeram{\c&HFFFFFF&} yang
+Dialogue: 0,0:00:25.68,0:00:26.13,Cap,,0,0,0,,mode cengkeram {\c&H3DD8FF&}yang{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.98,0:00:26.44,Cap,,0,0,0,,{\c&H3DD8FF&}dinyalakan{\c&HFFFFFF&} tubuhmu. Kamu
+Dialogue: 0,0:00:26.44,0:00:26.94,Cap,,0,0,0,,dinyalakan {\c&H3DD8FF&}tubuhmu.{\c&HFFFFFF&} Kamu
+Dialogue: 0,0:00:26.94,0:00:28.01,Cap,,0,0,0,,dinyalakan tubuhmu. {\c&H3DD8FF&}Kamu{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.86,0:00:27.98,Cap,,0,0,0,,{\c&H3DD8FF&}tim{\c&HFFFFFF&} A baru
+Dialogue: 0,0:00:27.98,0:00:28.28,Cap,,0,0,0,,tim {\c&H3DD8FF&}A{\c&HFFFFFF&} baru
+Dialogue: 0,0:00:28.28,0:00:28.69,Cap,,0,0,0,,tim A {\c&H3DD8FF&}baru{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.54,0:00:28.82,Cap,,0,0,0,,{\c&H3DD8FF&}tahu,{\c&HFFFFFF&} atau tim
+Dialogue: 0,0:00:28.82,0:00:29.30,Cap,,0,0,0,,tahu, {\c&H3DD8FF&}atau{\c&HFFFFFF&} tim
+Dialogue: 0,0:00:29.30,0:00:29.75,Cap,,0,0,0,,tahu, atau {\c&H3DD8FF&}tim{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.60,0:00:29.72,Cap,,0,0,0,,{\c&H3DD8FF&}B{\c&HFFFFFF&} sudah tahu?
+Dialogue: 0,0:00:29.72,0:00:29.96,Cap,,0,0,0,,B {\c&H3DD8FF&}sudah{\c&HFFFFFF&} tahu?
+Dialogue: 0,0:00:29.96,0:00:30.45,Cap,,0,0,0,,B sudah {\c&H3DD8FF&}tahu?{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.74,0:00:31.25,Cap,,0,0,0,,{\c&H3DD8FF&}Kenapa?{\c&HFFFFFF&}
