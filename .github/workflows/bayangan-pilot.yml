@@ -26,7 +26,7 @@ env:
   SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
   COMP: Bayangan
   TOTAL_FRAMES: "1850"
-  STILL_FRAMES: "611,6,1104"
+  STILL_FRAMES: "12,24,611,623,1104,1116"
 
 jobs:
   stills:
@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/roblox-setup
-      - name: Render gerbang 3 still (hero+bayangan tertinggal, papan aturan, festival padam)
+      - name: Render gerbang still BERPASANGAN 0,5 dtk (bukti gerak - pose/posisi/kamera wajib beda tiap pasangan)
         run: |
           $code = Get-Content "$env:PROJECT\code-dir.txt"
           Push-Location $code
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bayangan-3-stills
+          name: bayangan-motion-stills
           retention-days: 7
           if-no-files-found: warn
           path: |
@@ -139,7 +139,7 @@ jobs:
             -map_metadata -1 -movflags +faststart out\bayangan-preview.mp4
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 out\bayangan-master-2160x3840.mp4
           ffprobe -v error -show_entries stream=width,height -show_entries format=duration,size -of default=noprint_wrappers=1 out\bayangan-preview.mp4
-          ffmpeg -y -v error -i out\bayangan-master-2160x3840.mp4 -vf "select='eq(n\,611)+eq(n\,6)+eq(n\,1104)',tile=3x1" -frames:v 1 out\qc-sheet.jpg
+          ffmpeg -y -v error -i out\bayangan-master-2160x3840.mp4 -vf "select='eq(n\,12)+eq(n\,24)+eq(n\,611)+eq(n\,623)+eq(n\,1104)+eq(n\,1116)',tile=3x2" -frames:v 1 out\qc-sheet.jpg
       - uses: actions/upload-artifact@v4
         with:
           name: bayangan-pilot-proof
