@@ -27,8 +27,8 @@ export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 const HERO = [-21.5, DECK, 0];
 const CAMS = {
   hook: [
-    { f: 0, pos: [-18.6, 7.5, 2.2], look: [-21.3, 7.1, -0.3], fov: 38 },
-    { f: 55, pos: [-18.8, 7.5, 2.0], look: [-21.3, 7.1, -0.3], fov: 36 },
+    { f: 0, pos: [-17.6, 7.6, 3.4], look: [-20.9, 7.0, -0.4], fov: 42 },
+    { f: 55, pos: [-17.9, 7.6, 3.1], look: [-20.9, 7.0, -0.4], fov: 40 },
     { f: 89, pos: [-24.5, 8.6, 7.5], look: [-20.5, 6.6, -0.5], fov: 44 },
   ],
   ab: [
@@ -36,8 +36,8 @@ const CAMS = {
     { f: 254, pos: [-16.95, 7.4, 0.1], look: [-20.9, 7.05, -0.5], fov: 38 },
   ],
   sel: [
-    { f: 255, pos: [-18.75, 7.9, 0.15], look: [-20.6, 6.9, 0], fov: 40 },
-    { f: 390, pos: [-19.2, 7.6, 0.05], look: [-20.6, 6.95, 0], fov: 36, roll: -2 },
+    { f: 255, pos: [-17.6, 7.7, 0.8], look: [-21.0, 7.0, -0.3], fov: 42 },
+    { f: 390, pos: [-17.9, 7.6, 0.6], look: [-21.0, 7.0, -0.3], fov: 40, roll: -2 },
   ],
   parei: [
     { f: 391, pos: [-16.2, 7.5, 0.15], look: [-21.5, 7.3, 0], fov: 32 },
@@ -48,16 +48,16 @@ const CAMS = {
     { f: 615, pos: [-19.3, 7.42, 1.2], look: [-21.5, 7.3, 0], fov: 31, roll: 2 },
   ],
   alarm: [
-    { f: 616, pos: [-12.9, 7.65, 0.0], look: [-19.5, 6.95, 0.0], fov: 42 },
-    { f: 712, pos: [-14.5, 8.2, 4.5], look: [-20.0, 6.8, 0], fov: 44 },
+    { f: 616, pos: [-14.8, 7.8, 2.6], look: [-20.4, 6.9, -0.3], fov: 42 },
+    { f: 712, pos: [-15.2, 8.0, 3.6], look: [-20.4, 6.9, -0.3], fov: 42 },
   ],
   share: [
     { f: 713, pos: [-16.6, 7.42, 0.15], look: [-20.9, 7.05, -0.5], fov: 40 },
     { f: 811, pos: [-17.4, 7.5, 0.6], look: [-20.9, 7.1, -0.3], fov: 37 },
   ],
   cliff: [
-    { f: 812, pos: [-18.6, 7.5, 2.2], look: [-21.3, 7.1, -0.3], fov: 38 },
-    { f: 922, pos: [-18.9, 7.45, 1.9], look: [-21.3, 7.1, -0.3], fov: 35 },
+    { f: 812, pos: [-17.6, 7.6, 3.4], look: [-20.9, 7.0, -0.4], fov: 42 },
+    { f: 922, pos: [-17.9, 7.55, 3.0], look: [-20.9, 7.0, -0.4], fov: 40 },
   ],
 };
 export const camAt = (f) => {
@@ -92,7 +92,7 @@ export const actorsAt = (f, T) => {
   const hero = (o, pos = HERO) => out.push(R(T, HERO_OUTFIT, { seed: 7, blink: blinkAt(f, 7), bob: idle, ...o }, pos, { tint }));
   // Shadow figure: all-black, drifts opposite hero sway, feet on deck (y=DECK)
   const drift = q(Math.sin(f * 0.045) * 0.55, 3);
-  const shadowPos = [-19.35 + drift, DECK, -1.65];
+  const shadowPos = [-20.3 + drift * 0.5, DECK, -1.05];
   const shadow = (o, pos = shadowPos) => out.push(R(T, SHADOW_OUTFIT, { seed: 99, blink: 0, ...o }, pos, { tint: '#8a8aa0' }));
   switch (S.id) {
     case 'hook': {
@@ -122,12 +122,12 @@ export const actorsAt = (f, T) => {
     }
     case 'alarm': {
       hero({ expr: 'grin', L: 'thumb', R: 'hip', look: 0.3 });
-      shadow({ expr: 'neutral', L: 'hang', R: 'hang', tilt: q(3 * Math.sin(f * 0.04), 1) }, [-19.2, DECK, -1.7]);
+      shadow({ expr: 'neutral', L: 'hang', R: 'hang', tilt: q(3 * Math.sin(f * 0.04), 1) }, [-20.3, DECK, -1.05]);
       break;
     }
     case 'share': {
       hero({ expr: 'smile', L: 'point', R: 'wave', look: 0.2 });
-      shadow({ expr: 'neutral', L: 'wave', R: 'hang' }, [-19.3, DECK, -1.6]);
+      shadow({ expr: 'neutral', L: 'wave', R: 'hang' }, [-20.3, DECK, -1.05]);
       break;
     }
     case 'cliff': {
