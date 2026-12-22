@@ -245,7 +245,7 @@ const panelAB = panel(g => {
   g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(40, 250, 944, 524);
   g.strokeStyle = '#ffd166'; g.lineWidth = 16; g.strokeRect(40, 250, 944, 524);
   g.textAlign = 'center';
-  g.fillStyle = '#ff8a5c'; g.font = '900 104px Anton, sans-serif';
+  g.fillStyle = '#ff8a5c'; g.font = '900 76px Anton, sans-serif';
   g.fillText('A  NGEBUT BANGET', 512, 475);
   g.fillStyle = '#9fd8ff'; g.fillText('B  BIASA AJA', 512, 660);
 }, 1.55, 1.55);
@@ -360,7 +360,7 @@ function renderAt(t) {
     p.pivot.rotation.x = -Math.PI * 0.92 * ease(ph);
     p.m.color.copy(p.col).lerp(GREY, rutinK * 0.92);
   });
-  calG.visible = !(f >= B.ab && f < B.prop);
+  calG.visible = !(f >= B.hook && f < B.prop);
   calG.rotation.z = Math.sin(t * (calSpeed > 2 ? 9 : 1.2)) * (calSpeed > 2 ? 0.012 : 0.003);
   // --- jam dinding: SELALU normal, tidak ikut ngebut ---
   handM.rotation.z = -0.9 - t * 0.35; handH.rotation.z = -2.4 - t * 0.03;
@@ -416,7 +416,7 @@ function renderAt(t) {
   });
   // --- panel: atas/belakang, tidak pernah menutup wajah hero ---
   panelAB.visible = f >= B.hook && f < B.ab;
-  panelAB.position.set(0, 2.85, -1.7);
+  panelAB.position.set(-0.3, 2.85, -1.7);
   panelProp.visible = f >= B.ab && f < B.prop;
   panelProp.position.set(-0.3, 2.8, -1.7);
   panelRutin.visible = f >= 0.42 && f < 0.56;
