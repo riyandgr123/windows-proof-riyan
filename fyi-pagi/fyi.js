@@ -242,7 +242,7 @@ function panel(draw, w = 1.9, h = 1.9) {
   m.visible = false; scene.add(m); return m;
 }
 const panelAB = panel(g => {
-  g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(40, 250, 944, 524);
+  g.fillStyle = 'rgb(24,16,10)'; g.fillRect(40, 250, 944, 524);
   g.strokeStyle = '#ffd166'; g.lineWidth = 16; g.strokeRect(40, 250, 944, 524);
   g.textAlign = 'center';
   g.fillStyle = '#ff8a5c'; g.font = '900 76px Anton, sans-serif';
@@ -250,7 +250,7 @@ const panelAB = panel(g => {
   g.fillStyle = '#9fd8ff'; g.fillText('B  BIASA AJA', 512, 660);
 }, 1.55, 1.55);
 const panelProp = panel(g => {
-  g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(30, 120, 964, 784);
+  g.fillStyle = 'rgb(24,16,10)'; g.fillRect(30, 120, 964, 784);
   g.strokeStyle = '#ffd166'; g.lineWidth = 16; g.strokeRect(30, 120, 964, 784);
   g.textAlign = 'center'; g.fillStyle = '#f4e9c8'; g.font = '900 56px Anton, sans-serif';
   g.fillText('SETAHUN = ?% HIDUPMU', 512, 235);
@@ -297,7 +297,7 @@ function caption(t) {
     return s;
   };
   const line = (txt, y, base, col) => {
-    fit(txt, base, 980); og.lineWidth = 18; og.strokeStyle = '#171008';
+    fit(txt, base, 920); og.lineWidth = 10; og.lineJoin = 'round'; og.miterLimit = 2; og.strokeStyle = '#171008';
     og.fillStyle = col; og.strokeText(txt, WW / 2, y); og.fillText(txt, WW / 2, y);
   };
   og.fillStyle = 'rgba(24,16,10,0.55)'; og.fillRect(0, 64, WW, 88);
