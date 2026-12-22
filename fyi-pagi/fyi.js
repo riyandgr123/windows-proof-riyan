@@ -252,21 +252,21 @@ const panelAB = panel(g => {
 const panelProp = panel(g => {
   g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(30, 120, 964, 784);
   g.strokeStyle = '#ffd166'; g.lineWidth = 16; g.strokeRect(30, 120, 964, 784);
-  g.textAlign = 'center'; g.fillStyle = '#f4e9c8'; g.font = '900 60px Anton, sans-serif';
-  g.fillText('SETAHUN = BERAPA % HIDUPMU?', 512, 235);
+  g.textAlign = 'center'; g.fillStyle = '#f4e9c8'; g.font = '900 56px Anton, sans-serif';
+  g.fillText('SETAHUN = ?% HIDUPMU', 512, 235);
   // bar anak 10% (panjang) vs dewasa 2,5% (seperempatnya) — skala jujur 4:1
   g.textAlign = 'left'; g.fillStyle = '#ffd166'; g.font = '900 64px Anton, sans-serif';
   g.fillText('UMUR 10', 90, 360);
   g.fillStyle = '#3a2c1c'; g.fillRect(90, 390, 844, 92);
   g.fillStyle = '#ffb703'; g.fillRect(90, 390, 844 * 0.10 * 4, 92); // diskala x4 agar terbaca, rasio tetap
   g.fillStyle = '#ffffff'; g.font = '900 150px Anton, sans-serif'; g.textAlign = 'right';
-  g.fillText('10%', 934, 560);
+  g.fillText('10%', 900, 560);
   g.textAlign = 'left'; g.fillStyle = '#9fd8ff'; g.font = '900 64px Anton, sans-serif';
   g.fillText('UMUR 40', 90, 660);
   g.fillStyle = '#3a2c1c'; g.fillRect(90, 690, 844, 92);
   g.fillStyle = '#4f9dc9'; g.fillRect(90, 690, 844 * 0.025 * 4, 92);
   g.fillStyle = '#ffffff'; g.font = '900 150px Anton, sans-serif'; g.textAlign = 'right';
-  g.fillText('2,5%', 934, 860);
+  g.fillText('2,5%', 900, 860);
 }, 1.6, 1.6);
 const panelRutin = panel(g => {
   g.fillStyle = 'rgba(30,30,34,0.94)'; g.fillRect(90, 300, 844, 424);
@@ -360,6 +360,7 @@ function renderAt(t) {
     p.pivot.rotation.x = -Math.PI * 0.92 * ease(ph);
     p.m.color.copy(p.col).lerp(GREY, rutinK * 0.92);
   });
+  calG.visible = !(f >= B.ab && f < B.prop);
   calG.rotation.z = Math.sin(t * (calSpeed > 2 ? 9 : 1.2)) * (calSpeed > 2 ? 0.012 : 0.003);
   // --- jam dinding: SELALU normal, tidak ikut ngebut ---
   handM.rotation.z = -0.9 - t * 0.35; handH.rotation.z = -2.4 - t * 0.03;
@@ -417,7 +418,7 @@ function renderAt(t) {
   panelAB.visible = f >= B.hook && f < B.ab;
   panelAB.position.set(0, 2.85, -1.7);
   panelProp.visible = f >= B.ab && f < B.prop;
-  panelProp.position.set(0, 2.8, -1.7);
+  panelProp.position.set(-0.3, 2.8, -1.7);
   panelRutin.visible = f >= 0.42 && f < 0.56;
   panelRutin.position.set(0, 2.9, -1.7);
   panelBubble.visible = f >= 0.755 && f < B.share;
@@ -425,11 +426,11 @@ function renderAt(t) {
   camAt(f);
   for (const p of [panelAB, panelProp, panelRutin, panelBubble]) if (p.visible) p.lookAt(camera.position);
   SR.clipAt(hero, 'idle', 0.4 + t * 0.25);
-  if (kid.root.visible) SR.clipAt(kid, 'idle', 0.4 + t * 0.4);
-  if (friend.root.visible) SR.clipAt(friend, 'idle', 0.4 + t * 0.28);
+  SR.clipAt(kid, 'idle', 0.4 + t * 0.4);
+  SR.clipAt(friend, 'idle', 0.4 + t * 0.28);
   SR.updateLimbs(hero);
-  if (kid.root.visible) SR.updateLimbs(kid);
-  if (friend.root.visible) SR.updateLimbs(friend);
+  SR.updateLimbs(kid);
+  SR.updateLimbs(friend);
   caption(t);
   post.render();
 }
