@@ -122,14 +122,14 @@ const panelAB = panel(g => {
   g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(40, 250, 944, 524);
   g.strokeStyle = '#ffd166'; g.lineWidth = 16; g.strokeRect(40, 250, 944, 524);
   g.textAlign = 'center';
-  g.fillStyle = '#ff8a5c'; g.font = '900 104px Anton, sans-serif';
+  g.fillStyle = '#ff8a5c'; g.font = '900 76px Anton, sans-serif';
   g.fillText('A  PIJAT KERAS', 512, 475);
   g.fillStyle = '#9fd8ff'; g.fillText('B  KOMPRES HANGAT', 512, 660);
 }, 1.65, 1.65);
 const panelDiag = panel(g => {
   g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(30, 90, 964, 844);
   g.strokeStyle = '#ffd166'; g.lineWidth = 16; g.strokeRect(30, 90, 964, 844);
-  g.textAlign = 'center'; g.fillStyle = '#ffd166'; g.font = '900 88px Anton, sans-serif';
+  g.textAlign = 'center'; g.fillStyle = '#ffd166'; g.font = '900 68px Anton, sans-serif';
   g.fillText('2 ARTERI KE OTAK', 512, 215);
   // kepala profil sederhana + otak
   g.fillStyle = '#f2d5b8'; g.beginPath(); g.arc(512, 455, 175, 0, 7); g.fill();
@@ -153,7 +153,7 @@ const panelDiag = panel(g => {
 const panelRobek = panel(g => {
   g.fillStyle = 'rgba(24,16,10,0.94)'; g.fillRect(30, 90, 964, 844);
   g.strokeStyle = '#ff8a5c'; g.lineWidth = 16; g.strokeRect(30, 90, 964, 844);
-  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = '900 84px Anton, sans-serif';
+  g.textAlign = 'center'; g.fillStyle = '#ffffff'; g.font = '900 60px Anton, sans-serif';
   g.fillText('BEKUAN -> SUMBATAN', 512, 215);
   // tabung arteri zoom: dinding berlapis horizontal
   g.fillStyle = '#c96f7d'; g.beginPath(); g.roundRect(90, 330, 844, 300, 90); g.fill();
@@ -178,7 +178,7 @@ const panelRobek = panel(g => {
   g.strokeStyle = '#ff2e2e'; g.lineWidth = 34;
   g.beginPath(); g.moveTo(660, 395); g.lineTo(835, 565); g.stroke();
   g.beginPath(); g.moveTo(835, 395); g.lineTo(660, 565); g.stroke();
-  g.fillStyle = '#ff8a5c'; g.font = '900 64px Anton, sans-serif';
+  g.fillStyle = '#ff8a5c'; g.font = '900 46px Anton, sans-serif';
   g.fillText('ALIRAN KE OTAK TERSUMBAT', 512, 830);
 }, 1.7, 1.7);
 const panelGejala = panel(g => {
@@ -273,7 +273,7 @@ function grabHand(side) {
   palm.scale.set(0.72, 1.15, 1.05); palm.castShadow = true; grp.add(palm);
   const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.105, 0.38, 18), mat(0xc94f4f));
   sleeve.position.set(side * 0.2, -0.12, -0.3); sleeve.rotation.z = side * 1.15; sleeve.rotation.x = 0.5;
-  sleeve.castShadow = true; grp.add(sleeve);
+  sleeve.castShadow = true; sleeve.visible = false; grp.add(sleeve);
   scene.add(grp); return grp;
 }
 const grabL = grabHand(-1), grabR = grabHand(1);
@@ -301,8 +301,7 @@ for (let i = 0; i < 5; i++) {
   s.visible = false; scene.add(s); stars.push(s);
 }
 // kompres hangat: handuk oranye melingkari leher bawah, wajah bebas + uap hangat
-const compress = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.12, 16, 40), mat(0xe07b39));
-compress.rotation.x = Math.PI / 2 - 0.18; compress.castShadow = true; compress.visible = false;
+const compress = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.29, 0.2, 32), mat(0xe07b39)); compress.castShadow = true; compress.visible = false;
 scene.add(compress);
 const steam = [];
 for (let i = 0; i < 3; i++) {
@@ -416,7 +415,7 @@ function renderAt(t) {
   } else if (f >= B.gejala) {                // masuk dari kanan, berhenti saat di-STOP hero
     const frIn = ease((f - B.gejala) / 0.05);
     frX = lerp(2.9, 0.85, frIn); frZ = 0.45; frVisible = frIn > 0.01;
-  } else { frX = 2.9; frZ = 0.45; frVisible = false; }
+  } else { frX = 6.5; frZ = 0.45; frVisible = false; }
   friend.root.visible = frVisible;
   friend.root.position.set(frX, Math.abs(Math.sin(t * 5.6)) * 0.025, frZ);
   friend.root.rotation.set(0, -0.28, Math.sin(t * 2.6) * 0.03);
@@ -457,7 +456,7 @@ function renderAt(t) {
   // --- kompres hangat + uap (share/loop), wajah bebas ---
   const compK = ease((f - 0.885) / 0.03);
   compress.visible = compK > 0.01;
-  compress.position.set(hx, neckY + 0.1, hz + 0.03);
+  compress.position.set(hx, neckY + 0.02, hz + 0.03);
   compress.scale.setScalar(Math.max(0.01, compK));
   steam.forEach((s, i) => {
     s.visible = compress.visible;
@@ -472,20 +471,20 @@ function renderAt(t) {
   stopHand.rotation.set(0, 0.35, Math.sin(t * 5) * 0.06);
   // --- panel: atas/belakang, tidak pernah menutup wajah hero ---
   panelAB.visible = f >= B.hook && f < B.ab;
-  panelAB.position.set(-0.15, 2.8, -1.7);
+  panelAB.position.set(-0.15, 2.62, -1.7);
   panelDiag.visible = f >= B.ab && f < B.diag;
-  panelDiag.position.set(-0.15, 2.8, -1.7);
+  panelDiag.position.set(-0.15, 2.62, -1.7);
   panelRobek.visible = f >= B.diag && f < B.robek;
-  panelRobek.position.set(-0.15, 2.8, -1.7);
+  panelRobek.position.set(-0.15, 2.62, -1.7);
   panelGejala.visible = f >= B.robek && f < B.gejala;
-  panelGejala.position.set(-0.15, 2.8, -1.7);
+  panelGejala.position.set(-0.15, 2.62, -1.7);
   camAt(f);
   for (const p of [panelAB, panelDiag, panelRobek, panelGejala]) if (p.visible) p.lookAt(camera.position);
   noSign.lookAt(camera.position);
   SR.clipAt(hero, 'idle', 0.4 + t * 0.25);
-  if (friend.root.visible) SR.clipAt(friend, 'idle', 0.4 + t * 0.28);
+  SR.clipAt(friend, 'idle', 0.4 + t * 0.28);
   SR.updateLimbs(hero);
-  if (friend.root.visible) SR.updateLimbs(friend);
+  SR.updateLimbs(friend);
   caption(t);
   post.render();
 }
