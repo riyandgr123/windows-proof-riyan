@@ -92,11 +92,19 @@ jobs:
           npx remotion render src/index.ts $env:COMP "out/seg-${{ matrix.seg.n }}.mp4" --frames=${{ matrix.seg.range }} --scale=1.5 --codec=h264 --crf=16 --timeout=240000 --concurrency=3 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
           if ($LASTEXITCODE -ne 0) { throw "segmen ${{ matrix.seg.n }} gagal" }
           Pop-Location
+          # Flatten: salin ke root workspace agar artifact tidak bersarang
+          # (path glob upload-artifact mempertahankan struktur kit-extract\...\out\seg-*.mp4,
+          # sehingga merge lama yang mencari segs\seg-*.mp4 non-rekursif menemukan 0 file)
+          $segFile = Get-ChildItem "$env:PROJECT\kit-extract" -Recurse -Filter "seg-${{ matrix.seg.n }}.mp4" | Select-Object -First 1
+          if (-not $segFile) { throw "file segmen ${{ matrix.seg.n }} tidak ditemukan di $env:PROJECT\kit-extract" }
+          Copy-Item $segFile.FullName "${{ github.workspace }}\seg-${{ matrix.seg.n }}.mp4" -Force
+          Get-Item "${{ github.workspace }}\seg-${{ matrix.seg.n }}.mp4" | Format-List FullName, Length
       - uses: actions/upload-artifact@v4
         with:
           name: bayangan-seg-${{ matrix.seg.n }}
           retention-days: 7
-          path: ${{ github.workspace }}\.tmp\bayangan-project\kit-extract\**\out\seg-*.mp4
+          if-no-files-found: error
+          path: seg-${{ matrix.seg.n }}.mp4
 
   merge:
     if: inputs.mode == 'full'
@@ -111,7 +119,11 @@ jobs:
       - name: Gabung segmen, master 2160x3840 + caption, preview ringan
         run: |
           if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
-          $files = Get-ChildItem segs\seg-*.mp4 | Sort-Object Name
+          # Rekursif: tahan struktur bersarang artifact lama/baru
+          # (segs\seg-1.mp4 maupun segs\kit-extract\...\out\seg-1.mp4)
+          Write-Host "isi segs:"
+          Get-ChildItem segs -Recurse -File | ForEach-Object { Write-Host "  $($_.FullName) ($($_.Length) byte)" }
+          $files = @(Get-ChildItem segs -Recurse -Filter 'seg-*.mp4' -File | Sort-Object Name)
           Write-Host "segmen: $($files.Count) (expect 6)"
           if ($files.Count -ne 6) { throw "jumlah segmen $($files.Count) != 6" }
           $files | ForEach-Object { "file '$($_.FullName)'" } | Set-Content concat.txt -Encoding ascii
