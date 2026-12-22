@@ -29,7 +29,7 @@ const CameraRig: React.FC<{ cam: [number, number, number]; fov: number }> = ({ c
   camera.fov = fov;
   camera.near = 0.1;
   camera.far = 100;
-  camera.lookAt(0, 1.0, 0);
+  camera.lookAt(0, 0.85, 0);
   camera.updateProjectionMatrix();
   return null;
 };
@@ -41,7 +41,9 @@ export const Bayangan: React.FC = () => {
   const local = (f - SHOT_START[shot - 1]) / FPS;
   const az = ((take.az + (take.move === 'arc' ? local * 6 : 0)) * Math.PI) / 180;
   const r = take.radius * (1 - take.push * Math.min(local / 3, 1));
-  const cam: [number, number, number] = [Math.sin(az) * r, 1.6 + take.el / 12, -Math.cos(az) * r];
+  // Karakter kit menghadap +z: kamera WAJIB di sisi +z agar wajah terlihat
+  // (stills v2 kamera -z = hero tampak belakang, QC gagal).
+  const cam: [number, number, number] = [Math.sin(az) * r, 1.6 + take.el / 12, Math.cos(az) * r];
   const tod = todForShot(shot);
   const bg = tod === 'rbxsoft' ? '#7ec8f7' : tod === 'golden' ? '#f2a65a' : '#101736';
   return (
@@ -57,7 +59,7 @@ export const Bayangan: React.FC = () => {
         <ambientLight intensity={tod === 'rbxnight' ? 0.35 : 0.75} />
         <directionalLight position={[4, 7, -4]} intensity={tod === 'rbxnight' ? 0.4 : 1.5} />
         {/* key light wajah 45 derajat dari kamera */}
-        <pointLight position={[cam[0] + 2, 3, cam[2] + 1]} intensity={tod === 'rbxnight' ? 14 : 6} />
+        <pointLight position={[cam[0] + 2, 3, cam[2] * 0.65]} intensity={tod === 'rbxnight' ? 14 : 6} />
         <BayanganSet shot={shot} f={f} />
       </ThreeCanvas>
       <Audio src={staticFile('bayangan/audio-final.mp3')} />
