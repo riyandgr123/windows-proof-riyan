@@ -29,9 +29,9 @@ for f in allf:
 if not code: L('FATAL: no remotion package.json found'); log.close(); sys.exit(2)
 open(os.path.join(PROJECT,'code-dir.txt'),'w').write(code)
 # dump headers of example videos + engine entry for API discovery
-for pat in ['src/videos/*/stage.ts','src/videos/*/takes.ts','src/videos/*/set.tsx','src/videos/*/timeline.ts','src/Root.tsx','src/index.ts']:
+for pat in ['src/videos/_template/*','src/engine/render/Video.tsx','src/engine/core/clock.ts','src/engine/camera/takes_api.ts','src/engine/look/look.ts','src/videos/*/stage.ts','src/videos/*/takes.ts','src/videos/*/set.tsx','src/videos/*/timeline.ts','src/Root.tsx','src/index.ts','webpack.mjs','render.command']:
     for p in sorted(glob.glob(os.path.join(code,pat)))[:4]:
-        L('== HEAD', os.path.relpath(p,code)); L(open(p,encoding='utf-8',errors='replace').read()[:2500])
+        L('== HEAD', os.path.relpath(p,code)); L(open(p,encoding='utf-8',errors='replace').read()[:6000])
 # install our video + audio
 dst = os.path.join(code,'src','videos','bayangan'); os.makedirs(dst, exist_ok=True)
 for f in glob.glob(os.path.join(WS,'bayangan','src','videos','bayangan','*')):
