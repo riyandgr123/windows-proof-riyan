@@ -1,9 +1,10 @@
 // Stage per baris naskah. Hero = kid (hoodie ungu kit), ransel kuning = prop di set.
 // Bayangan warga: memanjang 10 langkah ke DEPAN (+z arah jalan), bergerak mendahului.
 // Bayangan hero: kecil, 10 langkah di BELAKANG, ekspresi takut -> berani (baris 16-18).
-export type Cast = { who: string; p: [number, number, number]; ry: number; walk: number; stepLen: number; expr: string; wave?: boolean; talk?: boolean };
+// Props sesuai RobloxP kit (audit 22 Des): wave/talk angka 0..1, stride gait.
+export type Cast = { who: string; p: [number, number, number]; ry: number; walk: number; stride: number; expr: string; wave: number; talk: number };
 const c = (who: string, x: number, z: number, expr: string, walk = 0, ry = 0): Cast =>
-  ({ who, p: [x, 0, z], ry, walk, stepLen: 0.5, expr });
+  ({ who, p: [x, 0, z], ry, walk, stride: walk ? 1 : 0, expr, wave: 0, talk: 0 });
 export const SHOTS: Record<number, Cast[]> = {
   1: [c('leo', -1.6, 0, 'smile', 6), c('maya', 1.4, 0.4, 'smile', 6), c('kid', 0, 2.2, 'worried')],
   2: [c('sam', 0, 0, 'scared'), c('kid', 1.8, 1.6, 'wow')],

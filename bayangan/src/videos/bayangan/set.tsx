@@ -80,7 +80,7 @@ export const BayanganSet = ({ shot, f }: { shot: number; f: number }) => {
         const sh = shadowOf(shot, c.who);
         return <Shadow key={'s' + c.who} x={c.p[0]} z={c.p[2]} ahead={sh.ahead} scale={sh.scale} point={shot === 16 && c.who === 'kid'} />;
       })}
-      {cast.map((c) => <Roblox key={c.who} c={{ ...c, t: f / 24 }} />)}
+      {cast.map((c) => <Roblox key={c.who} c={{ ...c, waveT: f / 24 } as any} />)}
       {/* ransel kuning hero */}
       {cast.filter((c) => c.who === 'kid').map((c) => (
         <Box key="pack" p={[c.p[0], 0.95, c.p[2] + 0.34]} s={[0.5, 0.65, 0.28]} color="#f7c948" />
