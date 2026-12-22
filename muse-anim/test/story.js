@@ -92,7 +92,7 @@ export const actorsAt = (f, T) => {
   const hero = (o, pos = HERO) => out.push(R(T, HERO_OUTFIT, { seed: 7, blink: blinkAt(f, 7), bob: idle, ...o }, pos, { tint }));
   // Shadow figure: all-black, drifts opposite hero sway, feet on deck (y=DECK)
   const drift = q(Math.sin(f * 0.045) * 0.55, 3);
-  const shadowPos = [-20.15 + drift, DECK, -1.15];
+  const shadowPos = [-19.35 + drift, DECK, -1.65];
   const shadow = (o, pos = shadowPos) => out.push(R(T, SHADOW_OUTFIT, { seed: 99, blink: 0, ...o }, pos, { tint: '#8a8aa0' }));
   switch (S.id) {
     case 'hook': {
@@ -122,12 +122,12 @@ export const actorsAt = (f, T) => {
     }
     case 'alarm': {
       hero({ expr: 'grin', L: 'thumb', R: 'hip', look: 0.3 });
-      shadow({ expr: 'neutral', L: 'hang', R: 'hang', tilt: q(3 * Math.sin(f * 0.04), 1) }, [-19.6, DECK, -1.4]);
+      shadow({ expr: 'neutral', L: 'hang', R: 'hang', tilt: q(3 * Math.sin(f * 0.04), 1) }, [-19.2, DECK, -1.7]);
       break;
     }
     case 'share': {
       hero({ expr: 'smile', L: 'point', R: 'wave', look: 0.2 });
-      shadow({ expr: 'neutral', L: 'wave', R: 'hang' }, [-20.0, DECK, -1.2]);
+      shadow({ expr: 'neutral', L: 'wave', R: 'hang' }, [-19.3, DECK, -1.6]);
       break;
     }
     case 'cliff': {
@@ -139,13 +139,4 @@ export const actorsAt = (f, T) => {
   return out;
 };
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
-export const fxAt = (f, T) => {
-  const out = [];
-  for (let i = 0; i < 7; i++) {
-    const t = ((f) * 0.004 + i / 7) % 1, cols = ['#5da24a', '#7ab648', '#3e7d3a'];
-    out.push(FX('leaf' + (i % 3), (p) => T.fxLeaf(p, cols[i % 3]),
-      [-24 + t * 8, DECK + 3.0 - t * 2.6 + Math.sin(t * 9 + i) * 0.25, -1.5 + i * 0.45], 0.12,
-      { roll: q(t * 8 + i, 1) }));
-  }
-  return out;
-};
+export const fxAt = (f, T) => [];
