@@ -46,6 +46,15 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "still frame $fr gagal" }
           }
           Pop-Location
+      - name: Still kontrol contoh kit 03_roblox_10s (bukti engine render di runner)
+        continue-on-error: true
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:VIDEO = '03_roblox_10s'
+          npx remotion still src/index.ts Preview "stills/control-03.png" --frame=150 --scale=1.5 --gl=swiftshader --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+          Write-Host "control exit: $LASTEXITCODE"
+          Pop-Location
       - uses: actions/upload-artifact@v4
         if: always()
         with:
