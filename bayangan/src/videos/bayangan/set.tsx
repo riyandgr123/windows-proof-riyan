@@ -7,7 +7,8 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { Roblox } from '../../engine/chars/roblox';
-import { SHOTS, shadowOf } from './stage';
+import { SHOTS, shadowOf, animateCast } from './stage';
+import { SHOT_START, FPS } from './timeline';
 import { todForShot } from './look';
 
 const Box = ({ p, s, color, ry = 0, emissive }: any) => (
@@ -54,8 +55,9 @@ const Sign = ({ p, ry = 0.22 }: any) => {
   );
 };
 
-const Shadow = ({ x, z, ahead, scale, point }: any) => {
-  const len = Math.abs(ahead) * 0.52 * scale + 0.6;
+const Shadow = ({ x, z, ahead, scale, point, phase = 0 }: any) => {
+  const swing = Math.sin(phase * Math.PI) * 0.55;
+  const len = (Math.abs(ahead) * 0.52 * scale + 0.6) * (1 + Math.sin(phase * Math.PI * 2) * 0.035);
   const dir = Math.sign(ahead) || 1;
   const mat = <meshBasicMaterial color="#171733" transparent opacity={0.78} depthWrite={false} />;
   return (
@@ -63,13 +65,13 @@ const Shadow = ({ x, z, ahead, scale, point }: any) => {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, dir * len / 2]}>
         <planeGeometry args={[0.62 * scale, len]} />{mat}
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, dir * (len + 0.22 * scale)]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[Math.sin(phase * Math.PI * 2) * 0.06 * scale, 0.005, dir * (len + 0.22 * scale)]}>
         <circleGeometry args={[0.34 * scale, 24]} />{mat}
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0.5]} position={[-0.42 * scale, 0.005, dir * (len - 0.35)]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0.5 + swing]} position={[-0.42 * scale, 0.005, dir * (len - 0.35)]}>
         <planeGeometry args={[0.18 * scale, 0.95 * scale]} />{mat}
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, -0.5]} position={[0.42 * scale, 0.005, dir * (len - 0.35)]}>
+      <mesh rotation={[-Math.PI / 2, 0, -0.5 - swing]} position={[0.42 * scale, 0.005, dir * (len - 0.35)]}>
         <planeGeometry args={[0.18 * scale, 0.95 * scale]} />{mat}
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, dir * 0.12]}>
@@ -131,7 +133,7 @@ export const BayanganSet = ({ shot, f }: { shot: number; f: number }) => {
       {!night && <Ball p={[-7.5, 8.5, -14]} r={1.5} color="#ffd93b" emissive="#ffcf2e" />}
       {night && <Ball p={[7, 8.5, -14]} r={1.1} color="#f4f1de" emissive="#e8e4c9" />}
       {!night && [[-6, 7.6, -13], [4.5, 8.6, -14], [0, 9.4, -15]].map((p, i) => (
-        <group key={i} position={p as any}>
+        <group key={i} position={[p[0] + Math.sin(f / 160 + i * 2.1) * 1.1, p[1], p[2]] as any}>
           <Ball p={[0, 0, 0]} r={1.05} color="#ffffff" sy={0.55} />
           <Ball p={[1.0, -0.12, 0]} r={0.78} color="#ffffff" sy={0.55} />
           <Ball p={[-1.0, -0.15, 0]} r={0.72} color="#f2f8ff" sy={0.55} />
@@ -188,14 +190,20 @@ export const BayanganSet = ({ shot, f }: { shot: number; f: number }) => {
           <Box p={[0, 1.3, 0.24]} s={[0.18, 0.55, 0.1]} color="#f1c40f" emissive="#f39c12" />
         </group>
       )}
-      {cast.map((c) => {
-        const sh = shadowOf(shot, c.who);
-        return <Shadow key={'s' + c.who} x={c.p[0]} z={c.p[2]} ahead={sh.ahead} scale={sh.scale} point={shot === 16 && c.who === 'kid'} />;
-      })}
-      {cast.map((c) => <Roblox key={c.who} c={{ ...c, waveT: f / 24 } as any} />)}
-      {cast.filter((c) => c.who === 'kid').map((c) => (
-        <Box key="pack" p={[c.p[0], 0.95, c.p[2] - 0.36]} s={[0.52, 0.68, 0.3]} color="#f7c948" />
-      ))}
+      {(() => {
+        const t = Math.max(0, (f - SHOT_START[shot - 1]) / FPS);
+        const live = cast.map((c, i) => animateCast(c, t, i));
+        return (<>
+          {live.map((c) => {
+            const sh = shadowOf(shot, c.who);
+            return <Shadow key={'s' + c.who} x={c.p[0]} z={c.p[2]} ahead={sh.ahead} scale={sh.scale} phase={c.phase} point={shot === 16 && c.who === 'kid'} />;
+          })}
+          {live.map((c) => <Roblox key={c.who} c={c as any} />)}
+          {live.filter((c) => c.who === 'kid').map((c) => (
+            <Box key="pack" p={[c.p[0], 0.95 + Math.abs(Math.sin(c.phase * Math.PI)) * 0.045, c.p[2] - 0.36]} s={[0.52, 0.68, 0.3]} color="#f7c948" />
+          ))}
+        </>);
+      })()}
     </group>
   );
 };

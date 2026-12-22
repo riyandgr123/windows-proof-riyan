@@ -16,6 +16,7 @@ import { BayanganSet } from './set';
 import { TAKES } from './takes';
 import { SHOT_START, FPS } from './timeline';
 import { todForShot } from './look';
+import { heroAt } from './stage';
 
 export const shotAt = (f: number) => {
   let s = 1;
@@ -23,13 +24,13 @@ export const shotAt = (f: number) => {
   return s;
 };
 
-const CameraRig: React.FC<{ cam: [number, number, number]; fov: number }> = ({ cam, fov }) => {
+const CameraRig: React.FC<{ cam: [number, number, number]; fov: number; target: [number, number, number] }> = ({ cam, fov, target }) => {
   const camera = useThree((s) => s.camera) as any;
   camera.position.set(cam[0], cam[1], cam[2]);
   camera.fov = fov;
   camera.near = 0.1;
   camera.far = 100;
-  camera.lookAt(0, 0.85, 0);
+  camera.lookAt(target[0], target[1], target[2]);
   camera.updateProjectionMatrix();
   return null;
 };
@@ -39,11 +40,23 @@ export const Bayangan: React.FC = () => {
   const shot = shotAt(f);
   const take = TAKES[shot];
   const local = (f - SHOT_START[shot - 1]) / FPS;
-  const az = ((take.az + (take.move === 'arc' ? local * 6 : 0)) * Math.PI) / 180;
-  const r = take.radius * (1 - take.push * Math.min(local / 3, 1));
-  // Karakter kit menghadap +z: kamera WAJIB di sisi +z agar wajah terlihat
-  // (stills v2 kamera -z = hero tampak belakang, QC gagal).
-  const cam: [number, number, number] = [Math.sin(az) * r, 1.6 + take.el / 12, Math.cos(az) * r];
+  // REVISI GERAK: kamera HIDUP tiap frame — azimuth drift terus (arc lebih
+  // besar), push tidak berhenti di detik 3, bob handheld halus, dan kamera
+  // MUNDUR mengikuti hero yang jalan ke +z (target = posisi hero hidup)
+  // sehingga latar bergeser parallax, bukan slideshow.
+  const hero = heroAt(shot, Math.max(0, local));
+  const drift = take.move === 'arc' ? local * 5.5 : Math.sin(local * 0.55) * 4.5;
+  const az = ((take.az + drift) * Math.PI) / 180;
+  const r = take.radius * (1 - take.push * (1 - Math.exp(-local / 2.2)));
+  const bobY = Math.sin(local * 2.1) * 0.045;
+  const bobX = Math.sin(local * 1.37 + 1) * 0.05;
+  // Karakter kit menghadap +z: kamera WAJIB di sisi +z agar wajah terlihat.
+  const cam: [number, number, number] = [
+    hero.p[0] * 0.55 + Math.sin(az) * r + bobX,
+    1.6 + take.el / 12 + bobY,
+    hero.p[2] + Math.cos(az) * r,
+  ];
+  const target: [number, number, number] = [hero.p[0] * 0.7, 0.9, hero.p[2] - 0.4];
   const tod = todForShot(shot);
   const bg = tod === 'rbxsoft' ? '#7ec8f7' : tod === 'golden' ? '#f2a65a' : '#101736';
   return (
@@ -55,7 +68,7 @@ export const Bayangan: React.FC = () => {
         gl={{ antialias: true }}
       >
         <color attach="background" args={[bg]} />
-        <CameraRig cam={cam} fov={take.fov} />
+        <CameraRig cam={cam} fov={take.fov} target={target} />
         <ambientLight intensity={tod === 'rbxnight' ? 0.35 : 0.75} />
         <directionalLight position={[4, 7, -4]} intensity={tod === 'rbxnight' ? 0.4 : 1.5} />
         {/* key light wajah 45 derajat dari kamera */}

@@ -1,7 +1,7 @@
 // Satu take per baris, kamera selalu bergerak. az/el/fov/radius per shot.
 export type Take = { az: number; el: number; fov: number; radius: number; push: number; move: 'push' | 'arc' | 'dolly' };
 const t = (az: number, radius: number, move: Take['move'] = 'push', el = 8, fov = 42): Take =>
-  ({ az, el, fov, radius, push: 0.12, move });
+  ({ az, el, fov, radius, push: 0.2, move });
 export const TAKES: Record<number, Take> = {
   1: t(-14, 8.8, 'push', 17, 46), 2: t(14, 4.2), 3: t(-30, 5.5, 'dolly'), 4: t(0, 6, 'arc'),
   5: t(20, 4.6), 6: t(-12, 5), 7: t(0, 4.4), 8: t(14, 7.4, 'push', 16, 46), 9: t(0, 5.2, 'arc'),
