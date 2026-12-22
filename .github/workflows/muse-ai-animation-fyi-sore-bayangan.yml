@@ -1,0 +1,125 @@
+name: Muse AI Animation FYI sore bayangan
+
+# FYI test proof with custom story.js on the original riyenz30 stickman kit.
+# Gate: 3 stills job first, then 6 parallel segment jobs, then merge.
+# Native render 1080x1920 24fps, master upscale 2160x3840, preview 540x960.
+# No personal data, read-only token, setup.sh never executed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: muse-ai-animation-fyi-sore-bayangan
+  cancel-in-progress: false
+
+env:
+  PROJECT: ${{ github.workspace }}\.tmp\muse-anim-project
+  SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
+  PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}\.tmp\muse-anim-project\.pw-browsers
+
+jobs:
+  stills:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/muse-anim-setup
+      - name: Render gate 3 stills (hook, saraf, ab)
+        run: |
+          Push-Location $env:PROJECT
+          New-Item -ItemType Directory -Force stills/a | Out-Null
+          node render.mjs stills/a "5,460,850"
+          $env:PYTHONPATH = "$env:PROJECT\.pydeps"
+          python sheet.py stills/a stills/sheet_a.jpg
+          python -c "from PIL import Image; import glob; [print(f, Image.open(f).size) for f in sorted(glob.glob('stills/a/*'))]"
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sore-bayangan-3-stills
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}\.tmp\muse-anim-project\stills\**
+            ${{ github.workspace }}\.tmp\muse-anim-project\audit.log
+
+  segments:
+    needs: stills
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    strategy:
+      fail-fast: false
+      matrix:
+        seg:
+          - { n: 1, range: "0-153" }
+          - { n: 2, range: "154-307" }
+          - { n: 3, range: "308-461" }
+          - { n: 4, range: "462-615" }
+          - { n: 5, range: "616-769" }
+          - { n: 6, range: "770-922" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/muse-anim-setup
+      - name: Render segment ${{ matrix.seg.n }} frames ${{ matrix.seg.range }}
+        run: |
+          Push-Location $env:PROJECT
+          New-Item -ItemType Directory -Force frames | Out-Null
+          node render.mjs frames "${{ matrix.seg.range }}"
+          (Get-ChildItem frames).Count
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sore-bayangan-frames-${{ matrix.seg.n }}
+          retention-days: 7
+          path: ${{ github.workspace }}\.tmp\muse-anim-project\frames\*.jpg
+
+  merge:
+    needs: segments
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sore-bayangan-frames-*
+          path: frames-all
+          merge-multiple: true
+      - name: Assemble master 2160x3840 and preview
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          ffmpeg -version | Select-Object -First 1
+          $count = (Get-ChildItem frames-all\*.jpg).Count
+          Write-Host "frames: $count (expect 923)"
+          if ($count -ne 923) { throw "frame count $count != 923" }
+          New-Item -ItemType Directory -Force out | Out-Null
+          # master: native 1080x1920 upscale lanczos to 2160x3840, captions burned at final res
+          ffmpeg -y -framerate 24 -i frames-all\f%04d.jpg -i muse-anim/test/vo.m4a `
+            -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=muse-anim/test/caption.ass" `
+            -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -r 24 `
+            -c:a aac -b:a 192k -shortest -map_metadata -1 -movflags +faststart `
+            out\bayangan-master-2160x3840.mp4
+          # preview ringan <10MB
+          ffmpeg -y -i out\bayangan-master-2160x3840.mp4 `
+            -vf "scale=540:960" -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p `
+            -c:a aac -b:a 96k -map_metadata -1 -movflags +faststart `
+            out\bayangan-preview.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 out\bayangan-master-2160x3840.mp4
+          ffprobe -v error -show_entries stream=width,height -show_entries format=duration,size -of default=noprint_wrappers=1 out\bayangan-preview.mp4
+          ffmpeg -y -v error -i out\bayangan-master-2160x3840.mp4 -vf "select='eq(n\,5)+eq(n\,460)+eq(n\,850)',tile=3x1" -frames:v 1 out\qc-sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sore-bayangan-proof
+          retention-days: 7
+          path: out\*
