@@ -9,10 +9,10 @@ const t = (az: number, radius: number, move: Take['move'] = 'push', el = 7, fov 
   ({ az, el, fov, radius, push: 0.1, move });
 export const TAKES: Record<number, Take> = {
   1: t(-4, 5.7, 'push', 8), 2: t(5, 5.1), 3: t(-6, 5.3, 'dolly'),
-  4: t(0, 5.6, 'arc', 8), 5: t(6, 5.0), 6: t(-4, 5.5, 'push', 8),
+  4: t(0, 5.72, 'arc', 8), 5: t(6, 5.0), 6: t(-4, 5.5, 'push', 8),
   7: t(4, 5.5, 'push', 8), 8: t(-5, 5.7, 'push', 8), 9: t(0, 5.4, 'arc', 7),
   10: t(-6, 5.1), 11: t(0, 5.6, 'arc', 8), 12: t(-4, 5.7, 'push', 8),
-  13: t(5, 5.7, 'arc', 8), 14: t(-5, 5.5, 'push', 8), 15: t(5, 5.4),
-  16: t(-7, 5.0, 'push', 7), 17: t(0, 5.4, 'dolly', 8),
+  13: t(5, 5.7, 'arc', 8), 14: t(-5, 5.75, 'push', 8), 15: t(5, 5.4),
+  16: t(-7, 5.35, 'push', 7), 17: t(0, 5.6, 'dolly', 8),
   18: t(-5, 5.1), 19: t(0, 5.7, 'arc', 8),
 };
