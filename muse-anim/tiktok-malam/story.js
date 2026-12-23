@@ -149,19 +149,19 @@ const drawTheory = (f) => (p) => {
   p.ell(165,390,118,42,'#b8c7dd',13); p.ell(165,350,62,48,'#7df9ff',11);
   p.dot(125,405,13,'#ffe98a'); p.dot(165,415,13,'#ff5c7a'); p.dot(205,405,13,'#39ff9a');
   p.line([[165,455],[105,610]],'#ffe98a',11); p.line([[165,455],[225,610]],'#ffe98a',11);
-  txt(p,'CERDAS?',165,690,54,'#7df9ff');
+  txt(p,'CERDAS?',150,690,42,'#7df9ff');
   for(let i=0;i<9;i++){ const a=i/9*Math.PI*2+f*0.01;
     p.line([[435,405],[435+Math.cos(a)*(85+(i%3)*28),405+Math.sin(a)*(85+(i%3)*28)]],'#ff9a5c',14); }
   p.ell(435,405,78,62,'#ffb46c',13); txt(p,'H',435,405,76,'#160f24');
-  txt(p,'HIDROGEN?',435,690,50,'#ffb46c'); txt(p,'TEORI',300,215,72,'#ffe98a');
+  txt(p,'HIDROGEN?',445,690,34,'#ffb46c'); txt(p,'TEORI',300,215,72,'#ffe98a');
 };
 const drawDebate = (f) => (p) => {
   const bob=Math.sin(f*0.16)*14;
-  panel(p,165,430+bob,270,330,'#12365e'); txt(p,'SAPAAN?',165,400+bob,58,'#7df9ff');
-  p.ell(165,520+bob,72,28,'#b8c7dd',10); p.ell(165,492+bob,38,30,'#7df9ff',9);
-  panel(p,435,430-bob,270,330,'#4a2418'); txt(p,'ALAM?',435,400-bob,62,'#ffb46c');
-  p.ell(435,520-bob,62,50,'#ffb46c',11); txt(p,'H',435,520-bob,62,'#160f24');
-  txt(p,'VS',300,430,76,'#ffe98a');
+  panel(p,145,430+bob,230,330,'#12365e'); txt(p,'SAPAAN?',145,400+bob,40,'#7df9ff');
+  p.ell(145,520+bob,72,28,'#b8c7dd',10); p.ell(145,492+bob,38,30,'#7df9ff',9);
+  panel(p,455,430-bob,230,330,'#4a2418'); txt(p,'ALAM?',455,400-bob,48,'#ffb46c');
+  p.ell(455,520-bob,62,50,'#ffb46c',11); txt(p,'H',455,520-bob,62,'#160f24');
+  txt(p,'VS',300,430,44,'#ffe98a');
 };
 export const fxAt = (f, T) => {
   const S = shotAt(f), bucket = Math.floor(f / 6);
