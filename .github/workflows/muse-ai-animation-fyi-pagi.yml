@@ -1,0 +1,136 @@
+name: Muse AI Animation FYI pagi libur
+
+# FYI pagi 23 Des 2026 custom story on the original riyenz30 stickman kit.
+# mode=stills: gate 3 stills only. mode=full: stills + 6 parallel segments + merge.
+# Native render 1080x1920 24fps, master upscale 2160x3840, preview 540x960.
+# No personal data, read-only token, setup.sh never executed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills atau full"
+        required: true
+        default: "stills"
+        type: choice
+        options:
+          - stills
+          - full
+
+permissions:
+  contents: read
+
+concurrency:
+  group: muse-ai-animation-fyi-pagi
+  cancel-in-progress: false
+
+env:
+  PROJECT: ${{ github.workspace }}\.tmp\muse-anim-project
+  SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
+  PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}\.tmp\muse-anim-project\.pw-browsers
+
+jobs:
+  stills:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/muse-anim-fyi-pagi-setup
+      - name: Render gate stills (hook, tes, penanda, kelas, baru, loop)
+        run: |
+          Push-Location $env:PROJECT
+          New-Item -ItemType Directory -Force stills/a | Out-Null
+          node render.mjs stills/a "5,150,450,620,760,900"
+          $env:PYTHONPATH = "$env:PROJECT\.pydeps"
+          python sheet.py stills/a stills/sheet_a.jpg
+          python -c "from PIL import Image; import glob; [print(f, Image.open(f).size) for f in sorted(glob.glob('stills/a/*'))]"
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fyi-pagi-3-stills
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}\.tmp\muse-anim-project\stills\**
+            ${{ github.workspace }}\.tmp\muse-anim-project\audit.log
+
+  segments:
+    if: inputs.mode == 'full'
+    needs: stills
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    strategy:
+      fail-fast: false
+      matrix:
+        seg:
+          - { n: 1, range: "0-155" }
+          - { n: 2, range: "156-311" }
+          - { n: 3, range: "312-467" }
+          - { n: 4, range: "468-623" }
+          - { n: 5, range: "624-779" }
+          - { n: 6, range: "780-935" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/muse-anim-fyi-pagi-setup
+      - name: Render segment ${{ matrix.seg.n }} frames ${{ matrix.seg.range }}
+        run: |
+          Push-Location $env:PROJECT
+          New-Item -ItemType Directory -Force frames | Out-Null
+          node render.mjs frames "${{ matrix.seg.range }}"
+          (Get-ChildItem frames).Count
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fyi-pagi-frames-${{ matrix.seg.n }}
+          retention-days: 7
+          path: ${{ github.workspace }}\.tmp\muse-anim-project\frames\*.jpg
+
+  merge:
+    if: inputs.mode == 'full'
+    needs: segments
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fyi-pagi-frames-*
+          path: frames-all
+          merge-multiple: true
+      - name: Assemble master 2160x3840 and preview
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          ffmpeg -version | Select-Object -First 1
+          $count = (Get-ChildItem frames-all\*.jpg).Count
+          Write-Host "frames: $count (expect 936)"
+          if ($count -ne 936) { throw "frame count $count != 936" }
+          New-Item -ItemType Directory -Force out | Out-Null
+          python -c "import base64; open(r'muse-anim/fyi-pagi/vo.m4a','wb').write(base64.b64decode(open(r'muse-anim/fyi-pagi/vo.m4a.b64').read()))"
+          ffmpeg -y -framerate 24 -i frames-all\f%04d.jpg -i muse-anim/fyi-pagi/vo.m4a `
+            -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=muse-anim/fyi-pagi/caption.ass" `
+            -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -r 24 `
+            -c:a aac -b:a 192k -shortest -map_metadata -1 -movflags +faststart `
+            out\libur-master-2160x3840.mp4
+          ffmpeg -y -i out\libur-master-2160x3840.mp4 `
+            -vf "scale=540:960" -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p `
+            -c:a aac -b:a 96k -map_metadata -1 -movflags +faststart `
+            out\libur-preview.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 out\libur-master-2160x3840.mp4
+          ffprobe -v error -show_entries stream=width,height -show_entries format=duration,size -of default=noprint_wrappers=1 out\libur-preview.mp4
+          ffmpeg -y -v error -i out\libur-master-2160x3840.mp4 -vf "select='eq(n\,5)+eq(n\,150)+eq(n\,450)+eq(n\,620)+eq(n\,760)+eq(n\,900)',scale=540:960,tile=6x1" -frames:v 1 out\qc-sheet.jpg
+          ffmpeg -y -v error -i out\libur-master-2160x3840.mp4 -vf "select='eq(n\,10)',scale=1080:1920" -frames:v 1 out\thumbnail.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fyi-pagi-proof
+          retention-days: 7
+          path: out\*
