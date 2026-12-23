@@ -81,8 +81,8 @@ const txt = (p, t, x, y, size, col = '#ffffff') => {
 const panel = (p, x, y, w, h, fill = '#0d0d2b') =>
   p.poly([[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]], fill, 14);
 const moonStars = (p, f) => {
-  p.ell(455, 262, 34, 34, '#e8ecff', 10);
-  p.ell(442, 252, 30, 30, '#0d0d2b', 8);
+  p.ell(140, 648, 30, 30, '#e8ecff', 10);
+  p.ell(128, 638, 26, 26, '#0d0d2b', 8);
   for (let i = 0; i < 14; i++) {
     const sx = 115 + (i * 67) % 370, sy = 225 + (i * 43) % 130;
     const tw = 3 + 2 * Math.sin(f * 0.2 + i * 1.7);
@@ -94,8 +94,8 @@ const shadowFigure = (p, cx, baseY, s, sway, armRaise, alphaCol = '#05050f') => 
   const hx = cx + sway;
   p.ell(hx, baseY - 300 * s, 52 * s, 58 * s, alphaCol, 12);               // kepala
   p.poly([[hx-58*s, baseY-235*s],[hx+58*s, baseY-235*s],[hx+44*s, baseY-95*s],[hx-44*s, baseY-95*s]], alphaCol, 12); // badan
-  p.line([[hx-52*s, baseY-220*s],[hx-105*s, baseY-(150+90*armRaise)*s]], alphaCol, 26*s, false); // lengan kiri
-  p.line([[hx+52*s, baseY-220*s],[hx+105*s, baseY-(150+90*armRaise)*s]], alphaCol, 26*s, false); // lengan kanan
+  p.line([[hx-52*s, baseY-220*s],[hx-98*s, baseY-(95+85*armRaise)*s]], alphaCol, 26*s, false); // lengan kiri
+  p.line([[hx+52*s, baseY-220*s],[hx+98*s, baseY-(95+85*armRaise)*s]], alphaCol, 26*s, false); // lengan kanan
   p.line([[hx-26*s, baseY-95*s],[hx-34*s, baseY]], alphaCol, 30*s, false); // kaki kiri
   p.line([[hx+26*s, baseY-95*s],[hx+34*s, baseY]], alphaCol, 30*s, false); // kaki kanan
   p.ell(hx-18*s, baseY-305*s, 7*s, 10*s, '#ff5c7a', 4);                    // mata kiri menyala
@@ -108,7 +108,7 @@ const drawHook = (f) => (p) => {
   p.poly([[80,720],[520,720],[520,810],[80,810]], '#1a1433', 8);
   const sway = 26 * Math.sin(f * 0.11);
   const arm = 0.5 + 0.5 * Math.sin(f * 0.09);
-  shadowFigure(p, 300, 725, 1.05, sway, arm);
+  shadowFigure(p, 300, 732, 1.18, sway, arm);
   txt(p, 'BERGERAK', 300, 258, 56, '#ffe98a');
   const s = 1 + 0.05 * Math.sin(f * 0.3);
   txt(p, 'SENDIRI?!', 300, 782, 54 * s, '#ff5c7a');
@@ -119,10 +119,10 @@ const drawTes = (f) => (p) => {
   const bob1 = Math.sin(f * 0.16) * 8, bob2 = Math.sin(f * 0.16 + 2) * 8;
   panel(p, 205, 470 + bob1, 165, 240, '#ff5c7a');
   txt(p, 'A', 205, 410 + bob1, 80, '#160f24');
-  txt(p, 'MENOLEH', 205, 505 + bob1, 27, '#160f24');
+  txt(p, 'MENOLEH', 205, 505 + bob1, 21, '#ffffff');
   panel(p, 395, 470 + bob2, 165, 240, '#39ff9a');
   txt(p, 'B', 395, 410 + bob2, 80, '#160f24');
-  txt(p, 'PURA-PURA', 395, 505 + bob2, 25, '#160f24');
+  txt(p, 'PURA-PURA', 395, 505 + bob2, 19, '#ffffff');
   txt(p, 'TULIS A / B', 300, 700, 52, '#ffffff');
 };
 const drawMata = (f) => (p) => {
@@ -152,7 +152,7 @@ const drawPareidolia = (f) => (p) => {
   // bayangan samar (abu) berubah jadi sosok (hitam) — pareidolia
   const t = ramp(f, 430, 500);
   const sway = 18 * Math.sin(f * 0.1);
-  shadowFigure(p, 300, 725, 1.0, sway, 0.4, t > 0.5 ? '#05050f' : '#3d3d5e');
+  shadowFigure(p, 300, 732, 1.12, sway, 0.4, t > 0.5 ? '#05050f' : '#3d3d5e');
   if (f < 492) txt(p, 'BAYANGAN SAMAR', 300, 258, 40, '#9ab8ff');
   else txt(p, 'PAREIDOLIA', 300, 258, 54, '#ffe98a');
   txt(p, 'OTAK MENGISI', 300, 782, 44, '#ffffff');
