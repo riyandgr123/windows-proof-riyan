@@ -6,25 +6,26 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Arial,170,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,100,100,620,1
+Style: Cap,Arial,155,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,140,140,620,1
 Style: Hook,Arial,170,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,12,5,8,80,80,240,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 1,0:00:00.00,0:00:02.90,Hook,,0,0,0,,{\fs150}LIBURMU BELUM HABIS,\N{\c&H3DD8FF&\fs160}OTAKMU MENGHAPUSNYA!
+Dialogue: 1,0:00:35.42,0:00:38.40,Hook,,0,0,0,,{\fs150}LIBURMU BELUM HABIS,\N{\c&H3DD8FF&\fs160}OTAKMU MENGHAPUSNYA!
 Dialogue: 0,0:00:00.10,0:00:00.52,Cap,,0,0,0,,{\c&H3DD8FF&}Liburmu{\c&HFFFFFF&} belum habis,
 Dialogue: 0,0:00:00.52,0:00:00.67,Cap,,0,0,0,,Liburmu {\c&H3DD8FF&}belum{\c&HFFFFFF&} habis,
 Dialogue: 0,0:00:00.67,0:00:01.15,Cap,,0,0,0,,Liburmu belum {\c&H3DD8FF&}habis,{\c&HFFFFFF&}
-Dialogue: 0,0:00:01.35,0:00:01.68,Cap,,0,0,0,,{\c&H3DD8FF&}otakmu{\c&HFFFFFF&} sudah menghapusnya!
-Dialogue: 0,0:00:01.68,0:00:01.86,Cap,,0,0,0,,otakmu {\c&H3DD8FF&}sudah{\c&HFFFFFF&} menghapusnya!
-Dialogue: 0,0:00:01.86,0:00:02.50,Cap,,0,0,0,,otakmu sudah {\c&H3DD8FF&}menghapusnya!{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.35,0:00:01.68,Cap,,0,0,0,,{\c&H3DD8FF&}otakmu{\c&HFFFFFF&} sudah
+Dialogue: 0,0:00:01.68,0:00:01.86,Cap,,0,0,0,,otakmu {\c&H3DD8FF&}sudah{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.86,0:00:02.50,Cap,,0,0,0,,{\c&H3DD8FF&}menghapusnya!{\c&HFFFFFF&}
 Dialogue: 0,0:00:03.22,0:00:03.64,Cap,,0,0,0,,{\c&H3DD8FF&}Tes:{\c&HFFFFFF&}
 Dialogue: 0,0:00:03.84,0:00:04.14,Cap,,0,0,0,,{\c&H3DD8FF&}sebut{\c&HFFFFFF&} lima momen
 Dialogue: 0,0:00:04.14,0:00:04.32,Cap,,0,0,0,,sebut {\c&H3DD8FF&}lima{\c&HFFFFFF&} momen
 Dialogue: 0,0:00:04.32,0:00:04.54,Cap,,0,0,0,,sebut lima {\c&H3DD8FF&}momen{\c&HFFFFFF&}
-Dialogue: 0,0:00:04.54,0:00:04.74,Cap,,0,0,0,,{\c&H3DD8FF&}beda{\c&HFFFFFF&} libur terakhirmu.
-Dialogue: 0,0:00:04.74,0:00:05.01,Cap,,0,0,0,,beda {\c&H3DD8FF&}libur{\c&HFFFFFF&} terakhirmu.
-Dialogue: 0,0:00:05.01,0:00:05.63,Cap,,0,0,0,,beda libur {\c&H3DD8FF&}terakhirmu.{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.54,0:00:04.74,Cap,,0,0,0,,{\c&H3DD8FF&}beda{\c&HFFFFFF&} libur
+Dialogue: 0,0:00:04.74,0:00:05.01,Cap,,0,0,0,,beda {\c&H3DD8FF&}libur{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.01,0:00:05.63,Cap,,0,0,0,,{\c&H3DD8FF&}terakhirmu.{\c&HFFFFFF&}
 Dialogue: 0,0:00:06.36,0:00:06.63,Cap,,0,0,0,,{\c&H3DD8FF&}Bisa{\c&HFFFFFF&} lima tim
 Dialogue: 0,0:00:06.63,0:00:06.80,Cap,,0,0,0,,Bisa {\c&H3DD8FF&}lima{\c&HFFFFFF&} tim
 Dialogue: 0,0:00:06.80,0:00:06.95,Cap,,0,0,0,,Bisa lima {\c&H3DD8FF&}tim{\c&HFFFFFF&}
@@ -42,19 +43,19 @@ Dialogue: 0,0:00:11.58,0:00:12.21,Cap,,0,0,0,,Saat {\c&H3DD8FF&}dijalani,{\c&HFF
 Dialogue: 0,0:00:12.47,0:00:12.74,Cap,,0,0,0,,{\c&H3DD8FF&}libur{\c&HFFFFFF&} seru terasa
 Dialogue: 0,0:00:12.74,0:00:12.92,Cap,,0,0,0,,libur {\c&H3DD8FF&}seru{\c&HFFFFFF&} terasa
 Dialogue: 0,0:00:12.92,0:00:13.16,Cap,,0,0,0,,libur seru {\c&H3DD8FF&}terasa{\c&HFFFFFF&}
-Dialogue: 0,0:00:13.16,0:00:13.43,Cap,,0,0,0,,{\c&H3DD8FF&}ngebut{\c&HFFFFFF&} karena perhatianmu
-Dialogue: 0,0:00:13.43,0:00:13.64,Cap,,0,0,0,,ngebut {\c&H3DD8FF&}karena{\c&HFFFFFF&} perhatianmu
-Dialogue: 0,0:00:13.64,0:00:14.12,Cap,,0,0,0,,ngebut karena {\c&H3DD8FF&}perhatianmu{\c&HFFFFFF&}
-Dialogue: 0,0:00:14.12,0:00:14.43,Cap,,0,0,0,,{\c&H3DD8FF&}jauh{\c&HFFFFFF&} dari jam.
-Dialogue: 0,0:00:14.43,0:00:14.61,Cap,,0,0,0,,jauh {\c&H3DD8FF&}dari{\c&HFFFFFF&} jam.
-Dialogue: 0,0:00:14.61,0:00:15.00,Cap,,0,0,0,,jauh dari {\c&H3DD8FF&}jam.{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.16,0:00:13.43,Cap,,0,0,0,,{\c&H3DD8FF&}ngebut{\c&HFFFFFF&} karena
+Dialogue: 0,0:00:13.43,0:00:13.64,Cap,,0,0,0,,ngebut {\c&H3DD8FF&}karena{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.64,0:00:14.12,Cap,,0,0,0,,{\c&H3DD8FF&}perhatianmu{\c&HFFFFFF&} jauh dari
+Dialogue: 0,0:00:14.12,0:00:14.43,Cap,,0,0,0,,perhatianmu {\c&H3DD8FF&}jauh{\c&HFFFFFF&} dari
+Dialogue: 0,0:00:14.43,0:00:14.61,Cap,,0,0,0,,perhatianmu jauh {\c&H3DD8FF&}dari{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.61,0:00:15.00,Cap,,0,0,0,,{\c&H3DD8FF&}jam.{\c&HFFFFFF&}
 Dialogue: 0,0:00:15.73,0:00:15.98,Cap,,0,0,0,,{\c&H3DD8FF&}Tapi{\c&HFFFFFF&} saat diingat,
 Dialogue: 0,0:00:15.98,0:00:16.17,Cap,,0,0,0,,Tapi {\c&H3DD8FF&}saat{\c&HFFFFFF&} diingat,
 Dialogue: 0,0:00:16.17,0:00:16.64,Cap,,0,0,0,,Tapi saat {\c&H3DD8FF&}diingat,{\c&HFFFFFF&}
-Dialogue: 0,0:00:16.87,0:00:17.21,Cap,,0,0,0,,{\c&H3DD8FF&}otakmu{\c&HFFFFFF&} menghitung penanda
-Dialogue: 0,0:00:17.21,0:00:17.54,Cap,,0,0,0,,otakmu {\c&H3DD8FF&}menghitung{\c&HFFFFFF&} penanda
-Dialogue: 0,0:00:17.54,0:00:17.78,Cap,,0,0,0,,otakmu menghitung {\c&H3DD8FF&}penanda{\c&HFFFFFF&}
-Dialogue: 0,0:00:17.77,0:00:18.26,Cap,,0,0,0,,{\c&H3DD8FF&}kenangan,{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.87,0:00:17.21,Cap,,0,0,0,,{\c&H3DD8FF&}otakmu{\c&HFFFFFF&} menghitung
+Dialogue: 0,0:00:17.21,0:00:17.54,Cap,,0,0,0,,otakmu {\c&H3DD8FF&}menghitung{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.54,0:00:17.77,Cap,,0,0,0,,{\c&H3DD8FF&}penanda{\c&HFFFFFF&} kenangan,
+Dialogue: 0,0:00:17.77,0:00:18.26,Cap,,0,0,0,,penanda {\c&H3DD8FF&}kenangan,{\c&HFFFFFF&}
 Dialogue: 0,0:00:18.44,0:00:18.75,Cap,,0,0,0,,{\c&H3DD8FF&}bukan{\c&HFFFFFF&} tanggal.
 Dialogue: 0,0:00:18.75,0:00:19.25,Cap,,0,0,0,,bukan {\c&H3DD8FF&}tanggal.{\c&HFFFFFF&}
 Dialogue: 0,0:00:19.98,0:00:20.27,Cap,,0,0,0,,{\c&H3DD8FF&}Libur{\c&HFFFFFF&} penuh hal
@@ -63,9 +64,9 @@ Dialogue: 0,0:00:20.48,0:00:20.60,Cap,,0,0,0,,Libur penuh {\c&H3DD8FF&}hal{\c&HF
 Dialogue: 0,0:00:20.60,0:00:20.77,Cap,,0,0,0,,{\c&H3DD8FF&}baru{\c&HFFFFFF&} justru terasa
 Dialogue: 0,0:00:20.77,0:00:21.12,Cap,,0,0,0,,baru {\c&H3DD8FF&}justru{\c&HFFFFFF&} terasa
 Dialogue: 0,0:00:21.12,0:00:21.38,Cap,,0,0,0,,baru justru {\c&H3DD8FF&}terasa{\c&HFFFFFF&}
-Dialogue: 0,0:00:21.38,0:00:21.73,Cap,,0,0,0,,{\c&H3DD8FF&}panjang{\c&HFFFFFF&} saat dikenang.
-Dialogue: 0,0:00:21.73,0:00:21.92,Cap,,0,0,0,,panjang {\c&H3DD8FF&}saat{\c&HFFFFFF&} dikenang.
-Dialogue: 0,0:00:21.92,0:00:22.38,Cap,,0,0,0,,panjang saat {\c&H3DD8FF&}dikenang.{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.38,0:00:21.73,Cap,,0,0,0,,{\c&H3DD8FF&}panjang{\c&HFFFFFF&} saat
+Dialogue: 0,0:00:21.73,0:00:21.92,Cap,,0,0,0,,panjang {\c&H3DD8FF&}saat{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.92,0:00:22.38,Cap,,0,0,0,,{\c&H3DD8FF&}dikenang.{\c&HFFFFFF&}
 Dialogue: 0,0:00:23.12,0:00:23.78,Cap,,0,0,0,,{\c&H3DD8FF&}Sebaliknya,{\c&HFFFFFF&}
 Dialogue: 0,0:00:24.00,0:00:24.20,Cap,,0,0,0,,{\c&H3DD8FF&}hari{\c&HFFFFFF&} sekolah terasa
 Dialogue: 0,0:00:24.20,0:00:24.48,Cap,,0,0,0,,hari {\c&H3DD8FF&}sekolah{\c&HFFFFFF&} terasa
@@ -108,4 +109,3 @@ Dialogue: 0,0:00:36.29,0:00:36.59,Cap,,0,0,0,,{\c&H3DD8FF&}sebelum{\c&HFFFFFF&} 
 Dialogue: 0,0:00:36.59,0:00:36.91,Cap,,0,0,0,,sebelum {\c&H3DD8FF&}liburnya{\c&HFFFFFF&} ikut
 Dialogue: 0,0:00:36.91,0:00:37.09,Cap,,0,0,0,,sebelum liburnya {\c&H3DD8FF&}ikut{\c&HFFFFFF&}
 Dialogue: 0,0:00:37.09,0:00:37.62,Cap,,0,0,0,,{\c&H3DD8FF&}terhapus!{\c&HFFFFFF&}
-Dialogue: 1,0:00:35.42,0:00:38.40,Hook,,0,0,0,,{\fs150}LIBURMU BELUM HABIS,\N{\c&H3DD8FF&\fs160}OTAKMU MENGHAPUSNYA!

@@ -24,7 +24,7 @@ export const LIGHTS = {
     glint: '#ffe2a8', vig: 0.32, shadowExt: 18 },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
-const HERO = [-21.5, DECK, -0.68];
+const HERO = [-21.5, DECK, -0.45];
 const CAMS = {
   hook: [ { f: 0, pos: [-17.5, 7.6, 0.25], look: [-21.5, 7.3, -0.05], fov: 42 },
           { f: 71, pos: [-17.9, 7.6, 0.2], look: [-21.5, 7.25, -0.05], fov: 41 } ],
@@ -151,7 +151,7 @@ const drawPenanda = (f) => (p) => {
     p.dot(x, y + bob, 30, ['#ff5c7a','#ffe98a','#39ff9a','#7df9ff','#c792ff'][i]);
     txt(p, '!', x, y + bob, 38, '#160f24');
   });
-  txt(p, 'PENANDA KENANGAN', 300, 715, 50, '#ffe98a');
+  txt(p, 'PENANDA KENANGAN', 300, 715, 42, '#ffe98a');
   txt(p, 'BUKAN TANGGAL', 300, 795, 46, '#ff8fa3');
 };
 const drawKelas = (f) => (p) => {
@@ -164,10 +164,11 @@ const drawKelas = (f) => (p) => {
   p.ell(300, 440, 62 * shrink + 12, 62 * shrink + 12, '#fff7df', 10);
   const a = -Math.PI/2 + (f % 240) / 240 * Math.PI * 2;
   p.line([[300,440],[300+Math.cos(a)*48*shrink,440+Math.sin(a)*48*shrink]], '#160f24', 12);
-  txt(p, 'LAMA... LALU MENYUSUT', 300, 640, 38, '#ffe98a');
+  txt(p, 'LAMA... MENYUSUT', 300, 640, 42, '#ffe98a');
   p.poly([[150,790],[450,790],[450,845],[150,845]], '#7df9ff', 12);
   p.poly([[150,745],[230,745],[230,800],[150,800]], '#39d5ff', 12);
-  txt(p, 'Z z z', 400, 735, 48, '#ffffff');
+  p.dot(205, 762, 34, '#f5c9a0'); p.line([[240,775],[420,775]], '#2e9e5b', 34);
+  txt(p, 'Z z z', 400, 720, 48, '#ffffff');
   txt(p, 'REBAHAN PUN SAMA', 300, 700, 42, '#8fa8c8');
 };
 const drawBaru = (f) => (p) => {
@@ -184,7 +185,8 @@ const drawBaru = (f) => (p) => {
   p.poly([[170,650],[430,650],[430,790],[170,790]], '#fff7df', 14);
   p.poly([[170,650],[300,745],[430,650]], '#ffe98a', 12);
   txt(p, 'RAPORT', 300, 765, 44, '#e83a4f');
-  txt(p, 'KIRIM MALAM INI!', 300, 855, 46, '#ffffff');
+  p.dot(150, 845, 30, '#f5c9a0'); p.dot(215, 845, 30, '#f5c9a0');
+  txt(p, 'KIRIM KE TEMAN SEBANGKU!', 360, 850, 36, '#ffffff');
 };
 export const fxAt = (f, T) => {
   const S = shotAt(f), bucket = Math.floor(f / 6);
@@ -193,10 +195,10 @@ export const fxAt = (f, T) => {
     case 'hook': return [P('calendar-erase', drawHook(f), [-22.6, DECK + 0.30, 0.22], 1.00)];
     case 'tes': return [P('tes-5', drawTes(f), [-22.5, DECK + 0.08, 0.50], 1.38)];
     case 'ngebut': return [P('clock-fast', drawNgebut(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
-    case 'penanda': return [P('memory-pins', drawPenanda(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
-    case 'kelas': return [P('class-shrink', drawKelas(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
+    case 'penanda': return [P('memory-pins', drawPenanda(f), [-22.5, DECK + 0.10, 0.45], 1.32)];
+    case 'kelas': return [P('class-shrink', drawKelas(f), [-22.5, DECK + 0.10, 0.45], 1.32)];
     case 'baru': return [P('one-new', drawBaru(f), [-22.5, DECK + 0.08, 0.50], 1.38)];
-    case 'loop': return [P('calendar-loop', drawHook(f - 850), [-22.6, DECK + 0.30, 0.22], 1.00)];
+    case 'loop': return [P('calendar-loop', drawHook(5), [-22.6, DECK + 0.30, 0.22], 1.00)];
     default: return [];
   }
 };
