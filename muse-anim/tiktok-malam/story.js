@@ -33,14 +33,14 @@ const CAMS = {
   hook: [ { f: 0, pos: [-19.35, 7.42, 1.55], look: [-21.5, 7.32, 0], fov: 34 },
           { f: 60, pos: [-19.5, 7.42, 1.45], look: [-21.5, 7.32, 0], fov: 33 },
           { f: 130, pos: [-24.5, 8.6, 7.5], look: [-20.5, 6.6, -0.5], fov: 44 } ],
-  teleskop: [ { f: 115, pos: [-16.6, 7.42, 0.15], look: [-20.9, 7.05, -0.5], fov: 40 },
-             { f: 363, pos: [-16.95, 7.4, 0.1], look: [-20.9, 7.05, -0.5], fov: 38 } ],
-  frekuensi: [ { f: 334, pos: [-19.0, 7.42, 1.3], look: [-21.5, 7.3, 0], fov: 34 },
-           { f: 767, pos: [-19.35, 7.42, 1.2], look: [-21.5, 7.3, 0], fov: 32, roll: -2 } ],
-  fakta: [ { f: 869, pos: [-16.2, 7.5, 0.15], look: [-21.5, 7.3, 0], fov: 32 },
-           { f: 968, pos: [-18.2, 7.45, 0.1], look: [-21.5, 7.3, 0], fov: 30 } ],
-  ehman: [ { f: 648, pos: [-19.0, 7.42, 1.3], look: [-21.5, 7.3, 0], fov: 33 },
-           { f: 1124, pos: [-19.3, 7.42, 1.2], look: [-21.5, 7.3, 0], fov: 31, roll: 2 } ],
+  teleskop: [ { f: 115, pos: [-16.4, 7.65, 0.15], look: [-21.2, 7.15, 0.15], fov: 42 },
+             { f: 363, pos: [-16.8, 7.6, 0.1], look: [-21.2, 7.15, 0.15], fov: 40 } ],
+  frekuensi: [ { f: 334, pos: [-16.5, 7.65, 0.2], look: [-21.2, 7.15, 0.1], fov: 42 },
+           { f: 767, pos: [-16.9, 7.6, 0.15], look: [-21.2, 7.15, 0.1], fov: 40, roll: -1 } ],
+  fakta: [ { f: 869, pos: [-16.5, 7.65, 0.2], look: [-21.2, 7.15, 0.1], fov: 42 },
+           { f: 968, pos: [-16.9, 7.6, 0.15], look: [-21.2, 7.15, 0.1], fov: 40 } ],
+  ehman: [ { f: 648, pos: [-16.5, 7.65, 0.2], look: [-21.2, 7.15, 0.1], fov: 42 },
+           { f: 1124, pos: [-16.9, 7.6, 0.15], look: [-21.2, 7.15, 0.1], fov: 40, roll: 1 } ],
   teori: [ { f: 1052, pos: [-12.9, 7.65, 0.0], look: [-19.5, 6.95, 0.0], fov: 42 },
            { f: 1240, pos: [-14.5, 8.2, 4.5], look: [-20.0, 6.8, 0], fov: 44 },
            { f: 1343, pos: [-15.0, 8.0, 4.2], look: [-20.0, 6.8, 0], fov: 42 } ],
@@ -82,16 +82,96 @@ export const actorsAt = (f, T) => {
   return out;
 };
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
+// Relevant billboard props drawn in the kit Pen space (600x1000). The fixed
+// village world stays only as backdrop; every beat gets a large readable prop
+// that matches the narration, animated by frame bucket.
+const txt = (p, t, x, y, size, col = '#ffffff', align = 'center') => {
+  const g = p.g; g.save(); g.font = `900 ${size}px Arial, sans-serif`;
+  g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.lineWidth = Math.max(6, size / 7); g.strokeStyle = '#160f24'; g.strokeText(t, x, y);
+  g.fillStyle = col; g.fillText(t, x, y); g.restore();
+};
+const panel = (p, x, y, w, h, fill = '#101a38') =>
+  p.poly([[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]], fill, 14);
+const stars = (p, f) => { for (let i=0;i<18;i++) {
+  const x=55+((i*83)%490), y=90+((i*137)%520), r=5+((i+f/12)%3)*3;
+  p.dot(x,y,r, i%3 ? '#ffffff' : '#ffe98a'); } };
+const signalArcs = (p, f, cx=300, cy=430) => {
+  stars(p,f); p.dot(cx,cy,34,'#ffe98a');
+  for (let i=0;i<4;i++){ const r=85+i*62+((f*3)%18);
+    p.arc(cx,cy,r,r*0.72,-155,-25,17,['#7df9ff','#39d5ff','#ffe98a','#ff5c7a'][i]); }
+  p.line([[cx,cy+45],[205,760]],'#7df9ff',16); p.line([[cx,cy+45],[395,760]],'#7df9ff',16);
+};
+const drawHook = (f) => (p) => { signalArcs(p,f); txt(p,'SEKALI!',300,150,92,'#ffe98a'); };
+const drawTelescope = (f) => (p) => {
+  stars(p,f);
+  // Big Ear: huge flat reflector wall + feed horns, signal beam from Sagittarius.
+  p.poly([[95,300],[505,235],[505,690],[95,755]],'#dfe8f5',16);
+  for(let i=0;i<6;i++) p.line([[95,375+i*62],[505,310+i*62]],'#8fa8c8',8,false);
+  for(let i=0;i<5;i++) p.line([[175+i*72,282-i*10],[175+i*72,737-i*10]],'#8fa8c8',8,false);
+  p.poly([[245,760],[355,760],[325,690],[275,690]],'#33415e',12);
+  p.line([[470,90],[330,430]],'#ffe98a',20); p.line([[520,150],[350,455]],'#7df9ff',12);
+  p.dot(475,85,28,'#ffe98a'); txt(p,'BIG EAR',300,160,84,'#7df9ff'); txt(p,'OHIO • 1977',300,845,58,'#ffffff');
+};
+const drawFrequency = (f) => (p) => {
+  panel(p,300,500,520,650,'#0b1730'); txt(p,'1.420 MHz',300,245,82,'#7df9ff');
+  txt(p,'GARIS HIDROGEN',300,335,54,'#ffe98a');
+  const pts=[]; for(let i=0;i<=60;i++){ const x=70+i*7.7;
+    const spike=Math.exp(-((i-38)**2)/10)*190;
+    pts.push([x,650-spike-Math.sin(i*1.7+f*0.35)*16]); }
+  p.stroke(pts,15,'#39ff9a'); p.line([[70,650],[530,650]],'#ffffff',7,false);
+  p.dot(363,455,22,'#ff5c7a'); txt(p,'H',363,545,76,'#ffffff'); txt(p,'30× DERAU',300,760,62,'#ff8fa3');
+};
+const drawEhman = (f) => (p) => {
+  p.poly([[105,150],[495,115],[520,850],[80,885]],'#fff7df',16);
+  txt(p,'CETAKAN DATA',300,220,54,'#33415e');
+  const rows=['2  3  1  4  2','4  6  3  2  1','6EQUJ5','3  2  4  1  2','1  2  2  3  1'];
+  rows.forEach((r,i)=>txt(p,r,300,330+i*88,i===2?76:52,i===2?'#160f24':'#66738c'));
+  const pulse=1+Math.sin(f*0.18)*0.04;
+  p.ell(300,506,205*pulse,68*pulse,null,18);
+  // red circle stroke redrawn over ink ellipse
+  p.arc(300,506,205*pulse,68*pulse,0,360,13,'#e83a4f');
+  txt(p,'Wow!',430,790,96,'#e83a4f');
+};
+const drawFact = (f) => (p) => {
+  panel(p,300,500,520,650,'#160f24');
+  p.ell(300,430,190,190,'#fff7df',16); p.ell(300,430,150,150,'#101a38',8);
+  const a=-Math.PI/2+((f%96)/96)*Math.PI*2;
+  p.line([[300,430],[300+Math.cos(a)*125,430+Math.sin(a)*125]],'#ffe98a',18);
+  p.dot(300,430,22,'#ff5c7a'); txt(p,'72 DETIK',300,705,88,'#ffe98a');
+  txt(p,'TIDAK TERULANG',300,800,56,'#ff8fa3');
+};
+const drawTheory = (f) => (p) => {
+  panel(p,300,500,540,680,'#101a38');
+  // left: intelligent transmission / saucer; right: hydrogen cloud burst
+  p.ell(165,390,118,42,'#b8c7dd',13); p.ell(165,350,62,48,'#7df9ff',11);
+  p.dot(125,405,13,'#ffe98a'); p.dot(165,415,13,'#ff5c7a'); p.dot(205,405,13,'#39ff9a');
+  p.line([[165,455],[105,610]],'#ffe98a',11); p.line([[165,455],[225,610]],'#ffe98a',11);
+  txt(p,'CERDAS?',165,690,54,'#7df9ff');
+  for(let i=0;i<9;i++){ const a=i/9*Math.PI*2+f*0.01;
+    p.line([[435,405],[435+Math.cos(a)*(85+(i%3)*28),405+Math.sin(a)*(85+(i%3)*28)]],'#ff9a5c',14); }
+  p.ell(435,405,78,62,'#ffb46c',13); txt(p,'H',435,405,76,'#160f24');
+  txt(p,'HIDROGEN?',435,690,50,'#ffb46c'); txt(p,'TEORI',300,215,72,'#ffe98a');
+};
+const drawDebate = (f) => (p) => {
+  const bob=Math.sin(f*0.16)*14;
+  panel(p,165,430+bob,270,330,'#12365e'); txt(p,'SAPAAN?',165,400+bob,58,'#7df9ff');
+  p.ell(165,520+bob,72,28,'#b8c7dd',10); p.ell(165,492+bob,38,30,'#7df9ff',9);
+  panel(p,435,430-bob,270,330,'#4a2418'); txt(p,'ALAM?',435,400-bob,62,'#ffb46c');
+  p.ell(435,520-bob,62,50,'#ffb46c',11); txt(p,'H',435,520-bob,62,'#160f24');
+  txt(p,'VS',300,430,76,'#ffe98a');
+};
 export const fxAt = (f, T) => {
-  const S = shotAt(f), out = [];
-  if (S.id === 'ehman' || S.id === 'teori') {
-    for (let i = 0; i < 7; i++) { const t = (f * 0.015 + i * 0.19) % 1;
-      out.push(FX('leaf' + (i % 3), (p) => T.fxLeaf(p, ['#3a3a3a','#5a2e1e','#2a2a2a'][i % 3]),
-        [-24 + t * 8, DECK + 0.6 + t * 2.4, -1.2 + i * 0.4], 0.1, { roll: q(t * 8 + i, 1) })); }
+  const S = shotAt(f), bucket = Math.floor(f / 6);
+  const P = (name, draw, pos, s) => FX(`${name}-${bucket}`, draw, pos, s, { order: 6 });
+  switch (S.id) {
+    case 'hook': return [P('signal-sky', drawHook(f), [-22.4, DECK + 2.15, 0.95], 1.55)];
+    case 'teleskop': return [P('big-ear', drawTelescope(f), [-22.5, DECK + 2.0, 1.05], 1.9)];
+    case 'frekuensi': return [P('frequency', drawFrequency(f), [-22.5, DECK + 2.0, 1.0], 1.85)];
+    case 'ehman': return [P('ehman-paper', drawEhman(f), [-22.5, DECK + 2.0, 1.0], 1.85)];
+    case 'fakta': return [P('fact-72', drawFact(f), [-22.5, DECK + 2.0, 1.0], 1.85)];
+    case 'teori': return [P('theory-split', drawTheory(f), [-22.6, DECK + 2.25, 0], 2.15)];
+    case 'debat': return [P('debate-split', drawDebate(f), [-22.6, DECK + 2.25, 0], 2.15)];
+    default: return [];
   }
-  if (S.id === 'hook' || S.id === 'fakta') {
-    for (let i = 0; i < 3; i++) { const t = (f * 0.02 + i * 0.37) % 1;
-      out.push(FX('drip' + i, (p) => T.fxDrip(p), [HERO[0] + 0.35, DECK + 1.1 - t * 1.0, 0.3 + i * 0.12], 0.09)); }
-  }
-  return out;
 };
