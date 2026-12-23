@@ -1,0 +1,111 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,132,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,200,200,720,1
+Style: Hook,Arial,165,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,12,5,8,100,100,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.90,Hook,,0,0,0,,{\fs155}CUKUR BIKIN\N{\c&H3DD8FF&\fs175}LEBIH TEBAL?
+Dialogue: 1,0:00:37.10,0:00:40.00,Hook,,0,0,0,,{\fs155}CUKUR BIKIN\N{\c&H3DD8FF&\fs175}LEBIH TEBAL?
+Dialogue: 0,0:00:00.09,0:00:00.35,Cap,,0,0,0,,{\c&H3DD8FF&}Cukur{\c&HFFFFFF&} bikin rambut
+Dialogue: 0,0:00:00.35,0:00:00.57,Cap,,0,0,0,,Cukur {\c&H3DD8FF&}bikin{\c&HFFFFFF&} rambut
+Dialogue: 0,0:00:00.57,0:00:00.80,Cap,,0,0,0,,Cukur bikin {\c&H3DD8FF&}rambut{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.80,0:00:01.01,Cap,,0,0,0,,{\c&H3DD8FF&}tumbuh{\c&HFFFFFF&} lebih tebal
+Dialogue: 0,0:00:01.01,0:00:01.16,Cap,,0,0,0,,tumbuh {\c&H3DD8FF&}lebih{\c&HFFFFFF&} tebal
+Dialogue: 0,0:00:01.16,0:00:01.52,Cap,,0,0,0,,tumbuh lebih {\c&H3DD8FF&}tebal{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.17,0:00:02.48,Cap,,0,0,0,,{\c&H3DD8FF&}Itu{\c&HFFFFFF&} bohong Tes
+Dialogue: 0,0:00:02.48,0:00:02.96,Cap,,0,0,0,,Itu {\c&H3DD8FF&}bohong{\c&HFFFFFF&} Tes
+Dialogue: 0,0:00:03.61,0:00:04.00,Cap,,0,0,0,,Itu bohong {\c&H3DD8FF&}Tes{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.17,0:00:04.63,Cap,,0,0,0,,{\c&H3DD8FF&}satu{\c&HFFFFFF&} pernah cukur
+Dialogue: 0,0:00:04.83,0:00:05.03,Cap,,0,0,0,,satu {\c&H3DD8FF&}pernah{\c&HFFFFFF&} cukur
+Dialogue: 0,0:00:05.03,0:00:05.24,Cap,,0,0,0,,satu pernah {\c&H3DD8FF&}cukur{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.24,0:00:05.40,Cap,,0,0,0,,{\c&H3DD8FF&}lalu{\c&HFFFFFF&} tumbuhnya terasa
+Dialogue: 0,0:00:05.40,0:00:05.74,Cap,,0,0,0,,lalu {\c&H3DD8FF&}tumbuhnya{\c&HFFFFFF&} terasa
+Dialogue: 0,0:00:05.74,0:00:05.96,Cap,,0,0,0,,lalu tumbuhnya {\c&H3DD8FF&}terasa{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.96,0:00:06.37,Cap,,0,0,0,,{\c&H3DD8FF&}kasar{\c&HFFFFFF&} Dua belum
+Dialogue: 0,0:00:07.03,0:00:07.48,Cap,,0,0,0,,kasar {\c&H3DD8FF&}Dua{\c&HFFFFFF&} belum
+Dialogue: 0,0:00:07.66,0:00:07.87,Cap,,0,0,0,,kasar Dua {\c&H3DD8FF&}belum{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.87,0:00:08.07,Cap,,0,0,0,,{\c&H3DD8FF&}pernah{\c&HFFFFFF&} cukur Tulis
+Dialogue: 0,0:00:08.07,0:00:08.49,Cap,,0,0,0,,pernah {\c&H3DD8FF&}cukur{\c&HFFFFFF&} Tulis
+Dialogue: 0,0:00:09.15,0:00:09.35,Cap,,0,0,0,,pernah cukur {\c&H3DD8FF&}Tulis{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.35,0:00:09.60,Cap,,0,0,0,,{\c&H3DD8FF&}satu{\c&HFFFFFF&} atau dua
+Dialogue: 0,0:00:09.60,0:00:09.77,Cap,,0,0,0,,satu {\c&H3DD8FF&}atau{\c&HFFFFFF&} dua
+Dialogue: 0,0:00:09.77,0:00:09.89,Cap,,0,0,0,,satu atau {\c&H3DD8FF&}dua{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.89,0:00:10.35,Cap,,0,0,0,,{\c&H3DD8FF&}sekarang{\c&HFFFFFF&} Kenapa terasa
+Dialogue: 0,0:00:11.01,0:00:11.31,Cap,,0,0,0,,sekarang {\c&H3DD8FF&}Kenapa{\c&HFFFFFF&} terasa
+Dialogue: 0,0:00:11.31,0:00:11.52,Cap,,0,0,0,,sekarang Kenapa {\c&H3DD8FF&}terasa{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.52,0:00:11.91,Cap,,0,0,0,,{\c&H3DD8FF&}tebal{\c&HFFFFFF&} Ujung rambut
+Dialogue: 0,0:00:12.56,0:00:12.85,Cap,,0,0,0,,tebal {\c&H3DD8FF&}Ujung{\c&HFFFFFF&} rambut
+Dialogue: 0,0:00:12.85,0:00:13.07,Cap,,0,0,0,,tebal Ujung {\c&H3DD8FF&}rambut{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.07,0:00:13.28,Cap,,0,0,0,,{\c&H3DD8FF&}asli{\c&HFFFFFF&} lancip dan
+Dialogue: 0,0:00:13.28,0:00:13.59,Cap,,0,0,0,,asli {\c&H3DD8FF&}lancip{\c&HFFFFFF&} dan
+Dialogue: 0,0:00:13.59,0:00:13.73,Cap,,0,0,0,,asli lancip {\c&H3DD8FF&}dan{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.73,0:00:14.14,Cap,,0,0,0,,{\c&H3DD8FF&}lembut{\c&HFFFFFF&} Pisau memotongnya
+Dialogue: 0,0:00:14.80,0:00:15.04,Cap,,0,0,0,,lembut {\c&H3DD8FF&}Pisau{\c&HFFFFFF&} memotongnya
+Dialogue: 0,0:00:15.04,0:00:15.45,Cap,,0,0,0,,lembut Pisau {\c&H3DD8FF&}memotongnya{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.45,0:00:15.63,Cap,,0,0,0,,{\c&H3DD8FF&}jadi{\c&HFFFFFF&} tumpul kasar
+Dialogue: 0,0:00:15.63,0:00:16.07,Cap,,0,0,0,,jadi {\c&H3DD8FF&}tumpul{\c&HFFFFFF&} kasar
+Dialogue: 0,0:00:16.27,0:00:16.72,Cap,,0,0,0,,jadi tumpul {\c&H3DD8FF&}kasar{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.91,0:00:17.20,Cap,,0,0,0,,{\c&H3DD8FF&}tampak{\c&HFFFFFF&} lebih gelap
+Dialogue: 0,0:00:17.20,0:00:17.35,Cap,,0,0,0,,tampak {\c&H3DD8FF&}lebih{\c&HFFFFFF&} gelap
+Dialogue: 0,0:00:17.35,0:00:17.71,Cap,,0,0,0,,tampak lebih {\c&H3DD8FF&}gelap{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.38,0:00:18.77,Cap,,0,0,0,,{\c&H3DD8FF&}Padahal{\c&HFFFFFF&} pisau hanya
+Dialogue: 0,0:00:18.77,0:00:19.04,Cap,,0,0,0,,Padahal {\c&H3DD8FF&}pisau{\c&HFFFFFF&} hanya
+Dialogue: 0,0:00:19.04,0:00:19.23,Cap,,0,0,0,,Padahal pisau {\c&H3DD8FF&}hanya{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.23,0:00:19.54,Cap,,0,0,0,,{\c&H3DD8FF&}memotong{\c&HFFFFFF&} permukaan kulit
+Dialogue: 0,0:00:19.54,0:00:19.89,Cap,,0,0,0,,memotong {\c&H3DD8FF&}permukaan{\c&HFFFFFF&} kulit
+Dialogue: 0,0:00:19.89,0:00:20.25,Cap,,0,0,0,,memotong permukaan {\c&H3DD8FF&}kulit{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.90,0:00:21.18,Cap,,0,0,0,,{\c&H3DD8FF&}Akar{\c&HFFFFFF&} dan folikel
+Dialogue: 0,0:00:21.18,0:00:21.30,Cap,,0,0,0,,Akar {\c&H3DD8FF&}dan{\c&HFFFFFF&} folikel
+Dialogue: 0,0:00:21.30,0:00:21.61,Cap,,0,0,0,,Akar dan {\c&H3DD8FF&}folikel{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.61,0:00:21.83,Cap,,0,0,0,,{\c&H3DD8FF&}penentu{\c&HFFFFFF&} tebal tidak
+Dialogue: 0,0:00:21.83,0:00:22.12,Cap,,0,0,0,,penentu {\c&H3DD8FF&}tebal{\c&HFFFFFF&} tidak
+Dialogue: 0,0:00:22.12,0:00:22.36,Cap,,0,0,0,,penentu tebal {\c&H3DD8FF&}tidak{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.36,0:00:22.89,Cap,,0,0,0,,{\c&H3DD8FF&}tersentuh{\c&HFFFFFF&} Buktinya 1970
+Dialogue: 0,0:00:23.55,0:00:24.11,Cap,,0,0,0,,tersentuh {\c&H3DD8FF&}Buktinya{\c&HFFFFFF&} 1970
+Dialogue: 0,0:00:24.34,0:00:25.38,Cap,,0,0,0,,tersentuh Buktinya {\c&H3DD8FF&}1970{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.38,0:00:25.52,Cap,,0,0,0,,{\c&H3DD8FF&}lima{\c&HFFFFFF&} pria mencukur
+Dialogue: 0,0:00:25.52,0:00:25.74,Cap,,0,0,0,,lima {\c&H3DD8FF&}pria{\c&HFFFFFF&} mencukur
+Dialogue: 0,0:00:25.74,0:00:26.05,Cap,,0,0,0,,lima pria {\c&H3DD8FF&}mencukur{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.05,0:00:26.25,Cap,,0,0,0,,{\c&H3DD8FF&}satu{\c&HFFFFFF&} kaki tiap
+Dialogue: 0,0:00:26.25,0:00:26.49,Cap,,0,0,0,,satu {\c&H3DD8FF&}kaki{\c&HFFFFFF&} tiap
+Dialogue: 0,0:00:26.49,0:00:26.68,Cap,,0,0,0,,satu kaki {\c&H3DD8FF&}tiap{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.68,0:00:26.90,Cap,,0,0,0,,{\c&H3DD8FF&}minggu{\c&HFFFFFF&} berbulan-bulan Versus
+Dialogue: 0,0:00:26.90,0:00:27.57,Cap,,0,0,0,,minggu {\c&H3DD8FF&}berbulan-bulan{\c&HFFFFFF&} Versus
+Dialogue: 0,0:00:28.24,0:00:28.52,Cap,,0,0,0,,minggu berbulan-bulan {\c&H3DD8FF&}Versus{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.52,0:00:28.67,Cap,,0,0,0,,{\c&H3DD8FF&}kaki{\c&HFFFFFF&} satunya berat
+Dialogue: 0,0:00:28.67,0:00:29.20,Cap,,0,0,0,,kaki {\c&H3DD8FF&}satunya{\c&HFFFFFF&} berat
+Dialogue: 0,0:00:29.42,0:00:29.82,Cap,,0,0,0,,kaki satunya {\c&H3DD8FF&}berat{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.01,0:00:30.45,Cap,,0,0,0,,{\c&H3DD8FF&}lebar{\c&HFFFFFF&} kecepatan tumbuh
+Dialogue: 0,0:00:30.64,0:00:31.02,Cap,,0,0,0,,lebar {\c&H3DD8FF&}kecepatan{\c&HFFFFFF&} tumbuh
+Dialogue: 0,0:00:31.02,0:00:31.25,Cap,,0,0,0,,lebar kecepatan {\c&H3DD8FF&}tumbuh{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.25,0:00:31.43,Cap,,0,0,0,,{\c&H3DD8FF&}tidak{\c&HFFFFFF&} beda signifikan
+Dialogue: 0,0:00:31.43,0:00:31.62,Cap,,0,0,0,,tidak {\c&H3DD8FF&}beda{\c&HFFFFFF&} signifikan
+Dialogue: 0,0:00:31.62,0:00:32.25,Cap,,0,0,0,,tidak beda {\c&H3DD8FF&}signifikan{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.91,0:00:33.10,Cap,,0,0,0,,{\c&H3DD8FF&}Kirim{\c&HFFFFFF&} ke teman
+Dialogue: 0,0:00:33.10,0:00:33.15,Cap,,0,0,0,,Kirim {\c&H3DD8FF&}ke{\c&HFFFFFF&} teman
+Dialogue: 0,0:00:33.15,0:00:33.35,Cap,,0,0,0,,Kirim ke {\c&H3DD8FF&}teman{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.35,0:00:33.45,Cap,,0,0,0,,{\c&H3DD8FF&}yang{\c&HFFFFFF&} minggu ini
+Dialogue: 0,0:00:33.45,0:00:33.61,Cap,,0,0,0,,yang {\c&H3DD8FF&}minggu{\c&HFFFFFF&} ini
+Dialogue: 0,0:00:33.61,0:00:33.81,Cap,,0,0,0,,yang minggu {\c&H3DD8FF&}ini{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.81,0:00:34.02,Cap,,0,0,0,,{\c&H3DD8FF&}takut{\c&HFFFFFF&} cukur karena
+Dialogue: 0,0:00:34.02,0:00:34.29,Cap,,0,0,0,,takut {\c&H3DD8FF&}cukur{\c&HFFFFFF&} karena
+Dialogue: 0,0:00:34.29,0:00:34.48,Cap,,0,0,0,,takut cukur {\c&H3DD8FF&}karena{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.48,0:00:34.65,Cap,,0,0,0,,{\c&H3DD8FF&}makin{\c&HFFFFFF&} lebat sebelum
+Dialogue: 0,0:00:34.65,0:00:35.00,Cap,,0,0,0,,makin {\c&H3DD8FF&}lebat{\c&HFFFFFF&} sebelum
+Dialogue: 0,0:00:35.18,0:00:35.48,Cap,,0,0,0,,makin lebat {\c&H3DD8FF&}sebelum{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.48,0:00:35.66,Cap,,0,0,0,,{\c&H3DD8FF&}cukur{\c&HFFFFFF&} lagi Jadi
+Dialogue: 0,0:00:35.66,0:00:36.05,Cap,,0,0,0,,cukur {\c&H3DD8FF&}lagi{\c&HFFFFFF&} Jadi
+Dialogue: 0,0:00:36.71,0:00:36.97,Cap,,0,0,0,,cukur lagi {\c&H3DD8FF&}Jadi{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.97,0:00:37.21,Cap,,0,0,0,,{\c&H3DD8FF&}cukur{\c&HFFFFFF&} bikin lebih
+Dialogue: 0,0:00:37.21,0:00:37.40,Cap,,0,0,0,,cukur {\c&H3DD8FF&}bikin{\c&HFFFFFF&} lebih
+Dialogue: 0,0:00:37.40,0:00:37.56,Cap,,0,0,0,,cukur bikin {\c&H3DD8FF&}lebih{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.56,0:00:37.92,Cap,,0,0,0,,{\c&H3DD8FF&}tebal{\c&HFFFFFF&} Tetap bohong
+Dialogue: 0,0:00:38.58,0:00:38.89,Cap,,0,0,0,,tebal {\c&H3DD8FF&}Tetap{\c&HFFFFFF&} bohong
+Dialogue: 0,0:00:38.89,0:00:39.35,Cap,,0,0,0,,tebal Tetap {\c&H3DD8FF&}bohong{\c&HFFFFFF&}
