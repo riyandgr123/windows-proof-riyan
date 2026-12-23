@@ -1,0 +1,70 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,104,&H0000FFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,9,3,2,170,170,400,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.29,Cap,,0,0,0,,{\k20}Di {\k34}kota {\k34}ini, {\k41}semua
+Dialogue: 0,0:00:01.29,0:00:02.72,Cap,,0,0,0,,{\k41}orang {\k41}wajib {\k61}berjalan
+Dialogue: 0,0:00:02.72,0:00:03.30,Cap,,0,0,0,,{\k54}mundur.
+Dialogue: 0,0:00:03.38,0:00:05.07,Cap,,0,0,0,,{\k50}Sekali {\k35}saja {\k42}jalan {\k42}maju,
+Dialogue: 0,0:00:05.07,0:00:06.82,Cap,,0,0,0,,{\k50}koinmu {\k57}diambil {\k64}petugas.
+Dialogue: 0,0:00:06.90,0:00:08.33,Cap,,0,0,0,,{\k23}Pak {\k23}pos {\k40}mundur {\k57}mengantar
+Dialogue: 0,0:00:08.33,0:00:09.59,Cap,,0,0,0,,{\k40}surat, {\k23}dan {\k23}tak {\k40}pernah
+Dialogue: 0,0:00:09.59,0:00:10.34,Cap,,0,0,0,,{\k34}salah {\k37}rumah.
+Dialogue: 0,0:00:10.42,0:00:11.98,Cap,,0,0,0,,{\k25}Tim {\k31}bola {\k44}mundur {\k56}mengejar
+Dialogue: 0,0:00:11.98,0:00:13.53,Cap,,0,0,0,,{\k37}bola, {\k25}dan {\k37}tetap {\k56}mencetak
+Dialogue: 0,0:00:13.53,0:00:13.88,Cap,,0,0,0,,{\k31}gol.
+Dialogue: 0,0:00:13.96,0:00:15.34,Cap,,0,0,0,,{\k42}Bahkan {\k36}nenek {\k42}mundur {\k18}ke
+Dialogue: 0,0:00:15.34,0:00:16.78,Cap,,0,0,0,,{\k42}pasar, {\k36}lebih {\k36}cepat {\k30}dari
+Dialogue: 0,0:00:16.78,0:00:17.46,Cap,,0,0,0,,{\k64}sepedaku.
+Dialogue: 0,0:00:17.54,0:00:19.06,Cap,,0,0,0,,{\k40}Hanya {\k26}ada {\k33}satu {\k53}aturan:
+Dialogue: 0,0:00:19.06,0:00:20.82,Cap,,0,0,0,,{\k46}jangan {\k46}pernah {\k40}jalan {\k40}maju.
+Dialogue: 0,0:00:20.90,0:00:22.90,Cap,,0,0,0,,{\k89}Masalahnya, {\k30}aku {\k44}tidak {\k37}bisa
+Dialogue: 0,0:00:22.90,0:00:24.30,Cap,,0,0,0,,{\k44}jalan {\k59}mundur. {\k37}Tiga
+Dialogue: 0,0:00:24.30,0:00:26.23,Cap,,0,0,0,,{\k67}langkah, {\k67}kepalaku {\k59}pusing,
+Dialogue: 0,0:00:26.23,0:00:27.15,Cap,,0,0,0,,{\k37}lalu {\k51}jatuh.
+Dialogue: 0,0:00:27.22,0:00:28.32,Cap,,0,0,0,,{\k21}Di {\k62}sekolah, {\k27}aku
+Dialogue: 0,0:00:28.32,0:00:29.55,Cap,,0,0,0,,{\k89}satu-satunya {\k34}yang
+Dialogue: 0,0:00:29.55,0:00:31.34,Cap,,0,0,0,,{\k69}menghadap {\k21}ke {\k48}depan. {\k41}Semua
+Dialogue: 0,0:00:31.34,0:00:32.47,Cap,,0,0,0,,{\k109}menertawakanku.
+Dialogue: 0,0:00:32.55,0:00:33.85,Cap,,0,0,0,,{\k34}Kakek {\k45}bilang, {\k28}yang {\k23}tak
+Dialogue: 0,0:00:33.85,0:00:34.98,Cap,,0,0,0,,{\k28}bisa {\k45}mundur, {\k40}kadang
+Dialogue: 0,0:00:34.98,0:00:36.45,Cap,,0,0,0,,{\k74}satu-satunya {\k28}yang {\k45}melihat
+Dialogue: 0,0:00:36.45,0:00:36.84,Cap,,0,0,0,,{\k35}arah.
+Dialogue: 0,0:00:36.93,0:00:38.70,Cap,,0,0,0,,{\k33}Hari {\k65}festival, {\k33}bola {\k46}parade
+Dialogue: 0,0:00:38.70,0:00:39.94,Cap,,0,0,0,,{\k52}raksasa {\k39}lepas {\k33}dari
+Dialogue: 0,0:00:39.94,0:00:40.55,Cap,,0,0,0,,{\k57}talinya.
+Dialogue: 0,0:00:40.63,0:00:42.10,Cap,,0,0,0,,{\k28}Bola {\k23}itu {\k79}menggelinding {\k17}ke
+Dialogue: 0,0:00:42.10,0:00:43.34,Cap,,0,0,0,,{\k62}alun-alun, {\k34}makin {\k28}lama
+Dialogue: 0,0:00:43.34,0:00:44.13,Cap,,0,0,0,,{\k34}makin {\k41}cepat.
+Dialogue: 0,0:00:44.21,0:00:45.77,Cap,,0,0,0,,{\k36}Semua {\k36}orang {\k42}mundur {\k42}panik,
+Dialogue: 0,0:00:45.77,0:00:46.85,Cap,,0,0,0,,{\k24}dan {\k42}justru {\k42}saling
+Dialogue: 0,0:00:46.85,0:00:47.71,Cap,,0,0,0,,{\k82}bertabrakan.
+Dialogue: 0,0:00:47.79,0:00:49.30,Cap,,0,0,0,,{\k29}Wali {\k29}kota {\k64}berteriak, {\k29}tapi
+Dialogue: 0,0:00:49.30,0:00:50.45,Cap,,0,0,0,,{\k23}tak {\k23}ada {\k29}yang {\k40}berani
+Dialogue: 0,0:00:50.45,0:00:51.07,Cap,,0,0,0,,{\k58}berbalik.
+Dialogue: 0,0:00:51.15,0:00:52.73,Cap,,0,0,0,,{\k44}Adikku {\k57}terjebak {\k19}di {\k38}depan
+Dialogue: 0,0:00:52.73,0:00:54.47,Cap,,0,0,0,,{\k57}gerbang, {\k63}memanggil {\k50}namaku.
+Dialogue: 0,0:00:54.55,0:00:55.93,Cap,,0,0,0,,{\k33}Lalu {\k26}aku {\k46}sadar: {\k33}tuas
+Dialogue: 0,0:00:55.93,0:00:56.98,Cap,,0,0,0,,{\k26}rem {\k33}bola {\k26}ada {\k20}di
+Dialogue: 0,0:00:56.98,0:00:58.68,Cap,,0,0,0,,{\k40}ujung {\k46}jalan, {\k20}di {\k60}depanku.
+Dialogue: 0,0:00:58.76,0:01:00.47,Cap,,0,0,0,,{\k26}Aku {\k53}berlari {\k39}maju, {\k53}secepat
+Dialogue: 0,0:01:00.47,0:01:01.99,Cap,,0,0,0,,{\k33}yang {\k53}kubisa, {\k66}sementara
+Dialogue: 0,0:01:01.99,0:01:03.46,Cap,,0,0,0,,{\k39}semua {\k46}mundur {\k58}menjauh.
+Dialogue: 0,0:01:03.54,0:01:05.18,Cap,,0,0,0,,{\k60}Kutarik {\k67}tuasnya. {\k37}Bola
+Dialogue: 0,0:01:05.18,0:01:06.90,Cap,,0,0,0,,{\k67}berhenti {\k45}tepat {\k60}sebelum
+Dialogue: 0,0:01:06.90,0:01:07.61,Cap,,0,0,0,,{\k67}gerbang.
+Dialogue: 0,0:01:07.69,0:01:09.13,Cap,,0,0,0,,{\k39}Sejak {\k33}hari {\k33}itu, {\k39}papan
+Dialogue: 0,0:01:09.13,0:01:10.51,Cap,,0,0,0,,{\k46}aturan {\k59}ditambah {\k33}satu
+Dialogue: 0,0:01:10.51,0:01:11.94,Cap,,0,0,0,,{\k46}baris: {\k53}kecuali {\k40}Raka.
+Dialogue: 0,0:01:12.02,0:01:13.26,Cap,,0,0,0,,{\k34}Kalau {\k28}kamu {\k45}tinggal {\k17}di
+Dialogue: 0,0:01:13.26,0:01:14.32,Cap,,0,0,0,,{\k28}kota {\k28}ini, {\k28}kamu {\k22}tim
+Dialogue: 0,0:01:14.32,0:01:15.61,Cap,,0,0,0,,{\k34}jalan {\k45}mundur, {\k28}atau {\k22}tim
+Dialogue: 0,0:01:15.61,0:01:16.88,Cap,,0,0,0,,{\k34}jalan {\k28}maju {\k61}bersamaku?
