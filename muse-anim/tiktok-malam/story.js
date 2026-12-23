@@ -28,12 +28,13 @@ export const LIGHTS = {
     glint: '#ffb27e', vig: 0.45, shadowExt: 18 },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
-const HERO = [-21.5, DECK, 0];
-// Kamera + prop divalidasi proyeksi per frame (validasi-prop.py): bbox konten
-// prop |NDC x|<=0.85, NDC y -0.21..0.62 di semua frame, aman dari crop/caption.
+const HERO = [-21.5, DECK, -0.68]; // hero kanan, prop kiri: berlawanan, tanpa overlap
+// Layout hasil3->revisi: prop BESAR kiri (~55% lebar frame), hero kanan,
+// friend hanya teori/debat di kanan belakang. Divalidasi validasi-prop.py
+// (model kalibrasi hasil3): prop utuh, tanpa overlap bbox hero/friend.
 const CAMS = {
-  hook: [ { f: 0, pos: [-17.8, 7.6, 1.2], look: [-21.5, 7.3, 0], fov: 40 },
-          { f: 114, pos: [-18.2, 7.6, 1.1], look: [-21.5, 7.25, 0], fov: 39 } ],
+  hook: [ { f: 0, pos: [-17.5, 7.6, 0.25], look: [-21.5, 7.3, -0.05], fov: 42 },
+          { f: 114, pos: [-17.9, 7.6, 0.2], look: [-21.5, 7.25, -0.05], fov: 41 } ],
   teleskop: [ { f: 115, pos: [-15.9, 7.7, 0.15], look: [-21.3, 7.2, 0.1], fov: 44 },
              { f: 363, pos: [-16.3, 7.65, 0.1], look: [-21.3, 7.2, 0.1], fov: 42 } ],
   frekuensi: [ { f: 334, pos: [-15.9, 7.7, 0.2], look: [-21.3, 7.2, 0.1], fov: 44 },
@@ -43,8 +44,8 @@ const CAMS = {
   ehman: [ { f: 648, pos: [-15.9, 7.7, 0.2], look: [-21.3, 7.2, 0.1], fov: 44 },
            { f: 1124, pos: [-16.3, 7.65, 0.15], look: [-21.3, 7.2, 0.1], fov: 42, roll: 1 } ],
   teori: [ { f: 1052, pos: [-12.9, 7.65, 0.0], look: [-19.5, 6.95, 0.0], fov: 42 },
-           { f: 1240, pos: [-14.5, 8.0, 2.0], look: [-20.0, 6.8, 0], fov: 44 },
-           { f: 1343, pos: [-15.0, 7.9, 1.8], look: [-20.0, 6.8, 0], fov: 42 } ],
+           { f: 1240, pos: [-14.5, 8.0, 0.6], look: [-20.0, 6.8, 0], fov: 44 },
+           { f: 1343, pos: [-15.0, 7.9, 0.5], look: [-20.0, 6.8, 0], fov: 42 } ],
   debat: [ { f: 1274, pos: [-13.6, 7.75, 0.2], look: [-20.5, 7.0, 0], fov: 40 },
            { f: 1552, pos: [-14.6, 7.7, 0.2], look: [-20.5, 7.1, 0], fov: 37 } ],
 };
@@ -72,13 +73,13 @@ export const actorsAt = (f, T) => {
   const hero = (o, pos = HERO) => out.push(R(T, HERO_OUTFIT, { seed: 7, blink: blinkAt(f, 7), bob: idle, ...o }, pos, { tint }));
   const friend = (o, pos = [-20.3, DECK, -1.05]) => out.push(R(T, 'civC', { seed: 32, blink: blinkAt(f, 32), ...o }, pos, { tint }));
   switch (S.id) {
-    case 'hook': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }); friend({ expr: 'shock', facing: 1, look: 0.6 }); break;
-    case 'teleskop': hero({ expr: 'squint', L: 'temple', R: 'point', look: 0.3, headTilt: q(3 * Math.sin(f * 0.25), 1) }); friend({ expr: 'neutral', facing: 1, look: 0.6 }); break;
-    case 'frekuensi': hero({ expr: 'stubborn', L: 'point', R: 'hip', look: -0.2 }); friend({ expr: 'shock', L: 'cheek', R: 'cheek', facing: 1, look: 0.5 }); break;
-    case 'fakta': hero({ expr: 'neutral', L: 'reach', R: 'point', look: 0.4, headTilt: 5 }); friend({ expr: 'squint', L: 'point', facing: 1, look: 0.5 }); break;
-    case 'ehman': { const s = q(smooth(ramp(f, 760, 840)), 2); hero({ expr: 'shock', L: 'cheek', R: 'reach', look: 0.5, tilt: q(-3 * s, 1), headTilt: q(6 * Math.sin(f * 0.35), 1) }); friend({ expr: 'shock', L: 'belly', R: 'belly', facing: 1 }); break; }
-    case 'teori': hero({ expr: 'squint', L: 'reach', R: 'hang', look: -0.4, headTilt: 6 }); friend({ expr: 'neutral', L: 'point', facing: 1, look: 0.4 }); break;
-    case 'debat': hero({ expr: 'stubborn', L: 'point', R: 'wave', look: 0.2 }); friend({ expr: 'squint', L: 'wave', R: 'point', facing: 1, look: 0.4, bob: q(Math.abs(Math.sin(f * 0.3)) * 0.015, 3) }); break;
+    case 'hook': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }, [-21.5, DECK, -0.62]); break;
+    case 'teleskop': hero({ expr: 'squint', L: 'temple', R: 'point', look: 0.3, headTilt: q(3 * Math.sin(f * 0.25), 1) }); break;
+    case 'frekuensi': hero({ expr: 'stubborn', L: 'point', R: 'hip', look: -0.2 }); break;
+    case 'fakta': hero({ expr: 'neutral', L: 'reach', R: 'point', look: 0.4, headTilt: 5 }); break;
+    case 'ehman': { const s = q(smooth(ramp(f, 760, 840)), 2); hero({ expr: 'shock', L: 'cheek', R: 'reach', look: 0.5, tilt: q(-3 * s, 1), headTilt: q(6 * Math.sin(f * 0.35), 1) }); break; }
+    case 'teori': hero({ expr: 'squint', L: 'reach', R: 'hang', look: -0.4, headTilt: 6 }, [-21.5, DECK, -1.05]); friend({ expr: 'neutral', L: 'point', facing: 1, look: 0.4 }, [-22.6, DECK, -1.58]); break;
+    case 'debat': hero({ expr: 'stubborn', L: 'point', R: 'wave', look: 0.2 }, [-21.5, DECK, -0.74]); friend({ expr: 'squint', L: 'wave', R: 'point', facing: 1, look: 0.4, bob: q(Math.abs(Math.sin(f * 0.3)) * 0.015, 3) }, [-22.4, DECK, -1.34]); break;
   }
   return out;
 };
@@ -169,13 +170,13 @@ export const fxAt = (f, T) => {
   // Versi lama (y=DECK+2, s=1.85-2.15) menaruh hampir seluruh prop di atas
   // frame. Parameter di bawah lolos validasi-prop.py di semua frame.
   switch (S.id) {
-    case 'hook': return [P('signal-sky', drawHook(f), [-22.6, DECK + 0.55, 0], 0.40)];
-    case 'teleskop': return [P('big-ear', drawTelescope(f), [-22.5, DECK + 0.50, 0.55], 0.65)];
-    case 'frekuensi': return [P('frequency', drawFrequency(f), [-22.5, DECK + 0.50, 0.55], 0.65)];
-    case 'ehman': return [P('ehman-paper', drawEhman(f), [-22.5, DECK + 0.50, 0.55], 0.65)];
-    case 'fakta': return [P('fact-72', drawFact(f), [-22.5, DECK + 0.50, 0.55], 0.65)];
-    case 'teori': return [P('theory-split', drawTheory(f), [-22.6, DECK + 0.40, 0.05], 0.65)];
-    case 'debat': return [P('debate-split', drawDebate(f), [-22.6, DECK + 0.35, 0.35], 0.88)];
+    case 'hook': return [P('signal-sky', drawHook(f), [-22.6, DECK + 0.30, 0.22], 1.00)];
+    case 'teleskop': return [P('big-ear', drawTelescope(f), [-22.5, DECK + 0.05, 0.55], 1.50)];
+    case 'frekuensi': return [P('frequency', drawFrequency(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
+    case 'ehman': return [P('ehman-paper', drawEhman(f), [-22.5, DECK + 0.02, 0.62], 1.40)];
+    case 'fakta': return [P('fact-72', drawFact(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
+    case 'teori': return [P('theory-split', drawTheory(f), [-22.6, DECK - 0.05, 0.20], 1.65)];
+    case 'debat': return [P('debate-split', drawDebate(f), [-22.6, DECK + 0.35, 0.48], 1.50)];
     default: return [];
   }
 };
