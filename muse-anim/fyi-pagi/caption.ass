@@ -6,7 +6,7 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Arial,150,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,120,120,520,1
+Style: Cap,Arial,170,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,100,100,620,1
 Style: Hook,Arial,170,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,12,5,8,80,80,240,1
 
 [Events]
@@ -108,3 +108,4 @@ Dialogue: 0,0:00:36.29,0:00:36.59,Cap,,0,0,0,,{\c&H3DD8FF&}sebelum{\c&HFFFFFF&} 
 Dialogue: 0,0:00:36.59,0:00:36.91,Cap,,0,0,0,,sebelum {\c&H3DD8FF&}liburnya{\c&HFFFFFF&} ikut
 Dialogue: 0,0:00:36.91,0:00:37.09,Cap,,0,0,0,,sebelum liburnya {\c&H3DD8FF&}ikut{\c&HFFFFFF&}
 Dialogue: 0,0:00:37.09,0:00:37.62,Cap,,0,0,0,,{\c&H3DD8FF&}terhapus!{\c&HFFFFFF&}
+Dialogue: 1,0:00:35.42,0:00:38.40,Hook,,0,0,0,,{\fs150}LIBURMU BELUM HABIS,\N{\c&H3DD8FF&\fs160}OTAKMU MENGHAPUSNYA!

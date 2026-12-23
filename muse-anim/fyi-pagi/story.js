@@ -9,7 +9,8 @@ export const SHOTS = [
   { id: 'ngebut', a: 238, b: 371, light: 'golden' },
   { id: 'penanda', a: 372, b: 527, light: 'golden' },
   { id: 'kelas', a: 528, b: 701, light: 'golden' },
-  { id: 'baru', a: 702, b: 935, light: 'golden' },
+  { id: 'baru', a: 702, b: 849, light: 'golden' },
+  { id: 'loop', a: 850, b: 935, light: 'golden' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -35,8 +36,10 @@ const CAMS = {
              { f: 527, pos: [-16.3, 7.65, 0.1], look: [-21.3, 7.2, 0.1], fov: 42, roll: 1 } ],
   kelas: [ { f: 528, pos: [-15.9, 7.7, 0.2], look: [-21.3, 7.2, 0.1], fov: 44 },
            { f: 701, pos: [-16.3, 7.65, 0.15], look: [-21.3, 7.2, 0.1], fov: 42 } ],
-  baru: [ { f: 702, pos: [-15.9, 7.7, 0.15], look: [-21.3, 7.2, 0.1], fov: 44 },
-          { f: 935, pos: [-17.5, 7.6, 0.25], look: [-21.5, 7.3, -0.05], fov: 42 } ],
+  baru: [ { f: 702, pos: [-15.9, 7.7, 0.15], look: [-21.3, 7.2, 0.1], fov: 42 },
+          { f: 849, pos: [-16.3, 7.65, 0.1], look: [-21.3, 7.2, 0.1], fov: 40 } ],
+  loop: [ { f: 850, pos: [-17.5, 7.6, 0.25], look: [-21.5, 7.3, -0.05], fov: 42 },
+          { f: 935, pos: [-17.9, 7.6, 0.2], look: [-21.5, 7.25, -0.05], fov: 41 } ],
 };
 export const camAt = (f) => {
   const S = shotAt(f), K = CAMS[S.id]; let c;
@@ -65,17 +68,13 @@ export const actorsAt = (f, T) => {
   const hero = (o, pos = HERO) => out.push(R(T, HERO_OUTFIT, { seed: 7, blink: blinkAt(f, 7), bob: idle, ...o }, pos, { tint }));
   const friend = (o, pos = [-22.4, DECK, -1.34]) => out.push(R(T, 'civC', { seed: 32, blink: blinkAt(f, 32), ...o }, pos, { tint }));
   switch (S.id) {
-    case 'hook': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }, [-21.5, DECK, -0.62]); break;
+    case 'hook': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }, [-21.5, DECK, -0.40]); break;
     case 'tes': hero({ expr: 'squint', L: 'point', R: 'temple', look: 0.3, headTilt: q(3 * Math.sin(f * 0.25), 1) }); break;
     case 'ngebut': hero({ expr: 'grin', L: 'up', R: 'wave', bob: q(Math.abs(Math.sin(f * 0.3)) * 0.02, 3) }); break;
     case 'penanda': hero({ expr: 'neutral', L: 'temple', R: 'point', look: 0.4, headTilt: 5 }); break;
     case 'kelas': hero({ expr: 'squint', L: 'belly', R: 'belly', tilt: q(-3 + 2 * Math.sin(f * 0.12), 1), headTilt: 7 }); break;
-    case 'baru': {
-      const late = f > 850;
-      hero(late ? { expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }
-                : { expr: 'smile', L: 'point', R: 'wave', look: 0.2 }, late ? [-21.5, DECK, -0.62] : HERO);
-      break;
-    }
+    case 'baru': hero({ expr: 'smile', L: 'point', R: 'wave', look: 0.2 }); break;
+    case 'loop': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }, [-21.5, DECK, -0.40]); break;
   }
   return out;
 };
@@ -139,16 +138,20 @@ const drawNgebut = (f) => (p) => {
 };
 const drawPenanda = (f) => (p) => {
   panel(p, 300, 500, 520, 650, '#160f24');
-  // head silhouette with memory pins
-  p.ell(255, 430, 150, 165, '#f5c9a0', 16);
-  p.ell(255, 315, 150, 55, '#241a12', 10);
-  const pins = [[190,400],[305,385],[340,475],[215,510],[285,555]];
+  // brain with memory pins
+  p.ell(300, 420, 185, 140, '#ff9db8', 16);
+  p.ell(215, 380, 95, 85, '#ffb8cc', 12);
+  p.ell(385, 380, 95, 85, '#ffb8cc', 12);
+  p.ell(300, 500, 130, 80, '#ff8fab', 12);
+  p.arc(300, 420, 150, 105, -70, 70, 10, '#c94f78');
+  p.arc(300, 420, 150, 105, 110, 250, 10, '#c94f78');
+  const pins = [[200,365],[300,330],[400,365],[245,485],[360,485]];
   pins.forEach(([x,y], i) => {
     const bob = Math.sin(f * 0.18 + i * 1.3) * 8;
     p.dot(x, y + bob, 30, ['#ff5c7a','#ffe98a','#39ff9a','#7df9ff','#c792ff'][i]);
     txt(p, '!', x, y + bob, 38, '#160f24');
   });
-  txt(p, 'PENANDA', 300, 715, 66, '#ffe98a');
+  txt(p, 'PENANDA KENANGAN', 300, 715, 50, '#ffe98a');
   txt(p, 'BUKAN TANGGAL', 300, 795, 46, '#ff8fa3');
 };
 const drawKelas = (f) => (p) => {
@@ -161,33 +164,39 @@ const drawKelas = (f) => (p) => {
   p.ell(300, 440, 62 * shrink + 12, 62 * shrink + 12, '#fff7df', 10);
   const a = -Math.PI/2 + (f % 240) / 240 * Math.PI * 2;
   p.line([[300,440],[300+Math.cos(a)*48*shrink,440+Math.sin(a)*48*shrink]], '#160f24', 12);
-  txt(p, 'LAMA... LALU MENYUSUT', 300, 680, 38, '#ffe98a');
-  txt(p, 'REBAHAN PUN SAMA', 300, 760, 46, '#8fa8c8');
+  txt(p, 'LAMA... LALU MENYUSUT', 300, 640, 38, '#ffe98a');
+  p.poly([[150,790],[450,790],[450,845],[150,845]], '#7df9ff', 12);
+  p.poly([[150,745],[230,745],[230,800],[150,800]], '#39d5ff', 12);
+  txt(p, 'Z z z', 400, 735, 48, '#ffffff');
+  txt(p, 'REBAHAN PUN SAMA', 300, 700, 42, '#8fa8c8');
 };
 const drawBaru = (f) => (p) => {
-  if (f > 850) { drawHook(f - 850)(p); return; }
   panel(p, 300, 500, 520, 650, '#101a38');
   const pulse = 1 + Math.sin(f * 0.16) * 0.05;
   // big star = one new thing
   const pts = [];
   for (let i = 0; i < 10; i++) {
     const a = -Math.PI/2 + i * Math.PI / 5, r = (i % 2 ? 78 : 165) * pulse;
-    pts.push([300 + Math.cos(a) * r, 420 + Math.sin(a) * r]);
+    pts.push([300 + Math.cos(a) * r * 0.82, 370 + Math.sin(a) * r * 0.82]);
   }
   p.poly(pts, '#ffe98a', 16);
-  txt(p, '1 HAL BARU', 300, 660, 64, '#39ff9a');
-  txt(p, 'HARI INI!', 300, 745, 58, '#ffffff');
+  txt(p, '1 HAL BARU', 300, 585, 60, '#39ff9a');
+  p.poly([[170,650],[430,650],[430,790],[170,790]], '#fff7df', 14);
+  p.poly([[170,650],[300,745],[430,650]], '#ffe98a', 12);
+  txt(p, 'RAPORT', 300, 765, 44, '#e83a4f');
+  txt(p, 'KIRIM MALAM INI!', 300, 855, 46, '#ffffff');
 };
 export const fxAt = (f, T) => {
   const S = shotAt(f), bucket = Math.floor(f / 6);
   const P = (name, draw, pos, s) => FX(`${name}-${bucket}`, draw, pos, s, { order: 6 });
   switch (S.id) {
     case 'hook': return [P('calendar-erase', drawHook(f), [-22.6, DECK + 0.30, 0.22], 1.00)];
-    case 'tes': return [P('tes-5', drawTes(f), [-22.5, DECK + 0.05, 0.55], 1.50)];
+    case 'tes': return [P('tes-5', drawTes(f), [-22.5, DECK + 0.08, 0.50], 1.38)];
     case 'ngebut': return [P('clock-fast', drawNgebut(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
     case 'penanda': return [P('memory-pins', drawPenanda(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
     case 'kelas': return [P('class-shrink', drawKelas(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
-    case 'baru': return f > 850 ? [P('calendar-loop', drawBaru(f), [-22.6, DECK + 0.30, 0.22], 1.00)] : [P('one-new', drawBaru(f), [-22.5, DECK + 0.05, 0.55], 1.50)];
+    case 'baru': return [P('one-new', drawBaru(f), [-22.5, DECK + 0.08, 0.50], 1.38)];
+    case 'loop': return [P('calendar-loop', drawHook(f - 850), [-22.6, DECK + 0.30, 0.22], 1.00)];
     default: return [];
   }
 };
