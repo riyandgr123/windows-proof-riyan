@@ -45,20 +45,20 @@ export const Bayangan: React.FC = () => {
   // MUNDUR mengikuti hero yang jalan ke +z (target = posisi hero hidup)
   // sehingga latar bergeser parallax, bukan slideshow.
   const hero = heroAt(shot, Math.max(0, local));
-  const drift = take.move === 'arc' ? Math.sin(local * 0.8) * 5 : Math.sin(local * 0.55) * 3;
+  const drift = take.move === 'arc' ? Math.sin(local * 0.8) * 3 : Math.sin(local * 0.55) * 1.8;
   const az = ((take.az + drift) * Math.PI) / 180;
   const r = take.radius * (1 - take.push * (1 - Math.exp(-local / 2.2)));
   const bobY = Math.sin(local * 2.1) * 0.045;
   const bobX = Math.sin(local * 1.37 + 1) * 0.05;
   // Karakter kit menghadap +z: kamera WAJIB di sisi +z agar wajah terlihat.
   const cam: [number, number, number] = [
-    hero.p[0] * 0.55 + Math.sin(az) * r + bobX,
+    hero.p[0] * 0.25 + Math.sin(az) * r + bobX,
     1.6 + take.el / 12 + bobY,
     hero.p[2] + Math.cos(az) * r,
   ];
-  const target: [number, number, number] = [hero.p[0] * 0.7, 0.9, hero.p[2] - 0.4];
+  const target: [number, number, number] = [hero.p[0] * 0.38, 1.02, hero.p[2] - 0.3];
   const tod = todForShot(shot);
-  const bg = tod === 'rbxsoft' ? '#7ec8f7' : tod === 'golden' ? '#f2a65a' : '#101736';
+  const bg = tod === 'rbxsoft' ? '#7ec8f7' : tod === 'golden' ? '#f2a65a' : '#18224a';
   return (
     <AbsoluteFill style={{ background: bg }}>
       <ThreeCanvas
@@ -69,10 +69,11 @@ export const Bayangan: React.FC = () => {
       >
         <color attach="background" args={[bg]} />
         <CameraRig cam={cam} fov={take.fov} target={target} />
-        <ambientLight intensity={tod === 'rbxnight' ? 0.35 : 0.75} />
-        <directionalLight position={[4, 7, -4]} intensity={tod === 'rbxnight' ? 0.4 : 1.5} />
+        <ambientLight intensity={tod === 'rbxnight' ? 0.95 : 0.8} />
+        {tod === 'rbxnight' && <hemisphereLight args={['#8fa8ff', '#3a2f55', 0.6]} />}
+        <directionalLight position={[4, 7, -4]} intensity={tod === 'rbxnight' ? 1.05 : 1.5} />
         {/* key light wajah 45 derajat dari kamera */}
-        <pointLight position={[cam[0] + 2, 3, cam[2] * 0.65]} intensity={tod === 'rbxnight' ? 14 : 6} />
+        <pointLight position={[cam[0] + 1.6, 3, cam[2] - 1.2]} intensity={tod === 'rbxnight' ? 46 : 10} distance={20} decay={1.6} />
         <BayanganSet shot={shot} f={f} />
       </ThreeCanvas>
       <Audio src={staticFile('bayangan/audio-final.mp3')} />

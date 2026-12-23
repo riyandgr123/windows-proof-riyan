@@ -113,13 +113,13 @@ export const BayanganSet = ({ shot, f }: { shot: number; f: number }) => {
       ))}
       <Ball p={[-9, -1.2, -15]} r={5.5} color={night ? '#22304d' : '#6db56d'} sy={0.55} />
       <Ball p={[9, -1.4, -15]} r={6} color={night ? '#1d2a44' : '#5da75d'} sy={0.55} />
-      <Box p={[0, -0.05, 0]} s={[34, 0.1, 34]} color={night ? '#2e3a5f' : tod === 'golden' ? '#7aa85c' : '#7fbf5f'} />
-      <Box p={[0, 0.01, 0]} s={[7.4, 0.04, 34]} color={night ? (lit ? '#55629a' : '#3d466e') : '#aeb6bf'} />
+      <Box p={[0, -0.05, 0]} s={[34, 0.1, 34]} color={night ? '#3d4a7a' : tod === 'golden' ? '#7aa85c' : '#7fbf5f'} />
+      <Box p={[0, 0.01, 0]} s={[7.4, 0.04, 34]} color={night ? (lit ? '#6a76ad' : '#525d8f') : '#aeb6bf'} />
       {[-13, -10, -7, -4, -1, 2, 5, 8, 11].map((z) => (
         <Box key={z} p={[0, 0.045, z]} s={[0.32, 0.02, 1.5]} color={night ? '#8d97c4' : '#ffffff'} />
       ))}
       {[-4.1, 4.1].map((x) => (
-        <Box key={x} p={[x, 0.06, 0]} s={[0.9, 0.12, 34]} color={night ? '#5a6390' : '#d8cfc0'} />
+        <Box key={x} p={[x, 0.06, 0]} s={[0.9, 0.12, 34]} color={night ? '#7780ad' : '#d8cfc0'} />
       ))}
       {[-4.7, 4.7].map((x) => [-9, -6, -3, 0, 3, 6, 9].map((z) => (
         <Box key={`${x}-${z}`} p={[x, 0.42, z]} s={[0.1, 0.84, 0.1]} color="#8a5a33" />
@@ -141,16 +141,16 @@ export const BayanganSet = ({ shot, f }: { shot: number; f: number }) => {
             emissive={lit && night ? '#ffc65c' : undefined} />
         </group>
       )))}
-      {festival && <Stall p={[-3.4, 0, -2.6]} color="#e74c3c" ry={0.45} lit={lit} />}
-      {festival && <Stall p={[3.4, 0, -2.6]} color="#3498db" ry={-0.45} lit={lit} />}
-      {festival && [-4.6, -2.0, 0.6].map((z, row) => (
+      {festival && <Stall p={[-2.35, 0, -2.6]} color="#e74c3c" ry={0.45} lit={lit} />}
+      {festival && <Stall p={[2.35, 0, -2.6]} color="#3498db" ry={-0.45} lit={lit} />}
+      {festival && [-4.8, -2.6, -0.6].map((z, row) => (
         <group key={z}>
-          <Box p={[0, 4.28 - 0, z]} s={[7.6, 0.045, 0.045]} color="#2c2c3a" />
-          {[-3.3, -2.2, -1.1, 0, 1.1, 2.2, 3.3].map((x, i) => (
-            <group key={x} position={[x, 3.92 - Math.abs(x) * 0.14 + Math.sin(f / 9 + x + row) * 0.05, z]}>
-              <Ball p={[0, 0, 0]} r={0.31} sy={1.18}
-                color={lit ? ['#ffb84d', '#ff6b9d', '#4ecdc4', '#ffd93b'][i % 4] : '#3d3d4a'}
-                emissive={lit ? ['#ff9a2e', '#ff4d84', '#2ec4b6', '#ffcf2e'][i % 4] : undefined} />
+          <Box p={[0, 4.72, z]} s={[6.4, 0.045, 0.045]} color="#2c2c3a" />
+          {[-2.85, -1.9, -0.95, 0, 0.95, 1.9, 2.85].map((x, i) => (
+            <group key={x} position={[x, 4.38 - Math.abs(x) * 0.12 + Math.sin(f / 9 + x + row) * 0.05, z]}>
+              <Ball p={[0, 0, 0]} r={0.26} sy={1.18}
+                color={lit ? ['#ffb84d', '#ff6b9d', '#4ecdc4', '#ffd93b'][i % 4] : '#7a6a8f'}
+                emissive={lit ? ['#ff9a2e', '#ff4d84', '#2ec4b6', '#ffcf2e'][i % 4] : '#2e2440'} />
               <Box p={[0, 0.42, 0]} s={[0.16, 0.12, 0.16]} color="#8a5a33" />
               <Box p={[0, -0.48, 0]} s={[0.05, 0.22, 0.05]} color={lit ? '#ffd93b' : '#55556a'} />
             </group>

@@ -1,15 +1,18 @@
-// Satu take per baris. REBUILD: fov lebar 54-56 + radius 7.6-9.6 agar
-// cast |x|<=1.55 + prop latar utuh dalam frame (QC lama: tokoh samping
-// terpotong berulang). az kecil agar papan teks latar tetap terbaca.
+// Satu take per baris. REVISI FRAMING (QC still 23 Des gagal: papan
+// terpotong, karakter kecil, gelap sulit dibaca): radius 4.9-5.9 (dari
+// 7.6-9.6) agar hero ~30% tinggi frame, fov 52, el rendah 6-9 agar
+// wajah/papan terbaca, az kecil. Cast dikompresi |x|<=1.06 (stage.ts),
+// papan diperkecil+teks pendek (props.tsx). Validasi proyeksi:
+// validasi-framing.py di folder pilot.
 export type Take = { az: number; el: number; fov: number; radius: number; push: number; move: 'push' | 'arc' | 'dolly' };
-const t = (az: number, radius: number, move: Take['move'] = 'push', el = 10, fov = 54): Take =>
-  ({ az, el, fov, radius, push: 0.14, move });
+const t = (az: number, radius: number, move: Take['move'] = 'push', el = 7, fov = 52): Take =>
+  ({ az, el, fov, radius, push: 0.1, move });
 export const TAKES: Record<number, Take> = {
-  1: t(-6, 9.4, 'push', 14, 56), 2: t(8, 7.8), 3: t(-10, 8.2, 'dolly'),
-  4: t(0, 9.2, 'arc', 13, 56), 5: t(10, 7.6), 6: t(-6, 9.0, 'push', 12, 56),
-  7: t(6, 8.6, 'push', 13, 56), 8: t(-8, 9.2, 'push', 14, 56), 9: t(0, 8.4, 'arc', 11, 55),
-  10: t(-10, 7.8), 11: t(0, 9.6, 'arc', 13, 56), 12: t(-7, 9.2, 'push', 14, 56),
-  13: t(9, 9.2, 'arc', 12, 56), 14: t(-8, 8.8, 'push', 12, 55), 15: t(8, 8.4),
-  16: t(-12, 8.0, 'push', 11, 55), 17: t(6, 8.8, 'dolly', 12, 55),
-  18: t(-8, 8.0), 19: t(0, 9.0, 'arc', 12, 56),
+  1: t(-4, 5.7, 'push', 8), 2: t(5, 5.1), 3: t(-6, 5.3, 'dolly'),
+  4: t(0, 5.6, 'arc', 8), 5: t(6, 5.0), 6: t(-4, 5.5, 'push', 8),
+  7: t(4, 5.5, 'push', 8), 8: t(-5, 5.7, 'push', 8), 9: t(0, 5.4, 'arc', 7),
+  10: t(-6, 5.1), 11: t(0, 5.6, 'arc', 8), 12: t(-4, 5.7, 'push', 8),
+  13: t(5, 5.7, 'arc', 8), 14: t(-5, 5.5, 'push', 8), 15: t(5, 5.4),
+  16: t(-7, 5.0, 'push', 7), 17: t(0, 5.4, 'dolly', 8),
+  18: t(-5, 5.1), 19: t(0, 5.7, 'arc', 8),
 };
