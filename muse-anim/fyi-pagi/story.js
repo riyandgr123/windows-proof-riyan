@@ -26,20 +26,20 @@ export const LIGHTS = {
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 const HERO = [-21.5, DECK, -0.45];
 const CAMS = {
-  hook: [ { f: 0, pos: [-17.5, 7.6, 0.25], look: [-21.5, 7.3, -0.05], fov: 42 },
-          { f: 71, pos: [-17.9, 7.6, 0.2], look: [-21.5, 7.25, -0.05], fov: 41 } ],
-  tes: [ { f: 72, pos: [-15.9, 7.7, 0.15], look: [-21.3, 7.2, 0.1], fov: 44 },
-         { f: 237, pos: [-16.3, 7.65, 0.1], look: [-21.3, 7.2, 0.1], fov: 42 } ],
-  ngebut: [ { f: 238, pos: [-15.9, 7.7, 0.2], look: [-21.3, 7.2, 0.1], fov: 44 },
-            { f: 371, pos: [-16.3, 7.65, 0.15], look: [-21.3, 7.2, 0.1], fov: 42, roll: -1 } ],
-  penanda: [ { f: 372, pos: [-15.9, 7.7, 0.15], look: [-21.3, 7.2, 0.1], fov: 44 },
-             { f: 527, pos: [-16.3, 7.65, 0.1], look: [-21.3, 7.2, 0.1], fov: 42, roll: 1 } ],
-  kelas: [ { f: 528, pos: [-15.9, 7.7, 0.2], look: [-21.3, 7.2, 0.1], fov: 44 },
-           { f: 701, pos: [-16.3, 7.65, 0.15], look: [-21.3, 7.2, 0.1], fov: 42 } ],
-  baru: [ { f: 702, pos: [-15.9, 7.7, 0.15], look: [-21.3, 7.2, 0.1], fov: 42 },
-          { f: 849, pos: [-16.3, 7.65, 0.1], look: [-21.3, 7.2, 0.1], fov: 40 } ],
-  loop: [ { f: 850, pos: [-17.5, 7.6, 0.25], look: [-21.5, 7.3, -0.05], fov: 42 },
-          { f: 935, pos: [-17.9, 7.6, 0.2], look: [-21.5, 7.25, -0.05], fov: 41 } ],
+  hook: [ { f: 0, pos: [-17.5, 7.6, 0.25], look: [-21.5, 7.3, -0.05], fov: 40 },
+          { f: 71, pos: [-17.9, 7.6, 0.2], look: [-21.5, 7.25, -0.05], fov: 39 } ],
+  tes: [ { f: 72, pos: [-15.9, 7.7, 0.15], look: [-21.3, 7.2, 0.1], fov: 42 },
+         { f: 237, pos: [-16.3, 7.65, 0.1], look: [-21.3, 7.2, 0.1], fov: 40 } ],
+  ngebut: [ { f: 238, pos: [-15.9, 7.7, 0.2], look: [-21.3, 7.2, 0.1], fov: 42 },
+            { f: 371, pos: [-16.3, 7.65, 0.15], look: [-21.3, 7.2, 0.1], fov: 40, roll: -1 } ],
+  penanda: [ { f: 372, pos: [-15.9, 7.7, 0.15], look: [-21.3, 7.2, 0.1], fov: 42 },
+             { f: 527, pos: [-16.3, 7.65, 0.1], look: [-21.3, 7.2, 0.1], fov: 40, roll: 1 } ],
+  kelas: [ { f: 528, pos: [-15.9, 7.7, 0.2], look: [-21.3, 7.2, 0.1], fov: 42 },
+           { f: 701, pos: [-16.3, 7.65, 0.15], look: [-21.3, 7.2, 0.1], fov: 40 } ],
+  baru: [ { f: 702, pos: [-15.9, 7.7, 0.15], look: [-21.3, 7.2, 0.1], fov: 40 },
+          { f: 849, pos: [-16.3, 7.65, 0.1], look: [-21.3, 7.2, 0.1], fov: 39 } ],
+  loop: [ { f: 850, pos: [-17.5, 7.6, 0.25], look: [-21.5, 7.3, -0.05], fov: 40 },
+          { f: 935, pos: [-17.9, 7.6, 0.2], look: [-21.5, 7.25, -0.05], fov: 39 } ],
 };
 export const camAt = (f) => {
   const S = shotAt(f), K = CAMS[S.id]; let c;
@@ -71,7 +71,7 @@ export const actorsAt = (f, T) => {
     case 'hook': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }, [-21.5, DECK, -0.40]); break;
     case 'tes': hero({ expr: 'squint', L: 'point', R: 'temple', look: 0.3, headTilt: q(3 * Math.sin(f * 0.25), 1) }); break;
     case 'ngebut': hero({ expr: 'grin', L: 'up', R: 'wave', bob: q(Math.abs(Math.sin(f * 0.3)) * 0.02, 3) }); break;
-    case 'penanda': hero({ expr: 'neutral', L: 'temple', R: 'point', look: 0.4, headTilt: 5 }); break;
+    case 'penanda': hero({ expr: 'neutral', L: 'temple', R: 'belly', look: 0.4, headTilt: 5 }); break;
     case 'kelas': hero({ expr: 'squint', L: 'belly', R: 'belly', tilt: q(-3 + 2 * Math.sin(f * 0.12), 1), headTilt: 7 }); break;
     case 'baru': hero({ expr: 'smile', L: 'point', R: 'wave', look: 0.2 }); break;
     case 'loop': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }, [-21.5, DECK, -0.40]); break;
@@ -106,7 +106,7 @@ const drawHook = (f) => (p) => {
   // eraser sweeping the calendar
   const ex = 150 + 300 * (0.5 + 0.5 * Math.sin(f * 0.16));
   p.poly([[ex-70,690],[ex+70,660],[ex+85,735],[ex-55,765]], '#39d5ff', 14);
-  txt(p, 'TERHAPUS?!', 300, 845, 72, '#ffe98a');
+  txt(p, 'TERHAPUS?!', 262, 845, 64, '#ffe98a');
 };
 const drawTes = (f) => (p) => {
   panel(p, 300, 500, 520, 650, '#101a38');
@@ -165,28 +165,34 @@ const drawKelas = (f) => (p) => {
   const a = -Math.PI/2 + (f % 240) / 240 * Math.PI * 2;
   p.line([[300,440],[300+Math.cos(a)*48*shrink,440+Math.sin(a)*48*shrink]], '#160f24', 12);
   txt(p, 'LAMA... MENYUSUT', 300, 640, 42, '#ffe98a');
-  p.poly([[150,790],[450,790],[450,845],[150,845]], '#7df9ff', 12);
-  p.poly([[150,745],[230,745],[230,800],[150,800]], '#39d5ff', 12);
-  p.dot(205, 762, 34, '#f5c9a0'); p.line([[240,775],[420,775]], '#2e9e5b', 34);
-  txt(p, 'Z z z', 400, 720, 48, '#ffffff');
-  txt(p, 'REBAHAN PUN SAMA', 300, 700, 42, '#8fa8c8');
+  txt(p, 'REBAHAN PUN SAMA', 252, 688, 38, '#8fa8c8');
+  p.poly([[110,792],[470,792],[470,845],[110,845]], '#7df9ff', 12);
+  p.poly([[110,740],[215,740],[215,802],[110,802]], '#39d5ff', 12);
+  p.dot(185, 762, 44, '#f5c9a0');
+  p.line([[225,780],[440,780]], '#2e9e5b', 46);
+  p.line([[225,792],[440,792]], '#ffb46c', 16);
+  txt(p, 'Z z', 415, 718, 42, '#ffffff');
 };
 const drawBaru = (f) => (p) => {
-  panel(p, 300, 500, 520, 650, '#101a38');
+  panel(p, 300, 510, 520, 700, '#101a38');
   const pulse = 1 + Math.sin(f * 0.16) * 0.05;
   // big star = one new thing
   const pts = [];
   for (let i = 0; i < 10; i++) {
     const a = -Math.PI/2 + i * Math.PI / 5, r = (i % 2 ? 78 : 165) * pulse;
-    pts.push([300 + Math.cos(a) * r * 0.82, 370 + Math.sin(a) * r * 0.82]);
+    pts.push([300 + Math.cos(a) * r * 0.82, 335 + Math.sin(a) * r * 0.82]);
   }
   p.poly(pts, '#ffe98a', 16);
-  txt(p, '1 HAL BARU', 300, 585, 60, '#39ff9a');
-  p.poly([[170,650],[430,650],[430,790],[170,790]], '#fff7df', 14);
-  p.poly([[170,650],[300,745],[430,650]], '#ffe98a', 12);
-  txt(p, 'RAPORT', 300, 765, 44, '#e83a4f');
-  p.dot(150, 845, 30, '#f5c9a0'); p.dot(215, 845, 30, '#f5c9a0');
-  txt(p, 'KIRIM KE TEMAN SEBANGKU!', 360, 850, 36, '#ffffff');
+  txt(p, '1 HAL BARU', 285, 528, 56, '#39ff9a');
+  p.poly([[165,575],[425,575],[425,705],[165,705]], '#fff7df', 14);
+  p.poly([[165,575],[295,665],[425,575]], '#ffe98a', 12);
+  txt(p, 'RAPORT', 295, 688, 40, '#e83a4f');
+  // teman sebangku: sosok utuh menerima raport
+  p.dot(125, 752, 36, '#f5c9a0');
+  p.poly([[92,790],[158,790],[170,855],[80,855]], '#3d7bd9', 12);
+  p.line([[152,812],[218,788]], '#f5c9a0', 16);
+  txt(p, 'KIRIM KE TEMAN', 352, 758, 34, '#ffffff');
+  txt(p, 'SEBANGKU!', 352, 808, 42, '#ffe98a');
 };
 export const fxAt = (f, T) => {
   const S = shotAt(f), bucket = Math.floor(f / 6);
