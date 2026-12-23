@@ -90,10 +90,10 @@ const drawTes = (f) => (p) => {
   const bob1 = Math.sin(f * 0.16) * 8, bob2 = Math.sin(f * 0.16 + 2) * 8;
   panel(p, 205, 470 + bob1, 165, 240, '#ff5c7a');
   txt(p, '1', 205, 415 + bob1, 84, '#160f24');
-  txt(p, 'KASAR', 205, 510 + bob1, 40, '#160f24');
+  txt(p, 'KASAR', 205, 510 + bob1, 29, '#160f24');
   panel(p, 395, 470 + bob2, 165, 240, '#39ff9a');
   txt(p, '2', 395, 415 + bob2, 84, '#160f24');
-  txt(p, 'BELUM', 395, 510 + bob2, 40, '#160f24');
+  txt(p, 'BELUM', 395, 510 + bob2, 29, '#160f24');
   txt(p, 'TULIS 1 / 2', 300, 700, 56, '#ffffff');
 };
 const drawUjung = (f) => (p) => {
@@ -117,7 +117,7 @@ const drawAkar = (f) => (p) => {
   txt(p, 'KULIT', 180, 505, 36, '#160f24');
   p.poly([[285,760],[315,760],[310,470],[290,470]], '#241a12', 8);
   p.ell(300, 720, 62, 78, '#ff9db8', 12);
-  txt(p, 'AKAR', 300, 720, 38, '#160f24');
+  txt(p, 'AKAR', 300, 720, 27, '#160f24');
   p.poly([[290,470],[310,470],[308,300],[292,300]], '#241a12', 8);
   const rx = 300 + 90 * Math.sin(f * 0.16);
   p.poly([[rx-110,415],[rx+110,415],[rx+110,462],[rx-110,462]], '#7df9ff', 12);
@@ -137,7 +137,7 @@ const drawBukti = (f) => (p) => {
   }
   txt(p, 'DICUKUR', 190, 770, 38, '#7df9ff');
   txt(p, 'KONTROL', 410, 770, 38, '#ff8fa3');
-  txt(p, 'SAMA!', 300, 540, 64, '#39ff9a');
+  if (f > 700) txt(p, 'SAMA!', 300, 540, 64, '#39ff9a');
 };
 const drawKirim = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#12365e');
@@ -146,7 +146,7 @@ const drawKirim = (f) => (p) => {
   txt(p, '!', 300, 430, 130, '#e83a4f');
   txt(p, 'TAKUT CUKUR?', 300, 640, 48, '#ffffff');
   txt(p, 'KIRIM KE DIA', 300, 725, 52, '#39ff9a');
-  txt(p, 'SEBELUM CUKUR LAGI', 300, 805, 38, '#ffe98a');
+  txt(p, 'SEBELUM CUKUR LAGI', 300, 805, 31, '#ffe98a');
 };
 export const fxAt = (f, T) => {
   const S = shotAt(f), bucket = Math.floor(f / 6);
