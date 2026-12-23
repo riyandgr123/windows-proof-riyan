@@ -45,7 +45,7 @@ export const Bayangan: React.FC = () => {
   // MUNDUR mengikuti hero yang jalan ke +z (target = posisi hero hidup)
   // sehingga latar bergeser parallax, bukan slideshow.
   const hero = heroAt(shot, Math.max(0, local));
-  const drift = take.move === 'arc' ? local * 5.5 : Math.sin(local * 0.55) * 4.5;
+  const drift = take.move === 'arc' ? Math.sin(local * 0.8) * 5 : Math.sin(local * 0.55) * 3;
   const az = ((take.az + drift) * Math.PI) / 180;
   const r = take.radius * (1 - take.push * (1 - Math.exp(-local / 2.2)));
   const bobY = Math.sin(local * 2.1) * 0.045;

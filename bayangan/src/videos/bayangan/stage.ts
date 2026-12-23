@@ -1,56 +1,81 @@
-// Stage per baris naskah — REVISI GERAK (23 Des, teguran Riyan "kok gak gerak").
-//
-// AKAR MASALAH v1: `walk` diisi ANGKA KONSTAN (6/8/10) dan posisi `p`
-// statis per shot. Di kit RobloxP, walk = FASE langkah (distance/stepLen),
-// bukan kecepatan — fase konstan = pose mid-stride BEKU sepanjang shot,
-// stride=1 hanya menyalakan pose gait-nya. Kamera push 12% pun berhenti
-// di detik 3. Hasil: slideshow ber-caption.
-//
-// REVISI: tiap karakter punya speed (m/detik) menuju kamera (+z, wajah
-// terlihat). Posisi z = z0 + speed*t dan fase walk = fase0 + jarak/stepLen
-// (stepLen 0.5 kid / 0.55 lain, sama seperti contoh kit 03_roblox_10s agar
-// kaki planted tidak skating). IK walk kit lalu menggerakkan kaki, lutut,
-// ayunan lengan + siku, bob badan, sway pinggul, counter-rotation dada.
-// Kamera mundur mengikuti hero (lihat Bayangan.tsx) sehingga hero tetap
-// ter-frame sementara rumah/pohon/lampion bergeser = parallax hidup.
-// Bayangan menempel posisi karakter + lengan bayangan berayun mengikuti
-// fase langkah (set.tsx). Freeze HANYA beat cerita (warga menginjak
-// bayangan / padam) dan tetap bergetar (tremble) + mata melirik (look).
+// Stage REBUILD RELEVAN PER BEAT (23 Des, teguran Riyan: "scene-nya
+// dibuat relevan"). Tiap baris naskah = scene/prop/aksi sendiri (props.tsx):
+// 1 papan aturan+alun-alun, 2 warga membeku dalam es, 3 pak pos+kotak pos,
+// 4 balapan+garis finish, 5 kucing+mangkuk, 6 sekolah+guru masuk kelas,
+// 7 papan aturan+bayangan menabrak, 8 hero tertinggal, 9 diejek teman,
+// 10 nenek tongkat+teras, 11 festival lampion ramai, 12 padam+senter,
+// 13 bayangan panik menyeret pemilik, 14 wali kota podium+megafon,
+// 15 adik menangis+bayangan menarik hero, 16 bayangan menunjuk saklar,
+// 17 hero menarik saklar kota menyala, 18 bayangan penjaga+perisai,
+// 19 A/B depan vs penjaga.
+// Gerak: speed = vz ke kamera (+z wajah terlihat), vx menyamping,
+// sway = terseret/goyang, ry arah hadap. walk = fase langkah dari jarak
+// nyata (bukan konstanta) agar kaki/lengan benar-benar bergerak.
+// Komposisi anti-crop: |x| cast <= 1.55, kamera fov lebar (takes.ts).
 export type Cast = {
   who: string; p: [number, number, number]; ry: number;
-  speed: number;
-  expr: string;
-  wave?: number;
-  lookAmp?: number;
-  tremble?: boolean;
+  speed: number; vx?: number; sway?: number;
+  expr: string; wave?: number; lookAmp?: number; tremble?: boolean;
 };
-const c = (who: string, x: number, z: number, expr: string, speed = 0.9, extra: Partial<Cast> = {}): Cast =>
+const c = (who: string, x: number, z: number, expr: string, speed = 0.85, extra: Partial<Cast> = {}): Cast =>
   ({ who, p: [x, 0, z], ry: 0, speed, expr, ...extra });
 
 export const SHOTS: Record<number, Cast[]> = {
-  1: [c('leo', -1.6, -0.6, 'smile', 1.05), c('maya', 1.4, -0.2, 'smile', 1.0), c('kid', 0, 1.6, 'worried', 0.85, { lookAmp: 0.5 })],
-  2: [c('sam', -0.7, -0.4, 'scared', 0.55, { tremble: true }), c('kid', 1.3, 1.2, 'wow', 0.8, { lookAmp: 0.6 })],
-  3: [c('dad', -1.2, -0.5, 'smile', 1.1), c('kid', 1.4, 1.3, 'neutral', 0.85)],
-  4: [c('leo', -1.8, -0.6, 'grin', 1.25), c('nina', 0.2, -0.8, 'grin', 1.2), c('maya', 1.9, -0.6, 'laugh', 1.25), c('kid', 0, 1.9, 'worried', 0.9, { lookAmp: 0.55 })],
-  5: [c('kid', 0, 0.6, 'smile', 0.7, { lookAmp: 0.4 })],
-  6: [c('mrsgreen', -1.5, -0.6, 'neutral', 0.95), c('leo', 1.0, 0.6, 'blank', 0, { tremble: true }), c('nina', 2.0, 0.6, 'blank', 0, { tremble: true }), c('kid', -0.2, 2.0, 'worried', 0.85, { lookAmp: 0.6 })],
-  7: [c('kid', 0, 1.0, 'worried', 0.95, { lookAmp: 0.7 }), c('sam', -1.9, 0.2, 'scared', 0.5, { tremble: true })],
-  8: [c('leo', -2.0, -1.1, 'grin', 1.05), c('maya', 2.0, -1.1, 'laugh', 1.05), c('kid', 0, 0.8, 'sad', 0.75, { lookAmp: 0.85 })],
-  9: [c('leo', -1.7, 0.2, 'laugh', 0.65, { wave: 0.55 }), c('maya', 1.7, 0.2, 'grin', 0.65, { wave: 0.55 }), c('kid', 0, 1.5, 'sad', 0.7, { lookAmp: 0.85 })],
-  10: [c('mom', -1.1, 0.2, 'smile', 0.8), c('kid', 0.9, 1.2, 'neutral', 0.8, { lookAmp: 0.45 })],
-  11: [c('kid', 0, 1.4, 'wow', 0.85, { lookAmp: 0.65 }), c('leo', -2, -0.4, 'grin', 1.0, { wave: 0.7 }), c('maya', 2, -0.4, 'grin', 1.0, { wave: 0.7 }), c('dad', -1, -1.8, 'smile', 1.05), c('mom', 1.2, -1.8, 'smile', 1.05)],
-  12: [c('leo', -2.1, -0.9, 'scared', 0, { tremble: true }), c('maya', 2.1, -0.9, 'scared', 0, { tremble: true }), c('sam', 0, -2.2, 'scared', 0, { tremble: true }), c('kid', 0, 1.2, 'scared', 0.7, { lookAmp: 0.8 })],
-  13: [c('leo', -2.2, -1.0, 'scared', 0, { tremble: true }), c('maya', 2.2, -0.8, 'scared', 0, { tremble: true }), c('sam', 0.4, -2.1, 'scared', 0, { tremble: true }), c('kid', 0, 1.3, 'worried', 0.85, { lookAmp: 0.8 })],
-  14: [c('dad', -0.6, -1.8, 'angry', 0.45, { tremble: true }), c('kid', 1.2, 1.1, 'worried', 0.8, { lookAmp: 0.7 }), c('leo', -1.9, 0.4, 'scared', 0, { tremble: true })],
-  15: [c('nina', -1.0, -1.0, 'sad', 0.35, { tremble: true }), c('kid', 0.8, 1.0, 'scared', 0.95, { lookAmp: 0.75 })],
-  16: [c('kid', 0, 0.4, 'wow', 0.55, { lookAmp: 0.9 })],
-  17: [c('kid', 0, 0.2, 'grin', 1.05), c('leo', -2, 0.4, 'smile', 0.7, { wave: 0.9 }), c('maya', 2, 0.4, 'smile', 0.7, { wave: 0.9 })],
-  18: [c('kid', 0, 0.5, 'smile', 0.8, { lookAmp: 0.5 })],
-  19: [c('kid', 0, 0.8, 'grin', 0.9), c('leo', -1.9, 0.4, 'smile', 0.85, { wave: 0.8 }), c('maya', 1.9, 0.4, 'smile', 0.85, { wave: 0.8 })],
+  // 1 HOOK: warga jalan, bayangan raksasa mendahului ke kamera, hero di tengah
+  1: [c('leo', -1.35, -0.9, 'smile', 1.0), c('maya', 1.35, -0.9, 'smile', 1.0), c('kid', 0, 0.7, 'worried', 0.8, { lookAmp: 0.55 })],
+  // 2 HARGA: sam membeku (dalam es, props), hero menoleh kaget
+  2: [c('sam', -0.85, -0.3, 'scared', 0, { tremble: true }), c('kid', 0.95, 0.9, 'wow', 0.55, { lookAmp: 0.8 })],
+  // 3 PAK POS: dad jalan bawa tas surat (props mengikuti), hero menonton
+  3: [c('dad', -0.75, -0.7, 'smile', 1.05), c('kid', 1.05, 1.0, 'smile', 0.6, { lookAmp: 0.5 })],
+  // 4 BALAPAN: tiga anak lari kencang ke garis finish, hero tertinggal
+  4: [c('leo', -1.45, -1.2, 'grin', 1.55), c('nina', -0.45, -1.35, 'grin', 1.45), c('maya', 0.6, -1.2, 'laugh', 1.6), c('kid', 1.45, -0.2, 'worried', 0.95, { lookAmp: 0.6 })],
+  // 5 KUCING: hero jalan pelan menoleh ke kucing+mangkuk (props)
+  5: [c('kid', -0.85, 0.3, 'smile', 0.55, { lookAmp: 0.85 })],
+  // 6 SEKOLAH: guru jalan masuk pintu kelas (membelakangi kamera, bayangan
+  // masuk duluan), murid duduk diam di bangku, hero ikut diam
+  6: [c('mrsgreen', 0, 1.3, 'neutral', -0.75, { ry: Math.PI }), c('leo', -1.25, -0.5, 'blank', 0, { tremble: true }), c('nina', 1.25, -0.5, 'blank', 0, { tremble: true }), c('kid', 0.55, 1.9, 'worried', 0.35, { lookAmp: 0.6 })],
+  // 7 ATURAN: sam berhenti mendadak, bayangannya menabrak (props bintang benturan)
+  7: [c('sam', -0.8, 0.2, 'scared', 0, { tremble: true, sway: 0.05 }), c('kid', 0.9, 1.0, 'worried', 0.7, { lookAmp: 0.8 })],
+  // 8 HERO TERTINGGAL: teman jauh di depan tertawa, hero sedih di belakang
+  8: [c('leo', -1.3, -1.5, 'grin', 1.05), c('maya', 1.3, -1.5, 'laugh', 1.05), c('kid', 0, 0.9, 'sad', 0.7, { lookAmp: 0.9 })],
+  // 9 DIEJEK: teman menunjuk/menertawakan (wave = lengan terangkat), hero menunduk
+  9: [c('leo', -1.35, -0.2, 'laugh', 0.45, { wave: 0.85 }), c('maya', 1.35, -0.2, 'grin', 0.45, { wave: 0.85 }), c('kid', 0, 1.1, 'sad', 0.55, { lookAmp: 0.9 })],
+  // 10 NENEK: mom=nenek tongkat+selendang (props) jalan berdampingan hero
+  10: [c('mom', -0.8, -0.1, 'smile', 0.6), c('kid', 0.75, 0.8, 'neutral', 0.6, { lookAmp: 0.55 })],
+  // 11 FESTIVAL: kerumunan warga + lampion menyala + kios (props)
+  11: [c('kid', 0, 1.1, 'wow', 0.7, { lookAmp: 0.65 }), c('leo', -1.45, -0.3, 'grin', 0.85, { wave: 0.7 }), c('maya', 1.45, -0.3, 'grin', 0.85, { wave: 0.7 }), c('dad', -0.75, -1.5, 'smile', 0.9), c('mom', 0.8, -1.5, 'smile', 0.9), c('sam', -1.5, -1.7, 'smile', 0.85), c('nina', 1.55, -1.7, 'smile', 0.85)],
+  // 12 PADAM: semua membeku ketakutan, hero jalan bawa senter (props)
+  12: [c('leo', -1.4, -0.7, 'scared', 0, { tremble: true }), c('maya', 1.4, -0.7, 'scared', 0, { tremble: true }), c('sam', 0, -1.8, 'scared', 0, { tremble: true }), c('kid', 0, 1.0, 'scared', 0.6, { lookAmp: 0.85 })],
+  // 13 KRISIS: warga terseret bayangan panik ke arah acak (sway besar)
+  13: [c('leo', -1.35, -0.6, 'scared', 0.25, { sway: 0.38, tremble: true }), c('maya', 1.35, -0.5, 'scared', 0.25, { sway: 0.38, tremble: true }), c('sam', -0.2, -1.7, 'scared', 0.2, { sway: 0.32, tremble: true }), c('kid', 0.35, 1.1, 'worried', 0.7, { sway: 0.12, lookAmp: 0.85 })],
+  // 14 WALI KOTA: dad di podium megafon (props), warga bingung
+  14: [c('dad', -0.55, -1.5, 'angry', 0, { wave: 0.9 }), c('kid', 0.95, 1.0, 'worried', 0.6, { lookAmp: 0.75 }), c('leo', -1.45, 0.2, 'scared', 0, { sway: 0.15, tremble: true }), c('maya', 1.5, -0.4, 'scared', 0, { sway: 0.15, tremble: true })],
+  // 15 ADIK MENANGIS: nina menangis (air mata props), hero ditarik bayangannya menjauh
+  15: [c('nina', -0.95, -0.7, 'sad', 0.15, { tremble: true }), c('kid', 0.75, 0.9, 'scared', 0.35, { vx: 0.34, sway: 0.1, lookAmp: 0.85 }), c('leo', -1.5, -1.6, 'scared', 0, { sway: 0.2 }), c('maya', 1.55, -1.5, 'scared', 0, { sway: 0.2 })],
+  // 16 TWIST: hero berhenti, menoleh; bayangan kecilnya menunjuk saklar (props)
+  16: [c('kid', -0.55, 0.7, 'wow', 0.3, { lookAmp: 0.95 })],
+  // 17 MENANG: hero lari menyamping ke saklar, menarik tuas, kota menyala
+  17: [c('kid', -0.7, 0.7, 'grin', 0.3, { vx: 0.62, ry: 0.85, wave: 0.55 }), c('leo', -1.45, -0.5, 'smile', 0.55, { wave: 0.9 }), c('maya', 1.5, -1.2, 'smile', 0.55, { wave: 0.9 })],
+  // 18 CALLBACK: hero tersenyum, bayangan penjaga+perisai di belakang (props)
+  18: [c('kid', 0, 0.7, 'smile', 0.7, { lookAmp: 0.55 })],
+  // 19 A/B: leo bayangan di depan (kiri), maya+hero bayangan penjaga (kanan/tengah)
+  19: [c('leo', -1.4, -0.3, 'smile', 0.8, { wave: 0.7 }), c('kid', 0.15, 0.9, 'grin', 0.75, { wave: 0.85 }), c('maya', 1.45, -0.3, 'smile', 0.8, { wave: 0.7 })],
 };
 
-export const shadowOf = (shot: number, who: string) =>
-  who === 'kid' ? { ahead: -10, scale: 0.55 } : { ahead: 10, scale: 1 };
+export type ShadowSpec = { ahead: number; scale: number; angle: number };
+export const shadowOf = (shot: number, who: string): ShadowSpec => {
+  const hero = who === 'kid';
+  if (shot === 6 && who === 'mrsgreen') return { ahead: 10, scale: 1, angle: Math.PI }; // masuk kelas duluan
+  if (shot === 13) { // bayangan panik arah acak
+    const a: Record<string, number> = { leo: -0.9, maya: 0.95, sam: 2.6, kid: 0 };
+    return hero ? { ahead: -7, scale: 0.55, angle: 0.25 } : { ahead: 9, scale: 1, angle: a[who] ?? 0.5 };
+  }
+  if (shot === 15 && hero) return { ahead: -8, scale: 0.6, angle: -0.55 }; // menarik hero menjauh
+  if (shot === 16 && hero) return { ahead: -8, scale: 0.65, angle: -0.35 }; // menunjuk saklar
+  if (shot === 17) return hero ? { ahead: -3, scale: 0.6, angle: -0.3 } : { ahead: 2.5, scale: 0.9, angle: 0 }; // pulang ke pemilik
+  if (shot >= 18) return hero ? { ahead: -6, scale: 0.8, angle: 0 } : { ahead: shot === 19 && who === 'leo' ? 10 : -5, scale: 0.85, angle: 0 };
+  return hero ? { ahead: -10, scale: 0.55, angle: 0 } : { ahead: 10, scale: 1, angle: 0 };
+};
 
 const STEP_LEN = (who: string) => (who === 'kid' ? 0.5 : 0.55);
 const smooth = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
@@ -58,25 +83,27 @@ const smooth = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k 
 export type Animated = {
   who: string; p: [number, number, number]; ry: number; expr: string;
   walk: number; stride: number; stepLen: number;
-  wave: number; waveT: number; look: number; talk: number;
-  phase: number;
+  wave: number; waveT: number; look: number; talk: number; phase: number;
 };
 
 export const animateCast = (cast: Cast, t: number, seed = 0): Animated => {
-  const dist = cast.speed * t;
+  const vx = cast.vx ?? 0;
+  const dist = Math.hypot(vx, cast.speed) * t;
   const phase = seed * 1.7 + dist / STEP_LEN(cast.who);
-  const stride = cast.speed > 0 ? smooth(t / 0.35) : 0;
+  const moving = Math.hypot(vx, cast.speed) > 0.02;
+  const stride = moving ? smooth(t / 0.3) : (cast.sway ? 0.45 : 0);
   const trembleX = cast.tremble ? Math.sin(t * 31 + seed * 9) * 0.012 : 0;
+  const swayX = cast.sway ? Math.sin(t * 2.6 + seed * 2.1) * cast.sway : 0;
   const lookAmp = cast.lookAmp ?? 0.32;
   return {
     who: cast.who,
-    p: [cast.p[0] + trembleX, 0, cast.p[2] + dist],
-    ry: cast.ry,
+    p: [cast.p[0] + vx * t + swayX + trembleX, 0, cast.p[2] + cast.speed * t],
+    ry: cast.ry + (cast.sway ? Math.sin(t * 2.6 + seed * 2.1) * 0.22 : 0),
     expr: cast.expr,
     walk: phase,
     stride,
     stepLen: STEP_LEN(cast.who),
-    wave: (cast.wave ?? 0) * smooth((t - 0.4) / 0.5),
+    wave: (cast.wave ?? 0) * smooth((t - 0.35) / 0.5),
     waveT: t + seed * 0.6,
     look: Math.sin(t * 1.15 + seed * 2.3) * lookAmp,
     talk: 0,
