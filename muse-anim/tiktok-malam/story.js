@@ -1,16 +1,15 @@
-// TikTok Teori Gelap slot malam 22 Des 2026 — MKUltra: berkas dibakar, 7 kotak selamat
+// TikTok Teori Gelap slot pagi 23 Des 2026 — Sinyal Wow!: muncul sekali, hilang selamanya
 // Custom story for riyenz30/muse-ai-animation-skill stickman kit engine.
-// Timed to Charon VO 58.19 s at 24 fps. Hero sharp focus; DOF background only.
+// Timed to VO final 57.35 s + tail at 24 fps. Hero sharp focus; DOF background only.
 export const FPS = 24, TOTAL = 1397, DECK = 6;
 export const SHOTS = [
-  { id: 'hook',   a: 0,    b: 167,  light: 'night' },
-  { id: 'program',a: 168,  b: 383,  light: 'night' },
-  { id: 'senat',  a: 384,  b: 599,  light: 'dusk' },
-  { id: 'fakta',  a: 600,  b: 791,  light: 'dusk' },
-  { id: 'bakar',  a: 792,  b: 911,  light: 'ember' },
-  { id: 'kotak',  a: 912,  b: 1127, light: 'night' },
-  { id: 'teori',  a: 1128, b: 1271, light: 'ember' },
-  { id: 'debat',  a: 1272, b: 1396, light: 'night' },
+  { id: 'hook',   a: 0,    b: 114,  light: 'night' },
+  { id: 'teleskop',a: 115, b: 333,  light: 'night' },
+  { id: 'frekuensi',a: 334,b: 647,  light: 'dusk' },
+  { id: 'ehman',  a: 648,  b: 868,  light: 'dusk' },
+  { id: 'fakta',  a: 869,  b: 1051, light: 'ember' },
+  { id: 'teori',  a: 1052, b: 1273, light: 'ember' },
+  { id: 'debat',  a: 1274, b: 1396, light: 'night' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -33,22 +32,20 @@ const HERO = [-21.5, DECK, 0];
 const CAMS = {
   hook: [ { f: 0, pos: [-19.35, 7.42, 1.55], look: [-21.5, 7.32, 0], fov: 34 },
           { f: 60, pos: [-19.5, 7.42, 1.45], look: [-21.5, 7.32, 0], fov: 33 },
-          { f: 167, pos: [-24.5, 8.6, 7.5], look: [-20.5, 6.6, -0.5], fov: 44 } ],
-  program: [ { f: 168, pos: [-16.6, 7.42, 0.15], look: [-20.9, 7.05, -0.5], fov: 40 },
-             { f: 383, pos: [-16.95, 7.4, 0.1], look: [-20.9, 7.05, -0.5], fov: 38 } ],
-  senat: [ { f: 384, pos: [-19.0, 7.42, 1.3], look: [-21.5, 7.3, 0], fov: 34 },
-           { f: 599, pos: [-19.35, 7.42, 1.2], look: [-21.5, 7.3, 0], fov: 32, roll: -2 } ],
-  fakta: [ { f: 600, pos: [-16.2, 7.5, 0.15], look: [-21.5, 7.3, 0], fov: 32 },
-           { f: 791, pos: [-18.2, 7.45, 0.1], look: [-21.5, 7.3, 0], fov: 30 } ],
-  bakar: [ { f: 792, pos: [-19.0, 7.42, 1.3], look: [-21.5, 7.3, 0], fov: 33 },
-           { f: 911, pos: [-19.3, 7.42, 1.2], look: [-21.5, 7.3, 0], fov: 31, roll: 2 } ],
-  kotak: [ { f: 912, pos: [-12.9, 7.65, 0.0], look: [-19.5, 6.95, 0.0], fov: 42 },
-           { f: 1020, pos: [-14.5, 8.2, 4.5], look: [-20.0, 6.8, 0], fov: 44 },
-           { f: 1127, pos: [-15.0, 8.0, 4.2], look: [-20.0, 6.8, 0], fov: 42 } ],
-  teori: [ { f: 1128, pos: [-16.6, 7.42, 0.15], look: [-20.9, 7.05, -0.5], fov: 40 },
-           { f: 1271, pos: [-17.4, 7.5, 0.6], look: [-20.9, 7.1, -0.3], fov: 37 } ],
-  debat: [ { f: 1272, pos: [-13.6, 7.75, 0.2], look: [-20.5, 7.0, 0], fov: 40 },
-           { f: 1396, pos: [-14.6, 7.7, 0.2], look: [-20.5, 7.1, 0], fov: 37 } ],
+          { f: 130, pos: [-24.5, 8.6, 7.5], look: [-20.5, 6.6, -0.5], fov: 44 } ],
+  teleskop: [ { f: 115, pos: [-16.6, 7.42, 0.15], look: [-20.9, 7.05, -0.5], fov: 40 },
+             { f: 363, pos: [-16.95, 7.4, 0.1], look: [-20.9, 7.05, -0.5], fov: 38 } ],
+  frekuensi: [ { f: 334, pos: [-19.0, 7.42, 1.3], look: [-21.5, 7.3, 0], fov: 34 },
+           { f: 767, pos: [-19.35, 7.42, 1.2], look: [-21.5, 7.3, 0], fov: 32, roll: -2 } ],
+  fakta: [ { f: 869, pos: [-16.2, 7.5, 0.15], look: [-21.5, 7.3, 0], fov: 32 },
+           { f: 968, pos: [-18.2, 7.45, 0.1], look: [-21.5, 7.3, 0], fov: 30 } ],
+  ehman: [ { f: 648, pos: [-19.0, 7.42, 1.3], look: [-21.5, 7.3, 0], fov: 33 },
+           { f: 1124, pos: [-19.3, 7.42, 1.2], look: [-21.5, 7.3, 0], fov: 31, roll: 2 } ],
+  teori: [ { f: 1052, pos: [-12.9, 7.65, 0.0], look: [-19.5, 6.95, 0.0], fov: 42 },
+           { f: 1240, pos: [-14.5, 8.2, 4.5], look: [-20.0, 6.8, 0], fov: 44 },
+           { f: 1343, pos: [-15.0, 8.0, 4.2], look: [-20.0, 6.8, 0], fov: 42 } ],
+  debat: [ { f: 1274, pos: [-13.6, 7.75, 0.2], look: [-20.5, 7.0, 0], fov: 40 },
+           { f: 1552, pos: [-14.6, 7.7, 0.2], look: [-20.5, 7.1, 0], fov: 37 } ],
 };
 export const camAt = (f) => {
   const S = shotAt(f), K = CAMS[S.id]; let c;
@@ -75,12 +72,11 @@ export const actorsAt = (f, T) => {
   const friend = (o, pos = [-20.3, DECK, -1.05]) => out.push(R(T, 'civC', { seed: 32, blink: blinkAt(f, 32), ...o }, pos, { tint }));
   switch (S.id) {
     case 'hook': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }); friend({ expr: 'shock', facing: 1, look: 0.6 }); break;
-    case 'program': hero({ expr: 'squint', L: 'temple', R: 'point', look: 0.3, headTilt: q(3 * Math.sin(f * 0.25), 1) }); friend({ expr: 'neutral', facing: 1, look: 0.6 }); break;
-    case 'senat': hero({ expr: 'stubborn', L: 'point', R: 'hip', look: -0.2 }); friend({ expr: 'shock', L: 'cheek', R: 'cheek', facing: 1, look: 0.5 }); break;
+    case 'teleskop': hero({ expr: 'squint', L: 'temple', R: 'point', look: 0.3, headTilt: q(3 * Math.sin(f * 0.25), 1) }); friend({ expr: 'neutral', facing: 1, look: 0.6 }); break;
+    case 'frekuensi': hero({ expr: 'stubborn', L: 'point', R: 'hip', look: -0.2 }); friend({ expr: 'shock', L: 'cheek', R: 'cheek', facing: 1, look: 0.5 }); break;
     case 'fakta': hero({ expr: 'neutral', L: 'reach', R: 'point', look: 0.4, headTilt: 5 }); friend({ expr: 'squint', L: 'point', facing: 1, look: 0.5 }); break;
-    case 'bakar': { const s = q(smooth(ramp(f, 820, 900)), 2); hero({ expr: 'shock', L: 'cheek', R: 'reach', look: 0.5, tilt: q(-3 * s, 1), headTilt: q(6 * Math.sin(f * 0.35), 1) }); friend({ expr: 'shock', L: 'belly', R: 'belly', facing: 1 }); break; }
-    case 'kotak': hero({ expr: 'squint', L: 'reach', R: 'hang', look: -0.4, headTilt: 6 }); friend({ expr: 'neutral', L: 'point', facing: 1, look: 0.4, bob: q(Math.abs(Math.sin(f * 0.35)) * 0.018, 3) }); break;
-    case 'teori': hero({ expr: 'squint', L: 'temple', R: 'point', look: 0.3, headTilt: q(3 * Math.sin(f * 0.3), 1) }); friend({ expr: 'shock', L: 'cheek', R: 'cheek', facing: 1, look: 0.6 }); break;
+    case 'ehman': { const s = q(smooth(ramp(f, 760, 840)), 2); hero({ expr: 'shock', L: 'cheek', R: 'reach', look: 0.5, tilt: q(-3 * s, 1), headTilt: q(6 * Math.sin(f * 0.35), 1) }); friend({ expr: 'shock', L: 'belly', R: 'belly', facing: 1 }); break; }
+    case 'teori': hero({ expr: 'squint', L: 'reach', R: 'hang', look: -0.4, headTilt: 6 }); friend({ expr: 'neutral', L: 'point', facing: 1, look: 0.4 }); break;
     case 'debat': hero({ expr: 'stubborn', L: 'point', R: 'wave', look: 0.2 }); friend({ expr: 'squint', L: 'wave', R: 'point', facing: 1, look: 0.4, bob: q(Math.abs(Math.sin(f * 0.3)) * 0.015, 3) }); break;
   }
   return out;
@@ -88,12 +84,12 @@ export const actorsAt = (f, T) => {
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  if (S.id === 'bakar' || S.id === 'teori') {
+  if (S.id === 'ehman' || S.id === 'teori') {
     for (let i = 0; i < 7; i++) { const t = (f * 0.015 + i * 0.19) % 1;
       out.push(FX('leaf' + (i % 3), (p) => T.fxLeaf(p, ['#3a3a3a','#5a2e1e','#2a2a2a'][i % 3]),
         [-24 + t * 8, DECK + 0.6 + t * 2.4, -1.2 + i * 0.4], 0.1, { roll: q(t * 8 + i, 1) })); }
   }
-  if (S.id === 'hook' || S.id === 'kotak') {
+  if (S.id === 'hook' || S.id === 'fakta') {
     for (let i = 0; i < 3; i++) { const t = (f * 0.02 + i * 0.37) % 1;
       out.push(FX('drip' + i, (p) => T.fxDrip(p), [HERO[0] + 0.35, DECK + 1.1 - t * 1.0, 0.3 + i * 0.12], 0.09)); }
   }
