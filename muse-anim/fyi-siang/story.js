@@ -185,8 +185,8 @@ const drawAlarm = (f) => (p) => {
     p.line([[300 + Math.cos(ang) * r1, 470 + Math.sin(ang) * r1],
             [300 + Math.cos(ang) * r2, 470 + Math.sin(ang) * r2]], '#ff5c7a', 12, false);
   }
-  txt(p, 'ALARM BAHAYAMU', 300, 685, 44, '#ffe98a');
-  txt(p, 'TERLALU SENSITIF', 300, 752, 42, '#ff5c7a');
+  txt(p, 'ALARM BAHAYAMU', 300, 685, 34, '#ffe98a');
+  txt(p, 'TERLALU SENSITIF', 300, 752, 34, '#ff5c7a');
 };
 const drawKirim = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#0d1b3d');
