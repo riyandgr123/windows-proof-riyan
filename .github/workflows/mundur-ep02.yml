@@ -1,0 +1,147 @@
+name: Mundur episode 02 roblox (Cerita Sebelum Tidur ID)
+
+# Gerbang: run mode=stills dulu -> QC independen >=85 -> baru mode=full.
+# Native render 1080x1920 (komposisi kit 720x1280 --scale=1.5), master
+# upscale lanczos 2160x3840 + caption ASS di resolusi final, preview 540x960.
+# Tanpa data pribadi, token read-only, setup kit tidak pernah dijalankan.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills = gerbang 3 still saja; full = segmen paralel + merge"
+        type: choice
+        options: [stills, full]
+        default: stills
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mundur-ep02
+  cancel-in-progress: false
+
+env:
+  PROJECT: ${{ github.workspace }}\.tmp\mundur-project
+  SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
+  COMP: Mundur
+  TOTAL_FRAMES: "1859"
+  STILL_FRAMES: "8,73,89,158,174,242,258,327,343,413,429,494,510,645,661,773,789,878,894,967,983,1053,1069,1139,1155,1220,1236,1301,1317,1402,1418,1517,1533,1617,1633,1721,1737,1851"
+
+jobs:
+  stills:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup-mundur
+      - name: "Render gerbang still BERPASANGAN per beat 1-19 (awal+8 & akhir-8 frame: gerak kamera+karakter+latar khas wajib terbukti tiap beat)"
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, stills | Out-Null
+          foreach ($fr in $env:STILL_FRAMES.Split(',')) {
+            npx remotion still src/index.ts $env:COMP "stills/f$fr.png" --frame=$fr --scale=1.5 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+            if ($LASTEXITCODE -ne 0) { throw "still frame $fr gagal" }
+          }
+          Pop-Location
+      - name: Still kontrol contoh kit 03_roblox_10s (bukti engine render di runner)
+        continue-on-error: true
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:VIDEO = '03_roblox_10s'
+          npx remotion still src/index.ts Preview "stills/control-03.png" --frame=150 --scale=1.5 --gl=swiftshader --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+          Write-Host "control exit: $LASTEXITCODE"
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mundur-beat-stills
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}\.tmp\mundur-project\kit-extract\**\stills\*.png
+            ${{ github.workspace }}\.tmp\mundur-project\audit.log
+
+  segments:
+    if: inputs.mode == 'full'
+    needs: stills
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults: { run: { shell: pwsh } }
+    strategy:
+      fail-fast: false
+      matrix:
+        seg: 
+          - { n: 1, range: "0-309" }
+          - { n: 2, range: "310-619" }
+          - { n: 3, range: "620-929" }
+          - { n: 4, range: "930-1238" }
+          - { n: 5, range: "1239-1548" }
+          - { n: 6, range: "1549-1858" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup-mundur
+      - name: Render segmen ${{ matrix.seg.n }} frame ${{ matrix.seg.range }}
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, out | Out-Null
+          npx remotion render src/index.ts $env:COMP "out/seg-${{ matrix.seg.n }}.mp4" --frames=${{ matrix.seg.range }} --scale=1.5 --codec=h264 --crf=16 --timeout=240000 --concurrency=3 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+          if ($LASTEXITCODE -ne 0) { throw "segmen ${{ matrix.seg.n }} gagal" }
+          Pop-Location
+          # Flatten: salin ke root workspace agar artifact tidak bersarang
+          # (path glob upload-artifact mempertahankan struktur kit-extract\...\out\seg-*.mp4,
+          # sehingga merge lama yang mencari segs\seg-*.mp4 non-rekursif menemukan 0 file)
+          $segFile = Get-ChildItem "$env:PROJECT\kit-extract" -Recurse -Filter "seg-${{ matrix.seg.n }}.mp4" | Select-Object -First 1
+          if (-not $segFile) { throw "file segmen ${{ matrix.seg.n }} tidak ditemukan di $env:PROJECT\kit-extract" }
+          Copy-Item $segFile.FullName "${{ github.workspace }}\seg-${{ matrix.seg.n }}.mp4" -Force
+          Get-Item "${{ github.workspace }}\seg-${{ matrix.seg.n }}.mp4" | Format-List FullName, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mundur-seg-${{ matrix.seg.n }}
+          retention-days: 7
+          if-no-files-found: error
+          path: seg-${{ matrix.seg.n }}.mp4
+
+  merge:
+    if: inputs.mode == 'full'
+    needs: segments
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: mundur-seg-*, path: segs, merge-multiple: true }
+      - name: Gabung segmen, master 2160x3840 + caption, preview ringan
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          # Rekursif: tahan struktur bersarang artifact lama/baru
+          # (segs\seg-1.mp4 maupun segs\kit-extract\...\out\seg-1.mp4)
+          Write-Host "isi segs:"
+          Get-ChildItem segs -Recurse -File | ForEach-Object { Write-Host "  $($_.FullName) ($($_.Length) byte)" }
+          $files = @(Get-ChildItem segs -Recurse -Filter 'seg-*.mp4' -File | Sort-Object Name)
+          Write-Host "segmen: $($files.Count) (expect 6)"
+          if ($files.Count -ne 6) { throw "jumlah segmen $($files.Count) != 6" }
+          $files | ForEach-Object { "file '$($_.FullName)'" } | Set-Content concat.txt -Encoding ascii
+          New-Item -ItemType Directory -Force out | Out-Null
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy out\joined-1080x1920.mp4
+          ffmpeg -y -i out\joined-1080x1920.mp4 -i mundur\audio\vo.m4a `
+            -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=mundur/caption.ass" `
+            -map 0:v -map 1:a -c:v libx264 -crf 15 -preset medium -pix_fmt yuv420p -r 24 `
+            -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -shortest -map_metadata -1 -fflags +bitexact -movflags +faststart `
+            out\mundur-master-2160x3840.mp4
+          ffmpeg -y -i out\mundur-master-2160x3840.mp4 -vf "scale=540:960" `
+            -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p -c:a aac -b:a 96k `
+            -map_metadata -1 -fflags +bitexact -movflags +faststart out\mundur-preview.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 out\mundur-master-2160x3840.mp4
+          ffprobe -v error -show_entries stream=width,height -show_entries format=duration,size -of default=noprint_wrappers=1 out\mundur-preview.mp4
+          ffmpeg -y -v error -i out\mundur-master-2160x3840.mp4 -vf "select='eq(n\,38)+eq(n\,114)+eq(n\,200)+eq(n\,290)+eq(n\,379)+eq(n\,462)+eq(n\,566)+eq(n\,690)+eq(n\,807)+eq(n\,908)+eq(n\,1000)+eq(n\,1093)+eq(n\,1181)+eq(n\,1264)+eq(n\,1354)+eq(n\,1460)+eq(n\,1558)+eq(n\,1651)+eq(n\,1769)',scale=432:768,tile=5x4" -frames:v 1 out\qc-sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mundur-proof
+          retention-days: 7
+          path: out\*
