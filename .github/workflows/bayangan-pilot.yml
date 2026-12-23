@@ -26,7 +26,7 @@ env:
   SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
   COMP: Bayangan
   TOTAL_FRAMES: "1850"
-  STILL_FRAMES: "38,50,121,133,206,218,286,298,363,375,449,461,547,559,652,664,766,778,869,881,954,966,1042,1054,1142,1154,1248,1260,1345,1357,1454,1466,1579,1591,1693,1705,1799,1811"
+  STILL_FRAMES: "8,71,87,160,176,241,257,319,335,395,411,491,507,591,607,700,716,818,834,907,923,988,1004,1084,1100,1188,1204,1296,1312,1382,1398,1513,1529,1632,1648,1741,1757,1842"
 
 jobs:
   stills:
@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/roblox-setup
-      - name: "Render gerbang still BERPASANGAN per beat 1-19 (tengah beat + 0,5 dtk, scene relevan + gerak wajib terbukti tiap beat)"
+      - name: "Render gerbang still BERPASANGAN per beat 1-19 (awal+8 & akhir-8 frame: gerak kamera+karakter+latar khas wajib terbukti tiap beat)"
         run: |
           $code = Get-Content "$env:PROJECT\code-dir.txt"
           Push-Location $code
