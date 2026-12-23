@@ -20,11 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/muse-anim-tiktok-setup
-      - name: Render gate 3 stills (hook, bakar, debat)
+      - name: Render gate 7 stills relevan per beat
         run: |
           Push-Location $env:PROJECT
           New-Item -ItemType Directory -Force stills/a | Out-Null
-          node render.mjs stills/a "5,750,1300"
+          node render.mjs stills/a "5,220,500,750,950,1150,1320"
           $env:PYTHONPATH = "$env:PROJECT\.pydeps"
           python sheet.py stills/a stills/sheet_a.jpg
           python -c "from PIL import Image; import glob; [print(f, Image.open(f).size) for f in sorted(glob.glob('stills/a/*'))]"
@@ -104,7 +104,7 @@ jobs:
             -c:a aac -b:a 96k -map_metadata -1 -movflags +faststart `
             out\wow-preview.mp4
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 out\wow-master-2160x3840.mp4
-          ffmpeg -y -v error -i out\wow-master-2160x3840.mp4 -vf "select='eq(n\,5)+eq(n\,750)+eq(n\,1300)',tile=3x1" -frames:v 1 out\qc-sheet.jpg
+          ffmpeg -y -v error -i out\wow-master-2160x3840.mp4 -vf "select='eq(n\,5)+eq(n\,220)+eq(n\,500)+eq(n\,750)+eq(n\,950)+eq(n\,1150)+eq(n\,1320)',scale=540:960,tile=7x1" -frames:v 1 out\qc-sheet.jpg
           ffmpeg -y -v error -i out\wow-master-2160x3840.mp4 -vf "select='eq(n\,10)',scale=1080:1920" -frames:v 1 out\thumbnail.jpg
       - uses: actions/upload-artifact@v4
         with:
