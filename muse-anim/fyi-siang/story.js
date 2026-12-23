@@ -164,15 +164,16 @@ const drawLelah = (f) => (p) => {
   p.ell(205, 420, 70, 70, '#e8ecff', 12);
   p.ell(178, 398, 62, 62, '#141433', 10);
   const zz = 1 + 0.08 * Math.sin(f * 0.18);
-  txt(p, 'Z', 360, 360, 64 * zz, '#7df9ff');
-  txt(p, 'Z', 408, 300, 44 * zz, '#7df9ff');
-  txt(p, 'Z', 442, 258, 32 * zz, '#7df9ff');
+  txt(p, 'Z', 368, 448, 60 * zz, '#7df9ff');
+  txt(p, 'Z', 414, 392, 42 * zz, '#7df9ff');
+  txt(p, 'Z', 448, 348, 30 * zz, '#7df9ff');
   shadowFigure(p, 300, 740, 0.72, 20 * Math.sin(f * 0.13), 0.7);
-  txt(p, 'TEBAKAN MAKIN LIAR', 300, 782, 36, '#ff8fa3');
+  txt(p, 'TEBAKAN MAKIN LIAR', 300, 782, 29, '#ff8fa3');
 };
 const drawAlarm = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#2b0d1e');
-  txt(p, 'BUKAN BAYANGANNYA', 300, 252, 38, '#ffffff');
+  txt(p, 'BUKAN', 300, 238, 44, '#ffffff');
+  txt(p, 'BAYANGANNYA', 300, 292, 44, '#ffffff');
   // lonceng alarm besar bergetar
   const shake = 8 * Math.sin(f * 0.9);
   p.ell(300 + shake, 470, 120, 120, '#ffe98a', 14);
