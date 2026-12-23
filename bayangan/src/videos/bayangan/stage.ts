@@ -30,7 +30,7 @@ export const SHOTS: Record<number, Cast[]> = {
   // 2 HARGA: sam membeku (dalam es, props), hero menoleh kaget
   2: [c('sam', -0.58, -0.3, 'scared', 0, { tremble: true }), c('kid', 0.65, 0.9, 'wow', 0.55, { lookAmp: 0.8 })],
   // 3 PAK POS: dad jalan bawa tas surat (props mengikuti), hero menonton
-  3: [c('dad', -0.78, -0.9, 'smile', 1.0), c('kid', 0.4, 1.0, 'smile', 0.55, { lookAmp: 0.5 })],
+  3: [c('dad', -0.9, -0.9, 'smile', 1.0), c('kid', 0.24, 1.0, 'smile', 0.55, { lookAmp: 0.5 })],
   // 4 BALAPAN: tiga anak lari kencang ke garis finish, hero tertinggal
   4: [c('leo', -0.87, -1.55, 'grin', 1.22), c('nina', -0.3, -0.7, 'grin', 1.18), c('maya', 0.3, -1.55, 'laugh', 1.18), c('kid', 0.9, 0.05, 'worried', 0.98, { lookAmp: 0.6 })],
   // 5 KUCING: hero jalan pelan menoleh ke kucing+mangkuk (props)
@@ -55,7 +55,7 @@ export const SHOTS: Record<number, Cast[]> = {
   // 14 WALI KOTA: dad di podium megafon (props), warga bingung
   14: [c('dad', -0.55, -2.12, 'angry', 0, { wave: 0.9 }), c('kid', 0.58, 1.1, 'worried', 0.55, { lookAmp: 0.75 }), c('leo', -0.98, -0.3, 'scared', 0, { sway: 0.09, tremble: true }), c('maya', 1.06, -0.55, 'scared', 0, { sway: 0.09, tremble: true })],
   // 15 ADIK MENANGIS: nina menangis (air mata props), hero ditarik bayangannya menjauh
-  15: [c('nina', -0.78, -0.95, 'sad', 0.12, { tremble: true }), c('kid', 0.55, 0.95, 'scared', 0.32, { vx: 0.12, sway: 0.06, lookAmp: 0.85 }), c('leo', -1.1, -2.1, 'scared', 0, { sway: 0.11 }), c('maya', 1.1, -2.1, 'scared', 0, { sway: 0.11 })],
+  15: [c('nina', -0.78, -0.95, 'sad', 0.12, { tremble: true }), c('kid', 0.55, 0.95, 'scared', 0.32, { vx: 0.12, sway: 0.06, lookAmp: 0.85 }), c('leo', -0.95, -2.1, 'scared', 0, { sway: 0.11 }), c('maya', 0.95, -2.1, 'scared', 0, { sway: 0.11 })],
   // 16 TWIST: hero berhenti, menoleh; bayangan kecilnya menunjuk saklar (props)
   16: [c('kid', -0.48, 0.65, 'wow', 0.26, { lookAmp: 0.95 })],
   // 17 MENANG: hero lari menyamping ke saklar, menarik tuas, kota menyala

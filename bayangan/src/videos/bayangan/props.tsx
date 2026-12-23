@@ -19,14 +19,14 @@ export const Ball = ({ p, r, color, emissive, sy = 1, sz = 1, opacity }: any) =>
       opacity={opacity ?? 1} emissive={emissive || '#000000'} emissiveIntensity={emissive ? 1.6 : 0} />
   </mesh>
 );
-const Cyl = ({ p, r, h, color, rx = 0, rz = 0, emissive, opacity }: any) => (
+export const Cyl = ({ p, r, h, color, rx = 0, rz = 0, emissive, opacity }: any) => (
   <mesh position={p} rotation={[rx, 0, rz]}>
     <cylinderGeometry args={[r, r, h, 20]} />
     <meshStandardMaterial color={color} roughness={0.85} transparent={opacity !== undefined}
       opacity={opacity ?? 1} emissive={emissive || '#000000'} emissiveIntensity={emissive ? 1.4 : 0} />
   </mesh>
 );
-const Cone = ({ p, r, h, color, rx = 0, rz = 0, opacity }: any) => (
+export const Cone = ({ p, r, h, color, rx = 0, rz = 0, opacity }: any) => (
   <mesh position={p} rotation={[rx, 0, rz]}>
     <coneGeometry args={[r, h, 18]} />
     <meshStandardMaterial color={color} roughness={0.85} transparent={opacity !== undefined} opacity={opacity ?? 1} />
@@ -119,7 +119,7 @@ const Cat = ({ t }: any) => {
         <Box p={[0, 0.22, -0.55]} s={[0.1, 0.1, 0.55]} color="#f39c3c" rx={-0.7 + Math.sin(t * 5) * 0.25} />
       </group>
       {/* mangkuk + ikan di titik bayangan tiba */}
-      <group position={[0.78, 0, 1.85]}>
+      <group position={[0.6, 0, 1.28]}>
         <Cyl p={[0, 0.13, 0]} r={0.36} h={0.26} color="#e74c3c" />
         <Cyl p={[0, 0.27, 0]} r={0.31} h={0.05} color="#f7c948" />
         <Ball p={[0.05, 0.34, 0]} r={0.17} color="#7fb3d5" sy={0.45} />
@@ -173,9 +173,9 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <TextSign p={[-0.72, 2.95, -2.7]} lines={['MEMBEKU!']} w={1.9} bg="#dff3ff" fg="#2471a3" />
     </>); }
     case 3: { const dad = byWho('dad'); return (<>
-      <TextSign p={[0, 3.0, -2.8]} lines={['KANTOR', 'POS']} w={2.1} bg="#2471a3" fg="#ffffff" />
+      <TextSign p={[0.38, 3.0, -2.8]} lines={['KANTOR', 'POS']} w={2.1} bg="#2471a3" fg="#ffffff" />
       {/* kotak pos merah foreground kanan */}
-      <group position={[1.3, 0, 1.15]} rotation={[0, -0.3, 0]}>
+      <group position={[1.16, 0, 0.92]} rotation={[0, -0.3, 0]}>
         <Box p={[0, 0.58, 0]} s={[0.6, 0.98, 0.48]} color="#c0392b" />
         <Box p={[0, 1.14, 0]} s={[0.7, 0.16, 0.56]} color="#96281b" />
         <Box p={[0, 0.92, 0.29]} s={[0.5, 0.09, 0.04]} color="#20202c" />
@@ -255,7 +255,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     </>);
     case 9: return (<>
       {/* balon ejekan di atas teman-teman */}
-      {[-1.02, 1.02].map((x, i) => (
+      {[-0.8, 0.8].map((x, i) => (
         <group key={x} position={[x, 2.72 + Math.sin(t * 3 + i * 2) * 0.09, -0.95]}>
           <Ball p={[0, 0, 0]} r={0.54} color="#ffffff" sy={0.78} sz={0.42} />
           <Cone p={[0, -0.52, 0]} r={0.15} h={0.32} color="#ffffff" rx={Math.PI} />
@@ -327,7 +327,8 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       {nina && [-0.16, 0.16].map((dx, i) => (
         <Ball key={i} p={[nina.p[0] + dx, 1.35 - ((t * 0.9 + i * 0.5) % 1) * 0.85, nina.p[2] + 0.34]} r={0.075} color="#7fd4ff" emissive="#4db8ff" sy={1.35} />
       ))}
-      <TextSign p={[0, 3.22, -3.55]} lines={['FESTIVAL', 'LAMPION']} w={2.15} bg="#3a3f66" fg="#d7ddff" />
+      {/* close-up emosional: papan festival sengaja dilepas (terpotong
+          di shot dekat), lokasi terbaca dari kios+lampion padam set.tsx */}
     </>); }
     case 16: return (<>
       <SwitchBox t={t} shot={16} />
@@ -344,7 +345,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         const a = i / 10 * Math.PI * 2, r = 0.7 + Math.min(1.6, (t - 1.7) * 1.5);
         return <Ball key={i} p={[0.72 + Math.cos(a) * r, 1.9 + Math.sin(a) * r * 0.75, -0.55]} r={0.11} color="#ffe66d" emissive="#ffcf2e" />;
       })}
-      <TextSign p={[-0.95, 3.12, -3.55]} lines={['FESTIVAL', 'LAMPION']} w={1.9} bg="#7a3b5e" fg="#ffe66d" />
+      <TextSign p={[-0.5, 3.12, -3.55]} lines={['FESTIVAL', 'LAMPION']} w={1.9} bg="#7a3b5e" fg="#ffe66d" />
     </>);
     case 18: return (<>
       {/* perisai + hati bayangan penjaga di belakang hero */}
