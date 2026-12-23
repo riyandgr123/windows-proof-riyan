@@ -1,0 +1,60 @@
+name: Muse animation kit setup FYI siang
+description: Assemble riyenz30 stickman kit on runner, install FYI siang story.js. setup.sh audited as text, never run.
+runs:
+  using: composite
+  steps:
+    - name: Setup Node 22
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - name: Setup Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Clone skill repo and extract kit
+      shell: pwsh
+      run: |
+        git clone --depth 1 https://github.com/riyenz30/muse-ai-animation-skill.git "$env:SRC"
+        git -C "$env:SRC" rev-parse HEAD
+        New-Item -ItemType Directory -Force "$env:PROJECT" | Out-Null
+        $zip = "$env:SRC\kits\stickman\cartoon-short-kit.zip"
+        Get-FileHash $zip -Algorithm SHA256 | Format-List
+        Expand-Archive $zip -DestinationPath "$env:PROJECT\kit-extract" -Force
+    - name: Audit setup.sh as text, assemble, install custom story
+      shell: pwsh
+      run: |
+        python muse-anim/prep.py --kit "$env:PROJECT\kit-extract\cartoon-short-kit" --project "$env:PROJECT"
+        Copy-Item muse-anim/mix.py "$env:PROJECT\mix.py"
+        Copy-Item muse-anim/fyi-siang/story.js "$env:PROJECT\web\story.js" -Force
+        Write-Host "custom story.js installed (FYI siang libur terhapus)"
+        Get-Content "$env:PROJECT\audit.log" | Select-Object -Last 15
+    - name: Complete three.js r160
+      shell: pwsh
+      run: |
+        $lib = "$env:PROJECT\web\lib"
+        New-Item -ItemType Directory -Force $lib | Out-Null
+        Push-Location $lib
+        npm pack three@0.160.0
+        tar -xf three-0.160.0.tgz package/build/three.module.js
+        Move-Item package/build/three.module.js "$lib\three.module.js" -Force
+        Pop-Location
+    - name: Complete vendor toon.ts (audit, strip types)
+      shell: pwsh
+      run: |
+        git clone --depth 1 https://github.com/mromidev/claude-animated-shorts.git "$env:PROJECT\vendor-src"
+        $toon = Get-ChildItem -Recurse "$env:PROJECT\vendor-src" -Filter toon.ts | Select-Object -First 1
+        if (-not $toon) { throw "toon.ts not found" }
+        Select-String -Path $toon.FullName -Pattern "fetch\(|https?://|credential|password|token|process\.env" |
+          ForEach-Object { Write-Host "AUDIT-HIT: $($_.Line.Trim())" }
+        node muse-anim/strip-toon.mjs $toon.FullName "$env:PROJECT\web\toonbase.js"
+        Get-Content "$env:PROJECT\web\toonbase.js", "$env:PROJECT\web\roman.js" |
+          Set-Content "$env:PROJECT\web\toon.js" -Encoding utf8
+    - name: Install project-local deps
+      shell: pwsh
+      run: |
+        Push-Location $env:PROJECT
+        npm init -y | Out-Null
+        npm install playwright
+        node node_modules/playwright-core/cli.js install chromium
+        Pop-Location
+        python -m pip install --target "$env:PROJECT\.pydeps" numpy Pillow
