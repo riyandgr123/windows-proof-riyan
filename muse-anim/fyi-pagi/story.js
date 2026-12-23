@@ -73,8 +73,7 @@ export const actorsAt = (f, T) => {
     case 'baru': {
       const late = f > 850;
       hero(late ? { expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }
-                : { expr: 'smile', L: 'point', R: 'wave', look: 0.2 });
-      if (!late) friend({ expr: 'squint', L: 'wave', R: 'point', facing: 1, look: 0.4, bob: q(Math.abs(Math.sin(f * 0.3)) * 0.015, 3) });
+                : { expr: 'smile', L: 'point', R: 'wave', look: 0.2 }, late ? [-21.5, DECK, -0.62] : HERO);
       break;
     }
   }
@@ -142,8 +141,8 @@ const drawPenanda = (f) => (p) => {
   panel(p, 300, 500, 520, 650, '#160f24');
   // head silhouette with memory pins
   p.ell(255, 430, 150, 165, '#f5c9a0', 16);
-  p.ell(255, 350, 150, 80, '#241a12', 10);
-  const pins = [[190,380],[300,350],[340,460],[215,500],[285,545]];
+  p.ell(255, 315, 150, 55, '#241a12', 10);
+  const pins = [[190,400],[305,385],[340,475],[215,510],[285,555]];
   pins.forEach(([x,y], i) => {
     const bob = Math.sin(f * 0.18 + i * 1.3) * 8;
     p.dot(x, y + bob, 30, ['#ff5c7a','#ffe98a','#39ff9a','#7df9ff','#c792ff'][i]);
@@ -188,7 +187,7 @@ export const fxAt = (f, T) => {
     case 'ngebut': return [P('clock-fast', drawNgebut(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
     case 'penanda': return [P('memory-pins', drawPenanda(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
     case 'kelas': return [P('class-shrink', drawKelas(f), [-22.5, DECK + 0.10, 0.55], 1.38)];
-    case 'baru': return [P('one-new', drawBaru(f), [-22.5, DECK + 0.05, 0.55], 1.50)];
+    case 'baru': return f > 850 ? [P('calendar-loop', drawBaru(f), [-22.6, DECK + 0.30, 0.22], 1.00)] : [P('one-new', drawBaru(f), [-22.5, DECK + 0.05, 0.55], 1.50)];
     default: return [];
   }
 };
