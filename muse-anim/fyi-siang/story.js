@@ -23,7 +23,7 @@ export const LIGHTS = {
     glint: '#ffe2a8', vig: 0.32, shadowExt: 18 },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
-const HERO = [-21.5, DECK, -0.10];
+const HERO = [-21.5, DECK, -0.32];
 const CAM = (a, b) => [ { f: a, pos: [-16.6, 7.7, 0.15], look: [-21.3, 7.2, 0.05], fov: 43 },
                         { f: b, pos: [-17.0, 7.65, 0.10], look: [-21.3, 7.2, 0.05], fov: 41 } ];
 const CAMS = { hook: CAM(0, 86), tes: CAM(87, 263), ujung: CAM(264, 440), akar: CAM(441, 564),
@@ -52,9 +52,9 @@ export const actorsAt = (f, T) => {
   const hero = (o, pos = HERO) => out.push(R(T, HERO_OUTFIT, { seed: 7, blink: blinkAt(f, 7), bob: idle, ...o }, pos, { tint }));
   switch (S.id) {
     case 'hook': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }); break;
-    case 'tes': hero({ expr: 'squint', L: 'point', R: 'temple', look: 0.3, headTilt: q(3 * Math.sin(f * 0.25), 1) }); break;
+    case 'tes': hero({ expr: 'neutral', L: 'point', R: 'temple', look: 0.3, headTilt: q(3 * Math.sin(f * 0.25), 1) }); break;
     case 'ujung': hero({ expr: 'neutral', L: 'point', R: 'temple', look: 0.4, headTilt: 5 }); break;
-    case 'akar': hero({ expr: 'squint', L: 'point', R: 'belly', look: 0.3, headTilt: 6 }); break;
+    case 'akar': hero({ expr: 'neutral', L: 'point', R: 'belly', look: 0.3, headTilt: 6 }); break;
     case 'bukti': hero({ expr: 'grin', L: 'point', R: 'wave', bob: q(Math.abs(Math.sin(f * 0.3)) * 0.02, 3) }); break;
     case 'kirim': hero({ expr: 'smile', L: 'point', R: 'wave', look: 0.2 }); break;
     case 'loop': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }); break;
@@ -150,7 +150,7 @@ const drawKirim = (f) => (p) => {
 };
 export const fxAt = (f, T) => {
   const S = shotAt(f), bucket = Math.floor(f / 6);
-  const P = (name, draw) => FX(`${name}-${bucket}`, draw, [-22.5, DECK + 0.08, 0.62], 1.22, { order: 6 });
+  const P = (name, draw) => FX(`${name}-${bucket}`, draw, [-22.5, DECK + 0.08, 0.42], 1.22, { order: 6 });
   switch (S.id) {
     case 'hook': return [P('hair-razor', drawHook(f))];
     case 'tes': return [P('tes-12', drawTes(f))];
