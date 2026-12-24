@@ -1,0 +1,175 @@
+name: Bisik episode 03 roblox (Cerita Sebelum Tidur ID)
+
+# Gerbang: run mode=stills dulu -> QC independen >=85 -> baru mode=full.
+# Mode dibaca dari bisik/mode.txt (push) atau input dispatch.
+# Audio biner dikirim base64 (bisik/audio/audio-final.mp3.b64),
+# di-decode di adapt.py (public) dan di job merge.
+# Native render 1080x1920 (komposisi kit 720x1280 --scale=1.5), master
+# upscale lanczos 2160x3840 + caption ASS di resolusi final, preview 540x960.
+# Tanpa data pribadi, token read-only, setup kit tidak pernah dijalankan.
+
+on:
+  push:
+    paths:
+      - "bisik/**"
+      - ".github/workflows/bisik-ep03.yml"
+      - ".github/actions/roblox-setup-bisik/**"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills = gerbang 3 still saja; full = segmen paralel + merge"
+        type: choice
+        options: [stills, full]
+        default: stills
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bisik-ep03
+  cancel-in-progress: false
+
+env:
+  PROJECT: ${{ github.workspace }}\.tmp\bisik-project
+  SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
+  COMP: Bisik
+  TOTAL_FRAMES: "1934"
+  STILL_FRAMES: "8,67,83,146,162,234,250,336,352,430,446,509,525,637,653,754,770,866,882,952,968,1040,1056,1147,1163,1250,1266,1339,1355,1424,1440,1554,1570,1701,1717,1805,1821,1926"
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ -f bisik/mode.txt ]; then
+            echo "mode=$(tr -d ' \r\n' < bisik/mode.txt)" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=stills" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+  stills:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup-bisik
+      - name: "Render gerbang still BERPASANGAN per beat 1-19 (awal+8 & akhir-8 frame: gerak kamera+karakter+latar khas wajib terbukti tiap beat)"
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, stills | Out-Null
+          foreach ($fr in $env:STILL_FRAMES.Split(',')) {
+            npx remotion still src/index.ts $env:COMP "stills/f$fr.png" --frame=$fr --scale=1.5 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+            if ($LASTEXITCODE -ne 0) { throw "still frame $fr gagal" }
+          }
+          Pop-Location
+      - name: Still kontrol contoh kit 03_roblox_10s (bukti engine render di runner)
+        continue-on-error: true
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:VIDEO = '03_roblox_10s'
+          npx remotion still src/index.ts Preview "stills/control-03.png" --frame=150 --scale=1.5 --gl=swiftshader --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+          Write-Host "control exit: $LASTEXITCODE"
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bisik-beat-stills
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}\.tmp\bisik-project\kit-extract\**\stills\*.png
+            ${{ github.workspace }}\.tmp\bisik-project\audit.log
+
+  segments:
+    if: needs.decide.outputs.mode == 'full'
+    needs: [decide, stills]
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults: { run: { shell: pwsh } }
+    strategy:
+      fail-fast: false
+      matrix:
+        seg: 
+          - { n: 1, range: "0-321" }
+          - { n: 2, range: "322-644" }
+          - { n: 3, range: "645-966" }
+          - { n: 4, range: "967-1288" }
+          - { n: 5, range: "1289-1611" }
+          - { n: 6, range: "1612-1933" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup-bisik
+      - name: Render segmen ${{ matrix.seg.n }} frame ${{ matrix.seg.range }}
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, out | Out-Null
+          npx remotion render src/index.ts $env:COMP "out/seg-${{ matrix.seg.n }}.mp4" --frames=${{ matrix.seg.range }} --scale=1.5 --codec=h264 --crf=16 --timeout=240000 --concurrency=3 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+          if ($LASTEXITCODE -ne 0) { throw "segmen ${{ matrix.seg.n }} gagal" }
+          Pop-Location
+          # Flatten: salin ke root workspace agar artifact tidak bersarang
+          # (path glob upload-artifact mempertahankan struktur kit-extract\...\out\seg-*.mp4,
+          # sehingga merge lama yang mencari segs\seg-*.mp4 non-rekursif menemukan 0 file)
+          $segFile = Get-ChildItem "$env:PROJECT\kit-extract" -Recurse -Filter "seg-${{ matrix.seg.n }}.mp4" | Select-Object -First 1
+          if (-not $segFile) { throw "file segmen ${{ matrix.seg.n }} tidak ditemukan di $env:PROJECT\kit-extract" }
+          Copy-Item $segFile.FullName "${{ github.workspace }}\seg-${{ matrix.seg.n }}.mp4" -Force
+          Get-Item "${{ github.workspace }}\seg-${{ matrix.seg.n }}.mp4" | Format-List FullName, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bisik-seg-${{ matrix.seg.n }}
+          retention-days: 7
+          if-no-files-found: error
+          path: seg-${{ matrix.seg.n }}.mp4
+
+  merge:
+    if: needs.decide.outputs.mode == 'full'
+    needs: [decide, segments]
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: bisik-seg-*, path: segs, merge-multiple: true }
+      - name: Gabung segmen, master 2160x3840 + caption, preview ringan
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          # Rekursif: tahan struktur bersarang artifact lama/baru
+          # (segs\seg-1.mp4 maupun segs\kit-extract\...\out\seg-1.mp4)
+          Write-Host "isi segs:"
+          Get-ChildItem segs -Recurse -File | ForEach-Object { Write-Host "  $($_.FullName) ($($_.Length) byte)" }
+          $files = @(Get-ChildItem segs -Recurse -Filter 'seg-*.mp4' -File | Sort-Object Name)
+          Write-Host "segmen: $($files.Count) (expect 6)"
+          if ($files.Count -ne 6) { throw "jumlah segmen $($files.Count) != 6" }
+          $files | ForEach-Object { "file '$($_.FullName)'" } | Set-Content concat.txt -Encoding ascii
+          New-Item -ItemType Directory -Force out | Out-Null
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy out\joined-1080x1920.mp4
+          # Audio dari base64 teks (snapshot push hanya UTF-8)
+          $b64 = Get-Content bisik\audio\audio-final.mp3.b64 -Raw
+          [IO.File]::WriteAllBytes("bisik\audio\audio-final.mp3", [Convert]::FromBase64String($b64))
+          Get-Item bisik\audio\audio-final.mp3 | Format-List FullName, Length
+          ffmpeg -y -i out\joined-1080x1920.mp4 -i bisik\audio\audio-final.mp3 `
+            -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=bisik/caption.ass" `
+            -map 0:v -map 1:a -c:v libx264 -b:v 38M -maxrate 48M -bufsize 96M -preset medium -pix_fmt yuv420p -r 24 `
+            -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -shortest -map_metadata -1 -fflags +bitexact -movflags +faststart `
+            out\bisik-master-2160x3840.mp4
+          ffmpeg -y -i out\bisik-master-2160x3840.mp4 -vf "scale=540:960" `
+            -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p -c:a aac -b:a 96k `
+            -map_metadata -1 -fflags +bitexact -movflags +faststart out\bisik-preview.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 out\bisik-master-2160x3840.mp4
+          ffprobe -v error -show_entries stream=width,height -show_entries format=duration,size -of default=noprint_wrappers=1 out\bisik-preview.mp4
+          ffmpeg -y -v error -i out\bisik-master-2160x3840.mp4 -vf "select='eq(n\,37)+eq(n\,114)+eq(n\,198)+eq(n\,293)+eq(n\,391)+eq(n\,477)+eq(n\,581)+eq(n\,703)+eq(n\,818)+eq(n\,917)+eq(n\,1004)+eq(n\,1101)+eq(n\,1206)+eq(n\,1302)+eq(n\,1389)+eq(n\,1497)+eq(n\,1635)+eq(n\,1761)+eq(n\,1873)',scale=432:768,tile=5x4" -frames:v 1 out\qc-sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bisik-proof
+          retention-days: 7
+          path: out\*
