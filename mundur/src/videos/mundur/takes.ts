@@ -28,8 +28,9 @@ export const TAKES: Record<number, Take> = {
   // 1 HOOK alun-alun: crane turun membuka kota, hero maju kiri vs
   // kerumunan mundur kanan; follow parsial agar kerumunan tak hilang
   1: t(-20, 9, 7.4, 6.0, 4.5, 2.4, 'crane', { fov: 50, ty: 1.05, follow: 0.62 }),
-  // 2 PETUGAS KOIN: low angle close, dolly masuk, koin melayang ke petugas
-  2: t(16, 4, 4.9, 3.9, 0.7, 1.0, 'dolly', { fov: 47, tx: 0.1, ty: 1.18, tz: -0.2 }),
+  // 2 PETUGAS KOIN: low angle, dolly masuk (radius dilonggarkan 24 Des:
+  // papan MAJU=KOIN HILANG utuh, tidak terpotong/tertutup topi petugas)
+  2: t(14, 2, 5.4, 4.5, 0.75, 1.05, 'dolly', { fov: 47, tx: -0.05, ty: 1.22, tz: -0.2 }),
   // 3 PAK POS: truck menyamping, kotak pos parallax, pak pos mundur
   3: t(-18, -8, 5.4, 5.1, 1.6, 1.85, 'truck', { fov: 48, tx: -0.25, ty: 1.05 }),
   // 4 TIM BOLA: kamera tanah, pemain mundur + bola ke gawang latar
@@ -51,12 +52,14 @@ export const TAKES: Record<number, Take> = {
   11: t(-10, 6, 4.9, 5.9, 0.72, 1.05, 'dolly', { fov: 51, tx: 0.15, ty: 1.05, shake: 1.6 }),
   // 12 TABRAKAN GAG: orbit + dutch roll + handheld panik
   12: t(16, -14, 6.6, 6.1, 2.8, 2.2, 'orbit', { fov: 52, roll: -4.5, ty: 0.98, tz: -0.5, shake: 2.5 }),
-  // 13 WALI KOTA: low angle podium + balai kota menjulang
-  13: t(11, -9, 5.9, 5.3, 0.78, 1.05, 'push', { fov: 49, tx: -0.2, ty: 1.3, tz: -0.9 }),
+  // 13 WALI KOTA: low angle podium + balai kota (radius dilonggarkan
+  // 24 Des agar papan BALAI KOTA + balon ? tidak saling menutup)
+  13: t(11, -9, 6.2, 5.7, 0.78, 1.05, 'push', { fov: 49, tx: -0.1, ty: 1.3, tz: -0.9 }),
   // 14 ADIK GERBANG: close-up orbit pelan, bola raksasa mendekat latar
   14: t(-12, 7, 5.2, 4.7, 1.45, 1.3, 'orbit', { fov: 47, tx: 0.05, ty: 1.15, tz: -0.35 }),
-  // 15 TUAS REM: low dramatis, hero sepertiga kiri, tuas raksasa kanan
-  15: t(-27, -12, 4.9, 4.0, 0.62, 0.92, 'dolly', { fov: 47, tx: 0.4, ty: 1.28, tz: -0.45 }),
+  // 15 TUAS REM: low dramatis, hero kiri, tuas kanan (az/tx/radius
+  // dilonggarkan 24 Des: papan FESTIVAL BOLA utuh, REM BOLA tetap utuh)
+  15: t(-20, -10, 5.4, 4.6, 0.65, 0.95, 'dolly', { fov: 47, tx: 0.15, ty: 1.28, tz: -0.45 }),
   // 16 LARI MAJU: tracking dolly, hero sprint ke kamera, warga mundur
   // menjauh dua sisi, bola raksasa di belakang
   16: t(7, -7, 4.5, 5.2, 1.05, 1.35, 'dolly', { fov: 51, ty: 1.05, shake: 1.7 }),

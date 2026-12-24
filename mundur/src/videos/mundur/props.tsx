@@ -27,8 +27,8 @@ export const Cyl = ({ p, r, h, color, rx = 0, rz = 0, emissive, opacity }: any) 
       opacity={opacity ?? 1} emissive={emissive || '#000000'} emissiveIntensity={emissive ? 1.4 : 0} />
   </mesh>
 );
-export const Cone = ({ p, r, h, color, rx = 0, rz = 0, opacity }: any) => (
-  <mesh position={p} rotation={[rx, 0, rz]}>
+export const Cone = ({ p, r, h, color, rx = 0, rz = 0, opacity, sy = 1 }: any) => (
+  <mesh position={p} rotation={[rx, 0, rz]} scale={[1, sy, 1]}>
     <coneGeometry args={[r, h, 18]} />
     <meshStandardMaterial color={color} roughness={0.85} transparent={opacity !== undefined} opacity={opacity ?? 1} />
   </mesh>
@@ -129,8 +129,8 @@ const Burst = ({ p, t, s = 1 }: any) => (
   </group>
 );
 
-const Speech = ({ p, text, t, i = 0, w = 1.1 }: any) => (
-  <group position={[p[0], p[1] + Math.sin(t * 3 + i * 2) * 0.08, p[2]]}>
+const Speech = ({ p, text, t, i = 0, w = 1.1, s = 1 }: any) => (
+  <group position={[p[0], p[1] + Math.sin(t * 3 + i * 2) * 0.08, p[2]]} scale={[s, s, s]}>
     <Ball p={[0, 0, 0]} r={0.52} color="#ffffff" sy={0.78} sz={0.42} />
     <Cone p={[0, -0.5, 0]} r={0.15} h={0.32} color="#ffffff" rx={Math.PI} />
     <TextSign p={[0, 0.02, 0.3]} lines={[text]} w={w} bg="#ffffff" fg="#b3392e" post={false} />
@@ -140,8 +140,9 @@ const Speech = ({ p, text, t, i = 0, w = 1.1 }: any) => (
 // Panah arah di tanah: dir +1 maju ke kamera, -1 mundur menjauh.
 const GroundArrow = ({ p, dir, color }: any) => (
   <group position={p}>
-    <Box p={[0, 0.055, 0]} s={[0.3, 0.03, 1.15]} color={color} opacity={0.9} />
-    <Cone p={[0, 0.06, dir * 0.85]} r={0.42} h={0.62} color={color} rx={dir > 0 ? Math.PI / 2 : -Math.PI / 2} />
+    <Box p={[0, 0.055, 0]} s={[0.26, 0.03, 1.05]} color={color} opacity={0.9} />
+    <Cone p={[0, 0.055, dir * 0.78]} r={0.34} h={0.55} color={color} sy={0.16}
+      rx={dir > 0 ? Math.PI / 2 : -Math.PI / 2} />
   </group>
 );
 
@@ -188,7 +189,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     case 2: { const dad = byWho('dad');
       const k = Math.min(1, Math.max(0, (t - 0.7) / 1.5));
       return (<>
-      <TextSign p={[0.05, 3.0, -2.8]} lines={['MAJU =', 'KOIN HILANG!']} w={2.3} bg="#f7c948" fg="#7e5109" />
+      <TextSign p={[-0.45, 3.45, -2.95]} lines={['MAJU =', 'KOIN HILANG!']} w={1.7} bg="#f7c948" fg="#7e5109" />
       {/* topi + lencana petugas, kantong koin */}
       {dad && <group position={[dad.p[0], 0, dad.p[2]]}>
         <Cyl p={[0, 1.92, 0]} r={0.36} h={0.3} color="#2471a3" />
@@ -328,7 +329,9 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       ))}
       {/* janggut putih + tongkat kakek */}
       {dad && <>
-        <Box p={[dad.p[0], 1.32, dad.p[2] + 0.34]} s={[0.52, 0.72, 0.16]} color="#f2f2f2" />
+        <Box p={[dad.p[0], 1.27, dad.p[2] + 0.33]} s={[0.4, 0.22, 0.13]} color="#f2f2f2" />
+        <Box p={[dad.p[0], 1.08, dad.p[2] + 0.33]} s={[0.32, 0.2, 0.13]} color="#e8e8e8" />
+        <Box p={[dad.p[0], 0.91, dad.p[2] + 0.32]} s={[0.2, 0.18, 0.12]} color="#f2f2f2" />
         <Box p={[dad.p[0] - 0.72, 0.62, dad.p[2] + 0.28]} s={[0.09, 1.3, 0.09]} color="#6b4a2b" rz={-0.14} />
       </>}
       {/* kompas arah di tanah depan hero: yang melihat arah */}
@@ -337,8 +340,8 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
           <circleGeometry args={[0.52, 28]} />
           <meshBasicMaterial color="#fff3d6" transparent opacity={0.92} />
         </mesh>
-        <Cone p={[0, 0.09, 0.3]} r={0.2} h={0.55} color="#e74c3c" rx={Math.PI / 2} />
-        <Cone p={[0, 0.09, -0.3]} r={0.2} h={0.55} color="#3498db" rx={-Math.PI / 2} />
+        <Cone p={[0, 0.08, 0.3]} r={0.18} h={0.55} color="#e74c3c" sy={0.28} rx={Math.PI / 2} />
+        <Cone p={[0, 0.08, -0.3]} r={0.18} h={0.55} color="#3498db" sy={0.28} rx={-Math.PI / 2} />
       </group>
     </>); }
     case 10: { const k = Math.min(1, t / 3.4); return (<>
@@ -385,9 +388,9 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         <Cone p={[0, 0, 0.22]} r={0.34} h={0.62} color="#e74c3c" rx={Math.PI / 2} />
         <Cyl p={[0, 0, -0.16]} r={0.1} h={0.24} color="#96281b" rx={Math.PI / 2} />
       </group>}
-      <Speech p={[-1.0, 2.6, 0.1]} text="?" t={t} i={0} w={0.55} />
-      <Speech p={[1.05, 2.6, -0.25]} text="?" t={t} i={1} w={0.55} />
-      <TextSign p={[0.45, 3.35, -3.6]} lines={['BALAI', 'KOTA']} w={1.85} bg="#46538a" fg="#ffffff" />
+      <Speech p={[-1.05, 2.15, 0.1]} text="?" t={t} i={0} w={0.55} s={0.82} />
+      <Speech p={[1.3, 2.15, -0.25]} text="?" t={t} i={1} w={0.55} s={0.82} />
+      <TextSign p={[0, 3.72, -3.7]} lines={['BALAI', 'KOTA']} w={1.65} bg="#46538a" fg="#ffffff" />
     </>); }
     case 14: { const nina = byWho('nina'); return (<>
       {/* gerbang festival besi di belakang adik */}
@@ -416,12 +419,12 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       {/* panah cahaya dari hero ke tuas rem */}
       <group position={[0.12, 0.16, -0.3]} rotation={[0, -0.85, 0]}>
         <Box p={[0, 0, 0]} s={[0.13, 0.06, 1.35]} color="#ffd93b" emissive="#ffb400" />
-        <Cone p={[0, 0, 0.85]} r={0.21} h={0.42} color="#ffd93b" rx={Math.PI / 2} />
+        <Cone p={[0, 0, 0.85]} r={0.21} h={0.42} color="#ffd93b" sy={0.35} rx={Math.PI / 2} />
       </group>
       {/* bola raksasa mendekat latar kiri */}
       <GiantBall p={[-1.52, 0.95, lerp(-3.25, -2.3, Math.min(1, t / 4.1))]} r={0.95}
         roll={Math.min(1, t / 4.1) * 0.95 / 0.95} />
-      <TextSign p={[-0.55, 3.2, -3.55]} lines={['FESTIVAL', 'BOLA']} w={1.85} bg="#7a3b5e" fg="#ffe66d" />
+      <TextSign p={[-0.15, 3.35, -3.7]} lines={['FESTIVAL', 'BOLA']} w={1.45} bg="#7a3b5e" fg="#ffe66d" />
     </>);
     case 16: return (<>
       {/* bola raksasa menggelinding di belakang hero */}
