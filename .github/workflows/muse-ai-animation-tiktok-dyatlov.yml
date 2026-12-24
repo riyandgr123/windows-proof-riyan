@@ -1,0 +1,121 @@
+name: Muse AI Animation TikTok Dyatlov malam
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'stills (gerbang QC) atau full'
+        required: true
+        default: 'stills'
+        type: choice
+        options: ['stills','full']
+permissions:
+  contents: read
+concurrency:
+  group: muse-ai-animation-tiktok-dyatlov
+  cancel-in-progress: false
+env:
+  PROJECT: ${{ github.workspace }}\.tmp\muse-anim-project
+  SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
+  PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}\.tmp\muse-anim-project\.pw-browsers
+jobs:
+  stills:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/muse-anim-tiktok-setup
+      - name: Render gate 7 stills relevan per beat
+        run: |
+          Push-Location $env:PROJECT
+          New-Item -ItemType Directory -Force stills/a | Out-Null
+          node render.mjs stills/a "5,250,450,600,900,1300,1500"
+          $env:PYTHONPATH = "$env:PROJECT\.pydeps"
+          python sheet.py stills/a stills/sheet_a.jpg
+          python -c "from PIL import Image; import glob; [print(f, Image.open(f).size) for f in sorted(glob.glob('stills/a/*'))]"
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tiktok-dyatlov-3-stills
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}\.tmp\muse-anim-project\stills\**
+            ${{ github.workspace }}\.tmp\muse-anim-project\audit.log
+  segments:
+    if: inputs.mode == 'full'
+    needs: stills
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+    strategy:
+      fail-fast: false
+      matrix:
+        seg:
+          - { n: 1, range: "0-194" }
+          - { n: 2, range: "195-389" }
+          - { n: 3, range: "390-584" }
+          - { n: 4, range: "585-779" }
+          - { n: 5, range: "780-974" }
+          - { n: 6, range: "975-1169" }
+          - { n: 7, range: "1170-1364" }
+          - { n: 8, range: "1365-1557" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/muse-anim-tiktok-setup
+      - name: Render segment ${{ matrix.seg.n }} frames ${{ matrix.seg.range }}
+        run: |
+          Push-Location $env:PROJECT
+          New-Item -ItemType Directory -Force frames | Out-Null
+          node render.mjs frames "${{ matrix.seg.range }}"
+          (Get-ChildItem frames).Count
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-dyatlov-frames-${{ matrix.seg.n }}
+          retention-days: 7
+          path: ${{ github.workspace }}\.tmp\muse-anim-project\frames\*.jpg
+  merge:
+    needs: segments
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tiktok-dyatlov-frames-*
+          path: frames-all
+          merge-multiple: true
+      - name: Assemble master 2160x3840 and preview
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          $count = (Get-ChildItem frames-all\*.jpg).Count
+          Write-Host "frames: $count (expect 1558)"
+          if ($count -ne 1558) { throw "frame count $count != 1558" }
+          New-Item -ItemType Directory -Force out | Out-Null
+          python -c "import base64; open(r'muse-anim/tiktok-malam/vo.m4a','wb').write(base64.b64decode(open(r'muse-anim/tiktok-malam/vo.m4a.b64').read()))"
+          ffmpeg -y -framerate 24 -i frames-all\f%04d.jpg -i muse-anim/tiktok-malam/vo.m4a `
+            -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=muse-anim/tiktok-malam/caption.ass" `
+            -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -r 24 `
+            -c:a aac -b:a 192k -shortest -map_metadata -1 -movflags +faststart `
+            out\dyatlov-master-2160x3840.mp4
+          ffmpeg -y -i out\dyatlov-master-2160x3840.mp4 `
+            -vf "scale=540:960" -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p `
+            -c:a aac -b:a 96k -map_metadata -1 -movflags +faststart `
+            out\dyatlov-preview.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 out\dyatlov-master-2160x3840.mp4
+          ffmpeg -y -v error -i out\dyatlov-master-2160x3840.mp4 -vf "select='eq(n\,5)+eq(n\,250)+eq(n\,450)+eq(n\,600)+eq(n\,900)+eq(n\,1300)+eq(n\,1500)',scale=540:960,tile=7x1" -frames:v 1 out\qc-sheet.jpg
+          ffmpeg -y -v error -i out\dyatlov-master-2160x3840.mp4 -vf "select='eq(n\,10)',scale=1080:1920" -frames:v 1 out\thumbnail.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-dyatlov-proof
+          retention-days: 7
+          path: out\*
