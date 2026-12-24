@@ -55,15 +55,15 @@ export const actorsAt = (f, T) => {
   const hero = (o, pos = HERO) => out.push(R(T, HERO_OUTFIT, { seed: 7, blink: blinkAt(f, 7), bob: idle, ...o }, pos, { tint }));
   switch (S.id) {
     case 'hook': hero({ expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }); break;
-    case 'tes': hero({ expr: 'neutral', L: 'point', R: 'cheek', look: 0.3, headTilt: q(3 * Math.sin(f * 0.25), 1) }); break;
+    case 'tes': hero({ expr: 'neutral', L: 'cheek', R: 'cheek', look: 0.3, headTilt: q(3 * Math.sin(f * 0.25), 1) }); break;
     case 'hindar': hero({ expr: 'shock', L: 'point', R: 'wave', look: 0.4, headTilt: 5 }); break;
     case 'getaran': hero({ expr: 'neutral', L: 'belly', R: 'cheek', look: 0.2, headTilt: q(3 * Math.sin(f * 0.28), 1) }); break;
-    case 'sudut': hero({ expr: 'neutral', L: 'point', R: 'cheek', look: 0.3, headTilt: 8 }); break;
+    case 'sudut': hero({ expr: 'neutral', L: 'cheek', R: 'cheek', look: 0.3, headTilt: 8 }); break;
     case 'wajah': hero({ expr: 'shock', L: 'cheek', R: 'cheek', bob: q(Math.abs(Math.sin(f * 0.3)) * 0.02, 3) }); break;
     case 'mitos': hero({ expr: 'neutral', L: 'point', R: 'wave', look: 0.2 }); break;
     case 'kirim': hero(f >= 905
       ? { expr: 'shock', L: 'cheek', R: 'cheek', headTilt: q(4 * Math.sin(f * 0.3), 1) }
-      : { expr: 'smile', L: 'point', R: 'wave', look: 0.2 }); break;
+      : { expr: 'smile', L: 'cheek', R: 'wave', look: 0.2 }); break;
   }
   return out;
 };
@@ -112,7 +112,7 @@ const drawHook = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#2a2a5e');
   moonStars(p, f);
   const drop = 18 * Math.sin(f * 0.18);
-  p.line([[300, 190], [300, 330 + drop]], '#ffffff', 5, false);
+  p.line([[300, 302], [300, 330 + drop]], '#ffffff', 5, false);
   spider(p, 300, 420 + drop, 1.15, f);
   bed(p, f);
   txt(p, '8 LABA-LABA', 300, 268, 50, '#ffe98a');
@@ -133,16 +133,16 @@ const drawTes = (f) => (p) => {
 };
 const drawHindar = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#d6f2ff');
-  txt(p, 'MENGHINDAR!', 300, 262, 48, '#e83a4f');
+  txt(p, 'MENGHINDAR!', 300, 262, 42, '#e83a4f');
   const sx = 300 + 90 * Math.sin(f * 0.05);
   spider(p, sx, 430, 0.95, f);
   p.line([[150, 560], [450, 560]], '#160f24', 8, false);
-  txt(p, 'BUKAN MENDEKAT', 300, 650, 40, '#160f24');
-  txt(p, 'MANUSIA TIDUR', 300, 725, 42, '#e8641e');
+  txt(p, 'BUKAN MENDEKAT', 300, 650, 36, '#160f24');
+  txt(p, 'MANUSIA TIDUR', 300, 725, 38, '#e8641e');
 };
 const drawGetaran = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#ffe3d6');
-  txt(p, 'GETARAN BAHAYA', 300, 262, 42, '#e83a4f');
+  txt(p, 'GETARAN BAHAYA', 300, 262, 36, '#e83a4f');
   for (let i = 0; i < 3; i++) {
     const r = 55 + i * 42 + 8 * Math.sin(f * 0.3 - i);
     p.ell(205, 490, r, r * 0.72, i % 2 ? '#ffd93d' : '#ff8fa3', 7);
@@ -151,49 +151,49 @@ const drawGetaran = (f) => (p) => {
   p.ell(205, 512, 18, 12, '#8a3b2e', 7);
   txt(p, 'Zzz', 205, 445, 36, '#160f24');
   spider(p, 420, 430, 0.55, f);
-  txt(p, 'NAPAS + DENGKUR', 300, 680, 38, '#160f24');
+  txt(p, 'NAPAS + DENGKUR', 300, 680, 34, '#160f24');
   txt(p, 'MEREKA KABUR', 300, 750, 42, '#e8641e');
 };
 const drawSudut = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#e8ffd6');
-  txt(p, 'SUDUT RUANGAN', 300, 262, 44, '#160f24');
+  txt(p, 'SUDUT RUANGAN', 300, 262, 36, '#160f24');
   p.line([[95, 330], [95, 620], [300, 620]], '#8a6a4a', 10, false);
-  for (let i = 1; i <= 4; i++) p.line([[95, 330 + i * 42], [95 + i * 48, 330]], '#ffffff', 5, false);
-  spider(p, 175, 430, 0.6, f);
+  for (let i = 1; i <= 4; i++) p.line([[95, 330 + i * 42], [95 + i * 48, 330]], '#8a6a4a', 5, false);
+  spider(p, 205, 450, 0.85, f);
   bed(p, f);
-  txt(p, 'BUKAN MULUTMU', 300, 600, 42, '#e83a4f');
+  txt(p, 'BUKAN MULUTMU', 300, 575, 36, '#e83a4f');
 };
 const drawWajah = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#2a2a5e');
   moonStars(p, f);
-  txt(p, 'KAMU TERBANGUN', 300, 262, 42, '#ffe98a');
+  txt(p, 'KAMU TERBANGUN', 300, 262, 36, '#ffe98a');
   const j = f % 48 < 8 ? 10 : 0;
   p.ell(300, 500 - j, 105, 100, '#f5c9a0', 12);
   p.ell(262, 478 - j, 14, 18, '#160f24', 7);
   p.ell(338, 478 - j, 14, 18, '#160f24', 7);
   p.ell(300, 545 - j, 30, 20, '#8a3b2e', 8);
   spider(p, 440, 360, 0.45, f);
-  txt(p, 'SEBELUM MENELAN', 300, 700, 38, '#ffffff');
+  txt(p, 'SEBELUM MENELAN', 300, 700, 34, '#ffffff');
   txt(p, 'ITU PUN JARANG', 300, 765, 38, '#ff8fa3');
 };
 const drawMitos = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#fff3d6');
-  txt(p, 'TIDAK DIUKUR!', 300, 262, 46, '#e83a4f');
+  txt(p, 'TIDAK DIUKUR!', 300, 262, 40, '#e83a4f');
   txt(p, '8', 300, 470, 190, '#160f24');
   const w = 150 + 10 * Math.sin(f * 0.2);
   p.line([[300 - w, 390], [300 + w, 555]], '#e83a4f', 20, false);
   p.line([[300 - w, 555], [300 + w, 390]], '#e83a4f', 20, false);
-  txt(p, 'MITOS MENYEBAR', 300, 675, 42, '#160f24');
+  txt(p, 'MITOS MENYEBAR', 300, 675, 36, '#160f24');
   txt(p, 'KARENA SERAM', 300, 750, 42, '#e8641e');
 };
 const drawKirim = (f) => (p) => {
   if (f >= 905) return drawHook(f - 905)(p);
   panel(p, 300, 500, 440, 620, '#2a2a5e');
   moonStars(p, f);
-  txt(p, 'TEMANMU TAKUT?', 300, 300, 42, '#ffe98a');
+  txt(p, 'TEMANMU TAKUT?', 300, 300, 36, '#ffe98a');
   spider(p, 300, 475, 0.9, f);
   bed(p, f);
-  txt(p, 'SEBELUM TIDUR', 300, 600, 44, '#ffffff');
+  txt(p, 'SEBELUM TIDUR', 300, 600, 38, '#ffffff');
 };
 export const fxAt = (f, T) => {
   const S = shotAt(f), bucket = Math.floor(f / 6);
