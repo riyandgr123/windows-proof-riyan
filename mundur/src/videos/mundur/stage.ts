@@ -34,16 +34,16 @@ export const SHOTS: Record<number, Cast[]> = {
     c('kid', -0.58, -0.5, 'worried', 0.34, { lookAmp: 0.8 }),
     c('leo', -1.05, -1.7, 'smile', -0.45)],
   // 3 PAK POS mundur mengantar surat, hero maju menonton, maya mundur
-  3: [c('dad', -0.62, 1.35, 'smile', -0.55),
-    c('kid', 0.58, -0.35, 'smile', 0.5, { lookAmp: 0.6 }),
-    c('maya', -1.08, 0.1, 'smile', -0.5)],
+  3: [c('dad', -1.0, 0.85, 'smile', -0.55),
+    c('kid', 0.62, -0.1, 'smile', 0.45, { lookAmp: 0.6 }),
+    c('maya', -1.08, -0.95, 'smile', -0.5)],
   // 4 TIM BOLA mundur mengejar bola ke gawang latar, hero maju menonton
   4: [c('leo', -0.95, 1.15, 'grin', -0.78), c('maya', 0, 0.55, 'laugh', -0.78),
     c('sam', -0.95, -0.85, 'grin', -0.78),
     c('kid', 0.92, -0.2, 'wow', 0.55, { lookAmp: 0.7 })],
   // 5 NENEK mundur cepat ke pasar melewati hero + sepedanya (props)
-  5: [c('mom', -0.72, 1.5, 'smile', -0.85),
-    c('kid', 0.55, -0.7, 'worried', 0.42, { lookAmp: 0.85 })],
+  5: [c('mom', -0.95, 0.85, 'smile', -0.8),
+    c('kid', 0.62, -0.35, 'worried', 0.38, { lookAmp: 0.85 })],
   // 6 PAPAN ATURAN raksasa: hero maju menunjuk, warga mundur latar
   6: [c('kid', -0.55, 0.15, 'wow', 0.3, { wave: 0.7, lookAmp: 0.6 }),
     c('leo', 0.75, 1.2, 'smile', -0.5), c('sam', 1.08, 0.1, 'smile', -0.5)],
@@ -74,11 +74,11 @@ export const SHOTS: Record<number, Cast[]> = {
     c('maya', -1.05, -1.15, 'scared', -0.55, { sway: 0.06 })],
   // 12 TABRAKAN GAG: dua pasang warga mundur menyamping saling
   // bertabrakan di tengah lalu terpantul (meet), hero maju menghindar
-  12: [c('leo', -1.05, 0.55, 'scared', -0.3, { vx: 0.34, meet: 1.9, sway: 0.05 }),
-    c('maya', 1.05, 0.55, 'scared', -0.3, { vx: -0.34, meet: 1.9, sway: 0.05 }),
-    c('sam', -1.05, -1.15, 'scared', -0.28, { vx: 0.34, meet: 1.95, sway: 0.05 }),
-    c('nina', 1.05, -1.15, 'scared', -0.28, { vx: -0.34, meet: 1.95, sway: 0.05 }),
-    c('kid', 0, 1.25, 'worried', 0.5, { sway: 0.1, lookAmp: 0.9 })],
+  12: [c('leo', -1.05, 0.55, 'scared', -0.3, { vx: 0.44, meet: 1.85, sway: 0.05 }),
+    c('maya', 1.05, 0.55, 'scared', -0.3, { vx: -0.44, meet: 1.85, sway: 0.05 }),
+    c('sam', -1.05, -1.15, 'scared', -0.28, { vx: 0.44, meet: 1.9, sway: 0.05 }),
+    c('nina', 1.05, -1.15, 'scared', -0.28, { vx: -0.44, meet: 1.9, sway: 0.05 }),
+    c('kid', 0.55, 1.55, 'worried', 0.42, { sway: 0.1, lookAmp: 0.9 })],
   // 13 WALI KOTA podium megafon berteriak, warga mundur panik,
   // tak ada yang berbalik; hero maju menoleh
   13: [c('dad', -0.55, -1.95, 'angry', 0, { wave: 0.9 }),
@@ -94,15 +94,15 @@ export const SHOTS: Record<number, Cast[]> = {
   15: [c('kid', -0.62, 0.35, 'wow', 0.3, { wave: 0.75, lookAmp: 0.95 })],
   // 16 LARI MAJU sprint ke tuas, semua warga mundur menjauh dua sisi,
   // bola raksasa menggelinding di belakang (props tengah latar)
-  16: [c('kid', -0.3, -0.9, 'grin', 1.05, { lookAmp: 0.5 }),
-    c('leo', -1.05, 1.3, 'scared', -0.6), c('maya', 1.05, 1.3, 'scared', -0.6),
-    c('sam', -1.05, -0.4, 'scared', -0.6), c('nina', 1.05, -0.4, 'scared', -0.6)],
+  16: [c('kid', -0.3, -0.9, 'wow', 1.05, { lookAmp: 0.5 }),
+    c('leo', -0.95, 1.3, 'scared', -0.6), c('maya', 0.95, 1.3, 'scared', -0.6),
+    c('sam', -0.95, -0.4, 'scared', -0.6), c('nina', 0.95, -0.4, 'scared', -0.6)],
   // 17 TARIK TUAS: hero menarik tuas rem (props), bola berhenti sebelum
   // gerbang, warga berhenti bersorak (wave), konfeti (set)
-  17: [c('kid', 0.05, -0.15, 'grin', 0.12, { vx: 0.14, ry: 0.7, wave: 0.85 }),
-    c('leo', -1.0, 0.5, 'smile', -0.18, { wave: 0.9 }),
-    c('maya', -0.45, -1.35, 'smile', -0.18, { wave: 0.9 }),
-    c('nina', 1.05, 0.9, 'smile', 0, { wave: 0.9 })],
+  17: [c('kid', 0.3, 0.45, 'grin', 0.06, { vx: -0.1, ry: 0.3 }),
+    c('leo', -1.02, 0.3, 'smile', -0.12, { wave: 0.9 }),
+    c('maya', -0.35, -1.7, 'smile', -0.12, { wave: 0.9 }),
+    c('nina', -1.15, -1.25, 'smile', 0, { wave: 0.9 })],
   // 18 PAPAN KECUALI RAKA: hero maju bangga, warga mundur hormat
   18: [c('kid', -0.55, 0.45, 'grin', 0.4, { wave: 0.85, lookAmp: 0.5 }),
     c('leo', 0.75, 1.1, 'smile', -0.48, { wave: 0.6 }),

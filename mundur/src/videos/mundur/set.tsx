@@ -287,9 +287,11 @@ const Location = ({ shot, f, t, lit, night }: any) => {
         <Ball p={[2.55, 0.22, 0.7]} r={0.22} color="#3498db" />
         <Box p={[2.75, 0.5, -1.2]} s={[0.14, 1.5, 0.14]} color="#6b4a2b" rz={0.85} />
       </>}
+      {/* konfeti hanya di tepi latar: tidak menutupi wajah hero/papan */}
       {shot === 17 && Array.from({ length: 26 }, (_, i) => (
-        <Box key={i} p={[-3.2 + (i * 47 % 64) / 10, 4.6 - ((f / 7 + i * 29) % 42) / 10, -1.8 + (i % 5) * 0.9]}
-          s={[0.16, 0.22, 0.03]} color={['#ff6b9d', '#ffd93b', '#4ecdc4', '#ff8c42'][i % 4]}
+        <Box key={i} p={[(i % 2 ? 1 : -1) * (2.0 + (i * 37 % 13) / 10),
+          4.6 - ((f / 7 + i * 29) % 42) / 10, -2.6 + (i % 5) * 0.35]}
+          s={[0.12, 0.16, 0.03]} color={['#ff6b9d', '#ffd93b', '#4ecdc4', '#ff8c42'][i % 4]}
           ry={f / 9 + i} rz={f / 7 + i * 2} />
       ))}
     </>);
