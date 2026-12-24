@@ -27,6 +27,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/muse-anim-tiktok-setup
+      - name: Install Dyatlov story (folder unik anti-tabrakan)
+        run: |
+          Copy-Item muse-anim/tiktok-dyatlov23/story.js "$env:PROJECT\web\story.js" -Force
+          Write-Host "Dyatlov story installed from unique folder"
       - name: Render gate 7 stills relevan per beat
         run: |
           Push-Location $env:PROJECT
@@ -68,6 +72,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/muse-anim-tiktok-setup
+      - name: Install Dyatlov story (folder unik anti-tabrakan)
+        run: |
+          Copy-Item muse-anim/tiktok-dyatlov23/story.js "$env:PROJECT\web\story.js" -Force
+          Write-Host "Dyatlov story installed from unique folder"
       - name: Render segment ${{ matrix.seg.n }} frames ${{ matrix.seg.range }}
         run: |
           Push-Location $env:PROJECT
@@ -101,9 +109,9 @@ jobs:
           Write-Host "frames: $count (expect 1558)"
           if ($count -ne 1558) { throw "frame count $count != 1558" }
           New-Item -ItemType Directory -Force out | Out-Null
-          python -c "import base64; open(r'muse-anim/tiktok-malam/vo.m4a','wb').write(base64.b64decode(open(r'muse-anim/tiktok-malam/vo.m4a.b64').read()))"
-          ffmpeg -y -framerate 24 -i frames-all\f%04d.jpg -i muse-anim/tiktok-malam/vo.m4a `
-            -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=muse-anim/tiktok-malam/caption.ass" `
+          python -c "import base64; open(r'muse-anim/tiktok-dyatlov23/vo.m4a','wb').write(base64.b64decode(open(r'muse-anim/tiktok-dyatlov23/vo.m4a.b64').read()))"
+          ffmpeg -y -framerate 24 -i frames-all\f%04d.jpg -i muse-anim/tiktok-dyatlov23/vo.m4a `
+            -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=muse-anim/tiktok-dyatlov23/caption.ass" `
             -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -r 24 `
             -c:a aac -b:a 192k -shortest -map_metadata -1 -movflags +faststart `
             out\dyatlov-master-2160x3840.mp4
