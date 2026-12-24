@@ -11,101 +11,94 @@ Style: Hook,Arial,190,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:00.00,0:00:02.90,Hook,,0,0,0,,{\fs150}BAYANGANMU\N{\c&H3DD8FF&\fs150}BERGERAK SENDIRI?!
-Dialogue: 0,0:00:00.00,0:00:00.38,Cap,,0,0,0,,{\c&H3DD8FF&}Horor{\c&HFFFFFF&} Tubuh empat:
-Dialogue: 0,0:00:00.38,0:00:00.58,Cap,,0,0,0,,Horor {\c&H3DD8FF&}Tubuh{\c&HFFFFFF&} empat:
-Dialogue: 0,0:00:00.58,0:00:00.97,Cap,,0,0,0,,Horor Tubuh {\c&H3DD8FF&}empat:{\c&HFFFFFF&}
-Dialogue: 0,0:00:01.20,0:00:01.68,Cap,,0,0,0,,{\c&H3DD8FF&}bayanganmu{\c&HFFFFFF&} bergerak sendiri
-Dialogue: 0,0:00:01.68,0:00:01.92,Cap,,0,0,0,,bayanganmu {\c&H3DD8FF&}bergerak{\c&HFFFFFF&} sendiri
-Dialogue: 0,0:00:01.92,0:00:02.18,Cap,,0,0,0,,bayanganmu bergerak {\c&H3DD8FF&}sendiri{\c&HFFFFFF&}
-Dialogue: 0,0:00:02.18,0:00:02.52,Cap,,0,0,0,,{\c&H3DD8FF&}padahal{\c&HFFFFFF&} kamu diam!
-Dialogue: 0,0:00:02.52,0:00:02.72,Cap,,0,0,0,,padahal {\c&H3DD8FF&}kamu{\c&HFFFFFF&} diam!
-Dialogue: 0,0:00:02.72,0:00:03.09,Cap,,0,0,0,,padahal kamu {\c&H3DD8FF&}diam!{\c&HFFFFFF&}
-Dialogue: 0,0:00:03.76,0:00:03.98,Cap,,0,0,0,,{\c&H3DD8FF&}Tim{\c&HFFFFFF&} A: langsung
-Dialogue: 0,0:00:03.98,0:00:04.64,Cap,,0,0,0,,Tim {\c&H3DD8FF&}A:{\c&HFFFFFF&} langsung
-Dialogue: 0,0:00:04.64,0:00:04.88,Cap,,0,0,0,,Tim A: {\c&H3DD8FF&}langsung{\c&HFFFFFF&}
-Dialogue: 0,0:00:04.88,0:00:05.61,Cap,,0,0,0,,{\c&H3DD8FF&}menoleh.{\c&HFFFFFF&}
-Dialogue: 0,0:00:06.02,0:00:06.34,Cap,,0,0,0,,{\c&H3DD8FF&}Tim{\c&HFFFFFF&} B: pura-
-Dialogue: 0,0:00:06.34,0:00:06.88,Cap,,0,0,0,,Tim {\c&H3DD8FF&}B:{\c&HFFFFFF&} pura-
-Dialogue: 0,0:00:06.88,0:00:07.10,Cap,,0,0,0,,Tim B: {\c&H3DD8FF&}pura-{\c&HFFFFFF&}
-Dialogue: 0,0:00:07.10,0:00:07.22,Cap,,0,0,0,,{\c&H3DD8FF&}pura{\c&HFFFFFF&} tidak lihat.
-Dialogue: 0,0:00:07.22,0:00:07.38,Cap,,0,0,0,,pura {\c&H3DD8FF&}tidak{\c&HFFFFFF&} lihat.
-Dialogue: 0,0:00:07.38,0:00:07.81,Cap,,0,0,0,,pura tidak {\c&H3DD8FF&}lihat.{\c&HFFFFFF&}
-Dialogue: 0,0:00:08.54,0:00:08.84,Cap,,0,0,0,,{\c&H3DD8FF&}Kamu{\c&HFFFFFF&} mana, kenapa?
-Dialogue: 0,0:00:08.84,0:00:09.46,Cap,,0,0,0,,Kamu {\c&H3DD8FF&}mana,{\c&HFFFFFF&} kenapa?
-Dialogue: 0,0:00:09.46,0:00:09.91,Cap,,0,0,0,,Kamu mana, {\c&H3DD8FF&}kenapa?{\c&HFFFFFF&}
-Dialogue: 0,0:00:10.62,0:00:10.84,Cap,,0,0,0,,{\c&H3DD8FF&}Di{\c&HFFFFFF&} gelap, tepi
-Dialogue: 0,0:00:10.84,0:00:11.42,Cap,,0,0,0,,Di {\c&H3DD8FF&}gelap,{\c&HFFFFFF&} tepi
-Dialogue: 0,0:00:11.42,0:00:11.56,Cap,,0,0,0,,Di gelap, {\c&H3DD8FF&}tepi{\c&HFFFFFF&}
-Dialogue: 0,0:00:11.56,0:00:11.88,Cap,,0,0,0,,{\c&H3DD8FF&}matamu{\c&HFFFFFF&} dipenuhi sel
-Dialogue: 0,0:00:11.88,0:00:11.94,Cap,,0,0,0,,matamu {\c&H3DD8FF&}dipenuhi{\c&HFFFFFF&} sel
-Dialogue: 0,0:00:11.94,0:00:12.20,Cap,,0,0,0,,matamu dipenuhi {\c&H3DD8FF&}sel{\c&HFFFFFF&}
-Dialogue: 0,0:00:12.20,0:00:12.30,Cap,,0,0,0,,{\c&H3DD8FF&}batang:{\c&HFFFFFF&} super peka
-Dialogue: 0,0:00:12.30,0:00:12.98,Cap,,0,0,0,,batang: {\c&H3DD8FF&}super{\c&HFFFFFF&} peka
-Dialogue: 0,0:00:12.98,0:00:13.38,Cap,,0,0,0,,batang: super {\c&H3DD8FF&}peka{\c&HFFFFFF&}
-Dialogue: 0,0:00:13.38,0:00:13.70,Cap,,0,0,0,,{\c&H3DD8FF&}cahaya{\c&HFFFFFF&} dan gerakan,
-Dialogue: 0,0:00:13.70,0:00:13.88,Cap,,0,0,0,,cahaya {\c&H3DD8FF&}dan{\c&HFFFFFF&} gerakan,
-Dialogue: 0,0:00:13.88,0:00:14.27,Cap,,0,0,0,,cahaya dan {\c&H3DD8FF&}gerakan,{\c&HFFFFFF&}
-Dialogue: 0,0:00:14.54,0:00:14.78,Cap,,0,0,0,,{\c&H3DD8FF&}tapi{\c&HFFFFFF&} gambarnya kasar.
-Dialogue: 0,0:00:14.78,0:00:15.08,Cap,,0,0,0,,tapi {\c&H3DD8FF&}gambarnya{\c&HFFFFFF&} kasar.
-Dialogue: 0,0:00:15.08,0:00:15.63,Cap,,0,0,0,,tapi gambarnya {\c&H3DD8FF&}kasar.{\c&HFFFFFF&}
-Dialogue: 0,0:00:16.30,0:00:16.68,Cap,,0,0,0,,{\c&H3DD8FF&}Otakmu{\c&HFFFFFF&} benci lubang
-Dialogue: 0,0:00:16.68,0:00:16.88,Cap,,0,0,0,,Otakmu {\c&H3DD8FF&}benci{\c&HFFFFFF&} lubang
-Dialogue: 0,0:00:16.88,0:00:17.08,Cap,,0,0,0,,Otakmu benci {\c&H3DD8FF&}lubang{\c&HFFFFFF&}
-Dialogue: 0,0:00:17.08,0:00:17.70,Cap,,0,0,0,,{\c&H3DD8FF&}kosong,{\c&HFFFFFF&} jadi ia
-Dialogue: 0,0:00:17.70,0:00:18.04,Cap,,0,0,0,,kosong, {\c&H3DD8FF&}jadi{\c&HFFFFFF&} ia
-Dialogue: 0,0:00:18.04,0:00:18.20,Cap,,0,0,0,,kosong, jadi {\c&H3DD8FF&}ia{\c&HFFFFFF&}
-Dialogue: 0,0:00:18.20,0:00:18.40,Cap,,0,0,0,,{\c&H3DD8FF&}mengisi{\c&HFFFFFF&} bayangan samar
-Dialogue: 0,0:00:18.40,0:00:18.66,Cap,,0,0,0,,mengisi {\c&H3DD8FF&}bayangan{\c&HFFFFFF&} samar
-Dialogue: 0,0:00:18.66,0:00:19.04,Cap,,0,0,0,,mengisi bayangan {\c&H3DD8FF&}samar{\c&HFFFFFF&}
-Dialogue: 0,0:00:19.04,0:00:19.26,Cap,,0,0,0,,{\c&H3DD8FF&}menjadi{\c&HFFFFFF&} sosok orang.
-Dialogue: 0,0:00:19.26,0:00:19.58,Cap,,0,0,0,,menjadi {\c&H3DD8FF&}sosok{\c&HFFFFFF&} orang.
-Dialogue: 0,0:00:19.58,0:00:19.95,Cap,,0,0,0,,menjadi sosok {\c&H3DD8FF&}orang.{\c&HFFFFFF&}
-Dialogue: 0,0:00:20.68,0:00:20.98,Cap,,0,0,0,,{\c&H3DD8FF&}Itu{\c&HFFFFFF&} pareidolia.
-Dialogue: 0,0:00:20.98,0:00:21.65,Cap,,0,0,0,,Itu {\c&H3DD8FF&}pareidolia.{\c&HFFFFFF&}
-Dialogue: 0,0:00:22.42,0:00:22.68,Cap,,0,0,0,,{\c&H3DD8FF&}Makin{\c&HFFFFFF&} lelah dan
-Dialogue: 0,0:00:22.68,0:00:22.92,Cap,,0,0,0,,Makin {\c&H3DD8FF&}lelah{\c&HFFFFFF&} dan
-Dialogue: 0,0:00:22.92,0:00:23.04,Cap,,0,0,0,,Makin lelah {\c&H3DD8FF&}dan{\c&HFFFFFF&}
-Dialogue: 0,0:00:23.04,0:00:23.24,Cap,,0,0,0,,{\c&H3DD8FF&}kurang{\c&HFFFFFF&} tidur, tebakan
-Dialogue: 0,0:00:23.24,0:00:23.96,Cap,,0,0,0,,kurang {\c&H3DD8FF&}tidur,{\c&HFFFFFF&} tebakan
-Dialogue: 0,0:00:23.96,0:00:24.18,Cap,,0,0,0,,kurang tidur, {\c&H3DD8FF&}tebakan{\c&HFFFFFF&}
-Dialogue: 0,0:00:24.18,0:00:24.42,Cap,,0,0,0,,{\c&H3DD8FF&}otak{\c&HFFFFFF&} makin liar.
-Dialogue: 0,0:00:24.42,0:00:24.68,Cap,,0,0,0,,otak {\c&H3DD8FF&}makin{\c&HFFFFFF&} liar.
-Dialogue: 0,0:00:24.68,0:00:25.09,Cap,,0,0,0,,otak makin {\c&H3DD8FF&}liar.{\c&HFFFFFF&}
-Dialogue: 0,0:00:25.68,0:00:26.00,Cap,,0,0,0,,{\c&H3DD8FF&}Jadi{\c&HFFFFFF&} yang bergerak
-Dialogue: 0,0:00:26.00,0:00:26.14,Cap,,0,0,0,,Jadi {\c&H3DD8FF&}yang{\c&HFFFFFF&} bergerak
-Dialogue: 0,0:00:26.14,0:00:26.36,Cap,,0,0,0,,Jadi yang {\c&H3DD8FF&}bergerak{\c&HFFFFFF&}
-Dialogue: 0,0:00:26.36,0:00:26.52,Cap,,0,0,0,,{\c&H3DD8FF&}bukan{\c&HFFFFFF&} bayangannya, tapi
-Dialogue: 0,0:00:26.52,0:00:27.44,Cap,,0,0,0,,bukan {\c&H3DD8FF&}bayangannya,{\c&HFFFFFF&} tapi
-Dialogue: 0,0:00:27.44,0:00:27.66,Cap,,0,0,0,,bukan bayangannya, {\c&H3DD8FF&}tapi{\c&HFFFFFF&}
-Dialogue: 0,0:00:27.66,0:00:27.86,Cap,,0,0,0,,{\c&H3DD8FF&}alarm{\c&HFFFFFF&} bahayamu yang
-Dialogue: 0,0:00:27.86,0:00:28.28,Cap,,0,0,0,,alarm {\c&H3DD8FF&}bahayamu{\c&HFFFFFF&} yang
-Dialogue: 0,0:00:28.28,0:00:28.36,Cap,,0,0,0,,alarm bahayamu {\c&H3DD8FF&}yang{\c&HFFFFFF&}
-Dialogue: 0,0:00:28.36,0:00:28.62,Cap,,0,0,0,,{\c&H3DD8FF&}terlalu{\c&HFFFFFF&} sensitif.
-Dialogue: 0,0:00:28.62,0:00:29.31,Cap,,0,0,0,,terlalu {\c&H3DD8FF&}sensitif.{\c&HFFFFFF&}
-Dialogue: 0,0:00:29.70,0:00:30.18,Cap,,0,0,0,,{\c&H3DD8FF&}Kirim{\c&HFFFFFF&} ke teman
-Dialogue: 0,0:00:30.18,0:00:30.26,Cap,,0,0,0,,Kirim {\c&H3DD8FF&}ke{\c&HFFFFFF&} teman
-Dialogue: 0,0:00:30.26,0:00:30.42,Cap,,0,0,0,,Kirim ke {\c&H3DD8FF&}teman{\c&HFFFFFF&}
-Dialogue: 0,0:00:30.42,0:00:30.70,Cap,,0,0,0,,{\c&H3DD8FF&}kosmu{\c&HFFFFFF&} yang berani
-Dialogue: 0,0:00:30.70,0:00:30.80,Cap,,0,0,0,,kosmu {\c&H3DD8FF&}yang{\c&HFFFFFF&} berani
-Dialogue: 0,0:00:30.80,0:00:31.04,Cap,,0,0,0,,kosmu yang {\c&H3DD8FF&}berani{\c&HFFFFFF&}
-Dialogue: 0,0:00:31.04,0:00:31.16,Cap,,0,0,0,,{\c&H3DD8FF&}ke{\c&HFFFFFF&} kamar mandi
-Dialogue: 0,0:00:31.16,0:00:31.34,Cap,,0,0,0,,ke {\c&H3DD8FF&}kamar{\c&HFFFFFF&} mandi
-Dialogue: 0,0:00:31.34,0:00:31.54,Cap,,0,0,0,,ke kamar {\c&H3DD8FF&}mandi{\c&HFFFFFF&}
-Dialogue: 0,0:00:31.54,0:00:31.72,Cap,,0,0,0,,{\c&H3DD8FF&}tengah{\c&HFFFFFF&} malam, tes
-Dialogue: 0,0:00:31.72,0:00:32.34,Cap,,0,0,0,,tengah {\c&H3DD8FF&}malam,{\c&HFFFFFF&} tes
-Dialogue: 0,0:00:32.34,0:00:32.52,Cap,,0,0,0,,tengah malam, {\c&H3DD8FF&}tes{\c&HFFFFFF&}
-Dialogue: 0,0:00:32.52,0:00:32.70,Cap,,0,0,0,,{\c&H3DD8FF&}dia{\c&HFFFFFF&} malam ini.
-Dialogue: 0,0:00:32.70,0:00:32.90,Cap,,0,0,0,,dia {\c&H3DD8FF&}malam{\c&HFFFFFF&} ini.
-Dialogue: 0,0:00:32.90,0:00:33.21,Cap,,0,0,0,,dia malam {\c&H3DD8FF&}ini.{\c&HFFFFFF&}
-Dialogue: 0,0:00:33.84,0:00:34.24,Cap,,0,0,0,,{\c&H3DD8FF&}Besok{\c&HFFFFFF&} Horor Tubuh
-Dialogue: 0,0:00:34.24,0:00:34.48,Cap,,0,0,0,,Besok {\c&H3DD8FF&}Horor{\c&HFFFFFF&} Tubuh
-Dialogue: 0,0:00:34.48,0:00:34.64,Cap,,0,0,0,,Besok Horor {\c&H3DD8FF&}Tubuh{\c&HFFFFFF&}
-Dialogue: 0,0:00:34.64,0:00:35.32,Cap,,0,0,0,,{\c&H3DD8FF&}lima:{\c&HFFFFFF&} suara napas
-Dialogue: 0,0:00:35.32,0:00:35.54,Cap,,0,0,0,,lima: {\c&H3DD8FF&}suara{\c&HFFFFFF&} napas
-Dialogue: 0,0:00:35.54,0:00:35.82,Cap,,0,0,0,,lima: suara {\c&H3DD8FF&}napas{\c&HFFFFFF&}
-Dialogue: 0,0:00:35.82,0:00:35.94,Cap,,0,0,0,,{\c&H3DD8FF&}di{\c&HFFFFFF&} sebelahmu, padahal
-Dialogue: 0,0:00:35.94,0:00:36.70,Cap,,0,0,0,,di {\c&H3DD8FF&}sebelahmu,{\c&HFFFFFF&} padahal
-Dialogue: 0,0:00:36.70,0:00:37.04,Cap,,0,0,0,,di sebelahmu, {\c&H3DD8FF&}padahal{\c&HFFFFFF&}
-Dialogue: 0,0:00:37.04,0:00:37.34,Cap,,0,0,0,,{\c&H3DD8FF&}kamarmu{\c&HFFFFFF&} kosong.
-Dialogue: 0,0:00:37.34,0:00:37.81,Cap,,0,0,0,,kamarmu {\c&H3DD8FF&}kosong.{\c&HFFFFFF&}
+Dialogue: 1,0:00:00.00,0:00:02.90,Hook,,0,0,0,,{\fs150}PULANG 22%\N{\c&H3DD8FF&\fs150}LEBIH CEPAT?!
+Dialogue: 0,0:00:00.10,0:00:00.51,Cap,,0,0,0,,{\c&H3DD8FF&}Perjalanan{\c&HFFFFFF&} pulangmu terasa
+Dialogue: 0,0:00:00.51,0:00:00.83,Cap,,0,0,0,,Perjalanan {\c&H3DD8FF&}pulangmu{\c&HFFFFFF&} terasa
+Dialogue: 0,0:00:00.83,0:00:01.26,Cap,,0,0,0,,Perjalanan pulangmu {\c&H3DD8FF&}terasa{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.11,0:00:01.24,Cap,,0,0,0,,{\c&H3DD8FF&}dua{\c&HFFFFFF&} puluh dua
+Dialogue: 0,0:00:01.24,0:00:01.38,Cap,,0,0,0,,dua {\c&H3DD8FF&}puluh{\c&HFFFFFF&} dua
+Dialogue: 0,0:00:01.38,0:00:01.65,Cap,,0,0,0,,dua puluh {\c&H3DD8FF&}dua{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.50,0:00:01.73,Cap,,0,0,0,,{\c&H3DD8FF&}persen{\c&HFFFFFF&} lebih cepat
+Dialogue: 0,0:00:01.73,0:00:01.88,Cap,,0,0,0,,persen {\c&H3DD8FF&}lebih{\c&HFFFFFF&} cepat
+Dialogue: 0,0:00:01.88,0:00:02.42,Cap,,0,0,0,,persen lebih {\c&H3DD8FF&}cepat{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.51,0:00:02.84,Cap,,0,0,0,,{\c&H3DD8FF&}padahal{\c&HFFFFFF&} jalannya sama
+Dialogue: 0,0:00:02.84,0:00:03.12,Cap,,0,0,0,,padahal {\c&H3DD8FF&}jalannya{\c&HFFFFFF&} sama
+Dialogue: 0,0:00:03.12,0:00:03.67,Cap,,0,0,0,,padahal jalannya {\c&H3DD8FF&}sama{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.24,0:00:04.81,Cap,,0,0,0,,{\c&H3DD8FF&}Tes{\c&HFFFFFF&} perjalanan terakhir
+Dialogue: 0,0:00:04.81,0:00:05.22,Cap,,0,0,0,,Tes {\c&H3DD8FF&}perjalanan{\c&HFFFFFF&} terakhir
+Dialogue: 0,0:00:05.22,0:00:05.85,Cap,,0,0,0,,Tes perjalanan {\c&H3DD8FF&}terakhir{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.91,0:00:06.12,Cap,,0,0,0,,{\c&H3DD8FF&}pulang{\c&HFFFFFF&} terasa berapa
+Dialogue: 0,0:00:06.12,0:00:06.37,Cap,,0,0,0,,pulang {\c&H3DD8FF&}terasa{\c&HFFFFFF&} berapa
+Dialogue: 0,0:00:06.37,0:00:06.73,Cap,,0,0,0,,pulang terasa {\c&H3DD8FF&}berapa{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.58,0:00:06.77,Cap,,0,0,0,,{\c&H3DD8FF&}menit{\c&HFFFFFF&} lebih cepat
+Dialogue: 0,0:00:06.77,0:00:06.92,Cap,,0,0,0,,menit {\c&H3DD8FF&}lebih{\c&HFFFFFF&} cepat
+Dialogue: 0,0:00:06.92,0:00:07.49,Cap,,0,0,0,,menit lebih {\c&H3DD8FF&}cepat{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.06,0:00:08.39,Cap,,0,0,0,,{\c&H3DD8FF&}Tulis{\c&HFFFFFF&} angkamu
+Dialogue: 0,0:00:08.39,0:00:09.09,Cap,,0,0,0,,Tulis {\c&H3DD8FF&}angkamu{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.65,0:00:09.96,Cap,,0,0,0,,{\c&H3DD8FF&}Peneliti{\c&HFFFFFF&} menguji bus
+Dialogue: 0,0:00:09.96,0:00:10.28,Cap,,0,0,0,,Peneliti {\c&H3DD8FF&}menguji{\c&HFFFFFF&} bus
+Dialogue: 0,0:00:10.28,0:00:10.79,Cap,,0,0,0,,Peneliti menguji {\c&H3DD8FF&}bus{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.79,0:00:11.61,Cap,,0,0,0,,{\c&H3DD8FF&}sepeda{\c&HFFFFFF&} sampai video
+Dialogue: 0,0:00:11.61,0:00:11.93,Cap,,0,0,0,,sepeda {\c&H3DD8FF&}sampai{\c&HFFFFFF&} video
+Dialogue: 0,0:00:11.93,0:00:12.32,Cap,,0,0,0,,sepeda sampai {\c&H3DD8FF&}video{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.17,0:00:12.99,Cap,,0,0,0,,{\c&H3DD8FF&}perjalanan{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.55,0:00:13.96,Cap,,0,0,0,,{\c&H3DD8FF&}Hasilnya{\c&HFFFFFF&} sama pulang
+Dialogue: 0,0:00:13.96,0:00:14.64,Cap,,0,0,0,,Hasilnya {\c&H3DD8FF&}sama{\c&HFFFFFF&} pulang
+Dialogue: 0,0:00:14.64,0:00:15.06,Cap,,0,0,0,,Hasilnya sama {\c&H3DD8FF&}pulang{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.91,0:00:15.16,Cap,,0,0,0,,{\c&H3DD8FF&}terasa{\c&HFFFFFF&} lebih singkat
+Dialogue: 0,0:00:15.16,0:00:15.33,Cap,,0,0,0,,terasa {\c&H3DD8FF&}lebih{\c&HFFFFFF&} singkat
+Dialogue: 0,0:00:15.33,0:00:15.95,Cap,,0,0,0,,terasa lebih {\c&H3DD8FF&}singkat{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.51,0:00:16.79,Cap,,0,0,0,,{\c&H3DD8FF&}Bukan{\c&HFFFFFF&} karena hafal
+Dialogue: 0,0:00:16.79,0:00:16.98,Cap,,0,0,0,,Bukan {\c&H3DD8FF&}karena{\c&HFFFFFF&} hafal
+Dialogue: 0,0:00:16.98,0:00:17.37,Cap,,0,0,0,,Bukan karena {\c&H3DD8FF&}hafal{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.22,0:00:17.92,Cap,,0,0,0,,{\c&H3DD8FF&}jalan{\c&HFFFFFF&} rute pulang
+Dialogue: 0,0:00:17.92,0:00:18.13,Cap,,0,0,0,,jalan {\c&H3DD8FF&}rute{\c&HFFFFFF&} pulang
+Dialogue: 0,0:00:18.13,0:00:18.49,Cap,,0,0,0,,jalan rute {\c&H3DD8FF&}pulang{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.34,0:00:18.64,Cap,,0,0,0,,{\c&H3DD8FF&}diganti{\c&HFFFFFF&} pun efeknya
+Dialogue: 0,0:00:18.64,0:00:18.80,Cap,,0,0,0,,diganti {\c&H3DD8FF&}pun{\c&HFFFFFF&} efeknya
+Dialogue: 0,0:00:18.80,0:00:19.30,Cap,,0,0,0,,diganti pun {\c&H3DD8FF&}efeknya{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.15,0:00:19.36,Cap,,0,0,0,,{\c&H3DD8FF&}tetap{\c&HFFFFFF&} ada
+Dialogue: 0,0:00:19.36,0:00:19.91,Cap,,0,0,0,,tetap {\c&H3DD8FF&}ada{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.47,0:00:21.00,Cap,,0,0,0,,{\c&H3DD8FF&}Masalahnya{\c&HFFFFFF&} ekspektasimu
+Dialogue: 0,0:00:21.00,0:00:21.95,Cap,,0,0,0,,Masalahnya {\c&H3DD8FF&}ekspektasimu{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.50,0:00:23.20,Cap,,0,0,0,,{\c&H3DD8FF&}Pergi{\c&HFFFFFF&} kamu kira
+Dialogue: 0,0:00:23.20,0:00:23.40,Cap,,0,0,0,,Pergi {\c&H3DD8FF&}kamu{\c&HFFFFFF&} kira
+Dialogue: 0,0:00:23.40,0:00:23.70,Cap,,0,0,0,,Pergi kamu {\c&H3DD8FF&}kira{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.55,0:00:24.15,Cap,,0,0,0,,{\c&H3DD8FF&}cepat{\c&HFFFFFF&} ternyata lama
+Dialogue: 0,0:00:24.15,0:00:24.45,Cap,,0,0,0,,cepat {\c&H3DD8FF&}ternyata{\c&HFFFFFF&} lama
+Dialogue: 0,0:00:24.45,0:00:25.02,Cap,,0,0,0,,cepat ternyata {\c&H3DD8FF&}lama{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.06,0:00:25.31,Cap,,0,0,0,,{\c&H3DD8FF&}jadi{\c&HFFFFFF&} terasa menyiksa
+Dialogue: 0,0:00:25.31,0:00:25.55,Cap,,0,0,0,,jadi {\c&H3DD8FF&}terasa{\c&HFFFFFF&} menyiksa
+Dialogue: 0,0:00:25.55,0:00:26.21,Cap,,0,0,0,,jadi terasa {\c&H3DD8FF&}menyiksa{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.77,0:00:27.44,Cap,,0,0,0,,{\c&H3DD8FF&}Pulang{\c&HFFFFFF&} kamu siap
+Dialogue: 0,0:00:27.44,0:00:27.63,Cap,,0,0,0,,Pulang {\c&H3DD8FF&}kamu{\c&HFFFFFF&} siap
+Dialogue: 0,0:00:27.63,0:00:27.96,Cap,,0,0,0,,Pulang kamu {\c&H3DD8FF&}siap{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.81,0:00:28.45,Cap,,0,0,0,,{\c&H3DD8FF&}lama{\c&HFFFFFF&} ternyata biasa
+Dialogue: 0,0:00:28.45,0:00:28.76,Cap,,0,0,0,,lama {\c&H3DD8FF&}ternyata{\c&HFFFFFF&} biasa
+Dialogue: 0,0:00:28.76,0:00:29.16,Cap,,0,0,0,,lama ternyata {\c&H3DD8FF&}biasa{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.01,0:00:29.69,Cap,,0,0,0,,{\c&H3DD8FF&}saja{\c&HFFFFFF&} otakmu bilang
+Dialogue: 0,0:00:29.69,0:00:29.98,Cap,,0,0,0,,saja {\c&H3DD8FF&}otakmu{\c&HFFFFFF&} bilang
+Dialogue: 0,0:00:29.98,0:00:30.55,Cap,,0,0,0,,saja otakmu {\c&H3DD8FF&}bilang{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.62,0:00:30.75,Cap,,0,0,0,,{\c&H3DD8FF&}kok{\c&HFFFFFF&} sudah sampai
+Dialogue: 0,0:00:30.75,0:00:30.90,Cap,,0,0,0,,kok {\c&H3DD8FF&}sudah{\c&HFFFFFF&} sampai
+Dialogue: 0,0:00:30.90,0:00:31.51,Cap,,0,0,0,,kok sudah {\c&H3DD8FF&}sampai{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.08,0:00:32.28,Cap,,0,0,0,,{\c&H3DD8FF&}Kirim{\c&HFFFFFF&} ke teman
+Dialogue: 0,0:00:32.28,0:00:32.33,Cap,,0,0,0,,Kirim {\c&H3DD8FF&}ke{\c&HFFFFFF&} teman
+Dialogue: 0,0:00:32.33,0:00:32.68,Cap,,0,0,0,,Kirim ke {\c&H3DD8FF&}teman{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.53,0:00:33.15,Cap,,0,0,0,,{\c&H3DD8FF&}seperjalananmu{\c&HFFFFFF&} sebelum berangkat
+Dialogue: 0,0:00:33.15,0:00:33.40,Cap,,0,0,0,,seperjalananmu {\c&H3DD8FF&}sebelum{\c&HFFFFFF&} berangkat
+Dialogue: 0,0:00:33.40,0:00:33.82,Cap,,0,0,0,,seperjalananmu sebelum {\c&H3DD8FF&}berangkat{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.67,0:00:33.87,Cap,,0,0,0,,{\c&H3DD8FF&}libur{\c&HFFFFFF&} besok tes
+Dialogue: 0,0:00:33.87,0:00:34.54,Cap,,0,0,0,,libur {\c&H3DD8FF&}besok{\c&HFFFFFF&} tes
+Dialogue: 0,0:00:34.54,0:00:34.90,Cap,,0,0,0,,libur besok {\c&H3DD8FF&}tes{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.75,0:00:34.94,Cap,,0,0,0,,{\c&H3DD8FF&}dia{\c&HFFFFFF&} di jalan
+Dialogue: 0,0:00:34.94,0:00:35.01,Cap,,0,0,0,,dia {\c&H3DD8FF&}di{\c&HFFFFFF&} jalan
+Dialogue: 0,0:00:35.01,0:00:35.40,Cap,,0,0,0,,dia di {\c&H3DD8FF&}jalan{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.25,0:00:35.81,Cap,,0,0,0,,{\c&H3DD8FF&}pulang{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.37,0:00:37.13,Cap,,0,0,0,,{\c&H3DD8FF&}Jadi{\c&HFFFFFF&} pulangmu terasa
+Dialogue: 0,0:00:37.13,0:00:37.44,Cap,,0,0,0,,Jadi {\c&H3DD8FF&}pulangmu{\c&HFFFFFF&} terasa
+Dialogue: 0,0:00:37.44,0:00:37.86,Cap,,0,0,0,,Jadi pulangmu {\c&H3DD8FF&}terasa{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.71,0:00:37.92,Cap,,0,0,0,,{\c&H3DD8FF&}berapa{\c&HFFFFFF&} menit lebih
+Dialogue: 0,0:00:37.92,0:00:38.11,Cap,,0,0,0,,berapa {\c&H3DD8FF&}menit{\c&HFFFFFF&} lebih
+Dialogue: 0,0:00:38.11,0:00:38.41,Cap,,0,0,0,,berapa menit {\c&H3DD8FF&}lebih{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.26,0:00:38.83,Cap,,0,0,0,,{\c&H3DD8FF&}cepat{\c&HFFFFFF&}
