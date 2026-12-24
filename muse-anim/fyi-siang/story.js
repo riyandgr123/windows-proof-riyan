@@ -71,7 +71,7 @@ const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1]
 const txt = (p, t, x, y, size, col = '#ffffff') => {
   const g = p.g; g.save(); g.font = `900 ${size}px Arial, sans-serif`;
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.lineWidth = Math.max(6, size / 7); g.strokeStyle = '#160f24'; g.strokeText(t, x, y);
+  g.lineWidth = Math.min(14, Math.max(6, size / 10)); g.strokeStyle = '#160f24'; g.strokeText(t, x, y);
   g.fillStyle = col; g.fillText(t, x, y); g.restore();
 };
 // Panel canvas 600x1000, panel w=440 centered x=300 -> x 80..520, y 190..810.
@@ -143,14 +143,14 @@ const drawHindar = (f) => (p) => {
 const drawGetaran = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#ffe3d6');
   txt(p, 'GETARAN BAHAYA', 300, 262, 36, '#e83a4f');
-  for (let i = 0; i < 3; i++) {
-    const r = 55 + i * 42 + 8 * Math.sin(f * 0.3 - i);
-    p.ell(205, 490, r, r * 0.72, i % 2 ? '#ffd93d' : '#ff8fa3', 7);
+  for (let i = 2; i >= 0; i--) {
+    const r = 48 + i * 30 + 6 * Math.sin(f * 0.3 - i);
+    p.ell(215, 490, r, r * 0.72, i % 2 ? '#ffd93d' : '#ff8fa3', 7);
   }
-  p.ell(205, 490, 46, 40, '#f5c9a0', 10);
-  p.ell(205, 512, 18, 12, '#8a3b2e', 7);
-  txt(p, 'Zzz', 205, 445, 36, '#160f24');
-  spider(p, 420, 430, 0.55, f);
+  p.ell(215, 490, 44, 38, '#f5c9a0', 10);
+  p.ell(215, 510, 17, 11, '#8a3b2e', 7);
+  txt(p, 'Zzz', 215, 418, 32, '#160f24');
+  spider(p, 425, 455, 0.7, f);
   txt(p, 'NAPAS + DENGKUR', 300, 680, 34, '#160f24');
   txt(p, 'MEREKA KABUR', 300, 750, 42, '#e8641e');
 };
@@ -179,7 +179,7 @@ const drawWajah = (f) => (p) => {
 const drawMitos = (f) => (p) => {
   panel(p, 300, 500, 440, 620, '#fff3d6');
   txt(p, 'TIDAK DIUKUR!', 300, 262, 40, '#e83a4f');
-  txt(p, '8', 300, 470, 190, '#160f24');
+  txt(p, '8', 300, 470, 160, '#160f24');
   const w = 150 + 10 * Math.sin(f * 0.2);
   p.line([[300 - w, 390], [300 + w, 555]], '#e83a4f', 20, false);
   p.line([[300 - w, 555], [300 + w, 390]], '#e83a4f', 20, false);
