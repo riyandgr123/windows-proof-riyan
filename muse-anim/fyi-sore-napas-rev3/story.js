@@ -1,0 +1,426 @@
+// FYI sore 24 Des 2026 — Horor Tubuh #5: napas di sebelahmu, kamar kosong.
+// REVISI 3 GANTI PENDEKATAN (stills rev2 run 51605906826 GAGAL: hero aktor
+// berdiri tengah panggung kamar yang sama hampir semua beat, hook kepala
+// kecil, tepi kartu dinding/kasur terlihat, langit luar bocor di sisi).
+// Diagnosis: fov kit efektif horizontal (plane s1,70 jarak ±6 hanya ±74%
+// lebar frame) dan aktor romanFront HANYA pose berdiri. Rev3: tiap beat
+// scene FULL-BLEED (plane s2,35 jarak ±5,2 memenuhi frame tepi-ke-tepi,
+// tanpa tepi kartu/langit/lantai kit) + lapis foreground transparan s1,55
+// untuk paralaks. Hero digambar DI DALAM scene dengan pose sebenarnya:
+// terbaring ECU, duduk profil tepi kasur, POV dari kasur, kepala profil
+// mendengar kipas, bahu OTS di pintu, tangan+HP ECU. Aktor 3D hanya 1 beat
+// (lampu, sepertiga kanan menjangkau saklar). Animasi dalam scene tiap beat
+// (napas, mata melirik, kipas berputar, jarum jam, tetes keran, titik
+// mengetik, kabut, gigi jatuh) + kamera bergerak. Zona aman canvas
+// 600x1000: cx60-540 cy70-930 (hook overlay caption di atas, caption kata
+// di bawah). Sains lewat kejadian, bukan panel/papan tulis.
+// Engine riyenz30 stickman asli via Windows GitHub Actions, tanpa fallback.
+// VO Ardi terolah 40,80 dtk + caption.ass DIPERTAHANKAN persis (md5 sama).
+// 24 fps, TOTAL 984 frame, loop visual ke hook sejak frame 948.
+export const FPS = 24, TOTAL = 984, DECK = 6;
+export const SHOTS = [
+  { id: 'hook',      a: 0,   b: 74,  light: 'night' }, // ECU terbaring: wajah besar, bantal sebelah kosong berdenyut
+  { id: 'bangun',    a: 75,  b: 180, light: 'night' }, // duduk PROFIL tepi kasur, jam 02.51, menoleh bantal kosong
+  { id: 'lampu',     a: 181, b: 295, light: 'night' }, // wide kamar kosong, aktor sepertiga kanan jangkau saklar
+  { id: 'transisi',  a: 296, b: 477, light: 'night' }, // POV dari kasur: selimut+kaki siluet, dinding berkabut meleleh
+  { id: 'kipas',     a: 478, b: 573, light: 'night' }, // insert kipas besar + kepala profil telinga ke kipas + keran
+  { id: 'waspada',   a: 574, b: 722, light: 'night' }, // OTS bahu hero, pintu menganga, napas di celah gelap
+  { id: 'kirim',     a: 723, b: 789, light: 'night' }, // ECU HP di dua tangan, chat ke teman kos
+  { id: 'loop',      a: 790, b: 983, light: 'night' }, // duduk -> rebahan, gigi mimpi jatuh, loop ECU hook
+];
+export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+export const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const lerp3 = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+const ramp = (f, a, b) => clamp((f - a) / (b - a));
+export const LIGHTS = {
+  night: { az: 8, el: 9, sky: '#1c2450', ground: '#2a2140', hemi: 0.55, sun: '#cdd8ff', sunI: 0.9, fog: '#232a55', fogNear: 60, fogFar: 760,
+    skyTop: '#141a3d', skyHor: '#3a3f7a', sunDisc: '#e8ecff', sunSize: 0.0035, sat: 1.05, gain: '#e8ecff', waterDeep: '#1c2450', waterShal: '#3a3f7a',
+    glint: '#ffffff', vig: 0.38, shadowExt: 18 },
+};
+export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
+// Kamera dekat, bergerak tiap beat (push/dolly/geser). Scene plane di
+// x-22,6 (jarak ±5,2) s2,35 memenuhi frame; foreground x-20,5 s1,55.
+const CAMS = {
+  hook:     [{ f: 0,   pos: [-17.2, 6.95, 0.06], look: [-22.6, 7.10, 0.02], fov: 41 },
+             { f: 74,  pos: [-17.5, 6.92, -0.04], look: [-22.6, 7.10, -0.02], fov: 40 }],
+  bangun:   [{ f: 75,  pos: [-17.6, 6.90, 0.14], look: [-22.6, 7.05, 0.05], fov: 42 },
+             { f: 180, pos: [-17.3, 6.88, 0.02], look: [-22.6, 7.05, 0.00], fov: 41 }],
+  lampu:    [{ f: 181, pos: [-17.4, 6.90, 0.10], look: [-22.0, 7.30, 0.05], fov: 44 },
+             { f: 295, pos: [-17.6, 6.88, 0.04], look: [-22.0, 7.30, 0.02], fov: 43 }],
+  transisi: [{ f: 296, pos: [-17.1, 6.85, -0.08], look: [-22.6, 7.15, 0.04], fov: 40 },
+             { f: 477, pos: [-17.5, 6.90, 0.10], look: [-22.6, 7.10, -0.02], fov: 39 }],
+  kipas:    [{ f: 478, pos: [-17.3, 6.92, 0.10], look: [-22.6, 7.08, 0.02], fov: 42 },
+             { f: 573, pos: [-17.6, 6.90, -0.02], look: [-22.6, 7.08, -0.02], fov: 41 }],
+  waspada:  [{ f: 574, pos: [-17.2, 6.90, -0.10], look: [-22.6, 7.08, 0.05], fov: 42 },
+             { f: 722, pos: [-17.5, 6.88, 0.04], look: [-22.6, 7.05, 0.00], fov: 41 }],
+  kirim:    [{ f: 723, pos: [-17.4, 6.92, 0.08], look: [-22.6, 7.08, 0.00], fov: 41 },
+             { f: 789, pos: [-17.7, 6.90, -0.04], look: [-22.6, 7.08, 0.00], fov: 40 }],
+  loop:     [{ f: 790, pos: [-17.5, 6.90, 0.10], look: [-22.6, 7.05, 0.02], fov: 42 },
+             { f: 947, pos: [-17.3, 6.92, 0.02], look: [-22.6, 7.08, 0.00], fov: 41 },
+             { f: 983, pos: [-17.2, 6.95, 0.06], look: [-22.6, 7.10, 0.02], fov: 41 }],
+};
+export const camAt = (f) => {
+  const S = shotAt(f), K = CAMS[S.id]; let c;
+  if (f <= K[0].f) c = { ...K[0] };
+  else if (f >= K[K.length - 1].f) c = { ...K[K.length - 1] };
+  else for (let i = 0; i < K.length - 1; i++) if (f >= K[i].f && f <= K[i + 1].f) {
+    const t = smooth((f - K[i].f) / (K[i + 1].f - K[i].f)), a = K[i], b = K[i + 1];
+    c = { pos: lerp3(a.pos, b.pos, t), look: lerp3(a.look, b.look, t), fov: lerp(a.fov, b.fov, t), roll: 0 };
+  }
+  c.roll = S.id === 'transisi' ? 2.2 * Math.sin(f * 0.045) : 0;
+  c.flash = 0; return c;
+};
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+export const dofAt = (f) => ({ focus: dist(camAt(f).pos, shotAt(f).id === 'lampu' ? [-21.2, 7.4, -0.45] : [-22.6, 7.1, 0]), cinf: 7 });
+export const worldAt = (f) => ({ collapse: 0, banner: 'wave', bannerFall: 0, old: false, braceFall: 0, helmet: null });
+const blinkAt = (f, seed) => { const per = 38 + (seed * 17) % 31, ph = (f + seed * 13) % per; return ph < 2 ? 0.5 : ph < 4 ? 1 : 0; };
+const q = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n;
+const HERO_OUTFIT = { tunic: '#e8641e', skin: '#f5c9a0', hair: '#241a12' };
+const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o), draw: (p) => T.romanFront(p, who, o), x: pos[0], y: pos[1], z: pos[2], ...extra });
+// Aktor 3D HANYA beat lampu: sepertiga kanan, menjangkau saklar, lalu
+// menoleh memeriksa kamar kosong. Semua beat lain hero di dalam scene.
+export const actorsAt = (f, T) => {
+  const S = shotAt(f), out = [];
+  if (S.id !== 'lampu') return out;
+  const t = smooth(ramp(f, 188, 240));
+  out.push(R(T, HERO_OUTFIT,
+    { seed: 7, blink: blinkAt(f, 7), bob: q(Math.sin(f * 0.08) * 0.008, 3),
+      expr: f > 245 ? 'neutral' : 'shock', L: 'cheek', R: 'reach', look: -0.55, headTilt: -4 },
+    [-21.2, DECK + Math.abs(Math.sin(f * 0.55)) * 0.05 * (t > 0 && t < 1 ? 1 : 0), lerp(-0.08, -0.45, t)],
+    { tint: '#e8ecff' }));
+  return out;
+};
+const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
+// --- Primitif canvas 600x1000, scene full-bleed. Zona aman cx60-540
+// cy70-930. Warna hero sama aktor: kulit #f5c9a0, rambut #241a12,
+// baju oranye #e8641e.
+const rect = (p, x, y, w, h, fill, lw = 6) => p.poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], fill, lw);
+const txt = (p, t, x, y, size, col = '#ffffff', maxW = 300) => {
+  const g = p.g; g.save();
+  let s = size; g.font = `900 ${s}px Arial, sans-serif`;
+  const w = g.measureText(t).width;
+  if (w > maxW) { s = Math.floor(s * maxW / w); g.font = `900 ${s}px Arial, sans-serif`; }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.lineWidth = Math.min(9, Math.max(5, s / 10));
+  g.strokeStyle = '#160f24'; g.strokeText(t, x, y);
+  g.fillStyle = col; g.fillText(t, x, y); g.restore();
+};
+const breath = (p, cx, cy, f, col = '#9fd8ff', amp = 1) => {
+  for (let i = 0; i < 3; i++) {
+    const r = (26 + i * 30 + 9 * Math.sin(f * 0.22 - i * 1.1)) * amp;
+    p.line([[cx - r, cy + 18], [cx - r * 0.4, cy - r * 0.55], [cx + r * 0.4, cy - r * 0.55], [cx + r, cy + 18]], col, 10, false);
+  }
+};
+const clock = (p, cx, cy, r, f, warp = 0) => {
+  p.ell(cx, cy, r, r * (1 - warp * 0.18), '#fff3d6', 10);
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6;
+    p.ell(cx + (r - 13) * Math.cos(a), cy + (r - 13) * Math.sin(a) * (1 - warp * 0.18), 5, 5, '#160f24', 4); }
+  const ha = -Math.PI / 2 + (2.85 / 12) * Math.PI * 2;
+  const ma = -Math.PI / 2 + (51 / 60) * Math.PI * 2 + f * 0.002;
+  p.line([[cx, cy], [cx + r * 0.5 * Math.cos(ha), cy + r * 0.5 * Math.sin(ha)]], '#160f24', 11, false);
+  p.line([[cx, cy], [cx + r * 0.78 * Math.cos(ma), cy + r * 0.78 * Math.sin(ma)]], '#e83a4f', 8, false);
+  p.ell(cx, cy, 9, 9, '#160f24', 5);
+};
+const stringLights = (p, f, lit = false) => {
+  for (let i = 0; i < 9; i++) {
+    const lx = 36 + i * 66, ly = 196 + 22 * Math.sin(i * 1.1);
+    p.ell(lx, ly, 11, 14, lit || i % 2 ? '#ffd93d' : '#ff8fa3', 5);
+  }
+};
+const moonWindow = (p, x, y, w, h, lit = false) => {
+  rect(p, x, y, w, h, '#11173a', 10);
+  p.ell(x + w * 0.66, y + h * 0.3, w * 0.17, w * 0.17, '#ffe98a', 6);
+  p.ell(x + w * 0.58, y + h * 0.25, w * 0.14, w * 0.14, '#11173a', 5);
+  for (let i = 0; i < 7; i++) p.ell(x + 18 + (i * 37) % (w - 36), y + 24 + (i * 53) % (h - 48), 4, 4, '#ffffff', 4);
+  p.line([[x + w / 2, y], [x + w / 2, y + h]], '#0c1130', 9, false);
+  p.line([[x, y + h / 2], [x + w, y + h / 2]], '#0c1130', 9, false);
+  p.poly([[x - 14, y - 14], [x + 34, y - 14], [x + 22, y + h + 10], [x - 18, y + h + 10]], lit ? '#9e3d5e' : '#5e2440', 7);
+  p.poly([[x + w - 34, y - 14], [x + w + 14, y - 14], [x + w + 18, y + h + 10], [x + w - 22, y + h + 10]], lit ? '#9e3d5e' : '#5e2440', 7);
+};
+// Kepala hero menghadap kamera (ECU terbaring / duduk menoleh).
+const headFront = (p, cx, cy, r, f, lookX = 0, mouth = 'o') => {
+  const br = 3 * Math.sin(f * 0.12), blink = blinkAt(f, 7);
+  p.ell(cx, cy + br, r, r * 0.92, '#f5c9a0', 11);
+  p.poly([[cx - r, cy - r * 0.18 + br], [cx - r * 0.92, cy - r * 0.78 + br], [cx - r * 0.4, cy - r * 1.02 + br],
+          [cx + r * 0.4, cy - r * 1.02 + br], [cx + r * 0.92, cy - r * 0.78 + br], [cx + r, cy - r * 0.18 + br],
+          [cx + r * 0.55, cy - r * 0.42 + br], [cx, cy - r * 0.3 + br], [cx - r * 0.55, cy - r * 0.42 + br]], '#241a12', 9);
+  const ey = cy + r * 0.08 + br, ex = r * 0.38, dart = lookX * r * 0.16 + 4 * Math.sin(f * 0.3);
+  if (blink > 0.4) {
+    p.line([[cx - ex - r * 0.14, ey], [cx - ex + r * 0.14, ey]], '#160f24', 9, false);
+    p.line([[cx + ex - r * 0.14, ey], [cx + ex + r * 0.14, ey]], '#160f24', 9, false);
+  } else {
+    p.ell(cx - ex, ey, r * 0.17, r * 0.2, '#ffffff', 7);
+    p.ell(cx + ex, ey, r * 0.17, r * 0.2, '#ffffff', 7);
+    p.ell(cx - ex + dart, ey + 2, r * 0.075, r * 0.1, '#160f24', 5);
+    p.ell(cx + ex + dart, ey + 2, r * 0.075, r * 0.1, '#160f24', 5);
+  }
+  p.line([[cx - ex - r * 0.16, ey - r * 0.34], [cx - ex + r * 0.12, ey - r * 0.26]], '#241a12', 9, false);
+  p.line([[cx + ex + r * 0.16, ey - r * 0.34], [cx + ex - r * 0.12, ey - r * 0.26]], '#241a12', 9, false);
+  if (mouth === 'o') p.ell(cx + lookX * 8, cy + r * 0.52 + br, r * 0.15, r * 0.19, '#8a3b2e', 7);
+  else p.line([[cx - r * 0.2, cy + r * 0.55 + br], [cx + r * 0.2, cy + r * 0.5 + br]], '#8a3b2e', 9, false);
+  p.ell(cx - r * 0.68, cy + r * 0.38 + br, r * 0.14, r * 0.09, '#f0a868', 5);
+  p.ell(cx + r * 0.68, cy + r * 0.38 + br, r * 0.14, r * 0.09, '#f0a868', 5);
+};
+// Kepala hero PROFIL (dir=1 menghadap kanan, -1 kiri): hidung, satu mata,
+// telinga besar ke arah sumber suara.
+const headProfile = (p, cx, cy, r, f, dir = 1, earBig = false) => {
+  const br = 3 * Math.sin(f * 0.12), blink = blinkAt(f, 7);
+  p.ell(cx, cy + br, r * 0.94, r, '#f5c9a0', 11);
+  p.poly([[cx - dir * r * 0.98, cy + r * 0.3 + br], [cx - dir * r * 0.9, cy - r * 0.7 + br],
+          [cx - dir * r * 0.3, cy - r * 1.02 + br], [cx + dir * r * 0.55, cy - r * 0.92 + br],
+          [cx + dir * r * 0.92, cy - r * 0.4 + br], [cx + dir * r * 0.6, cy - r * 0.34 + br],
+          [cx, cy - r * 0.44 + br], [cx - dir * r * 0.55, cy - r * 0.2 + br]], '#241a12', 9);
+  p.poly([[cx + dir * r * 0.86, cy + r * 0.02 + br], [cx + dir * r * 1.14, cy + r * 0.22 + br],
+          [cx + dir * r * 0.84, cy + r * 0.34 + br]], '#f5c9a0', 8); // hidung
+  const ey = cy - r * 0.02 + br;
+  if (blink > 0.4) p.line([[cx + dir * r * 0.3, ey], [cx + dir * r * 0.62, ey]], '#160f24', 9, false);
+  else {
+    p.ell(cx + dir * r * 0.46, ey, r * 0.15, r * 0.19, '#ffffff', 7);
+    p.ell(cx + dir * r * 0.54, ey + 2, r * 0.07, r * 0.1, '#160f24', 5);
+  }
+  p.line([[cx + dir * r * 0.26, ey - r * 0.36], [cx + dir * r * 0.66, ey - r * 0.28]], '#241a12', 9, false);
+  p.ell(cx - dir * r * 0.08, cy + r * 0.14 + br, r * (earBig ? 0.24 : 0.16), r * (earBig ? 0.3 : 0.21), '#f0b888', 8); // telinga
+  p.ell(cx + dir * r * 0.62, cy + r * 0.58 + br, r * 0.13, r * 0.17, '#8a3b2e', 7); // mulut o
+};
+// 1. HOOK ECU TERBARING: wajah besar di bantal kiri, bantal kanan kosong
+// berdenyut persis di sebelah wajah, badan di bawah selimut diagonal.
+const sceneHook = (f) => (p) => {
+  rect(p, -40, -40, 680, 1080, '#232a55', 2);
+  stringLights(p, f);
+  rect(p, -40, 250, 680, 230, '#4a2e6e', 10);                            // sandaran kasur
+  for (let i = 0; i < 6; i++) p.line([[60 + i * 100, 268], [60 + i * 100, 462]], '#3a2358', 8, false);
+  rect(p, 24, 330, 310, 230, '#ffffff', 11);                              // bantal hero
+  rect(p, 368, 330, 224, 230, '#cfd6ff', 11);                             // bantal KOSONG
+  const sink = 6 + 5 * Math.sin(f * 0.22);                               // lekukan napas di bantal kosong
+  p.ell(480, 455 + sink, 74, 34, '#aab6e8', 7);
+  breath(p, 480, 430, f, '#9fd8ff', 1.15);
+  txt(p, 'hhh…', 480, 292 + 4 * Math.sin(f * 0.22), 54, '#9fd8ff', 200);
+  headFront(p, 182, 452, 138, f, 1, 'o');                                // wajah ±55% lebar frame
+  p.poly([[-40, 612], [300, 566], [640, 640], [640, 1040], [-40, 1040]], '#2a6ea8', 10); // selimut diagonal
+  for (let i = 0; i < 4; i++) p.line([[60 + i * 150, 700], [116 + i * 150, 990]], '#1f5585', 7, false);
+  const grip = 4 * Math.sin(f * 0.3);
+  p.line([[268, 640], [322, 596 + grip]], '#e8641e', 40, false);         // lengan oranye mencengkeram selimut
+  p.ell(330, 592 + grip, 30, 26, '#f5c9a0', 9);
+};
+// 2. BANGUN DUDUK PROFIL tepi kasur: paha horizontal, betis menjuntai,
+// menoleh ke bantal kosong di belakang, jam 02.51 besar.
+const sceneBangun = (f) => (p) => {
+  rect(p, -40, -40, 680, 1080, '#232a55', 2);
+  moonWindow(p, 66, 226, 168, 236);
+  clock(p, 448, 330, 82, f);
+  stringLights(p, f);
+  rect(p, -40, 520, 680, 150, '#4a2e6e', 10);                            // sandaran + kasur belakang
+  rect(p, 330, 500, 240, 130, '#cfd6ff', 10);                             // bantal kosong di belakang hero
+  breath(p, 450, 548, f, '#9fd8ff', 0.95);
+  txt(p, 'hhh…', 450, 462 + 4 * Math.sin(f * 0.22), 44, '#9fd8ff', 170);
+  rect(p, -40, 640, 680, 130, '#6a4a9e', 10);                             // matras
+  rect(p, -40, 640, 680, 44, '#8a6ac0', 8);
+  p.poly([[-40, 770], [640, 770], [640, 1040], [-40, 1040]], '#5e3d8a', 9); // sisi kasur
+  p.poly([[360, 770], [640, 770], [640, 1040], [360, 1040]], '#2a6ea8', 8); // selimut menjuntai kanan
+  const sway = 7 * Math.sin(f * 0.16);
+  // hero duduk profil menghadap kiri, pantat di matras cy640
+  p.line([[238, 660], [128, 676]], '#e8641e', 52, false);                // paha horizontal
+  p.line([[128, 676], [122 + sway, 856]], '#e8641e', 42, false);         // betis menjuntai vertikal
+  p.ell(112 + sway, 878, 42, 20, '#160f24', 8);                          // kaki
+  p.poly([[196, 430], [292, 430], [306, 668], [206, 668]], '#e8641e', 10); // torso tegak
+  p.line([[226, 500], [158, 636]], '#e8641e', 38, false);                // lengan bertumpu matras
+  p.ell(152, 648, 28, 24, '#f5c9a0', 9);
+  headProfile(p, 252, 356, 88, f, 1);                                    // kepala menoleh kanan ke bantal kosong
+};
+// 3. LAMPU wide kamar terbukti kosong (aktor 3D sepertiga kanan di depan).
+const sceneLampu = (f) => (p) => {
+  const lit = f > 245, flick = lit && f < 258 && f % 4 < 2;
+  rect(p, -40, -40, 680, 1080, lit && !flick ? '#5a5484' : '#232a55', 2);
+  rect(p, -40, -40, 680, 210, lit && !flick ? '#6a6396' : '#1a2148', 2); // plafon
+  p.line([[238, 170], [238, 236]], '#0c1130', 8, false);
+  p.poly([[186, 292], [290, 292], [260, 236], [216, 236]], lit && !flick ? '#ffd93d' : '#4a4470', 8);
+  if (lit && !flick) p.ell(238, 322, 104, 38, '#ffe98a', 6);
+  moonWindow(p, 62, 300, 150, 210, lit);
+  // kalender sticky 0/1/3+ kiri-tengah
+  rect(p, 54, 548, 188, 168, '#fff3d6', 8);
+  [['0', '#39c98a'], ['1', '#ffd93d'], ['3+', '#ff8fa3']].forEach(([n, col], i) => {
+    const x = 94 + i * 60, bob = Math.sin(f * 0.16 + i * 2) * 4;
+    rect(p, x - 26, 578 + bob, 52, 66, col, 6); txt(p, n, x, 612 + bob, 36, '#160f24', 48);
+  });
+  txt(p, 'MALAM INI?', 148, 686, 27, '#160f24', 170);
+  // lemari terbuka KOSONG tengah
+  rect(p, 306, 330, 138, 330, lit ? '#7a5a3a' : '#4a3626', 10);
+  rect(p, 319, 348, 112, 294, lit ? '#3a2c1e' : '#241a12', 8);
+  p.line([[319, 446], [431, 446]], '#7a5a3a', 8, false);
+  p.line([[319, 544], [431, 544]], '#7a5a3a', 8, false);
+  p.poly([[306, 330], [268, 366], [268, 626], [306, 660]], lit ? '#8a6a44' : '#5e4630', 8);
+  // saklar kanan setinggi tangan aktor
+  rect(p, 496, 470, 54, 82, lit ? '#fff3d6' : '#cfd6ff', 7);
+  rect(p, 514, lit ? 486 : 502, 18, 32, '#e83a4f', 5);
+  // kasur bawah + lantai kayu strip bawah berkarpet (bukan kosong)
+  rect(p, -40, 700, 400, 120, '#6a4a9e', 10);
+  rect(p, 24, 640, 170, 84, '#ffffff', 9);
+  rect(p, 214, 640, 170, 84, '#cfd6ff', 9);
+  if (!lit) { breath(p, 299, 668, f, '#9fd8ff', 0.8); txt(p, 'hhh…', 299, 606, 38, '#9fd8ff', 150); }
+  p.poly([[-40, 820], [640, 820], [640, 1040], [-40, 1040]], lit ? '#8a6a44' : '#5e4630', 8);
+  for (let i = 0; i < 6; i++) p.line([[40 + i * 110, 830], [10 + i * 110, 1030]], lit ? '#6e5436' : '#463322', 6, false);
+  p.poly([[120, 852], [480, 852], [540, 1040], [60, 1040]], '#7a2e4a', 8); // karpet
+  p.ell(300, 946, 92, 38, '#ffd93d', 7);
+};
+// 4. TRANSISI POV dari kasur: selimut + ujung kaki siluet foreground,
+// dinding berkabut meleleh, napas merah, jam melengkung.
+const sceneTransisi = (f) => (p) => {
+  rect(p, -40, -40, 680, 1080, '#1d2449', 2);
+  moonWindow(p, 70, 240, 160, 224);
+  const warp = 0.5 + 0.5 * Math.sin(f * 0.06);
+  clock(p, 146, 548, 72, f, warp);
+  for (let i = 0; i < 5; i++) // dinding meleleh
+    p.line([[90 + i * 115, 250], [106 + i * 115 + 16 * Math.sin(f * 0.08 + i), 470], [86 + i * 115, 700]], '#363d78', 14, false);
+  breath(p, 428, 500, f, '#ff8fa3', 1.35);
+  txt(p, 'hhh…', 428, 386 + 6 * Math.sin(f * 0.2), 58, '#ff8fa3', 210);
+  for (let i = 0; i < 5; i++) { // kabut melayang
+    const fx = 70 + i * 125 + 26 * Math.sin(f * 0.05 + i * 1.7), fy = 640 + (i % 2) * 70;
+    p.ell(fx, fy, 118, 34, i % 2 ? '#2c3266' : '#3a4180', 5);
+  }
+};
+const fgPOV = (f) => (p) => { // foreground POV: selimut + dua ujung kaki
+  p.ell(238, 742, 44, 62, '#2a6ea8', 9);                                 // tonjolan kaki kiri di bawah selimut
+  p.ell(366, 742, 44, 62, '#2a6ea8', 9);                                 // tonjolan kaki kanan
+  p.poly([[-40, 800], [180, 752], [420, 752], [640, 800], [640, 1040], [-40, 1040]], '#1f5585', 10);
+  for (let i = 0; i < 4; i++) p.line([[70 + i * 150, 820], [118 + i * 150, 1000]], '#173f63', 7, false);
+};
+// 5. KIPAS insert: kipas besar kiri berputar, kepala profil kanan telinga
+// besar menghadap kipas, keran menetes, dengung jadi pola napas.
+const sceneKipas = (f) => (p) => {
+  rect(p, -40, -40, 680, 1080, '#232a55', 2);
+  stringLights(p, f);
+  // wastafel + keran kanan atas
+  rect(p, 402, 300, 170, 48, '#cfd6ff', 8);
+  p.line([[540, 300], [540, 216], [478, 216]], '#9aa6c8', 16, false);
+  const drop = (f % 36) / 36;
+  p.ell(478, 232 + drop * 52, 8, 13, '#9fd8ff', 6);
+  p.ell(478, 312, 24 + 5 * Math.sin(f * 0.3), 7, '#9fd8ff', 5);
+  // kipas besar kiri-tengah
+  p.line([[196, 700], [196, 920]], '#160f24', 18, false);
+  p.line([[104, 920], [288, 920]], '#160f24', 18, false);
+  p.ell(196, 520, 168, 168, '#d6f2ff', 12);
+  for (let i = 0; i < 3; i++) { const a = f * 0.55 + i * 2.094;
+    p.ell(196 + 82 * Math.cos(a), 520 + 82 * Math.sin(a), 70, 42, '#7ec8f7', 8); }
+  p.ell(196, 520, 38, 38, '#e8641e', 9);
+  for (let i = 0; i < 3; i++) { const rr = 192 + i * 36 + 6 * Math.sin(f * 0.4 - i);
+    p.line([[196 + rr * 0.66, 520 - rr * 0.52], [196 + rr * 0.88, 520], [196 + rr * 0.66, 520 + rr * 0.52]], '#9fd8ff', 8, false); }
+  breath(p, 392, 640, f, '#ff8fa3', 0.9);
+  txt(p, 'hhh…', 392, 752 + 4 * Math.sin(f * 0.22), 42, '#ff8fa3', 160);
+  // kepala profil tepi kanan, telinga besar ke kipas
+  p.poly([[448, 640], [566, 640], [586, 1040], [424, 1040]], '#e8641e', 10); // bahu/badan kanan bawah
+  headProfile(p, 466, 520, 100, f, -1, true);
+};
+// 6. WASPADA OTS pintu: pintu menganga tengah-kanan, napas di celah,
+// bahu + belakang kepala hero siluet foreground kiri.
+const sceneWaspada = (f) => (p) => {
+  rect(p, -40, -40, 680, 1080, '#1d2449', 2);
+  clock(p, 128, 330, 66, f);
+  stringLights(p, f);
+  rect(p, 268, 250, 300, 700, '#0d1230', 12);                            // lubang pintu gelap
+  p.poly([[268, 250], [178, 322], [178, 880], [268, 950]], '#5e3d8a', 10); // daun pintu terbuka ke kiri
+  p.ell(222, 620, 14, 14, '#ffd93d', 6);                                 // gagang
+  const sway = 9 * Math.sin(f * 0.14);
+  p.ell(430 + sway, 600, 58, 140, '#232a55', 6);                         // bayangan samar di celah
+  p.ell(430 + sway, 448, 40, 46, '#2c3266', 6);
+  breath(p, 430 + sway, 540, f, '#9fd8ff', 1.0);
+  txt(p, 'hhh…', 430 + sway, 356 + 4 * Math.sin(f * 0.22), 48, '#9fd8ff', 180);
+  rect(p, 330, 900, 130, 60, '#ffffff', 8);                              // bantal jatuh
+  p.ell(540, 916, 36, 26, '#8a5a34', 8); p.ell(540, 906, 27, 15, '#4a2e1a', 6); // kopi dingin
+};
+const fgOTS = (f) => (p) => { // foreground: belakang kepala + bahu hero kiri
+  const tremble = 3 * Math.sin(f * 0.5);
+  p.poly([[-40, 1040], [-40, 760], [60, 680], [220, 660], [300, 760], [320, 1040]], '#c24e14', 10); // bahu oranye gelap
+  p.ell(128 + tremble, 560, 108, 118, '#241a12', 11);                    // belakang kepala (rambut)
+  p.ell(232 + tremble, 586, 26, 36, '#f0b888', 8);                       // telinga kanan
+  p.line([[250, 800], [330, 660]], '#c24e14', 42, false);                // lengan terulur ke gagang pintu
+  p.ell(338, 650, 30, 26, '#f5c9a0', 9);
+};
+// 7. KIRIM ECU HP di dua tangan, jendela tetangga menyala di latar.
+const sceneKirim = (f) => (p) => {
+  rect(p, -40, -40, 680, 1080, '#232a55', 2);
+  rect(p, 330, 240, 220, 280, '#ffe9b8', 10);                            // jendela kamar sebelah
+  p.ell(440, 366, 42, 48, '#8a5a34', 7);
+  p.poly([[384, 520], [496, 520], [474, 424], [406, 424]], '#2a6ea8', 7);
+  p.line([[440, 240], [440, 520]], '#8a6a34', 8, false);
+  moonWindow(p, 60, 250, 150, 210);
+  stringLights(p, f);
+  rect(p, -40, 820, 680, 220, '#4a2e6e', 9);                             // kasur bawah
+  rect(p, 60, 756, 200, 92, '#ffffff', 9);
+  breath(p, 160, 786, f, '#9fd8ff', 0.7);
+};
+const fgPhone = (f) => (p) => { // foreground: HP besar + dua tangan
+  const bob = 5 * Math.sin(f * 0.18), tap = Math.abs(Math.sin(f * 0.6)) * 10;
+  rect(p, 168, 300 + bob, 264, 520, '#160f24', 14);
+  rect(p, 186, 322 + bob, 228, 452, '#d6f2ff', 8);
+  rect(p, 204, 348 + bob, 192, 92, '#39c98a', 8);
+  breath(p, 300, 412 + bob, f, '#160f24', 0.55);
+  txt(p, 'hhh…', 300, 378 + bob, 40, '#160f24', 150);
+  rect(p, 204, 464 + bob, 168, 64, '#ffffff', 8);
+  txt(p, 'denger ga?', 288, 496 + bob, 34, '#160f24', 156);
+  for (let i = 0; i < 3; i++) // titik mengetik berurutan
+    p.ell(232 + i * 44, 592 + bob - (Math.floor(f / 8) % 3 === i ? 10 : 0), 13, 13, '#9aa6c8', 5);
+  rect(p, 204, 624 + bob, 192, 52, '#ffffff', 7);
+  txt(p, 'kirim ke teman', 300, 650 + bob, 26, '#5a6478', 182);
+  p.ell(158, 700 + bob, 52, 86, '#f5c9a0', 10);                          // tangan kiri memegang HP
+  p.ell(442, 700 + bob - tap, 52, 86, '#f5c9a0', 10);                    // tangan kanan mengetik
+  p.poly([[60, 1040], [110, 780], [190, 760], [210, 1040]], '#e8641e', 9); // lengan kiri oranye
+  p.poly([[540, 1040], [490, 780], [410, 760], [390, 1040]], '#e8641e', 9); // lengan kanan oranye
+};
+// 8. LOOP: duduk tepi kasur -> rebahan, gigi jatuh di kabut mimpi,
+// f>=948 persis ECU hook.
+const sceneLoop = (f) => (p) => {
+  if (f >= 948) return sceneHook(f - 948)(p);
+  rect(p, -40, -40, 680, 1080, '#232a55', 2);
+  moonWindow(p, 66, 226, 168, 236);
+  clock(p, 448, 330, 82, f);
+  stringLights(p, f);
+  rect(p, -40, 520, 680, 150, '#4a2e6e', 10);
+  rect(p, 330, 500, 240, 130, '#cfd6ff', 10);
+  breath(p, 450, 548, f, '#9fd8ff', 0.95);
+  txt(p, 'hhh…', 450, 462 + 4 * Math.sin(f * 0.22), 44, '#9fd8ff', 170);
+  rect(p, -40, 640, 680, 130, '#6a4a9e', 10);
+  rect(p, -40, 640, 680, 44, '#8a6ac0', 8);
+  p.poly([[-40, 770], [640, 770], [640, 1040], [-40, 1040]], '#5e3d8a', 9);
+  const lie = smooth(ramp(f, 880, 947));                                 // duduk -> rebahan
+  const sway = 7 * Math.sin(f * 0.16) * (1 - lie);
+  p.line([[238, 660], [lerp(128, 96, lie), lerp(676, 640, lie)]], '#e8641e', 52, false);
+  p.line([[lerp(128, 96, lie), lerp(676, 640, lie)], [lerp(122, 70, lie) + sway, lerp(856, 668, lie)]], '#e8641e', 42, false);
+  if (lie < 0.7) p.ell(112 + sway, 878, 42, 20, '#160f24', 8);
+  p.poly([[lerp(196, 150, lie), lerp(430, 520, lie)], [lerp(292, 300, lie), lerp(430, 545, lie)],
+          [306, 668], [206, 668]], '#e8641e', 10);                       // torso miring rebahan
+  headProfile(p, lerp(252, 196, lie), lerp(356, 470, lie), 88, f, 1);
+  // gigi copot jatuh di kabut mimpi kanan bawah (cliffhanger)
+  const drop = ((f - 790) % 72) / 72, gy = 700 + drop * 150, gx = 470 + 20 * Math.sin(f * 0.25);
+  for (let i = 0; i < 3; i++) p.ell(360 + i * 110, 900 + (i % 2) * 46, 92, 34, '#3a3f7a', 5);
+  p.ell(gx, gy, 46, 40, '#ffffff', 10);
+  p.poly([[gx - 37, gy + 26], [gx - 10, gy + 26], [gx - 24, gy + 78]], '#ffffff', 8);
+  p.poly([[gx + 10, gy + 26], [gx + 37, gy + 26], [gx + 24, gy + 78]], '#ffffff', 8);
+  p.ell(gx - 16, gy - 9, 7, 10, '#160f24', 5); p.ell(gx + 16, gy - 9, 7, 10, '#160f24', 5);
+};
+const fgFog = (f) => (p) => {
+  for (let i = 0; i < 5; i++) {
+    const fx = 60 + i * 125 + 24 * Math.sin(f * 0.05 + i * 1.7), fy = 800 + (i % 2) * 80;
+    p.ell(fx, fy, 112, 22, i % 2 ? '#272e5c' : '#2e3568', 4);
+  }
+};
+// Susunan lapis: scene full-bleed x-22,6 s2,35 -> (aktor lampu x-21,2) ->
+// foreground x-20,5 s1,55. Anchor y dipilih agar pusat canvas sejajar
+// look y±7,1: scene anchor DECK-2,82, foreground DECK-1,48.
+export const fxAt = (f, T) => {
+  const S = shotAt(f), b = Math.floor(f / 6);
+  const SCENE = (draw) => FX(`scene-${b}`, draw, [-22.6, DECK - 2.82, 0], 2.35, { order: 4 });
+  const FG = (draw) => FX(`fg-${b}`, draw, [-20.5, DECK - 1.48, 0], 1.55, { order: 8 });
+  switch (S.id) {
+    case 'hook': return [SCENE(sceneHook(f))];
+    case 'bangun': return [SCENE(sceneBangun(f))];
+    case 'lampu': return [SCENE(sceneLampu(f))];
+    case 'transisi': return [SCENE(sceneTransisi(f)), FG(fgPOV(f))];
+    case 'kipas': return [SCENE(sceneKipas(f))];
+    case 'waspada': return [SCENE(sceneWaspada(f)), FG(fgOTS(f))];
+    case 'kirim': return [SCENE(sceneKirim(f)), FG(fgPhone(f))];
+    case 'loop': return f >= 948 ? [SCENE(sceneHook(f - 948))] : [SCENE(sceneLoop(f)), FG(fgFog(f))];
+    default: return [];
+  }
+};
