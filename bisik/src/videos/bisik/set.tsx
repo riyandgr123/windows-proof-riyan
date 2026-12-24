@@ -330,7 +330,7 @@ export const BisikSet = ({ shot, f }: { shot: number; f: number }) => {
   const [ground, lane] = GROUND[shot] || GROUND[1];
   return (
     <group>
-      {tod === 'rbxsoft' && <Ball p={[-7.5, 8.5, -14]} r={1.5} color="#ffd93b" emissive="#ffcf2e" />}
+      {tod === 'rbxsoft' && <Ball p={[-10, 9.5, -14]} r={1.5} color="#ffd93b" emissive="#ffcf2e" />}
       {tod === 'golden' && <Ball p={[-6.5, 4.6, -14]} r={1.7} color="#ff9a4d" emissive="#ff7b2e" />}
       {night && <Ball p={[7, 8.5, -14]} r={1.1} color="#f4f1de" emissive="#e8e4c9" />}
       {!night && [[-6, 7.6, -13], [4.5, 8.6, -14], [0, 9.4, -15]].map((p, i) => (

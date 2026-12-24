@@ -58,7 +58,7 @@ export const Bisik: React.FC = () => {
   const bobY = Math.sin(local * 2.1) * 0.04 * take.shake;
   const bobX = Math.sin(local * 1.37 + 1) * 0.045 * take.shake;
   // Truck: kamera bergeser menyamping nyata -> foreground parallax kencang.
-  const truckX = take.move === 'truck' ? (p - 0.5) * 1.1 : 0;
+  const truckX = take.move === 'truck' ? (p - 0.5) * 0.7 : 0;
   // Karakter kit menghadap +z: kamera WAJIB di sisi +z agar wajah terlihat.
   // Semua jalan maju +z, kamera mengikuti hero (follow).
   const baseZ = hero.p[2] * take.follow;

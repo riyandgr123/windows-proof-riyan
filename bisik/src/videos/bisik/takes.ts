@@ -23,48 +23,26 @@ const t = (az: number, azEnd: number, radius: number, radiusEnd: number,
   fov: 50, roll: 0, follow: 1, tx: 0, ty: 1.02, tz: -0.3, shake: 1, ...o,
 });
 export const TAKES: Record<number, Take> = {
-  // 1 HOOK alun-alun: crane turun membuka kota, hero maju kiri vs
-  // balon kecil vs raksasa; follow parsial agar kerumunan tak hilang
-  1: t(-20, 9, 7.4, 6.0, 4.5, 2.4, 'crane', { fov: 50, ty: 1.05, follow: 0.62 }),
-  // 2 PETUGAS KOIN: low angle, dolly masuk (radius dilonggarkan 24 Des:
-  // papan MAJU=KOIN HILANG utuh, tidak terpotong/tertutup topi petugas)
-  2: t(14, 2, 5.4, 4.5, 0.75, 1.05, 'dolly', { fov: 47, tx: -0.05, ty: 1.22, tz: -0.2 }),
-  // 3 PAK POS: truck menyamping, kotak pos parallax, pak pos berbisik
-  3: t(-16, -6, 5.8, 5.5, 1.7, 1.9, 'truck', { fov: 48, tx: -0.15, ty: 1.12 }),
-  // 4 TIM BOLA: kamera tanah, pemain berbisik merayakan gol
-  4: t(9, -8, 4.6, 5.6, 0.55, 0.95, 'dolly', { fov: 52, ty: 1.0, tz: -0.55, shake: 1.4 }),
-  // 5 NENEK PASAR: truck mengikuti nenek berbisik menawar, hero+sepeda
-  5: t(-16, 12, 5.7, 5.3, 1.7, 1.9, 'truck', { fov: 48, tx: -0.05, ty: 1.15 }),
-  // 6 PAPAN ATURAN: whip-in + dutch roll mengendap ke papan raksasa
-  6: t(-7, -5, 6.1, 5.5, 1.7, 1.55, 'whip', { fov: 48, roll: 4.5, ty: 1.3, tz: -0.7 }),
-  // 7 HERO COBA BERBISIK: orbit, balon tetap raksasa, warga kaget
-  7: t(16, -14, 5.7, 5.3, 2.0, 1.5, 'orbit', { fov: 48, ty: 1.08, tz: 0.1 }),
-  // 8 SEKOLAH: high angle orbit murid berbisik + balon hero terbesar
-  8: t(14, -12, 6.4, 5.9, 4.4, 3.6, 'orbit', { fov: 50, ty: 0.98, tz: -0.8 }),
-  // 9 KAKEK SENJA: truck hangat pelan di teras, matahari senja latar
-  9: t(-17, 15, 4.8, 4.5, 1.6, 1.8, 'truck', { fov: 47, tx: -0.08, ty: 1.08, shake: 0.7 }),
-  // 10 HARI PASAR GEROBAK LEPAS: crane naik + orbit, labu raksasa
-  10: t(-21, 19, 6.2, 7.3, 2.1, 4.7, 'crane', { fov: 51, ty: 1.05, tz: -0.8 }),
-  // 11 GEROBAK MELUNCUR: dolly rendah, gerobak menyerbu
-  // kamera kanan, hero lari kiri sejajar
-  11: t(-9, 5, 5.4, 6.3, 0.8, 1.1, 'dolly', { fov: 51, tx: 0.05, ty: 1.12, shake: 1.6 }),
-  // 12 BISIK PANIK: orbit + dutch roll + handheld, balon kecil
-  12: t(16, -14, 6.6, 6.1, 2.8, 2.2, 'orbit', { fov: 52, roll: -4.5, ty: 0.98, tz: -0.5, shake: 2.5 }),
-  // 13 PETUGAS PELUIT: low angle pos petugas (radius dilonggarkan
-  // 24 Des agar papan BALAI KOTA + balon ? tidak saling menutup)
-  13: t(11, -9, 6.2, 5.7, 0.78, 1.05, 'push', { fov: 49, tx: -0.1, ty: 1.3, tz: -0.9 }),
-  // 14 ADIK PENYEBERANGAN: close-up orbit, gerobak mendekat latar
-  14: t(-11, 6, 5.7, 5.3, 1.55, 1.4, 'orbit', { fov: 47, tx: 0.05, ty: 1.25, tz: -0.35 }),
-  // 15 HERO SADAR: low dramatis, hero kiri balon membesar (az/tx/radius
-  // dilonggarkan 24 Des: papan FESTIVAL BOLA utuh, REM BOLA tetap utuh)
-  15: t(-20, -10, 5.4, 4.6, 0.65, 0.95, 'dolly', { fov: 47, tx: 0.15, ty: 1.28, tz: -0.45 }),
-  // 16 TERIAKAN AWAS: dolly dekat, balon raksasa, warga minggir
-  // menyamping, gerobak jalur kosong
-  16: t(6, -6, 4.7, 5.4, 1.15, 1.45, 'dolly', { fov: 51, ty: 1.2, shake: 1.7 }),
-  // 17 GEROBAK BERHENTI DI JERAMI: orbit + crane, konfeti, selamat
-  17: t(-16, 14, 6.4, 7.2, 1.6, 3.4, 'crane', { fov: 50, tx: 0.05, ty: 1.15, tz: -0.5 }),
-  // 18 PAPAN KECUALI RAKA: push-in bangga ke papan baris baru
-  18: t(11, -5, 5.9, 5.3, 1.8, 1.6, 'push', { fov: 48, ty: 1.28, tz: -0.6, shake: 0.7 }),
-  // 19 DUA KUBU: wide simetris crane turun, tanah belah tim bisik vs tim teriak
-  19: t(0, 0, 7.0, 6.3, 3.1, 2.45, 'crane', { fov: 50, ty: 1.0, tz: -0.55, shake: 0.6 }),
+  // Revisi QC 24 Des: ayunan azimuth dipersempit (papan tidak lagi
+  // tersapu keluar frame), hero diperbesar beat 1/8/10/12 lewat
+  // radius lebih kecil; gerak kamera tetap dari crane/dolly/truck.
+  1: t(-8, 4, 6.0, 5.2, 3.4, 2.3, 'crane', { fov: 50, ty: 1.15, follow: 0.7 }),
+  2: t(8, 0, 5.2, 4.6, 0.85, 1.1, 'dolly', { fov: 48, tx: -0.05, ty: 1.32, tz: -0.2 }),
+  3: t(-8, -2, 5.6, 5.3, 1.7, 1.9, 'truck', { fov: 48, tx: -0.1, ty: 1.12 }),
+  4: t(5, -4, 4.8, 5.4, 0.6, 0.95, 'dolly', { fov: 52, ty: 1.05, tz: -0.55, shake: 1.4 }),
+  5: t(-8, 6, 5.5, 5.1, 1.7, 1.9, 'truck', { fov: 48, tx: -0.05, ty: 1.15 }),
+  6: t(-5, -3, 5.9, 5.4, 1.7, 1.55, 'whip', { fov: 48, roll: 4.5, ty: 1.3, tz: -0.7 }),
+  7: t(8, -7, 5.5, 5.1, 1.9, 1.5, 'orbit', { fov: 48, ty: 1.08, tz: 0.1 }),
+  8: t(7, -6, 5.7, 5.2, 3.7, 3.1, 'orbit', { fov: 50, ty: 1.0, tz: -0.7 }),
+  9: t(-9, 7, 4.7, 4.4, 1.6, 1.8, 'truck', { fov: 47, tx: -0.08, ty: 1.08, shake: 0.7 }),
+  10: t(-11, 9, 5.7, 6.3, 2.0, 3.8, 'crane', { fov: 51, ty: 1.1, tz: -0.8 }),
+  11: t(-6, 3, 5.2, 5.9, 0.85, 1.15, 'dolly', { fov: 51, tx: 0.05, ty: 1.12, shake: 1.6 }),
+  12: t(8, -7, 5.8, 5.4, 2.4, 1.9, 'orbit', { fov: 52, roll: -3, ty: 1.0, tz: -0.5, shake: 2.5 }),
+  13: t(6, -5, 5.9, 5.5, 0.78, 1.05, 'push', { fov: 49, tx: -0.1, ty: 1.3, tz: -0.9 }),
+  14: t(-6, 4, 5.5, 5.1, 1.55, 1.4, 'orbit', { fov: 47, tx: 0.05, ty: 1.22, tz: -0.35 }),
+  15: t(-8, -4, 5.2, 4.6, 0.65, 0.95, 'dolly', { fov: 47, tx: 0.1, ty: 1.25, tz: -0.45 }),
+  16: t(4, -4, 4.6, 5.1, 1.15, 1.4, 'dolly', { fov: 51, ty: 1.18, shake: 1.7 }),
+  17: t(-8, 7, 6.0, 6.6, 1.6, 3.0, 'crane', { fov: 50, tx: 0.05, ty: 1.15, tz: -0.5 }),
+  18: t(6, -3, 5.7, 5.2, 1.8, 1.6, 'push', { fov: 48, ty: 1.25, tz: -0.6, shake: 0.7 }),
+  19: t(0, 0, 6.7, 6.1, 2.9, 2.35, 'crane', { fov: 50, ty: 1.05, tz: -0.55, shake: 0.6 }),
 };
