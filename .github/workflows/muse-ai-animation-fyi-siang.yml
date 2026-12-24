@@ -118,7 +118,7 @@ jobs:
           python -c "import base64; open(r'muse-anim/fyi-siang/vo.m4a','wb').write(base64.b64decode(open(r'muse-anim/fyi-siang/vo.m4a.b64').read()))"
           ffmpeg -y -framerate 24 -i frames-all\f%04d.jpg -i muse-anim/fyi-siang/vo.m4a `
             -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=muse-anim/fyi-siang/caption.ass" `
-            -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -r 24 `
+            -c:v libx264 -crf 20 -maxrate 8M -bufsize 16M -preset medium -pix_fmt yuv420p -r 24 `
             -c:a aac -b:a 192k -shortest -map_metadata -1 -movflags +faststart `
             out\rambut-master-2160x3840.mp4
           ffmpeg -y -i out\rambut-master-2160x3840.mp4 `
@@ -131,6 +131,14 @@ jobs:
           ffmpeg -y -v error -i out\rambut-master-2160x3840.mp4 -vf "select='eq(n\,10)',scale=1080:1920" -frames:v 1 out\thumbnail.jpg
       - uses: actions/upload-artifact@v4
         with:
-          name: fyi-siang-proof
+          name: fyi-siang-proof-small
           retention-days: 7
-          path: out\*
+          path: |
+            out\rambut-preview.mp4
+            out\qc-sheet.jpg
+            out\thumbnail.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fyi-siang-proof-master
+          retention-days: 7
+          path: out\rambut-master-2160x3840.mp4
