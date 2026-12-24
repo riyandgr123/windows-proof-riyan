@@ -182,7 +182,7 @@ const drawFact = (f) => (p) => { panel(p,300,500,520,660,'#2a1a08'); trees(p,840
     txt(p,'?',x,470,64,'#ffffff'); txt(p,t,x,600,29,'#ff8fa3'); });
   txt(p,'TIDAK ADA!',300,760,68,'#ff8fa3'); };
 const drawFrequency = (f) => (p) => {
-  if (f < 1116) { panel(p,300,500,520,660,'#10261c'); stars(p,f);
+  if (f < 1116) { panel(p,300,500,520,660,'#10261c');
     waves(p,f,770);
     moneyBag(p,300,480,0.95);
     txt(p,'1980: $5.800',300,205,54,'#ffe98a');
