@@ -18,7 +18,7 @@ on:
           - full
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: muse-ai-animation-fyi-siang
@@ -142,3 +142,12 @@ jobs:
           name: fyi-siang-proof-master
           retention-days: 7
           path: out\rambut-master-2160x3840.mp4
+
+      - name: Commit output to fyi-output branch for direct download
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git checkout -B fyi-output
+          git add -f out/rambut-master-2160x3840.mp4 out/rambut-preview.mp4 out/qc-sheet.jpg out/thumbnail.jpg
+          git commit -m "FYI output run ${{ github.run_number }}"
+          git push -f origin fyi-output
