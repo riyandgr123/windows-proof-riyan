@@ -203,7 +203,7 @@ const drawKirim = (f) => (p) => {
   sunClouds(p, f);
   txt(p, 'TEMANMU', 300, 352, 52, '#160f24');
   roadCar(p, f, 1.2);
-  txt(p, 'TES DIA BESOK', 300, 575, 42, '#ffffff');
+  txt(p, 'TES DIA BESOK', 300, 575, 42, '#160f24');
 };
 const drawLoop = (f) => (p) => {
   if (f >= 890) return drawHook(f - 890)(p);
