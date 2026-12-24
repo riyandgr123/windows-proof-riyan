@@ -77,8 +77,8 @@ export const actorsAt = (f, T) => {
     case 'frekuensi': hero({ expr: 'stubborn', L: 'point', R: 'hip', look: -0.2 }); break;
     case 'fakta': hero({ expr: 'neutral', L: 'reach', R: 'point', look: 0.4, headTilt: 5 }); break;
     case 'ehman': { const s = q(smooth(ramp(f, 560, 660)), 2); hero({ expr: 'shock', L: 'cheek', R: 'reach', look: 0.5, tilt: q(-3 * s, 1), headTilt: q(6 * Math.sin(f * 0.35), 1) }); break; }
-    case 'teori': hero({ expr: 'squint', L: 'reach', R: 'hang', look: -0.4, headTilt: 6 }, [-21.5, DECK, -1.05]); friend({ expr: 'neutral', L: 'point', facing: 1, look: 0.4 }, [-23.1, DECK, -1.75]); break;
-    case 'debat': hero({ expr: 'stubborn', L: 'point', R: 'wave', look: 0.2 }, [-21.5, DECK, -0.74]); friend({ expr: 'squint', L: 'wave', R: 'point', facing: 1, look: 0.4, bob: q(Math.abs(Math.sin(f * 0.3)) * 0.015, 3) }, [-23.0, DECK, -1.60]); break;
+    case 'teori': hero({ expr: 'squint', L: 'reach', R: 'hang', look: -0.4, headTilt: 6 }, [-21.5, DECK, -1.05]); break;
+    case 'debat': hero({ expr: 'stubborn', L: 'point', R: 'wave', look: 0.2 }, [-21.5, DECK, -0.74]); friend({ expr: 'squint', L: 'wave', R: 'point', facing: 1, look: 0.4, bob: q(Math.abs(Math.sin(f * 0.3)) * 0.015, 3) }, [-22.55, DECK, -1.85]); break;
   }
   return out;
 };
@@ -95,7 +95,7 @@ const txt = (p, t, x, y, size, col = '#ffffff', align = 'center') => {
 const panel = (p, x, y, w, h, fill = '#101a38') =>
   p.poly([[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]], fill, 14);
 const stars = (p, f) => { for (let i=0;i<18;i++) {
-  const x=55+((i*83)%490), y=90+((i*137)%520), r=5+((i+f/12)%3)*3;
+  const x=55+((i*83)%490), y=300+((i*137)%380), r=5+((i+f/12)%3)*3;
   p.dot(x,y,r, i%3 ? '#ffffff' : '#ffe98a'); } };
 const signalArcs = (p, f, cx=300, cy=430) => {
   stars(p,f); p.dot(cx,cy,34,'#ffe98a');
@@ -163,30 +163,30 @@ const drawHook = (f) => (p) => { panel(p,300,500,540,680,'#101a38'); stars(p,f);
   txt(p,'LOMPAT...',300,160,74,'#ff8fa3'); txt(p,'LALU HILANG!',300,855,62,'#ffe98a'); };
 const drawTelescope = (f) => (p) => {
   if (f < 264) { panel(p,300,500,520,660,'#101a38'); stars(p,f);
-    plane(p,300,520,1.05);
-    txt(p,'24 NOV 1971',300,200,64,'#ffe98a'); txt(p,'PESAWAT DIBAJAK',300,800,52,'#ff8fa3');
+    plane(p,300,520,0.88);
+    txt(p,'24 NOV 1971',300,200,54,'#ffe98a'); txt(p,'PESAWAT DIBAJAK',300,800,44,'#ff8fa3');
   } else { panel(p,300,500,520,660,'#241432'); stars(p,f);
     moneyBag(p,175,520,1.0); chute(p,425,470,0.85,'#39d5ff');
     txt(p,'TUNTUTAN:',300,200,60,'#ffe98a');
     txt(p,'$200.000',175,790,52,'#7df9ff'); txt(p,'4 PARASUT',425,790,46,'#ffffff'); }
 };
 const drawEhman = (f) => (p) => { panel(p,300,500,520,660,'#101a38'); stars(p,f); rain(p,f);
-  plane(p,300,320,0.9); chute(p,300,540+Math.sin(f*0.18)*16,0.9);
+  plane(p,300,320,0.82); chute(p,300,540+Math.sin(f*0.18)*16,0.9);
   trees(p,850);
-  txt(p,'TANGGA BELAKANG',300,185,50,'#7df9ff'); txt(p,'HUTAN GELAP!',300,855,58,'#ff8fa3'); };
+  txt(p,'TANGGA BELAKANG',300,185,40,'#7df9ff'); txt(p,'HUTAN GELAP!',300,855,58,'#ff8fa3'); };
 const drawFact = (f) => (p) => { panel(p,300,500,520,660,'#2a1a08'); trees(p,840);
   txt(p,'FBI MENCARI...',300,205,58,'#ffe98a');
   const labels=['TUBUH','PARASUT','UANG'];
   labels.forEach((t,i)=>{ const x=130+i*170;
     p.arc(x,470,62,62,0,360,12,'#e83a4f'); p.line([[x-44,514],[x+44,426]],'#e83a4f',13,false);
-    txt(p,'?',x,470,64,'#ffffff'); txt(p,t,x,600,36,'#ff8fa3'); });
+    txt(p,'?',x,470,64,'#ffffff'); txt(p,t,x,600,29,'#ff8fa3'); });
   txt(p,'TIDAK ADA!',300,760,68,'#ff8fa3'); };
 const drawFrequency = (f) => (p) => {
   if (f < 1116) { panel(p,300,500,520,660,'#10261c'); stars(p,f);
-    waves(p,f,760); waves(p,f+7,830);
-    moneyBag(p,300,500,1.05);
-    txt(p,'1980: $5.800',300,205,62,'#ffe98a');
-    txt(p,'SUNGAI COLUMBIA',300,640,46,'#7df9ff');
+    waves(p,f,770);
+    moneyBag(p,300,480,0.95);
+    txt(p,'1980: $5.800',300,205,54,'#ffe98a');
+    txt(p,'SUNGAI COLUMBIA',300,655,40,'#7df9ff');
   } else { panel(p,300,500,520,660,'#241432'); stars(p,f);
     txt(p,'2016',300,330,110,'#ffe98a');
     txt(p,'FBI MENUTUP',300,540,60,'#ffffff');
@@ -195,15 +195,15 @@ const drawFrequency = (f) => (p) => {
 };
 const drawTheory = (f) => (p) => { panel(p,300,500,540,680,'#101a38');
   p.poly([[95,700],[235,700],[235,520],[165,450],[95,520]],'#8a97a8',10);
-  txt(p,'RIP?',165,600,44,'#20304a'); txt(p,'TEWAS?',165,770,40,'#ff8fa3');
+  txt(p,'RIP?',165,600,48,'#101a38'); txt(p,'TEWAS?',165,770,40,'#ff8fa3');
   chute(p,445,480,0.8,'#39d5ff'); txt(p,'SELAMAT?',445,770,40,'#7df9ff');
   txt(p,'TEORI',300,215,72,'#ffe98a'); };
 const drawDebate = (f) => (p) => { const bob=Math.sin(f*0.16)*14;
   panel(p,145,430+bob,230,330,'#4a2418'); txt(p,'MATI?',145,360+bob,40,'#ffb46c');
   txt(p,'?',145,540+bob,110,'#ff8fa3');
   panel(p,455,430-bob,230,330,'#12365e'); txt(p,'LOLOS?',455,360-bob,40,'#7df9ff');
-  chute(p,455,500-bob,0.55,'#39d5ff');
-  txt(p,'VS',300,430,44,'#ffe98a'); };
+  chute(p,455,485-bob,0.42,'#39d5ff');
+  txt(p,'VS',300,430,34,'#ffe98a'); };
 export const fxAt = (f, T) => {
   const S = shotAt(f), bucket = Math.floor(f / 6);
   const P = (name, draw, pos, s) => FX(`${name}-${bucket}`, draw, pos, s, { order: 6 });
