@@ -1,0 +1,124 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,150,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,120,120,520,1
+Style: Hook,Arial,165,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,14,6,8,90,90,240,1
+Style: Label,Arial,110,&H0000D8FF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,8,90,90,240,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 1,0:00:00.00,0:00:02.60,Hook,,0,0,0,,PESAN KE BINTANG...\N{\c&H3D3DFF&}DIBALAS DI GANDUM?
+Dialogue: 1,0:00:48.08,0:00:52.86,Label,,0,0,0,,TEORI — BELUM TERBUKTI
+Dialogue: 0,0:00:00.00,0:00:00.42,Cap,,0,0,0,,{\fs128}{\c&H3DD8FF&}Pesan{\c&HFFFFFF&} ke bintang dibalas
+Dialogue: 0,0:00:00.44,0:00:00.90,Cap,,0,0,0,,{\fs128}Pesan {\c&H3DD8FF&}ke bintang{\c&HFFFFFF&} dibalas
+Dialogue: 0,0:00:00.92,0:00:01.38,Cap,,0,0,0,,{\fs128}Pesan ke bintang {\c&H3DD8FF&}dibalas{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.40,0:00:01.54,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}di{\c&HFFFFFF&} ladang gandum?
+Dialogue: 0,0:00:01.56,0:00:01.76,Cap,,0,0,0,,{\fs150}di {\c&H3DD8FF&}ladang{\c&HFFFFFF&} gandum?
+Dialogue: 0,0:00:01.78,0:00:02.20,Cap,,0,0,0,,{\fs150}di ladang {\c&H3DD8FF&}gandum?{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.60,0:00:03.44,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}16{\c&HFFFFFF&} November 1974,
+Dialogue: 0,0:00:03.46,0:00:03.88,Cap,,0,0,0,,{\fs150}16 {\c&H3DD8FF&}November{\c&HFFFFFF&} 1974,
+Dialogue: 0,0:00:03.90,0:00:04.86,Cap,,0,0,0,,{\fs150}16 November {\c&H3DD8FF&}1974,{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.94,0:00:06.36,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}teleskop{\c&HFFFFFF&} Arecibo di
+Dialogue: 0,0:00:06.38,0:00:06.80,Cap,,0,0,0,,{\fs150}teleskop {\c&H3DD8FF&}Arecibo{\c&HFFFFFF&} di
+Dialogue: 0,0:00:06.82,0:00:06.94,Cap,,0,0,0,,{\fs150}teleskop Arecibo {\c&H3DD8FF&}di{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.96,0:00:07.10,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}Puerto{\c&HFFFFFF&} Rico mengirim
+Dialogue: 0,0:00:07.12,0:00:07.44,Cap,,0,0,0,,{\fs150}Puerto {\c&H3DD8FF&}Rico{\c&HFFFFFF&} mengirim
+Dialogue: 0,0:00:07.46,0:00:07.74,Cap,,0,0,0,,{\fs150}Puerto Rico {\c&H3DD8FF&}mengirim{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.76,0:00:08.02,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}pesan{\c&HFFFFFF&} radio 1.679
+Dialogue: 0,0:00:08.04,0:00:08.38,Cap,,0,0,0,,{\fs150}pesan {\c&H3DD8FF&}radio{\c&HFFFFFF&} 1.679
+Dialogue: 0,0:00:08.40,0:00:09.84,Cap,,0,0,0,,{\fs150}pesan radio {\c&H3DD8FF&}1.679{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.86,0:00:10.20,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}bit{\c&HFFFFFF&} ke gugus bintang
+Dialogue: 0,0:00:10.22,0:00:10.68,Cap,,0,0,0,,{\fs150}bit {\c&H3DD8FF&}ke gugus{\c&HFFFFFF&} bintang
+Dialogue: 0,0:00:10.70,0:00:11.06,Cap,,0,0,0,,{\fs150}bit ke gugus {\c&H3DD8FF&}bintang{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.08,0:00:11.66,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}M13,{\c&HFFFFFF&} 25.000 tahun
+Dialogue: 0,0:00:12.20,0:00:12.92,Cap,,0,0,0,,{\fs150}M13, {\c&H3DD8FF&}25.000{\c&HFFFFFF&} tahun
+Dialogue: 0,0:00:12.94,0:00:13.14,Cap,,0,0,0,,{\fs150}M13, 25.000 {\c&H3DD8FF&}tahun{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.16,0:00:13.54,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}cahaya{\c&HFFFFFF&} jauhnya. Isinya
+Dialogue: 0,0:00:13.56,0:00:14.10,Cap,,0,0,0,,{\fs150}cahaya {\c&H3DD8FF&}jauhnya.{\c&HFFFFFF&} Isinya
+Dialogue: 0,0:00:14.88,0:00:15.46,Cap,,0,0,0,,{\fs150}cahaya jauhnya. {\c&H3DD8FF&}Isinya{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.48,0:00:15.78,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}unsur{\c&HFFFFFF&} kehidupan, DNA,
+Dialogue: 0,0:00:15.80,0:00:16.42,Cap,,0,0,0,,{\fs150}unsur {\c&H3DD8FF&}kehidupan,{\c&HFFFFFF&} DNA,
+Dialogue: 0,0:00:16.76,0:00:17.18,Cap,,0,0,0,,{\fs150}unsur kehidupan, {\c&H3DD8FF&}DNA,{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.82,0:00:18.14,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}sosok{\c&HFFFFFF&} manusia, Tata
+Dialogue: 0,0:00:18.16,0:00:18.68,Cap,,0,0,0,,{\fs150}sosok {\c&H3DD8FF&}manusia,{\c&HFFFFFF&} Tata
+Dialogue: 0,0:00:19.14,0:00:19.32,Cap,,0,0,0,,{\fs150}sosok manusia, {\c&H3DD8FF&}Tata{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.34,0:00:19.86,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}Surya,{\c&HFFFFFF&} dan teleskopnya
+Dialogue: 0,0:00:20.10,0:00:20.40,Cap,,0,0,0,,{\fs150}Surya, {\c&H3DD8FF&}dan{\c&HFFFFFF&} teleskopnya
+Dialogue: 0,0:00:20.42,0:00:20.98,Cap,,0,0,0,,{\fs150}Surya, dan {\c&H3DD8FF&}teleskopnya{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.00,0:00:21.34,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}sendiri.{\c&HFFFFFF&} Agustus 2001,
+Dialogue: 0,0:00:22.28,0:00:22.88,Cap,,0,0,0,,{\fs150}sendiri. {\c&H3DD8FF&}Agustus{\c&HFFFFFF&} 2001,
+Dialogue: 0,0:00:22.90,0:00:23.48,Cap,,0,0,0,,{\fs150}sendiri. Agustus {\c&H3DD8FF&}2001,{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.06,0:00:24.24,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}di{\c&HFFFFFF&} ladang gandum
+Dialogue: 0,0:00:24.26,0:00:24.42,Cap,,0,0,0,,{\fs150}di {\c&H3DD8FF&}ladang{\c&HFFFFFF&} gandum
+Dialogue: 0,0:00:24.44,0:00:24.76,Cap,,0,0,0,,{\fs150}di ladang {\c&H3DD8FF&}gandum{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.78,0:00:25.10,Cap,,0,0,0,,{\fs98}{\c&H3DD8FF&}samping{\c&HFFFFFF&} Observatorium Chilbolton,
+Dialogue: 0,0:00:25.12,0:00:25.80,Cap,,0,0,0,,{\fs98}samping {\c&H3DD8FF&}Observatorium{\c&HFFFFFF&} Chilbolton,
+Dialogue: 0,0:00:25.82,0:00:26.46,Cap,,0,0,0,,{\fs98}samping Observatorium {\c&H3DD8FF&}Chilbolton,{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.48,0:00:27.32,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}Inggris{\c&HFFFFFF&} muncul wajah
+Dialogue: 0,0:00:27.34,0:00:27.68,Cap,,0,0,0,,{\fs150}Inggris {\c&H3DD8FF&}muncul{\c&HFFFFFF&} wajah
+Dialogue: 0,0:00:27.70,0:00:28.00,Cap,,0,0,0,,{\fs150}Inggris muncul {\c&H3DD8FF&}wajah{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.02,0:00:28.48,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}piksel,{\c&HFFFFFF&} lalu formasi
+Dialogue: 0,0:00:28.76,0:00:29.08,Cap,,0,0,0,,{\fs150}piksel, {\c&H3DD8FF&}lalu{\c&HFFFFFF&} formasi
+Dialogue: 0,0:00:29.10,0:00:29.46,Cap,,0,0,0,,{\fs150}piksel, lalu {\c&H3DD8FF&}formasi{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.48,0:00:29.78,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}persegi{\c&HFFFFFF&} mirip pesan
+Dialogue: 0,0:00:29.80,0:00:30.04,Cap,,0,0,0,,{\fs150}persegi {\c&H3DD8FF&}mirip{\c&HFFFFFF&} pesan
+Dialogue: 0,0:00:30.06,0:00:30.28,Cap,,0,0,0,,{\fs150}persegi mirip {\c&H3DD8FF&}pesan{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.30,0:00:30.52,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}itu,{\c&HFFFFFF&} tapi diubah:
+Dialogue: 0,0:00:31.02,0:00:31.28,Cap,,0,0,0,,{\fs150}itu, {\c&H3DD8FF&}tapi{\c&HFFFFFF&} diubah:
+Dialogue: 0,0:00:31.30,0:00:31.78,Cap,,0,0,0,,{\fs150}itu, tapi {\c&H3DD8FF&}diubah:{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.14,0:00:32.36,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}Ada{\c&HFFFFFF&} silikon, sosok
+Dialogue: 0,0:00:32.38,0:00:32.88,Cap,,0,0,0,,{\fs150}Ada {\c&H3DD8FF&}silikon,{\c&HFFFFFF&} sosok
+Dialogue: 0,0:00:33.26,0:00:33.62,Cap,,0,0,0,,{\fs150}Ada silikon, {\c&H3DD8FF&}sosok{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.64,0:00:33.96,Cap,,0,0,0,,{\fs128}{\c&H3DD8FF&}berkepala{\c&HFFFFFF&} besar, planetnya
+Dialogue: 0,0:00:33.98,0:00:34.24,Cap,,0,0,0,,{\fs128}berkepala {\c&H3DD8FF&}besar,{\c&HFFFFFF&} planetnya
+Dialogue: 0,0:00:34.74,0:00:35.18,Cap,,0,0,0,,{\fs128}berkepala besar, {\c&H3DD8FF&}planetnya{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.20,0:00:35.58,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}beda.{\c&HFFFFFF&} Faktanya, pesan
+Dialogue: 0,0:00:36.54,0:00:37.14,Cap,,0,0,0,,{\fs150}beda. {\c&H3DD8FF&}Faktanya,{\c&HFFFFFF&} pesan
+Dialogue: 0,0:00:37.70,0:00:37.96,Cap,,0,0,0,,{\fs150}beda. Faktanya, {\c&H3DD8FF&}pesan{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.98,0:00:38.38,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}aslinya{\c&HFFFFFF&} baru berjalan
+Dialogue: 0,0:00:38.40,0:00:38.58,Cap,,0,0,0,,{\fs150}aslinya {\c&H3DD8FF&}baru{\c&HFFFFFF&} berjalan
+Dialogue: 0,0:00:38.60,0:00:39.00,Cap,,0,0,0,,{\fs150}aslinya baru {\c&H3DD8FF&}berjalan{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.02,0:00:39.36,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}27{\c&HFFFFFF&} tahun cahaya.
+Dialogue: 0,0:00:39.74,0:00:39.90,Cap,,0,0,0,,{\fs150}27 {\c&H3DD8FF&}tahun{\c&HFFFFFF&} cahaya.
+Dialogue: 0,0:00:39.92,0:00:40.32,Cap,,0,0,0,,{\fs150}27 tahun {\c&H3DD8FF&}cahaya.{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.34,0:00:41.70,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}SETI{\c&HFFFFFF&} bilang tak
+Dialogue: 0,0:00:41.72,0:00:41.98,Cap,,0,0,0,,{\fs150}SETI {\c&H3DD8FF&}bilang{\c&HFFFFFF&} tak
+Dialogue: 0,0:00:42.00,0:00:42.14,Cap,,0,0,0,,{\fs150}SETI bilang {\c&H3DD8FF&}tak{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.16,0:00:42.30,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}ada{\c&HFFFFFF&} bukti dari
+Dialogue: 0,0:00:42.32,0:00:42.62,Cap,,0,0,0,,{\fs150}ada {\c&H3DD8FF&}bukti{\c&HFFFFFF&} dari
+Dialogue: 0,0:00:42.64,0:00:42.80,Cap,,0,0,0,,{\fs150}ada bukti {\c&H3DD8FF&}dari{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.82,0:00:43.02,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}luar{\c&HFFFFFF&} Bumi. Dan
+Dialogue: 0,0:00:43.04,0:00:43.42,Cap,,0,0,0,,{\fs150}luar {\c&H3DD8FF&}Bumi.{\c&HFFFFFF&} Dan
+Dialogue: 0,0:00:44.24,0:00:44.62,Cap,,0,0,0,,{\fs150}luar Bumi. {\c&H3DD8FF&}Dan{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.64,0:00:44.84,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}sampai{\c&HFFFFFF&} hari ini,
+Dialogue: 0,0:00:44.86,0:00:45.06,Cap,,0,0,0,,{\fs150}sampai {\c&H3DD8FF&}hari{\c&HFFFFFF&} ini,
+Dialogue: 0,0:00:45.08,0:00:45.38,Cap,,0,0,0,,{\fs150}sampai hari {\c&H3DD8FF&}ini,{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.76,0:00:45.98,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}tak{\c&HFFFFFF&} ada yang
+Dialogue: 0,0:00:46.00,0:00:46.16,Cap,,0,0,0,,{\fs150}tak {\c&H3DD8FF&}ada{\c&HFFFFFF&} yang
+Dialogue: 0,0:00:46.18,0:00:46.28,Cap,,0,0,0,,{\fs150}tak ada {\c&H3DD8FF&}yang{\c&HFFFFFF&}
+Dialogue: 0,0:00:46.30,0:00:46.58,Cap,,0,0,0,,{\fs112}{\c&H3DD8FF&}mengaku{\c&HFFFFFF&} membuatnya. Teorinya:
+Dialogue: 0,0:00:46.60,0:00:47.22,Cap,,0,0,0,,{\fs112}mengaku {\c&H3DD8FF&}membuatnya.{\c&HFFFFFF&} Teorinya:
+Dialogue: 0,0:00:48.08,0:00:48.70,Cap,,0,0,0,,{\fs112}mengaku membuatnya. {\c&H3DD8FF&}Teorinya:{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.16,0:00:49.40,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}ada{\c&HFFFFFF&} yang mencegat
+Dialogue: 0,0:00:49.42,0:00:49.56,Cap,,0,0,0,,{\fs150}ada {\c&H3DD8FF&}yang{\c&HFFFFFF&} mencegat
+Dialogue: 0,0:00:49.58,0:00:49.92,Cap,,0,0,0,,{\fs150}ada yang {\c&H3DD8FF&}mencegat{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.94,0:00:50.10,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}dan{\c&HFFFFFF&} membalas dari
+Dialogue: 0,0:00:50.12,0:00:50.46,Cap,,0,0,0,,{\fs150}dan {\c&H3DD8FF&}membalas{\c&HFFFFFF&} dari
+Dialogue: 0,0:00:50.48,0:00:50.64,Cap,,0,0,0,,{\fs150}dan membalas {\c&H3DD8FF&}dari{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.66,0:00:50.96,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}dekat...{\c&HFFFFFF&} atau manusia
+Dialogue: 0,0:00:50.98,0:00:51.28,Cap,,0,0,0,,{\fs150}dekat... {\c&H3DD8FF&}atau{\c&HFFFFFF&} manusia
+Dialogue: 0,0:00:51.30,0:00:51.74,Cap,,0,0,0,,{\fs150}dekat... atau {\c&H3DD8FF&}manusia{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.76,0:00:52.24,Cap,,0,0,0,,{\fs128}{\c&H3DD8FF&}membuatnya{\c&HFFFFFF&} sangat rapi.
+Dialogue: 0,0:00:52.26,0:00:52.44,Cap,,0,0,0,,{\fs128}membuatnya {\c&H3DD8FF&}sangat{\c&HFFFFFF&} rapi.
+Dialogue: 0,0:00:52.46,0:00:52.84,Cap,,0,0,0,,{\fs128}membuatnya sangat {\c&H3DD8FF&}rapi.{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.86,0:00:54.20,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}Kamu{\c&HFFFFFF&} tim balasan atau
+Dialogue: 0,0:00:54.22,0:00:54.70,Cap,,0,0,0,,{\fs150}Kamu {\c&H3DD8FF&}tim balasan{\c&HFFFFFF&} atau
+Dialogue: 0,0:00:54.72,0:00:55.08,Cap,,0,0,0,,{\fs150}Kamu tim balasan {\c&H3DD8FF&}atau{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.10,0:00:55.54,Cap,,0,0,0,,{\fs150}{\c&H3DD8FF&}tim buatan{\c&HFFFFFF&} manusia?
+Dialogue: 0,0:00:55.56,0:00:56.10,Cap,,0,0,0,,{\fs150}tim buatan {\c&H3DD8FF&}manusia?{\c&HFFFFFF&}
