@@ -56,6 +56,20 @@ jobs:
           $env:PYTHONPATH = "$env:PROJECT\.pydeps"
           python sheet.py stills/a stills/sheet_a.jpg
           python -c "from PIL import Image; import glob; [print(f, Image.open(f).size) for f in sorted(glob.glob('stills/a/*'))]"
+          # Stills ber-caption komposisi final: burn caption.ass pada
+          # timestamp frame gag (hook teks + caption kata tampil
+          # seperti di video full; stills mentah memang tanpa caption)
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          Copy-Item (Join-Path $env:GITHUB_WORKSPACE 'muse-anim\sampel-tukang-sayur\caption.ass') caption.ass -Force
+          New-Item -ItemType Directory -Force stills/captioned | Out-Null
+          foreach ($fr in 36,96,150,246,285) {
+            $t = $fr / 24.0 + 0.05
+            $in = "stills/a/f{0:d4}.jpg" -f $fr
+            $out = "stills/captioned/f{0:d4}.jpg" -f $fr
+            ffmpeg -y -v error -loop 1 -framerate 24 -t $t -i $in -vf "ass=caption.ass,select='eq(n\,$fr)'" -frames:v 1 $out
+            if (-not (Test-Path $out)) { throw "stills ber-caption gagal: $out" }
+          }
+          python sheet.py stills/captioned stills/sheet_captioned.jpg
           Pop-Location
       - uses: actions/upload-artifact@v4
         if: always()
