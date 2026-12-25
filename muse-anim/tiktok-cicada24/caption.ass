@@ -1,0 +1,112 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,150,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,120,120,520,1
+Style: Hook,Arial,190,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,14,6,8,90,90,240,1
+Style: Label,Arial,110,&H0000D8FF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,8,90,90,240,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 1,0:00:00.00,0:00:02.60,Hook,,0,0,0,,GAMBAR HITAM\N{\c&H3D3DFF&}MENCARI ORANG CERDAS!
+Dialogue: 1,0:00:46.10,0:00:50.58,Label,,0,0,0,,TEORI — BELUM TERBUKTI
+Dialogue: 0,0:00:00.00,0:00:00.52,Cap,,0,0,0,,{\c&H3DD8FF&}Sebuah{\c&HFFFFFF&} gambar hitam
+Dialogue: 0,0:00:00.54,0:00:00.80,Cap,,0,0,0,,Sebuah {\c&H3DD8FF&}gambar{\c&HFFFFFF&} hitam
+Dialogue: 0,0:00:00.82,0:00:01.02,Cap,,0,0,0,,Sebuah gambar {\c&H3DD8FF&}hitam{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.04,0:00:01.38,Cap,,0,0,0,,{\c&H3DD8FF&}mencari{\c&HFFFFFF&} orang paling
+Dialogue: 0,0:00:01.40,0:00:01.56,Cap,,0,0,0,,mencari {\c&H3DD8FF&}orang{\c&HFFFFFF&} paling
+Dialogue: 0,0:00:01.58,0:00:01.84,Cap,,0,0,0,,mencari orang {\c&H3DD8FF&}paling{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.86,0:00:02.34,Cap,,0,0,0,,{\c&H3DD8FF&}cerdas...{\c&HFFFFFF&} lalu penciptanya
+Dialogue: 0,0:00:02.80,0:00:03.12,Cap,,0,0,0,,cerdas... {\c&H3DD8FF&}lalu{\c&HFFFFFF&} penciptanya
+Dialogue: 0,0:00:03.14,0:00:03.58,Cap,,0,0,0,,cerdas... lalu {\c&H3DD8FF&}penciptanya{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.60,0:00:04.08,Cap,,0,0,0,,{\c&H3DD8FF&}hilang.{\c&HFFFFFF&} 4 Januari
+Dialogue: 0,0:00:04.82,0:00:05.32,Cap,,0,0,0,,hilang. {\c&H3DD8FF&}4{\c&HFFFFFF&} Januari
+Dialogue: 0,0:00:05.34,0:00:05.72,Cap,,0,0,0,,hilang. 4 {\c&H3DD8FF&}Januari{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.74,0:00:06.22,Cap,,0,0,0,,{\c&H3DD8FF&}2012,{\c&HFFFFFF&} pesan anonim
+Dialogue: 0,0:00:06.98,0:00:07.22,Cap,,0,0,0,,2012, {\c&H3DD8FF&}pesan{\c&HFFFFFF&} anonim
+Dialogue: 0,0:00:07.24,0:00:07.42,Cap,,0,0,0,,2012, pesan {\c&H3DD8FF&}anonim{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.44,0:00:07.88,Cap,,0,0,0,,{\c&H3DD8FF&}muncul:{\c&HFFFFFF&} kami mencari
+Dialogue: 0,0:00:08.40,0:00:08.60,Cap,,0,0,0,,muncul: {\c&H3DD8FF&}kami{\c&HFFFFFF&} mencari
+Dialogue: 0,0:00:08.62,0:00:08.94,Cap,,0,0,0,,muncul: kami {\c&H3DD8FF&}mencari{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.96,0:00:09.34,Cap,,0,0,0,,{\c&H3DD8FF&}individu{\c&HFFFFFF&} sangat cerdas...
+Dialogue: 0,0:00:09.36,0:00:09.54,Cap,,0,0,0,,individu {\c&H3DD8FF&}sangat{\c&HFFFFFF&} cerdas...
+Dialogue: 0,0:00:09.56,0:00:10.06,Cap,,0,0,0,,individu sangat {\c&H3DD8FF&}cerdas...{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.36,0:00:10.56,Cap,,0,0,0,,{\c&H3DD8FF&}ada{\c&HFFFFFF&} pesan tersembunyi
+Dialogue: 0,0:00:10.58,0:00:10.84,Cap,,0,0,0,,ada {\c&H3DD8FF&}pesan{\c&HFFFFFF&} tersembunyi
+Dialogue: 0,0:00:10.86,0:00:11.36,Cap,,0,0,0,,ada pesan {\c&H3DD8FF&}tersembunyi{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.38,0:00:11.52,Cap,,0,0,0,,{\c&H3DD8FF&}di{\c&HFFFFFF&} gambar ini.
+Dialogue: 0,0:00:11.54,0:00:11.82,Cap,,0,0,0,,di {\c&H3DD8FF&}gambar{\c&HFFFFFF&} ini.
+Dialogue: 0,0:00:11.84,0:00:12.06,Cap,,0,0,0,,di gambar {\c&H3DD8FF&}ini.{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.98,0:00:13.36,Cap,,0,0,0,,{\c&H3DD8FF&}Tanda{\c&HFFFFFF&} tangannya hanya
+Dialogue: 0,0:00:13.38,0:00:13.78,Cap,,0,0,0,,Tanda {\c&H3DD8FF&}tangannya{\c&HFFFFFF&} hanya
+Dialogue: 0,0:00:13.80,0:00:14.04,Cap,,0,0,0,,Tanda tangannya {\c&H3DD8FF&}hanya{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.06,0:00:15.16,Cap,,0,0,0,,{\c&H3DD8FF&}3301.{\c&HFFFFFF&} Petunjuknya jadi
+Dialogue: 0,0:00:16.14,0:00:16.80,Cap,,0,0,0,,3301. {\c&H3DD8FF&}Petunjuknya{\c&HFFFFFF&} jadi
+Dialogue: 0,0:00:16.82,0:00:17.00,Cap,,0,0,0,,3301. Petunjuknya {\c&H3DD8FF&}jadi{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.02,0:00:17.20,Cap,,0,0,0,,{\c&H3DD8FF&}kode{\c&HFFFFFF&} buku, nomor
+Dialogue: 0,0:00:17.22,0:00:17.56,Cap,,0,0,0,,kode {\c&H3DD8FF&}buku,{\c&HFFFFFF&} nomor
+Dialogue: 0,0:00:18.06,0:00:18.32,Cap,,0,0,0,,kode buku, {\c&H3DD8FF&}nomor{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.34,0:00:18.82,Cap,,0,0,0,,{\c&H3DD8FF&}telepon,{\c&HFFFFFF&} koordinat GPS,
+Dialogue: 0,0:00:19.20,0:00:19.62,Cap,,0,0,0,,telepon, {\c&H3DD8FF&}koordinat{\c&HFFFFFF&} GPS,
+Dialogue: 0,0:00:19.64,0:00:19.96,Cap,,0,0,0,,telepon, koordinat {\c&H3DD8FF&}GPS,{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.54,0:00:20.80,Cap,,0,0,0,,{\c&H3DD8FF&}sampai{\c&HFFFFFF&} poster berkode
+Dialogue: 0,0:00:20.82,0:00:21.16,Cap,,0,0,0,,sampai {\c&H3DD8FF&}poster{\c&HFFFFFF&} berkode
+Dialogue: 0,0:00:21.18,0:00:21.50,Cap,,0,0,0,,sampai poster {\c&H3DD8FF&}berkode{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.52,0:00:21.78,Cap,,0,0,0,,{\c&H3DD8FF&}QR{\c&HFFFFFF&} di kota-kota
+Dialogue: 0,0:00:21.80,0:00:22.02,Cap,,0,0,0,,QR {\c&H3DD8FF&}di{\c&HFFFFFF&} kota-kota
+Dialogue: 0,0:00:22.04,0:00:22.44,Cap,,0,0,0,,QR di {\c&H3DD8FF&}kota-kota{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.46,0:00:22.84,Cap,,0,0,0,,{\c&H3DD8FF&}berbagai{\c&HFFFFFF&} negara. Yang
+Dialogue: 0,0:00:22.86,0:00:23.30,Cap,,0,0,0,,berbagai {\c&H3DD8FF&}negara.{\c&HFFFFFF&} Yang
+Dialogue: 0,0:00:24.18,0:00:24.52,Cap,,0,0,0,,berbagai negara. {\c&H3DD8FF&}Yang{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.54,0:00:24.84,Cap,,0,0,0,,{\c&H3DD8FF&}lolos{\c&HFFFFFF&} diarahkan ke
+Dialogue: 0,0:00:24.86,0:00:25.34,Cap,,0,0,0,,lolos {\c&H3DD8FF&}diarahkan{\c&HFFFFFF&} ke
+Dialogue: 0,0:00:25.36,0:00:25.46,Cap,,0,0,0,,lolos diarahkan {\c&H3DD8FF&}ke{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.48,0:00:25.70,Cap,,0,0,0,,{\c&H3DD8FF&}situs{\c&HFFFFFF&} tersembunyi, ditanya
+Dialogue: 0,0:00:25.72,0:00:26.32,Cap,,0,0,0,,situs {\c&H3DD8FF&}tersembunyi,{\c&HFFFFFF&} ditanya
+Dialogue: 0,0:00:26.74,0:00:27.10,Cap,,0,0,0,,situs tersembunyi, {\c&H3DD8FF&}ditanya{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.12,0:00:27.42,Cap,,0,0,0,,{\c&H3DD8FF&}soal{\c&HFFFFFF&} kebebasan informasi
+Dialogue: 0,0:00:27.44,0:00:27.90,Cap,,0,0,0,,soal {\c&H3DD8FF&}kebebasan{\c&HFFFFFF&} informasi
+Dialogue: 0,0:00:27.92,0:00:28.48,Cap,,0,0,0,,soal kebebasan {\c&H3DD8FF&}informasi{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.50,0:00:28.64,Cap,,0,0,0,,{\c&H3DD8FF&}dan{\c&HFFFFFF&} privasi. Babak
+Dialogue: 0,0:00:28.66,0:00:29.12,Cap,,0,0,0,,dan {\c&H3DD8FF&}privasi.{\c&HFFFFFF&} Babak
+Dialogue: 0,0:00:30.06,0:00:30.62,Cap,,0,0,0,,dan privasi. {\c&H3DD8FF&}Babak{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.64,0:00:30.80,Cap,,0,0,0,,{\c&H3DD8FF&}baru{\c&HFFFFFF&} muncul 2013
+Dialogue: 0,0:00:30.82,0:00:31.14,Cap,,0,0,0,,baru {\c&H3DD8FF&}muncul{\c&HFFFFFF&} 2013
+Dialogue: 0,0:00:31.16,0:00:31.74,Cap,,0,0,0,,baru muncul {\c&H3DD8FF&}2013{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.76,0:00:32.36,Cap,,0,0,0,,{\c&H3DD8FF&}dan{\c&HFFFFFF&} 2014. Terakhir,
+Dialogue: 0,0:00:32.38,0:00:33.02,Cap,,0,0,0,,dan {\c&H3DD8FF&}2014.{\c&HFFFFFF&} Terakhir,
+Dialogue: 0,0:00:34.16,0:00:34.94,Cap,,0,0,0,,dan 2014. {\c&H3DD8FF&}Terakhir,{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.38,0:00:35.56,Cap,,0,0,0,,{\c&H3DD8FF&}buku{\c&HFFFFFF&} 58 halaman
+Dialogue: 0,0:00:35.58,0:00:36.02,Cap,,0,0,0,,buku {\c&H3DD8FF&}58{\c&HFFFFFF&} halaman
+Dialogue: 0,0:00:36.04,0:00:36.60,Cap,,0,0,0,,buku 58 {\c&H3DD8FF&}halaman{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.62,0:00:36.84,Cap,,0,0,0,,{\c&H3DD8FF&}penuh{\c&HFFFFFF&} rune, Liber
+Dialogue: 0,0:00:36.86,0:00:37.24,Cap,,0,0,0,,penuh {\c&H3DD8FF&}rune,{\c&HFFFFFF&} Liber
+Dialogue: 0,0:00:37.64,0:00:37.92,Cap,,0,0,0,,penuh rune, {\c&H3DD8FF&}Liber{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.94,0:00:38.44,Cap,,0,0,0,,{\c&H3DD8FF&}Primus,{\c&HFFFFFF&} sebagian besar
+Dialogue: 0,0:00:38.80,0:00:39.16,Cap,,0,0,0,,Primus, {\c&H3DD8FF&}sebagian{\c&HFFFFFF&} besar
+Dialogue: 0,0:00:39.18,0:00:39.38,Cap,,0,0,0,,Primus, sebagian {\c&H3DD8FF&}besar{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.40,0:00:39.66,Cap,,0,0,0,,{\c&H3DD8FF&}belum{\c&HFFFFFF&} terpecahkan. Faktanya,
+Dialogue: 0,0:00:39.68,0:00:40.38,Cap,,0,0,0,,belum {\c&H3DD8FF&}terpecahkan.{\c&HFFFFFF&} Faktanya,
+Dialogue: 0,0:00:41.30,0:00:42.00,Cap,,0,0,0,,belum terpecahkan. {\c&H3DD8FF&}Faktanya,{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.54,0:00:42.82,Cap,,0,0,0,,{\c&H3DD8FF&}pesan{\c&HFFFFFF&} resmi terakhir
+Dialogue: 0,0:00:42.84,0:00:43.08,Cap,,0,0,0,,pesan {\c&H3DD8FF&}resmi{\c&HFFFFFF&} terakhir
+Dialogue: 0,0:00:43.10,0:00:43.48,Cap,,0,0,0,,pesan resmi {\c&H3DD8FF&}terakhir{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.50,0:00:44.24,Cap,,0,0,0,,{\c&H3DD8FF&}terverifikasi{\c&HFFFFFF&} 2017. Teorinya:
+Dialogue: 0,0:00:44.26,0:00:44.82,Cap,,0,0,0,,terverifikasi {\c&H3DD8FF&}2017.{\c&HFFFFFF&} Teorinya:
+Dialogue: 0,0:00:46.10,0:00:46.80,Cap,,0,0,0,,terverifikasi 2017. {\c&H3DD8FF&}Teorinya:{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.28,0:00:47.62,Cap,,0,0,0,,{\c&H3DD8FF&}rekrutmen{\c&HFFFFFF&} intelijen... atau
+Dialogue: 0,0:00:47.64,0:00:48.26,Cap,,0,0,0,,rekrutmen {\c&H3DD8FF&}intelijen...{\c&HFFFFFF&} atau
+Dialogue: 0,0:00:48.28,0:00:48.70,Cap,,0,0,0,,rekrutmen intelijen... {\c&H3DD8FF&}atau{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.72,0:00:49.16,Cap,,0,0,0,,{\c&H3DD8FF&}perkumpulan{\c&HFFFFFF&} rahasia penjaga
+Dialogue: 0,0:00:49.18,0:00:49.56,Cap,,0,0,0,,perkumpulan {\c&H3DD8FF&}rahasia{\c&HFFFFFF&} penjaga
+Dialogue: 0,0:00:49.58,0:00:50.04,Cap,,0,0,0,,perkumpulan rahasia {\c&H3DD8FF&}penjaga{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.06,0:00:50.60,Cap,,0,0,0,,{\c&H3DD8FF&}privasi.{\c&HFFFFFF&} Menurutmu, siapa
+Dialogue: 0,0:00:51.56,0:00:52.28,Cap,,0,0,0,,privasi. {\c&H3DD8FF&}Menurutmu,{\c&HFFFFFF&} siapa
+Dialogue: 0,0:00:52.74,0:00:53.06,Cap,,0,0,0,,privasi. Menurutmu, {\c&H3DD8FF&}siapa{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.08,0:00:53.40,Cap,,0,0,0,,{\c&H3DD8FF&}di balik{\c&HFFFFFF&} 3301?
+Dialogue: 0,0:00:53.42,0:00:54.36,Cap,,0,0,0,,di balik {\c&H3DD8FF&}3301?{\c&HFFFFFF&}
