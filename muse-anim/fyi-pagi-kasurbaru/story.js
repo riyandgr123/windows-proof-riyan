@@ -1,12 +1,21 @@
 // FYI pagi 25 Des 2026 — Setengah otak berjaga di kasur baru (first-night effect).
 // Engine asli riyenz30 stickman via Windows GitHub Actions; story custom saja,
 // repo TIDAK dijalankan lokal, bukan tiruan engine.
-// Geometri basis TERBUKTI rev6 napas: plane scene x-23,6 anchor DECK-0,55
-// (REVISI 1 stills run 51713702716: anchor diturunkan 0,82 unit dari
-// DECK+0,27 = isi scene turun ±12-14% frame; horizon lantai 71-80% ->
-// ±83-92%, lantai kayu kosong tinggal ±8-17% frame; tepi atas plane
-// tetap di atas frame (margin ±7-28%) jadi langit tidak bocor, prop
-// bawah penting cy<=~910 tetap di atas horizon),
+// Geometri basis TERBUKTI rev6 napas: plane scene x-23,6.
+// REVISI 2 (stills rev1 run 51720113545 GAGAL: otak menutup wajah +
+// terbaca bunga/monster mata satu, lantai kayu masih ±25%, piring
+// terpotong): menurunkan anchor saja TIDAK menggeser horizon lantai
+// (garis itu perpotongan plane dgn permukaan deck, terbukti rev1:
+// isi turun tapi horizon tetap 71-76%). Maka kamera dimiringkan ke
+// atas (look y +0,34; timpang/malam2 +0,42) DAN anchor dinaikkan ke
+// DECK-0,12 (tetap di bawah deck) sbg kompensasi: isi scene praktis
+// tetap di posisi rev1 (turun bersih ±1-4%), horizon lantai turun
+// ±10-13% frame ke ±83-88% (lantai kayu <=~17%, lab ~5%), tepi atas
+// plane tetap di atas frame (margin rev1 dipertahankan), prop bawah
+// cy<=~960 kini utuh di atas horizon. Otak didesain ulang (lihat
+// brain()): dua belahan berdampingan kuning|biru garis belah tegas,
+// tanpa mata tengah/lingkaran bunga; hook otak ±45% lebar frame di
+// kanan-atas kepala, wajah besar utuh tidak tertutup.
 // pose-nyata di dalam scene canvas 600x1000, aktor 3D 0 beat (maks 1).
 // Skala plane s2,16 SEMUA beat (rev6 beat lampu/kipas/pintu: tepi kanan
 // ±101% menutup bocor awan/strip hijau, tepi kiri ±-4%) — isi scene dijaga
@@ -47,27 +56,29 @@ export const LIGHTS = {
     glint: '#ffffff', vig: 0.25, shadowExt: 18 },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
-// Kamera basis rev6 per tipe shot (pos x±-17,4 look x-21,2..-21,9 fov35-44),
+// Kamera basis rev6 per tipe shot; REVISI 2 look y dinaikkan +0,34
+// (timpang/malam2 +0,42) memiringkan kamera ke atas agar horizon
+// lantai turun ke ±83-88% frame, dikompensasi anchor DECK-0,12.
 // digeser z untuk pan/tracking antar beat agar paralaks terasa.
 const CAMS = {
-  hook:    [{ f: 0,   pos: [-17.3, 6.75, 0.00], look: [-21.9, 7.00, 0.00], fov: 36 },
-            { f: 72,  pos: [-17.6, 6.72, 0.00], look: [-21.9, 7.00, 0.00], fov: 35 }],
-  pintu:   [{ f: 73,  pos: [-17.6, 6.70, 0.35], look: [-21.2, 7.10, 0.28], fov: 42 },
-            { f: 203, pos: [-17.4, 6.72, -0.30], look: [-21.2, 7.10, -0.22], fov: 41 }],
-  ab:      [{ f: 204, pos: [-17.4, 6.62, 0.10], look: [-21.3, 7.12, 0.00], fov: 43 },
-            { f: 316, pos: [-17.6, 6.72, 0.08], look: [-21.3, 7.08, 0.00], fov: 42 }],
-  lab:     [{ f: 317, pos: [-18.0, 6.85, 0.30], look: [-21.2, 7.25, 0.22], fov: 38 },
-            { f: 464, pos: [-18.3, 6.83, -0.25], look: [-21.2, 7.25, -0.18], fov: 37 }],
-  timpang: [{ f: 465, pos: [-17.3, 6.70, 0.10], look: [-21.3, 7.05, 0.00], fov: 43 },
-            { f: 532, pos: [-17.5, 6.72, -0.12], look: [-21.3, 7.05, -0.08], fov: 42 },
-            { f: 603, pos: [-17.6, 6.70, 0.15], look: [-21.2, 7.10, 0.10], fov: 41 }],
-  malam2:  [{ f: 604, pos: [-16.9, 6.80, -0.10], look: [-21.4, 7.05, -0.10], fov: 41 },
-            { f: 701, pos: [-17.3, 6.78, -0.05], look: [-21.4, 7.05, -0.05], fov: 44 }],
-  kirim:   [{ f: 702, pos: [-17.7, 6.70, 0.15], look: [-21.2, 7.05, 0.10], fov: 42 },
-            { f: 803, pos: [-17.9, 6.72, -0.10], look: [-21.2, 7.05, -0.06], fov: 41 }],
-  loop:    [{ f: 804, pos: [-17.1, 6.78, 0.05], look: [-21.3, 7.05, 0.05], fov: 38 },
-            { f: 851, pos: [-17.3, 6.75, 0.00], look: [-21.9, 7.00, 0.00], fov: 36 },
-            { f: 887, pos: [-17.3, 6.75, 0.00], look: [-21.9, 7.00, 0.00], fov: 36 }],
+  hook:    [{ f: 0,   pos: [-17.3, 6.75, 0.00], look: [-21.9, 7.34, 0.00], fov: 36 },
+            { f: 72,  pos: [-17.6, 6.72, 0.00], look: [-21.9, 7.34, 0.00], fov: 35 }],
+  pintu:   [{ f: 73,  pos: [-17.6, 6.70, 0.35], look: [-21.2, 7.44, 0.28], fov: 42 },
+            { f: 203, pos: [-17.4, 6.72, -0.30], look: [-21.2, 7.44, -0.22], fov: 41 }],
+  ab:      [{ f: 204, pos: [-17.4, 6.62, 0.10], look: [-21.3, 7.46, 0.00], fov: 43 },
+            { f: 316, pos: [-17.6, 6.72, 0.08], look: [-21.3, 7.42, 0.00], fov: 42 }],
+  lab:     [{ f: 317, pos: [-18.0, 6.85, 0.30], look: [-21.2, 7.59, 0.22], fov: 38 },
+            { f: 464, pos: [-18.3, 6.83, -0.25], look: [-21.2, 7.59, -0.18], fov: 37 }],
+  timpang: [{ f: 465, pos: [-17.3, 6.70, 0.10], look: [-21.3, 7.47, 0.00], fov: 43 },
+            { f: 532, pos: [-17.5, 6.72, -0.12], look: [-21.3, 7.47, -0.08], fov: 42 },
+            { f: 603, pos: [-17.6, 6.70, 0.15], look: [-21.2, 7.52, 0.10], fov: 41 }],
+  malam2:  [{ f: 604, pos: [-16.9, 6.80, -0.10], look: [-21.4, 7.47, -0.10], fov: 41 },
+            { f: 701, pos: [-17.3, 6.78, -0.05], look: [-21.4, 7.47, -0.05], fov: 44 }],
+  kirim:   [{ f: 702, pos: [-17.7, 6.70, 0.15], look: [-21.2, 7.39, 0.10], fov: 42 },
+            { f: 803, pos: [-17.9, 6.72, -0.10], look: [-21.2, 7.39, -0.06], fov: 41 }],
+  loop:    [{ f: 804, pos: [-17.1, 6.78, 0.05], look: [-21.3, 7.39, 0.05], fov: 38 },
+            { f: 851, pos: [-17.3, 6.75, 0.00], look: [-21.9, 7.34, 0.00], fov: 36 },
+            { f: 887, pos: [-17.3, 6.75, 0.00], look: [-21.9, 7.34, 0.00], fov: 36 }],
 };
 export const camAt = (f) => {
   const S = shotAt(f), K = CAMS[S.id]; let c;
@@ -183,60 +194,80 @@ const headProfile = (p, cx, cy, r, f, dir = 1, earBig = false, eyes = 'open') =>
   p.ell(cx - dir * r * 0.08, cy + r * 0.14 + br, r * (earBig ? 0.24 : 0.16), r * (earBig ? 0.3 : 0.21), '#f0b888', 8);
   p.ell(cx + dir * r * 0.62, cy + r * 0.58 + br, r * 0.13, r * 0.17, '#8a3b2e', 7);
 };
-// OTAK dua belahan: kiri kuning menyala + topi satpam + senter menyapu,
-// kanan biru Zzz. awake=false: dua belahan biru, topi lepas (capOff 0..1
-// melayang ke gantungan), senter mati/digantung. s = skala (1 = lebar ±250).
+// OTAK dua belahan (REVISI 2 desain ulang total; rev1 gumpalan lingkaran
+// + mata tengah terbaca bunga/monster dan menutup wajah): SATU bentuk
+// per belahan berdampingan — kiri kuning, kanan biru — garis belah
+// vertikal tegas di tengah, 2-3 lekuk lengkung sederhana per belahan,
+// TANPA mata di tengah, TANPA lingkaran-lingkaran. Topi satpam KECIL
+// di atas belahan kiri saja, senter kecil di sisi kiri belahan kiri
+// menyapu ke kiri-atas, Zzz di atas belahan kanan, mata mengantuk
+// garis melengkung hanya di belahan kanan. Lebar total ±136*s
+// (senter..belahan kanan), tinggi ±98*s (atas topi..bawah belahan).
+// awake=false: dua belahan biru, topi lepas (capOff 0..1 melayang
+// kiri ke gantungan), senter digantung di kanan, Zzz dua belahan.
 const brain = (p, cx, cy, s, f, o = {}) => {
   const awake = o.awake !== false, torchOn = !!o.torch, capOff = o.capOff || 0;
   const bob = 4 * Math.sin(f * 0.16), y = cy + bob;
   const L = awake ? '#ffd93d' : '#5e8ae8', R = '#5e8ae8';
-  // kerucut senter di belakang otak, menyapu kiri-kanan
+  // kerucut senter di belakang otak, menyapu kiri-atas (tidak mencuci wajah)
   if (torchOn) {
-    const sw = Math.sin(f * 0.14) * 0.55, tx = cx - 108 * s, ty = y + 34 * s;
-    const cl = Math.min(300 * s, 340); // REVISI 1: kerucut senter dibatasi, otak besar tidak mencuci wajah
-    const ex = tx + Math.cos(Math.PI + sw) * cl, ey = ty + Math.sin(Math.PI + sw) * cl;
-    const px = Math.cos(Math.PI / 2 + sw) * Math.min(74 * s, 90), py = Math.sin(Math.PI / 2 + sw) * Math.min(74 * s, 90);
-    const g = p.g; g.save(); g.globalAlpha = 0.32;
+    const sw = Math.sin(f * 0.14) * 0.34, tx = cx - 80 * s, ty = y + 22 * s;
+    const ang = Math.PI + 0.42 + sw, cl = 118 * s;
+    const ex = tx + Math.cos(ang) * cl, ey = ty + Math.sin(ang) * cl;
+    const px = Math.cos(ang + Math.PI / 2) * 40 * s, py = Math.sin(ang + Math.PI / 2) * 40 * s;
+    const g = p.g; g.save(); g.globalAlpha = 0.30;
     p.poly([[tx, ty], [ex + px, ey + py], [ex - px, ey - py]], '#ffe98a', 2);
     g.restore();
   }
-  // belahan kanan (biru tidur) lalu kiri (kuning berjaga): gumpalan berlapis
-  const hemi = (hx, col) => {
-    p.ell(hx, y, 62 * s, 56 * s, col, 9);
-    p.ell(hx - 34 * s, y - 30 * s, 40 * s, 36 * s, col, 8);
-    p.ell(hx + 34 * s, y - 30 * s, 40 * s, 36 * s, col, 8);
-    p.ell(hx, y - 48 * s, 42 * s, 34 * s, col, 8);
-    p.ell(hx - 40 * s, y + 26 * s, 36 * s, 30 * s, col, 8);
-    p.ell(hx + 40 * s, y + 26 * s, 36 * s, 30 * s, col, 8);
+  // satu belahan: busur luar berlekuk halus + sisi dalam lurus (garis belah)
+  const hemi = (dir, col) => {
+    const pts = [];
+    for (let i = 0; i <= 18; i++) {
+      const t = i / 18, w = (62 + 4 * Math.sin(3 * Math.PI * t)) * s;
+      pts.push([cx + dir * Math.sin(Math.PI * t) * w, y - 46 * s * Math.cos(Math.PI * t)]);
+    }
+    p.poly(pts, col, 9);
   };
-  hemi(cx + 58 * s, R); hemi(cx - 58 * s, L);
-  p.line([[cx, y - 72 * s], [cx, y + 52 * s]], '#160f24', 8, false); // belahan tengah
-  // lekuk otak (gyri) dua sisi
-  p.line([[cx - 88 * s, y - 18 * s], [cx - 58 * s, y - 34 * s], [cx - 30 * s, y - 14 * s]], '#b8860b', 6, false);
-  p.line([[cx - 82 * s, y + 26 * s], [cx - 52 * s, y + 10 * s], [cx - 26 * s, y + 30 * s]], '#b8860b', 6, false);
-  p.line([[cx + 30 * s, y - 14 * s], [cx + 58 * s, y - 34 * s], [cx + 88 * s, y - 18 * s]], '#2a4a8a', 6, false);
-  p.line([[cx + 26 * s, y + 30 * s], [cx + 52 * s, y + 10 * s], [cx + 82 * s, y + 26 * s]], '#2a4a8a', 6, false);
-  // mata: kiri terbuka waspada (atau tertutup bila pensiun), kanan tertutup
-  if (awake) { p.ell(cx - 58 * s, y + 2 * s, 15 * s, 18 * s, '#ffffff', 6);
-    p.ell(cx - 62 * s, y + 4 * s, 7 * s, 9 * s, '#160f24', 4); }
-  else p.line([[cx - 74 * s, y + 2 * s], [cx - 42 * s, y + 2 * s]], '#160f24', 7, false);
-  p.line([[cx + 42 * s, y + 2 * s], [cx + 74 * s, y + 2 * s]], '#160f24', 7, false);
-  // topi satpam di belahan kiri; capOff melayangkannya ke kanan-atas
-  // REVISI 1: topi melayang KIRI ke gantungan, bukan menutup kalender MALAM 2
-  const capX = cx - 58 * s - capOff * 95 * s, capY = y - 78 * s - capOff * 46 * s + capOff * 10 * Math.sin(f * 0.2);
-  p.poly([[capX - 52 * s, capY + 16 * s], [capX - 44 * s, capY - 26 * s], [capX + 44 * s, capY - 26 * s], [capX + 52 * s, capY + 16 * s]], '#1d2a5e', 8);
-  p.poly([[capX - 66 * s, capY + 16 * s], [capX + 66 * s, capY + 16 * s], [capX + 58 * s, capY + 30 * s], [capX - 58 * s, capY + 30 * s]], '#141f45', 7); // lidah topi
-  p.ell(capX, capY - 4 * s, 13 * s, 13 * s, '#ffd93d', 6);              // lencana
-  txtClean(p, '★', capX, capY - 3 * s, Math.round(20 * s), '#7a5a00', 26);
-  // senter di tangan belahan kiri (atau tergantung bila pensiun)
-  const sx = awake ? cx - 112 * s : cx + 128 * s, sy = awake ? y + 34 * s : y - 30 * s;
-  if (!awake) p.line([[sx, sy - 44 * s], [sx, sy - 12 * s]], '#9aa6c8', 6, false); // tali gantungan
-  p.poly([[sx - 12 * s, sy - 14 * s], [sx + 16 * s, sy - 20 * s], [sx + 20 * s, sy + 16 * s], [sx - 8 * s, sy + 20 * s]], '#e83a4f', 7);
-  p.ell(sx - 12 * s, sy + 2 * s, 9 * s, 16 * s, torchOn ? '#ffe98a' : '#cfd6ff', 6);
-  // Zzz belahan kanan (+ kiri bila pensiun), melayang naik
-  const zz = (zx, zy, ph) => txt(p, 'Zzz', zx + 6 * Math.sin(f * 0.12 + ph), zy - ((f * 0.7 + ph * 9) % 26), Math.round(Math.min(38 * s, 48)), '#9fd8ff', 110);
-  zz(cx + 104 * s, y - 52 * s, 1);
-  if (!awake) zz(cx - 104 * s, y - 52 * s, 4);
+  hemi(1, R); hemi(-1, L);
+  p.line([[cx, y - 46 * s], [cx, y + 46 * s]], '#160f24', 8, false); // garis belah tegas
+  // lekuk otak: lengkung sederhana (bukan chevron/lingkaran), 3 per belahan
+  const gyrus = (gx, gy, len, col, ph) => { // lekuk S sederhana
+    const pts = [];
+    for (let i = 0; i <= 10; i++) { const t = i / 10;
+      pts.push([gx + (t - 0.5) * len * s, gy + Math.sin(t * Math.PI * 2 + ph) * 6 * s]); }
+    p.line(pts, col, Math.max(5, 6 * s), false);
+  };
+  gyrus(cx - 31 * s, y - 23 * s, 40, '#b8860b', 0);
+  gyrus(cx - 34 * s, y + 4 * s, 36, '#b8860b', 2.1);
+  gyrus(cx - 27 * s, y + 27 * s, 30, '#b8860b', 4.2);
+  gyrus(cx + 31 * s, y - 23 * s, 40, '#2a4a8a', 1.0);
+  gyrus(cx + 34 * s, y + 4 * s, 36, '#2a4a8a', 3.1);
+  gyrus(cx + 27 * s, y + 27 * s, 30, '#2a4a8a', 5.2);
+  // mata mengantuk HANYA belahan kanan: satu garis melengkung
+  const eyePts = [];
+  for (let i = 0; i <= 8; i++) { const t = i / 8;
+    eyePts.push([cx + (17 + 27 * t) * s, y + (2 + 7 * Math.sin(Math.PI * t)) * s]); }
+  p.line(eyePts, '#160f24', Math.max(6, 7 * s), false);
+  if (!awake) { // belahan kiri ikut terpejam saat pensiun (garis lengkung sama)
+    const e2 = eyePts.map(([ex, ey]) => [2 * cx - ex, ey]);
+    p.line(e2, '#160f24', Math.max(6, 7 * s), false);
+  }
+  // topi satpam KECIL di atas belahan kiri saja; capOff melayangkannya
+  // ke kiri (gantungan), tidak menutup kalender MALAM 2
+  const capX = cx - 31 * s - capOff * 72 * s, capY = y - 52 * s - capOff * 34 * s + capOff * 8 * Math.sin(f * 0.2);
+  p.poly([[capX - 34 * s, capY + 10 * s], [capX - 28 * s, capY - 22 * s], [capX + 28 * s, capY - 22 * s], [capX + 34 * s, capY + 10 * s]], '#1d2a5e', 7);
+  p.poly([[capX - 44 * s, capY + 10 * s], [capX + 44 * s, capY + 10 * s], [capX + 38 * s, capY + 20 * s], [capX - 38 * s, capY + 20 * s]], '#141f45', 6); // lidah topi
+  p.ell(capX, capY - 5 * s, 10 * s, 10 * s, '#ffd93d', 5);              // lencana
+  txtClean(p, '★', capX, capY - 4 * s, Math.round(15 * s), '#7a5a00', 22);
+  // senter kecil di sisi kiri belahan kiri (atau tergantung kanan bila pensiun)
+  const sx = awake ? cx - 70 * s : cx + 72 * s, sy = awake ? y + 22 * s : y - 16 * s;
+  if (!awake) p.line([[sx, sy - 40 * s], [sx, sy - 14 * s]], '#9aa6c8', 6, false); // tali gantungan
+  p.poly([[sx - 9 * s, sy - 13 * s], [sx + 13 * s, sy - 16 * s], [sx + 15 * s, sy + 13 * s], [sx - 7 * s, sy + 16 * s]], '#e83a4f', 6);
+  p.ell(sx - 10 * s, sy + 1 * s, 7 * s, 13 * s, torchOn ? '#ffe98a' : '#cfd6ff', 5);
+  // Zzz di atas belahan kanan (+ kiri bila pensiun), melayang naik
+  const zz = (zx, zy, ph) => txt(p, 'Zzz', zx + 5 * Math.sin(f * 0.12 + ph), zy - ((f * 0.7 + ph * 9) % 24), Math.round(Math.min(32 * s, 46)), '#9fd8ff', 100);
+  zz(cx + 34 * s, y - 66 * s, 1);
+  if (!awake) zz(cx - 34 * s, y - 66 * s, 4);
 };
 // Koper: terbuka (tutup miring + baju) atau rapi tertutup bergagang.
 const suitcase = (p, x, y, w, open) => {
@@ -262,34 +293,36 @@ const suitcase = (p, x, y, w, open) => {
 const sceneHook = (t, torchAt = 12) => (p) => {
   rect(p, -40, -40, 680, 1080, '#232a55', 2);
   moonWindow(p, 72, 292, 138, 188);
-  // foto keluarga berbingkai kanan atas (ibu + hero + saudara)
-  rect(p, 404, 292, 132, 104, '#8a5a34', 9);
-  rect(p, 416, 304, 108, 80, '#ffe9b8', 6);
-  p.ell(448, 342, 17, 20, '#f5c9a0', 6); p.ell(448, 324, 19, 12, '#3a3a3a', 5); // ibu sanggul
-  p.poly([[430, 384], [466, 384], [458, 360], [438, 360]], '#9e3d5e', 6);
-  p.ell(488, 348, 15, 18, '#f5c9a0', 6);
-  p.poly([[472, 384], [504, 384], [498, 364], [478, 364]], '#ffd93d', 6); // hero kaos kuning di foto
-  rect(p, -40, 470, 680, 190, '#4a2e6e', 10);                            // sandaran kasur
-  for (let i = 0; i < 6; i++) p.line([[60 + i * 100, 486], [60 + i * 100, 644]], '#3a2358', 8, false);
-  rect(p, 42, 540, 320, 200, '#ffffff', 11);                             // bantal motif bunga kasur ibu
-  for (let i = 0; i < 5; i++) { const fx = 84 + i * 62, fy = 584 + (i % 2) * 92;
+  // foto keluarga berbingkai kanan atas (ibu + hero), di atas otak
+  rect(p, 436, 238, 100, 92, '#8a5a34', 9);
+  rect(p, 446, 248, 80, 72, '#ffe9b8', 6);
+  p.ell(468, 284, 14, 17, '#f5c9a0', 6); p.ell(468, 268, 16, 10, '#3a3a3a', 5); // ibu sanggul
+  p.poly([[452, 320], [484, 320], [477, 298], [459, 298]], '#9e3d5e', 6);
+  p.ell(504, 288, 12, 15, '#f5c9a0', 6);
+  p.poly([[490, 320], [518, 320], [513, 302], [495, 302]], '#ffd93d', 6); // hero kaos kuning di foto
+  rect(p, -40, 440, 680, 220, '#4a2e6e', 10);                            // sandaran kasur
+  for (let i = 0; i < 6; i++) p.line([[60 + i * 100, 456], [60 + i * 100, 644]], '#3a2358', 8, false);
+  rect(p, 28, 502, 340, 214, '#ffffff', 11);                             // bantal motif bunga kasur ibu
+  for (let i = 0; i < 5; i++) { const fx = 72 + i * 62, fy = 548 + (i % 2) * 96;
     for (let k = 0; k < 5; k++) { const a = k * 1.257;
       p.ell(fx + 13 * Math.cos(a), fy + 13 * Math.sin(a), 10, 10, '#ff8fa3', 5); }
     p.ell(fx, fy, 8, 8, '#ffd93d', 5); }
-  headFront(p, 185, 650, 100, t, -1, 'o');                               // wajah besar turun sedikit, mata terbuka lebar
+  headFront(p, 170, 625, 115, t, 1, 'o');                                // REVISI 2: wajah BESAR utuh kiri (r115), mata melirik ke otak
   p.poly([[-40, 730], [290, 700], [640, 756], [640, 1040], [-40, 1040]], '#2a6ea8', 10); // selimut diagonal foreground
   p.poly([[-40, 730], [290, 700], [640, 756], [640, 826], [290, 774], [-40, 806]], '#3580bd', 6);
   for (let i = 0; i < 4; i++) p.line([[60 + i * 150, 816], [116 + i * 150, 990]], '#1f5585', 7, false);
   const grip = 4 * Math.sin(t * 0.3);
-  p.line([[300, 756], [352, 706 + grip]], '#ffd93d', 40, false);         // lengan kaos kuning cengkeram selimut
-  p.ell(360, 702 + grip, 30, 26, '#f5c9a0', 9);
-  suitcase(p, 368, 820, 168, true);                                      // koper terbuka utuh di atas selimut kaki kasur
-  // REVISI 1: otak satpam 1,63x (s0,92->1,50; 1,70x persis terpotong
-  // tepi kanan) di atas/samping kepala, utuh di frame: tepi canvas
-  // x129-531, cap atas cy424 = ±18% frame, di bawah teks hook caption
-  // (margin atas 260/3840 + 2 baris fs170 berakhir ±16-17% frame).
-  // Belahan kiri kuning+topi+senter dan kanan biru Zzz di atas mata hero.
-  brain(p, 330, 580, 1.5, t, { torch: t >= torchAt });
+  p.line([[282, 752], [332, 700 + grip]], '#ffd93d', 40, false);         // lengan kaos kuning cengkeram selimut
+  p.ell(340, 696 + grip, 30, 26, '#f5c9a0', 9);
+  suitcase(p, 372, 812, 140, true);                                      // koper terbuka UTUH (x372-512, bawah cy898 di atas horizon)
+  // REVISI 2: otak desain baru s1,58 lebar total ±229 canvas = ±46%
+  // lebar frame, di KANAN-ATAS kepala (belahan x322-518, senter x284)
+  // TIDAK menimpa wajah (wajah x55-285, mata/mulut utuh terlihat);
+  // menimpa bantal/sandaran saja. Atas topi cy383 di bawah caption
+  // hook (±16-17% frame). Gelembung pikir menyambung kepala->otak.
+  p.ell(296, 548, 13, 10, '#d6ecff', 6);
+  p.ell(318, 560, 17, 13, '#d6ecff', 6);
+  brain(p, 420, 500, 1.58, t, { torch: t >= torchAt });
 };
 // 2. PINTU: tiga pintu IBU/KOS/HOTEL label di keset, hero offset kiri
 // peluk bantal menunjuk bergantian (ibu f~104, kos f~126, hotel f~143)
@@ -297,26 +330,26 @@ const sceneHook = (t, torchAt = 12) => (p) => {
 // (sebelum "kasur siapa" f~83). Pilar foreground tepi = lapisan dekat.
 const scenePintu = (f) => (p) => {
   rect(p, -40, -40, 680, 1080, '#2a2f5e', 2);
-  const doors = [
-    { cx: 138, label: 'IBU', col: '#8a5a34', bed: '#ff8fa3', openAt: 77 },
-    { cx: 302, label: 'KOS', col: '#3a6a8a', bed: '#7ec8f7', openAt: 122 },
-    { cx: 466, label: 'HOTEL', col: '#6a3a8a', bed: '#ffd93d', openAt: 139 },
+  const doors = [ // REVISI 2: digeser/dipersempit agar keset+label UTUH di frame
+    { cx: 132, label: 'IBU', col: '#8a5a34', bed: '#ff8fa3', openAt: 77 },
+    { cx: 296, label: 'KOS', col: '#3a6a8a', bed: '#7ec8f7', openAt: 122 },
+    { cx: 452, label: 'HOTEL', col: '#6a3a8a', bed: '#ffd93d', openAt: 139 },
   ];
   doors.forEach((d) => {
     const open = smooth(ramp(f, d.openAt, d.openAt + 18));
-    rect(p, d.cx - 74, 238, 148, 452, '#141a3d', 10);                    // lubang pintu gelap
+    rect(p, d.cx - 70, 238, 140, 452, '#141a3d', 10);                    // lubang pintu gelap
     if (open > 0.15) {                                                   // kasur mini di balik pintu
-      rect(p, d.cx - 58, 556, 116, 62, d.bed, 8);
-      rect(p, d.cx - 52, 522, 52, 40, '#ffffff', 7);
-      p.ell(d.cx + 34, 470, 26, 30, '#ffe98a', 6);                       // lampu kamar menyala
+      rect(p, d.cx - 54, 556, 108, 62, d.bed, 8);
+      rect(p, d.cx - 48, 522, 50, 40, '#ffffff', 7);
+      p.ell(d.cx + 30, 470, 24, 28, '#ffe98a', 6);                       // lampu kamar menyala
     }
-    const wDoor = 148 * (1 - open * 0.78);                               // daun pintu menyempit = membuka
-    rect(p, d.cx - 74, 238, wDoor, 452, d.col, 9);
-    rect(p, d.cx - 58, 272, Math.max(18, wDoor - 32), 150, d.col, 6);
-    rect(p, d.cx - 58, 452, Math.max(18, wDoor - 32), 190, d.col, 6);
-    p.ell(d.cx - 74 + wDoor - 18, 472, 11, 11, '#ffd93d', 6);            // gagang ikut daun pintu
-    p.poly([[d.cx - 82, 716], [d.cx + 82, 716], [d.cx + 96, 786], [d.cx - 96, 786]], '#7a2e4a', 8); // keset
-    txtClean(p, d.label, d.cx, 752, 40, '#ffe9b8', 150);                 // label dilukis di keset
+    const wDoor = 140 * (1 - open * 0.78);                               // daun pintu menyempit = membuka
+    rect(p, d.cx - 70, 238, wDoor, 452, d.col, 9);
+    rect(p, d.cx - 54, 272, Math.max(18, wDoor - 32), 150, d.col, 6);
+    rect(p, d.cx - 54, 452, Math.max(18, wDoor - 32), 190, d.col, 6);
+    p.ell(d.cx - 70 + wDoor - 18, 472, 11, 11, '#ffd93d', 6);            // gagang ikut daun pintu
+    p.poly([[d.cx - 68, 716], [d.cx + 68, 716], [d.cx + 76, 786], [d.cx - 76, 786]], '#7a2e4a', 8); // keset UTUH
+    txtClean(p, d.label, d.cx, 752, 40, '#ffe9b8', 132);                 // label dilukis di keset
   });
   // lantai + karpet foreground (bukan lantai kosong)
   p.poly([[-40, 792], [640, 792], [640, 1040], [-40, 1040]], '#5e4630', 8);
@@ -325,7 +358,7 @@ const scenePintu = (f) => (p) => {
   p.ell(300, 932, 150, 50, '#5e3d8a', 6);
   // hero offset kiri peluk bantal, kaki menapak karpet
   const point = f < 118 ? 0 : f < 136 ? 1 : f < 164 ? 2 : 3;            // 3 = tunjuk kamera
-  const tx = [138, 302, 466, 300][point], ty = [430, 430, 430, 560][point];
+  const tx = [132, 296, 452, 300][point], ty = [430, 430, 430, 560][point];
   const sway = 4 * Math.sin(f * 0.14);
   p.line([[196, 690], [178, 856]], '#2a4a8a', 40, false);                // kaki kiri celana
   p.line([[238, 690], [258, 856]], '#2a4a8a', 40, false);                // kaki kanan
@@ -394,7 +427,7 @@ const sceneAB = (f) => (p) => {
   }
   const shake = f >= 238 && f < 258 ? 10 * Math.sin(f * 0.9) : 0;        // menggeleng: bukan kasurnya
   headFront(p, 417 + shake, 392 + hy, 92, f, -1, f >= 258 ? 'smile' : 'flat');
-  brain(p, 350, 300 + hy + (f >= 258 ? 8 * Math.sin((f - 258) * 0.55) : 0), 1.0, f, { torch: f >= 258 }); // REVISI 1: otak 1,61x turun, utuh x216-484, di atas mata hero
+  brain(p, 262, 258 + hy + (f >= 258 ? 8 * Math.sin((f - 258) * 0.55) : 0), 1.38, f, { torch: f >= 258 }); // REVISI 2: otak baru kiri-atas kepala, tidak menutup wajah/foto
 };
 // 4. LAB tidur: hero terbaring kabel sensor warna-warni, monitor gelombang
 // objek scene kanan (gelombang kiri dangkal sejak f331, sebelum
@@ -404,10 +437,10 @@ const sceneLab = (f) => (p) => {
   rect(p, -40, -40, 680, 1080, '#1d2a4a', 2);
   for (let i = 0; i < 5; i++) p.line([[-40, 300 + i * 110], [640, 300 + i * 110]], '#24365e', 6, false); // ubin lab
   // kalender 2016 dinding kiri atas (angka di objek)
-  rect(p, 76, 238, 118, 132, '#fff3d6', 8);
-  rect(p, 76, 238, 118, 34, '#e83a4f', 6);
-  txtClean(p, '2016', 135, 322, 46, '#160f24', 104);
-  for (let i = 0; i < 4; i++) p.ell(96 + i * 26, 352, 5, 5, '#9aa6c8', 4);
+  rect(p, 56, 238, 108, 132, '#fff3d6', 8);                              // REVISI 2: kalender kiri agar otak tidak menutupnya
+  rect(p, 56, 238, 108, 34, '#e83a4f', 6);
+  txtClean(p, '2016', 110, 322, 44, '#160f24', 98);
+  for (let i = 0; i < 4; i++) p.ell(76 + i * 24, 352, 5, 5, '#9aa6c8', 4);
   // monitor gelombang kanan: badan, layar, kenop, kaki beroda (objek, bukan panel)
   rect(p, 352, 300, 196, 238, '#2a3350', 10);
   rect(p, 368, 316, 164, 168, '#0d1f1a', 8);
@@ -442,9 +475,9 @@ const sceneLab = (f) => (p) => {
     p.ell(sx, sy, 12, 12, col, 6);                                      // elektroda di kepala
   });
   // otak patroli di atas bantal: geser kiri-kanan, senter menyapu
-  const patrol = 295 + 24 * Math.sin(f * 0.045);
-  brain(p, patrol, 405, 0.9, f, { torch: true }); // REVISI 1: otak 1,36x, satpam terbaca, di atas kepala, tidak menutup monitor/jam
-  p.line([[patrol - 60, 478], [patrol + 60, 478]], '#cfd6ff', 7, false); // jejak patroli di bantal
+  const patrol = 252 + 8 * Math.sin(f * 0.045);
+  brain(p, patrol, 388, 1.22, f, { torch: true }); // REVISI 2: otak baru di atas kepala (bawah cy444 < rambut cy462), tidak menutup monitor (kanan x336<352)/kalender (kiri x168>164)
+  p.line([[patrol - 52, 466], [patrol + 52, 466]], '#cfd6ff', 7, false); // jejak patroli di bantal
   // kabel foreground tebal melintang bawah (lapisan dekat)
   p.line([[-40, 912], [180, 862], [420, 922], [640, 872]], '#e83a4f', 15, false);
   p.line([[-40, 966], [220, 916], [460, 972], [640, 926]], '#39c98a', 15, false);
@@ -478,7 +511,7 @@ const sceneTimpang = (f) => (p) => {
   const rollX = flip * 14 * Math.sin((f - 465) * 0.18);
   p.ell(234 + rollX, 668, 140, 20, '#3a2358', 5);                        // lekukan kasur
   headProfile(p, 234 + rollX, 604, 96, f, flip, true);                   // telinga besar ke jendela
-  brain(p, 425, 580, 0.92, f, { torch: true });                         // REVISI 1: otak 1,53x satpam siaga samping kepala, utuh x302-548
+  brain(p, 438, 590, 1.06, f, { torch: true });                         // REVISI 2: otak baru samping kepala (senter x356 > hidung x343), tidak menutup wajah/jam/jendela
   p.poly([[-40, 716], [320, 680], [640, 730], [640, 1040], [-40, 1040]], '#2a6ea8', 10); // selimut foreground
   p.poly([[-40, 716], [320, 680], [640, 730], [640, 798], [320, 756], [-40, 788]], '#3580bd', 6);
   for (let i = 0; i < 4; i++) p.line([[60 + i * 150, 806], [116 + i * 150, 990]], '#1f5585', 7, false);
@@ -520,12 +553,12 @@ const scenePagi = (f) => (p) => {
   // meja makan foreground + piring sarapan
   p.poly([[-40, 768], [640, 768], [640, 1040], [-40, 1040]], '#8a5a34', 10);
   p.poly([[-40, 768], [640, 768], [640, 826], [-40, 826]], '#a86a3e', 7);
-  p.ell(211, 856, 86, 30, '#ffffff', 8);                                 // piring hero
-  p.ell(211, 850, 52, 20, '#fff3d6', 6);
-  p.ell(211, 848, 22, 14, '#f0a868', 6);                                 // telur mata sapi
-  p.ell(430, 856, 76, 28, '#ffffff', 8);
-  p.ell(430, 850, 44, 18, '#f7d9a8', 6);
-  rect(p, 96, 892, 52, 62, '#d6f2ff', 7); rect(p, 96, 914, 52, 40, '#b86a2e', 6); // teh hero di meja
+  p.ell(211, 822, 86, 29, '#ffffff', 8);                                 // REVISI 2: piring naik UTUH di atas horizon (bawah cy851)
+  p.ell(211, 816, 52, 19, '#fff3d6', 6);
+  p.ell(211, 814, 22, 13, '#f0a868', 6);                                 // telur mata sapi
+  p.ell(430, 822, 76, 27, '#ffffff', 8);
+  p.ell(430, 816, 44, 17, '#f7d9a8', 6);
+  rect(p, 96, 856, 52, 62, '#d6f2ff', 7); rect(p, 96, 878, 52, 40, '#b86a2e', 6); // teh hero di meja
 };
 // 6. MALAM 2 wide kamar: kalender MALAM 2, topi satpam terlepas sejak
 // f604 (sebelum "kedua" f610) melayang ke gantungan, senter digantung,
@@ -533,10 +566,10 @@ const scenePagi = (f) => (p) => {
 const sceneMalam2 = (f) => (p) => {
   rect(p, -40, -40, 680, 1080, '#2c2a52', 2);                            // kamar lebih hangat dikenal
   moonWindow(p, 72, 252, 136, 184, true);
-  rect(p, 372, 268, 128, 150, '#fff3d6', 8);                             // REVISI 1: kalender turun+kiri, utuh terbaca
-  rect(p, 372, 268, 128, 36, '#39c98a', 6);
-  txtClean(p, 'MALAM', 436, 342, 38, '#160f24', 116);
-  txtClean(p, '2', 436, 388, 52, '#e83a4f', 60);
+  rect(p, 372, 248, 128, 150, '#fff3d6', 8);                             // REVISI 2: kalender naik, utuh terbaca, otak di bawahnya
+  rect(p, 372, 248, 128, 36, '#39c98a', 6);
+  txtClean(p, 'MALAM', 436, 322, 38, '#160f24', 116);
+  txtClean(p, '2', 436, 368, 52, '#e83a4f', 60);
   p.line([[300, 252], [300, 330]], '#9aa6c8', 7, false);                 // gantungan baju
   p.poly([[262, 330], [338, 330], [326, 452], [274, 452]], '#39c98a', 8); // baju tergantung rapi
   p.line([[262, 330], [300, 306], [338, 330]], '#9aa6c8', 8, false);
@@ -549,13 +582,13 @@ const sceneMalam2 = (f) => (p) => {
   p.ell(236, 660, 140, 20, '#4a2e5e', 5);                                // lekukan kasur kontak badan
   headFront(p, 236, 592, 104, f, 0, 'smile', 'closed');                  // tidur nyenyak senyum
   const capOff = smooth(ramp(f, 604, 648));                              // topi lepas sebelum "kedua"
-  brain(p, 425, 478, 0.82, f, { awake: capOff < 0.5, torch: false, capOff }); // REVISI 1: turun di bawah kalender, topi lepas ke gantungan kiri
+  brain(p, 430, 500, 1.04, f, { awake: capOff < 0.5, torch: false, capOff }); // REVISI 2: otak baru di bawah kalender (atas topi cy423 > bawah kalender cy398; topi lepas berakhir x279-371, tidak menutup kalender), topi lepas ke gantungan kiri
   p.poly([[-40, 716], [320, 680], [640, 730], [640, 1040], [-40, 1040]], '#2a6ea8', 10); // selimut foreground
   p.poly([[-40, 716], [320, 680], [640, 730], [640, 798], [320, 756], [-40, 788]], '#3580bd', 6);
   for (let i = 0; i < 4; i++) p.line([[60 + i * 150, 806], [116 + i * 150, 990]], '#1f5585', 7, false);
   p.line([[300, 724], [356, 690]], '#ffd93d', 38, false);                // lengan santai di selimut
   p.ell(364, 686, 29, 25, '#f5c9a0', 9);
-  suitcase(p, 408, 812, 156, false);                                     // koper rapi tertutup
+  suitcase(p, 384, 800, 140, false);                                     // REVISI 2: koper rapi UTUH (x384-524, bawah cy896)
 };
 // 7. KIRIM teras kampung pagi: ECU HP dua tangan chat "kasur ibu nih" +
 // ikon kirim, saudara latar menguap pijat punggung (notifikasi bergetar
@@ -617,12 +650,12 @@ const sceneKirim = (f) => (p) => {
     }
   }
 };
-// Susunan lapis: SATU plane scene basis rev6 (x-23,6, anchor DECK-0,55 revisi 1)
+// Susunan lapis: SATU plane scene basis rev6 (x-23,6, anchor DECK-0,12 revisi 2)
 // skala s2,16 SEMUA beat menutup bocor tepi kanan; foreground menyatu
 // di plane yang sama sesudah scene (selimut/kabel/daun pisang/HP).
 export const fxAt = (f, T) => {
   const S = shotAt(f), b = Math.floor(f / 6);
-  const SCENE = (draw) => FX(`scene-${b}`, draw, [-23.6, DECK - 0.55, 0], 2.16, { order: 4 }); // REVISI 1 anchor turun 0,82: lantai kosong <=~17%
+  const SCENE = (draw) => FX(`scene-${b}`, draw, [-23.6, DECK - 0.12, 0], 2.16, { order: 4 }); // REVISI 2 anchor naik 0,43 kompensasi kamera miring atas: horizon lantai ±83-88%, isi tetap
   switch (S.id) {
     case 'hook': return [SCENE(sceneHook(f, 12))];                       // senter f12 < "berjaga" f18
     case 'pintu': return [SCENE(scenePintu(f))];
