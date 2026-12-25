@@ -1,0 +1,105 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,132,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,120,120,520,1
+Style: Hook,Arial,190,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,12,5,8,100,100,260,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\fs170}SETENGAH OTAKMU\N{\c&H3DD8FF&\fs170}BERJAGA!
+Dialogue: 0,0:00:00.10,0:00:00.44,Cap,,0,0,0,,{\c&H3DD8FF&}Setengah{\c&HFFFFFF&} otakmu berjaga
+Dialogue: 0,0:00:00.44,0:00:00.77,Cap,,0,0,0,,Setengah {\c&H3DD8FF&}otakmu{\c&HFFFFFF&} berjaga
+Dialogue: 0,0:00:00.77,0:00:01.12,Cap,,0,0,0,,Setengah otakmu {\c&H3DD8FF&}berjaga{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.12,0:00:01.31,Cap,,0,0,0,,{\c&H3DD8FF&}malam{\c&HFFFFFF&} pertama di
+Dialogue: 0,0:00:01.31,0:00:01.64,Cap,,0,0,0,,malam {\c&H3DD8FF&}pertama{\c&HFFFFFF&} di
+Dialogue: 0,0:00:01.64,0:00:01.72,Cap,,0,0,0,,malam pertama {\c&H3DD8FF&}di{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.72,0:00:01.94,Cap,,0,0,0,,{\c&H3DD8FF&}kasur{\c&HFFFFFF&} baru
+Dialogue: 0,0:00:01.94,0:00:03.05,Cap,,0,0,0,,kasur {\c&H3DD8FF&}baru{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.05,0:00:03.26,Cap,,0,0,0,,{\c&H3DD8FF&}Malam{\c&HFFFFFF&} ini kasur
+Dialogue: 0,0:00:03.26,0:00:03.44,Cap,,0,0,0,,Malam {\c&H3DD8FF&}ini{\c&HFFFFFF&} kasur
+Dialogue: 0,0:00:03.44,0:00:03.65,Cap,,0,0,0,,Malam ini {\c&H3DD8FF&}kasur{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.65,0:00:04.38,Cap,,0,0,0,,{\c&H3DD8FF&}siapa{\c&HFFFFFF&} rumah ibu
+Dialogue: 0,0:00:04.38,0:00:04.60,Cap,,0,0,0,,siapa {\c&H3DD8FF&}rumah{\c&HFFFFFF&} ibu
+Dialogue: 0,0:00:04.60,0:00:05.25,Cap,,0,0,0,,siapa rumah {\c&H3DD8FF&}ibu{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.25,0:00:05.77,Cap,,0,0,0,,{\c&H3DD8FF&}kos{\c&HFFFFFF&} atau hotel
+Dialogue: 0,0:00:05.77,0:00:05.97,Cap,,0,0,0,,kos {\c&H3DD8FF&}atau{\c&HFFFFFF&} hotel
+Dialogue: 0,0:00:05.97,0:00:07.12,Cap,,0,0,0,,kos atau {\c&H3DD8FF&}hotel{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.12,0:00:08.51,Cap,,0,0,0,,{\c&H3DD8FF&}Komentar{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.51,0:00:08.86,Cap,,0,0,0,,{\c&H3DD8FF&}Kasurnya{\c&HFFFFFF&} keras atau
+Dialogue: 0,0:00:08.86,0:00:09.48,Cap,,0,0,0,,Kasurnya {\c&H3DD8FF&}keras{\c&HFFFFFF&} atau
+Dialogue: 0,0:00:09.48,0:00:09.67,Cap,,0,0,0,,Kasurnya keras {\c&H3DD8FF&}atau{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.67,0:00:09.98,Cap,,0,0,0,,{\c&H3DD8FF&}otakmu{\c&HFFFFFF&} belum percaya
+Dialogue: 0,0:00:09.98,0:00:10.13,Cap,,0,0,0,,otakmu {\c&H3DD8FF&}belum{\c&HFFFFFF&} percaya
+Dialogue: 0,0:00:10.13,0:00:10.43,Cap,,0,0,0,,otakmu belum {\c&H3DD8FF&}percaya{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.43,0:00:10.64,Cap,,0,0,0,,{\c&H3DD8FF&}tempat{\c&HFFFFFF&} ini aman
+Dialogue: 0,0:00:10.64,0:00:10.78,Cap,,0,0,0,,tempat {\c&H3DD8FF&}ini{\c&HFFFFFF&} aman
+Dialogue: 0,0:00:10.78,0:00:11.85,Cap,,0,0,0,,tempat ini {\c&H3DD8FF&}aman{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.85,0:00:13.24,Cap,,0,0,0,,{\c&H3DD8FF&}Otakmu{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.24,0:00:13.36,Cap,,0,0,0,,{\c&H3DD8FF&}Di{\c&HFFFFFF&} lab tidur
+Dialogue: 0,0:00:13.36,0:00:13.48,Cap,,0,0,0,,Di {\c&H3DD8FF&}lab{\c&HFFFFFF&} tidur
+Dialogue: 0,0:00:13.48,0:00:14.15,Cap,,0,0,0,,Di lab {\c&H3DD8FF&}tidur{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.15,0:00:14.39,Cap,,0,0,0,,{\c&H3DD8FF&}satu{\c&HFFFFFF&} jaringan belahan
+Dialogue: 0,0:00:14.39,0:00:14.69,Cap,,0,0,0,,satu {\c&H3DD8FF&}jaringan{\c&HFFFFFF&} belahan
+Dialogue: 0,0:00:14.69,0:00:14.93,Cap,,0,0,0,,satu jaringan {\c&H3DD8FF&}belahan{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.93,0:00:15.08,Cap,,0,0,0,,{\c&H3DD8FF&}kiri{\c&HFFFFFF&} tidur lebih
+Dialogue: 0,0:00:15.08,0:00:15.33,Cap,,0,0,0,,kiri {\c&H3DD8FF&}tidur{\c&HFFFFFF&} lebih
+Dialogue: 0,0:00:15.33,0:00:15.50,Cap,,0,0,0,,kiri tidur {\c&H3DD8FF&}lebih{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.50,0:00:15.78,Cap,,0,0,0,,{\c&H3DD8FF&}dangkal{\c&HFFFFFF&} seperti satpam
+Dialogue: 0,0:00:15.78,0:00:16.05,Cap,,0,0,0,,dangkal {\c&H3DD8FF&}seperti{\c&HFFFFFF&} satpam
+Dialogue: 0,0:00:16.05,0:00:16.34,Cap,,0,0,0,,dangkal seperti {\c&H3DD8FF&}satpam{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.34,0:00:17.00,Cap,,0,0,0,,{\c&H3DD8FF&}malam{\c&HFFFFFF&} jadi suara
+Dialogue: 0,0:00:17.00,0:00:17.23,Cap,,0,0,0,,malam {\c&H3DD8FF&}jadi{\c&HFFFFFF&} suara
+Dialogue: 0,0:00:17.23,0:00:17.45,Cap,,0,0,0,,malam jadi {\c&H3DD8FF&}suara{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.45,0:00:17.64,Cap,,0,0,0,,{\c&H3DD8FF&}asing{\c&HFFFFFF&} gampang membangunkanmu
+Dialogue: 0,0:00:17.64,0:00:17.93,Cap,,0,0,0,,asing {\c&H3DD8FF&}gampang{\c&HFFFFFF&} membangunkanmu
+Dialogue: 0,0:00:17.93,0:00:19.37,Cap,,0,0,0,,asing gampang {\c&H3DD8FF&}membangunkanmu{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.37,0:00:19.65,Cap,,0,0,0,,{\c&H3DD8FF&}Makin{\c&HFFFFFF&} timpang makin
+Dialogue: 0,0:00:19.65,0:00:20.36,Cap,,0,0,0,,Makin {\c&H3DD8FF&}timpang{\c&HFFFFFF&} makin
+Dialogue: 0,0:00:20.36,0:00:20.63,Cap,,0,0,0,,Makin timpang {\c&H3DD8FF&}makin{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.63,0:00:20.84,Cap,,0,0,0,,{\c&H3DD8FF&}lama{\c&HFFFFFF&} kamu terlelap
+Dialogue: 0,0:00:20.84,0:00:21.01,Cap,,0,0,0,,lama {\c&H3DD8FF&}kamu{\c&HFFFFFF&} terlelap
+Dialogue: 0,0:00:21.01,0:00:22.24,Cap,,0,0,0,,lama kamu {\c&H3DD8FF&}terlelap{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.24,0:00:22.62,Cap,,0,0,0,,{\c&H3DD8FF&}Paginya{\c&HFFFFFF&} kamu menguap
+Dialogue: 0,0:00:22.62,0:00:22.79,Cap,,0,0,0,,Paginya {\c&H3DD8FF&}kamu{\c&HFFFFFF&} menguap
+Dialogue: 0,0:00:22.79,0:00:23.46,Cap,,0,0,0,,Paginya kamu {\c&H3DD8FF&}menguap{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.46,0:00:23.82,Cap,,0,0,0,,{\c&H3DD8FF&}padahal{\c&HFFFFFF&} sedang libur
+Dialogue: 0,0:00:23.82,0:00:24.05,Cap,,0,0,0,,padahal {\c&H3DD8FF&}sedang{\c&HFFFFFF&} libur
+Dialogue: 0,0:00:24.05,0:00:25.19,Cap,,0,0,0,,padahal sedang {\c&H3DD8FF&}libur{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.19,0:00:25.42,Cap,,0,0,0,,{\c&H3DD8FF&}Malam{\c&HFFFFFF&} kedua satpam
+Dialogue: 0,0:00:25.42,0:00:26.10,Cap,,0,0,0,,Malam {\c&H3DD8FF&}kedua{\c&HFFFFFF&} satpam
+Dialogue: 0,0:00:26.10,0:00:26.40,Cap,,0,0,0,,Malam kedua {\c&H3DD8FF&}satpam{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.40,0:00:26.56,Cap,,0,0,0,,{\c&H3DD8FF&}itu{\c&HFFFFFF&} biasanya pensiun
+Dialogue: 0,0:00:26.56,0:00:26.89,Cap,,0,0,0,,itu {\c&H3DD8FF&}biasanya{\c&HFFFFFF&} pensiun
+Dialogue: 0,0:00:26.89,0:00:27.64,Cap,,0,0,0,,itu biasanya {\c&H3DD8FF&}pensiun{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.64,0:00:27.99,Cap,,0,0,0,,{\c&H3DD8FF&}tidurmu{\c&HFFFFFF&} lebih nyenyak
+Dialogue: 0,0:00:27.99,0:00:28.17,Cap,,0,0,0,,tidurmu {\c&H3DD8FF&}lebih{\c&HFFFFFF&} nyenyak
+Dialogue: 0,0:00:28.17,0:00:29.30,Cap,,0,0,0,,tidurmu lebih {\c&H3DD8FF&}nyenyak{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.30,0:00:29.50,Cap,,0,0,0,,{\c&H3DD8FF&}Kirim{\c&HFFFFFF&} ke saudara
+Dialogue: 0,0:00:29.50,0:00:29.55,Cap,,0,0,0,,Kirim {\c&H3DD8FF&}ke{\c&HFFFFFF&} saudara
+Dialogue: 0,0:00:29.55,0:00:29.89,Cap,,0,0,0,,Kirim ke {\c&H3DD8FF&}saudara{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.89,0:00:30.01,Cap,,0,0,0,,{\c&H3DD8FF&}yang{\c&HFFFFFF&} malam ini
+Dialogue: 0,0:00:30.01,0:00:30.17,Cap,,0,0,0,,yang {\c&H3DD8FF&}malam{\c&HFFFFFF&} ini
+Dialogue: 0,0:00:30.17,0:00:30.34,Cap,,0,0,0,,yang malam {\c&H3DD8FF&}ini{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.34,0:00:30.60,Cap,,0,0,0,,{\c&H3DD8FF&}menginap{\c&HFFFFFF&} di kampung
+Dialogue: 0,0:00:30.60,0:00:30.68,Cap,,0,0,0,,menginap {\c&H3DD8FF&}di{\c&HFFFFFF&} kampung
+Dialogue: 0,0:00:30.68,0:00:31.37,Cap,,0,0,0,,menginap di {\c&H3DD8FF&}kampung{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.37,0:00:31.65,Cap,,0,0,0,,{\c&H3DD8FF&}sebelum{\c&HFFFFFF&} dia menyalahkan
+Dialogue: 0,0:00:31.65,0:00:31.79,Cap,,0,0,0,,sebelum {\c&H3DD8FF&}dia{\c&HFFFFFF&} menyalahkan
+Dialogue: 0,0:00:31.79,0:00:32.19,Cap,,0,0,0,,sebelum dia {\c&H3DD8FF&}menyalahkan{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.19,0:00:32.40,Cap,,0,0,0,,{\c&H3DD8FF&}kasur{\c&HFFFFFF&} ibu
+Dialogue: 0,0:00:32.40,0:00:33.50,Cap,,0,0,0,,kasur {\c&H3DD8FF&}ibu{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.50,0:00:33.80,Cap,,0,0,0,,{\c&H3DD8FF&}Jadi{\c&HFFFFFF&} setengah otakmu
+Dialogue: 0,0:00:33.80,0:00:34.06,Cap,,0,0,0,,Jadi {\c&H3DD8FF&}setengah{\c&HFFFFFF&} otakmu
+Dialogue: 0,0:00:34.06,0:00:34.43,Cap,,0,0,0,,Jadi setengah {\c&H3DD8FF&}otakmu{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.43,0:00:34.64,Cap,,0,0,0,,{\c&H3DD8FF&}memang{\c&HFFFFFF&} berjaga malam
+Dialogue: 0,0:00:34.64,0:00:34.97,Cap,,0,0,0,,memang {\c&H3DD8FF&}berjaga{\c&HFFFFFF&} malam
+Dialogue: 0,0:00:34.97,0:00:35.15,Cap,,0,0,0,,memang berjaga {\c&H3DD8FF&}malam{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.15,0:00:35.48,Cap,,0,0,0,,{\c&H3DD8FF&}pertama{\c&HFFFFFF&} di kasur
+Dialogue: 0,0:00:35.48,0:00:35.56,Cap,,0,0,0,,pertama {\c&H3DD8FF&}di{\c&HFFFFFF&} kasur
+Dialogue: 0,0:00:35.56,0:00:35.77,Cap,,0,0,0,,pertama di {\c&H3DD8FF&}kasur{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.77,0:00:36.17,Cap,,0,0,0,,{\c&H3DD8FF&}baru{\c&HFFFFFF&}
