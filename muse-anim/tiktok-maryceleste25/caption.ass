@@ -1,0 +1,133 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,150,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,120,120,520,1
+Style: Hook,Arial,190,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,14,6,8,90,90,240,1
+Style: Label,Arial,110,&H0000D8FF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,8,90,90,240,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 1,0:00:00.00,0:00:02.60,Hook,,0,0,0,,KAPAL KOSONG\N{\c&H3D3DFF&}BERLAYAR SENDIRI!
+Dialogue: 1,0:00:45.72,0:00:54.34,Label,,0,0,0,,TEORI — BELUM TERBUKTI
+Dialogue: 0,0:00:00.00,0:00:00.82,Cap,,0,0,0,,{\c&H3DD8FF&}Kapal{\c&HFFFFFF&} ini berlayar
+Dialogue: 0,0:00:00.84,0:00:01.06,Cap,,0,0,0,,Kapal {\c&H3DD8FF&}ini{\c&HFFFFFF&} berlayar
+Dialogue: 0,0:00:01.08,0:00:01.80,Cap,,0,0,0,,Kapal ini {\c&H3DD8FF&}berlayar{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.82,0:00:02.24,Cap,,0,0,0,,{\c&H3DD8FF&}sendiri.{\c&HFFFFFF&} 10 orangnya
+Dialogue: 0,0:00:03.02,0:00:03.30,Cap,,0,0,0,,sendiri. {\c&H3DD8FF&}10{\c&HFFFFFF&} orangnya
+Dialogue: 0,0:00:03.32,0:00:03.94,Cap,,0,0,0,,sendiri. 10 {\c&H3DD8FF&}orangnya{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.96,0:00:04.42,Cap,,0,0,0,,{\c&H3DD8FF&}hilang{\c&HFFFFFF&} tanpa jejak.
+Dialogue: 0,0:00:04.44,0:00:04.90,Cap,,0,0,0,,hilang {\c&H3DD8FF&}tanpa{\c&HFFFFFF&} jejak.
+Dialogue: 0,0:00:04.92,0:00:05.36,Cap,,0,0,0,,hilang tanpa {\c&H3DD8FF&}jejak.{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.04,0:00:06.28,Cap,,0,0,0,,{\c&H3DD8FF&}7{\c&HFFFFFF&} November 1872,
+Dialogue: 0,0:00:06.30,0:00:06.78,Cap,,0,0,0,,7 {\c&H3DD8FF&}November{\c&HFFFFFF&} 1872,
+Dialogue: 0,0:00:06.80,0:00:08.48,Cap,,0,0,0,,7 November {\c&H3DD8FF&}1872,{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.98,0:00:09.26,Cap,,0,0,0,,{\c&H3DD8FF&}Mary{\c&HFFFFFF&} Celeste berangkat
+Dialogue: 0,0:00:09.28,0:00:09.66,Cap,,0,0,0,,Mary {\c&H3DD8FF&}Celeste{\c&HFFFFFF&} berangkat
+Dialogue: 0,0:00:09.68,0:00:10.10,Cap,,0,0,0,,Mary Celeste {\c&H3DD8FF&}berangkat{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.12,0:00:10.36,Cap,,0,0,0,,{\c&H3DD8FF&}dari{\c&HFFFFFF&} New York
+Dialogue: 0,0:00:10.38,0:00:10.56,Cap,,0,0,0,,dari {\c&H3DD8FF&}New{\c&HFFFFFF&} York
+Dialogue: 0,0:00:10.58,0:00:10.80,Cap,,0,0,0,,dari New {\c&H3DD8FF&}York{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.82,0:00:11.02,Cap,,0,0,0,,{\c&H3DD8FF&}ke{\c&HFFFFFF&} Genoa, membawa
+Dialogue: 0,0:00:11.04,0:00:11.44,Cap,,0,0,0,,ke {\c&H3DD8FF&}Genoa,{\c&HFFFFFF&} membawa
+Dialogue: 0,0:00:11.82,0:00:12.18,Cap,,0,0,0,,ke Genoa, {\c&H3DD8FF&}membawa{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.20,0:00:13.30,Cap,,0,0,0,,{\c&H3DD8FF&}1.701{\c&HFFFFFF&} tong alkohol
+Dialogue: 0,0:00:13.32,0:00:13.54,Cap,,0,0,0,,1.701 {\c&H3DD8FF&}tong{\c&HFFFFFF&} alkohol
+Dialogue: 0,0:00:13.56,0:00:14.18,Cap,,0,0,0,,1.701 tong {\c&H3DD8FF&}alkohol{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.20,0:00:14.70,Cap,,0,0,0,,{\c&H3DD8FF&}industri.{\c&HFFFFFF&} Di dalamnya Kapten
+Dialogue: 0,0:00:15.42,0:00:16.00,Cap,,0,0,0,,industri. {\c&H3DD8FF&}Di dalamnya{\c&HFFFFFF&} Kapten
+Dialogue: 0,0:00:16.02,0:00:16.30,Cap,,0,0,0,,industri. Di dalamnya {\c&H3DD8FF&}Kapten{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.32,0:00:16.76,Cap,,0,0,0,,{\c&H3DD8FF&}Briggs,{\c&HFFFFFF&} istrinya, anaknya
+Dialogue: 0,0:00:17.08,0:00:17.66,Cap,,0,0,0,,Briggs, {\c&H3DD8FF&}istrinya,{\c&HFFFFFF&} anaknya
+Dialogue: 0,0:00:17.92,0:00:18.34,Cap,,0,0,0,,Briggs, istrinya, {\c&H3DD8FF&}anaknya{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.36,0:00:18.46,Cap,,0,0,0,,{\c&H3DD8FF&}yang{\c&HFFFFFF&} berumur 2
+Dialogue: 0,0:00:18.48,0:00:18.80,Cap,,0,0,0,,yang {\c&H3DD8FF&}berumur{\c&HFFFFFF&} 2
+Dialogue: 0,0:00:18.82,0:00:18.96,Cap,,0,0,0,,yang berumur {\c&H3DD8FF&}2{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.98,0:00:19.28,Cap,,0,0,0,,{\c&H3DD8FF&}tahun{\c&HFFFFFF&} dan 7
+Dialogue: 0,0:00:19.30,0:00:19.76,Cap,,0,0,0,,tahun {\c&H3DD8FF&}dan{\c&HFFFFFF&} 7
+Dialogue: 0,0:00:19.78,0:00:20.08,Cap,,0,0,0,,tahun dan {\c&H3DD8FF&}7{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.10,0:00:20.58,Cap,,0,0,0,,{\c&H3DD8FF&}awak.{\c&HFFFFFF&} Catatan terakhir
+Dialogue: 0,0:00:21.22,0:00:21.56,Cap,,0,0,0,,awak. {\c&H3DD8FF&}Catatan{\c&HFFFFFF&} terakhir
+Dialogue: 0,0:00:21.58,0:00:21.88,Cap,,0,0,0,,awak. Catatan {\c&H3DD8FF&}terakhir{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.90,0:00:22.28,Cap,,0,0,0,,{\c&H3DD8FF&}kapal{\c&HFFFFFF&} 25 November,
+Dialogue: 0,0:00:22.30,0:00:22.78,Cap,,0,0,0,,kapal {\c&H3DD8FF&}25{\c&HFFFFFF&} November,
+Dialogue: 0,0:00:22.80,0:00:23.46,Cap,,0,0,0,,kapal 25 {\c&H3DD8FF&}November,{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.78,0:00:24.06,Cap,,0,0,0,,{\c&H3DD8FF&}dekat{\c&HFFFFFF&} Kepulauan Azores.
+Dialogue: 0,0:00:24.20,0:00:24.60,Cap,,0,0,0,,dekat {\c&H3DD8FF&}Kepulauan{\c&HFFFFFF&} Azores.
+Dialogue: 0,0:00:24.62,0:00:25.02,Cap,,0,0,0,,dekat Kepulauan {\c&H3DD8FF&}Azores.{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.82,0:00:26.18,Cap,,0,0,0,,{\c&H3DD8FF&}9{\c&HFFFFFF&} hari kemudian,
+Dialogue: 0,0:00:26.20,0:00:26.54,Cap,,0,0,0,,9 {\c&H3DD8FF&}hari{\c&HFFFFFF&} kemudian,
+Dialogue: 0,0:00:26.56,0:00:27.02,Cap,,0,0,0,,9 hari {\c&H3DD8FF&}kemudian,{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.34,0:00:27.58,Cap,,0,0,0,,{\c&H3DD8FF&}kapal{\c&HFFFFFF&} lain menemukannya
+Dialogue: 0,0:00:27.60,0:00:27.80,Cap,,0,0,0,,kapal {\c&H3DD8FF&}lain{\c&HFFFFFF&} menemukannya
+Dialogue: 0,0:00:27.82,0:00:28.38,Cap,,0,0,0,,kapal lain {\c&H3DD8FF&}menemukannya{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.40,0:00:28.90,Cap,,0,0,0,,{\c&H3DD8FF&}mengapung{\c&HFFFFFF&} tanpa satu pun
+Dialogue: 0,0:00:28.92,0:00:29.32,Cap,,0,0,0,,mengapung {\c&H3DD8FF&}tanpa{\c&HFFFFFF&} satu pun
+Dialogue: 0,0:00:29.34,0:00:29.70,Cap,,0,0,0,,mengapung tanpa {\c&H3DD8FF&}satu pun{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.72,0:00:30.18,Cap,,0,0,0,,{\c&H3DD8FF&}awak.{\c&HFFFFFF&} Kargonya hampir
+Dialogue: 0,0:00:30.76,0:00:31.36,Cap,,0,0,0,,awak. {\c&H3DD8FF&}Kargonya{\c&HFFFFFF&} hampir
+Dialogue: 0,0:00:31.38,0:00:31.74,Cap,,0,0,0,,awak. Kargonya {\c&H3DD8FF&}hampir{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.76,0:00:32.12,Cap,,0,0,0,,{\c&H3DD8FF&}utuh.{\c&HFFFFFF&} Makanan cukup
+Dialogue: 0,0:00:32.66,0:00:33.00,Cap,,0,0,0,,utuh. {\c&H3DD8FF&}Makanan{\c&HFFFFFF&} cukup
+Dialogue: 0,0:00:33.02,0:00:33.50,Cap,,0,0,0,,utuh. Makanan {\c&H3DD8FF&}cukup{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.52,0:00:33.72,Cap,,0,0,0,,{\c&H3DD8FF&}untuk{\c&HFFFFFF&} 6 bulan.
+Dialogue: 0,0:00:33.74,0:00:33.98,Cap,,0,0,0,,untuk {\c&H3DD8FF&}6{\c&HFFFFFF&} bulan.
+Dialogue: 0,0:00:34.00,0:00:34.34,Cap,,0,0,0,,untuk 6 {\c&H3DD8FF&}bulan.{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.68,0:00:35.02,Cap,,0,0,0,,{\c&H3DD8FF&}Barang{\c&HFFFFFF&} para awak
+Dialogue: 0,0:00:35.04,0:00:35.20,Cap,,0,0,0,,Barang {\c&H3DD8FF&}para{\c&HFFFFFF&} awak
+Dialogue: 0,0:00:35.22,0:00:35.52,Cap,,0,0,0,,Barang para {\c&H3DD8FF&}awak{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.54,0:00:35.90,Cap,,0,0,0,,{\c&H3DD8FF&}masih{\c&HFFFFFF&} di kamar
+Dialogue: 0,0:00:35.92,0:00:36.10,Cap,,0,0,0,,masih {\c&H3DD8FF&}di{\c&HFFFFFF&} kamar
+Dialogue: 0,0:00:36.12,0:00:36.34,Cap,,0,0,0,,masih di {\c&H3DD8FF&}kamar{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.36,0:00:36.64,Cap,,0,0,0,,{\c&H3DD8FF&}mereka.{\c&HFFFFFF&} Tapi sekoci
+Dialogue: 0,0:00:37.32,0:00:37.64,Cap,,0,0,0,,mereka. {\c&H3DD8FF&}Tapi{\c&HFFFFFF&} sekoci
+Dialogue: 0,0:00:37.66,0:00:38.06,Cap,,0,0,0,,mereka. Tapi {\c&H3DD8FF&}sekoci{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.08,0:00:38.56,Cap,,0,0,0,,{\c&H3DD8FF&}satu-satunya{\c&HFFFFFF&} hilang dan
+Dialogue: 0,0:00:38.58,0:00:38.94,Cap,,0,0,0,,satu-satunya {\c&H3DD8FF&}hilang{\c&HFFFFFF&} dan
+Dialogue: 0,0:00:38.96,0:00:39.44,Cap,,0,0,0,,satu-satunya hilang {\c&H3DD8FF&}dan{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.46,0:00:39.70,Cap,,0,0,0,,{\c&H3DD8FF&}tidak{\c&HFFFFFF&} ada tanda
+Dialogue: 0,0:00:39.72,0:00:39.98,Cap,,0,0,0,,tidak {\c&H3DD8FF&}ada{\c&HFFFFFF&} tanda
+Dialogue: 0,0:00:40.00,0:00:40.22,Cap,,0,0,0,,tidak ada {\c&H3DD8FF&}tanda{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.24,0:00:40.74,Cap,,0,0,0,,{\c&H3DD8FF&}kekerasan.{\c&HFFFFFF&} Faktanya, penyelidikan
+Dialogue: 0,0:00:41.46,0:00:42.10,Cap,,0,0,0,,kekerasan. {\c&H3DD8FF&}Faktanya,{\c&HFFFFFF&} penyelidikan
+Dialogue: 0,0:00:42.44,0:00:42.86,Cap,,0,0,0,,kekerasan. Faktanya, {\c&H3DD8FF&}penyelidikan{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.88,0:00:43.02,Cap,,0,0,0,,{\c&H3DD8FF&}di{\c&HFFFFFF&} Gibraltar tidak
+Dialogue: 0,0:00:43.04,0:00:43.44,Cap,,0,0,0,,di {\c&H3DD8FF&}Gibraltar{\c&HFFFFFF&} tidak
+Dialogue: 0,0:00:43.46,0:00:43.72,Cap,,0,0,0,,di Gibraltar {\c&H3DD8FF&}tidak{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.74,0:00:44.16,Cap,,0,0,0,,{\c&H3DD8FF&}menemukan{\c&HFFFFFF&} bukti kejahatan.
+Dialogue: 0,0:00:44.18,0:00:44.56,Cap,,0,0,0,,menemukan {\c&H3DD8FF&}bukti{\c&HFFFFFF&} kejahatan.
+Dialogue: 0,0:00:44.58,0:00:45.02,Cap,,0,0,0,,menemukan bukti {\c&H3DD8FF&}kejahatan.{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.72,0:00:46.36,Cap,,0,0,0,,{\c&H3DD8FF&}Teorinya:{\c&HFFFFFF&} uap alkohol
+Dialogue: 0,0:00:46.74,0:00:46.92,Cap,,0,0,0,,Teorinya: {\c&H3DD8FF&}uap{\c&HFFFFFF&} alkohol
+Dialogue: 0,0:00:46.94,0:00:47.42,Cap,,0,0,0,,Teorinya: uap {\c&H3DD8FF&}alkohol{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.44,0:00:47.58,Cap,,0,0,0,,{\c&H3DD8FF&}yang{\c&HFFFFFF&} bocor membuat
+Dialogue: 0,0:00:47.60,0:00:47.90,Cap,,0,0,0,,yang {\c&H3DD8FF&}bocor{\c&HFFFFFF&} membuat
+Dialogue: 0,0:00:47.92,0:00:48.30,Cap,,0,0,0,,yang bocor {\c&H3DD8FF&}membuat{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.32,0:00:48.60,Cap,,0,0,0,,{\c&H3DD8FF&}Kapten{\c&HFFFFFF&} panik mengira
+Dialogue: 0,0:00:48.62,0:00:49.02,Cap,,0,0,0,,Kapten {\c&H3DD8FF&}panik{\c&HFFFFFF&} mengira
+Dialogue: 0,0:00:49.04,0:00:49.40,Cap,,0,0,0,,Kapten panik {\c&H3DD8FF&}mengira{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.42,0:00:49.88,Cap,,0,0,0,,{\c&H3DD8FF&}kapal{\c&HFFFFFF&} akan meledak.
+Dialogue: 0,0:00:49.90,0:00:50.08,Cap,,0,0,0,,kapal {\c&H3DD8FF&}akan{\c&HFFFFFF&} meledak.
+Dialogue: 0,0:00:50.10,0:00:50.58,Cap,,0,0,0,,kapal akan {\c&H3DD8FF&}meledak.{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.90,0:00:51.20,Cap,,0,0,0,,{\c&H3DD8FF&}Lalu{\c&HFFFFFF&} semua naik
+Dialogue: 0,0:00:51.22,0:00:51.50,Cap,,0,0,0,,Lalu {\c&H3DD8FF&}semua{\c&HFFFFFF&} naik
+Dialogue: 0,0:00:51.52,0:00:51.88,Cap,,0,0,0,,Lalu semua {\c&H3DD8FF&}naik{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.90,0:00:52.36,Cap,,0,0,0,,{\c&H3DD8FF&}sekoci{\c&HFFFFFF&} dan tali
+Dialogue: 0,0:00:52.38,0:00:52.92,Cap,,0,0,0,,sekoci {\c&H3DD8FF&}dan{\c&HFFFFFF&} tali
+Dialogue: 0,0:00:52.94,0:00:53.30,Cap,,0,0,0,,sekoci dan {\c&H3DD8FF&}tali{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.32,0:00:53.86,Cap,,0,0,0,,{\c&H3DD8FF&}pengikatnya{\c&HFFFFFF&} putus. Menurutmu,
+Dialogue: 0,0:00:53.88,0:00:54.32,Cap,,0,0,0,,pengikatnya {\c&H3DD8FF&}putus.{\c&HFFFFFF&} Menurutmu,
+Dialogue: 0,0:00:54.34,0:00:55.56,Cap,,0,0,0,,pengikatnya putus. {\c&H3DD8FF&}Menurutmu,{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.84,0:00:56.08,Cap,,0,0,0,,{\c&H3DD8FF&}mereka{\c&HFFFFFF&} panik atau
+Dialogue: 0,0:00:56.10,0:00:56.78,Cap,,0,0,0,,mereka {\c&H3DD8FF&}panik{\c&HFFFFFF&} atau
+Dialogue: 0,0:00:56.80,0:00:56.98,Cap,,0,0,0,,mereka panik {\c&H3DD8FF&}atau{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.00,0:00:57.32,Cap,,0,0,0,,{\c&H3DD8FF&}ada{\c&HFFFFFF&} yang memaksa
+Dialogue: 0,0:00:57.34,0:00:57.50,Cap,,0,0,0,,ada {\c&H3DD8FF&}yang{\c&HFFFFFF&} memaksa
+Dialogue: 0,0:00:57.52,0:00:57.90,Cap,,0,0,0,,ada yang {\c&H3DD8FF&}memaksa{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.92,0:00:58.08,Cap,,0,0,0,,{\c&H3DD8FF&}mereka{\c&HFFFFFF&} pergi?
+Dialogue: 0,0:00:58.10,0:00:58.44,Cap,,0,0,0,,mereka {\c&H3DD8FF&}pergi?{\c&HFFFFFF&}
