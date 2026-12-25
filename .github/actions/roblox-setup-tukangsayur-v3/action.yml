@@ -1,0 +1,28 @@
+name: Roblox kit setup (sampel tukang sayur v3)
+description: Clone riyenz30 skill, extract roblox kit on runner, adapt, npm install. Kit setup scripts audited as text, never executed.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with: { node-version: "22" }
+    - uses: actions/setup-python@v5
+      with: { python-version: "3.12" }
+    - name: Clone skill repo
+      shell: pwsh
+      run: |
+        git clone --depth 1 https://github.com/riyenz30/muse-ai-animation-skill.git "$env:SRC"
+        git -C "$env:SRC" rev-parse HEAD
+        New-Item -ItemType Directory -Force "$env:PROJECT" | Out-Null
+    - name: Adapt kit + install tukangsayur video (audit.log)
+      shell: pwsh
+      run: |
+        python tukangsayur-v3/adapt.py
+        Get-Content "$env:PROJECT\audit.log" | Select-Object -Last 40
+    - name: npm install (project-local) + chromium
+      shell: pwsh
+      run: |
+        $code = Get-Content "$env:PROJECT\code-dir.txt"
+        Push-Location $code
+        npm install --no-audit --no-fund
+        npx remotion browser ensure
+        Pop-Location
