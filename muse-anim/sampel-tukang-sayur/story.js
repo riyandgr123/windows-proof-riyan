@@ -3,9 +3,24 @@
 // Engine ASLI riyenz30 muse-ai-animation-skill (stickman kit) via
 // Windows GitHub Actions riyandgr123/windows-proof-riyan. BUKAN kode
 // lokal PIL (stills v1/v2 ditolak Riyan 12.37 WIB, jangan ulangi).
-// Geometri plane + kamera basis terukur stills rev7 FYI napas:
-// plane x-23,6 anchor DECK+0,27 skala 1,95, canvas 600x1000,
-// zona aman cx60-540 cy70-930, lantai kit strip bawah.
+// REVISI stills pertama run 51733754773 (dilihat Muse): scene plane
+// berhenti horizon lantai kayu kit frame 70,8-77,1% (ukur piksel
+// f0036 72,8/f0096 77,1/f0150 70,8/f0246 73,5/f0285 71,4), kayu
+// kosong mendominasi bawah, tokoh kecil, papan bonus tertutup
+// kantong, motor cuma roda. Perbaikan pola rev7 terukur:
+// (1) skala plane 1,95 -> 2,28 (skala maks rev7 beat lampu, +16,9%);
+// (2) anchor DECK+0,27 -> DECK-0,45 (anchor dinding rev2, turun
+// 0,72 unit: isi canvas turun, genteng peak kembali masuk frame,
+// kaki tokoh frame +-50% -> +-63%, jalan scene 66-74%);
+// (3) lapis foreground JALAN terpisah pola SIDE rev7 (x-20,7,
+// anchor DECK-0,60, s1,15, order 8): aspal canvas cy620-1040
+// menutup lantai kayu dari horizon +-74% sampai bawah frame,
+// caption ASS (MarginV520/3840, +-80-86% frame) di atas aspal;
+// (4) tokoh/gerobak diperbesar di canvas + posisi x dikompres ke
+// tengah mengompensasi crop skala 2,28; papan bonus jadi papan
+// gantung atas kiri gerobak, kantong digeser kiri + ks maks 1,30;
+// (5) motor kosong berbadan penuh. Kamera persis basis rev7,
+// naskah/VO/gag timing TIDAK berubah.
 // Metode 2.5D treyscalez: gag mulai 4-8 frame SEBELUM kata pemicu
 // (frame kata dari WordBoundary VO final, skala 11,70/11,28):
 //   "ribu" f30 -> uang terangkat f22; "kangkung" f90 -> ikat naik f82;
@@ -107,7 +122,8 @@ const rumah = (p, f, geser = 0) => {
   p.line([[485, 396], [485, 526]], '#7a4a2e', 7, false);
   for (let i = 0; i < 12; i++) rect(p, -20 + i * 56, 640, 26, 120, '#c98d5a', 5); // pagar kayu
   rect(p, -40, 676, 680, 18, '#a9713f', 5);
-  p.poly([[-40, 820], [640, 820], [640, 1040], [-40, 1040]], '#9aa0a8', 8); // jalan aspal
+  rect(p, -40, 756, 680, 30, '#cbb59a', 6);                               // trotoar depan rumah
+  p.poly([[-40, 786], [640, 786], [640, 1040], [-40, 1040]], '#9aa0a8', 8); // jalan aspal scene
   for (let i = 0; i < 5; i++) p.line([[40 + i * 140, 900], [120 + i * 140, 900]], '#ffffff', 8, false);
   for (let i = 0; i < 6; i++) p.ell(-10 + i * 34, 26 + (i % 2) * 22, 30, 20, '#2e8b57', 5); // daun foreground kiri atas
   for (let i = 0; i < 6; i++) p.ell(610 - i * 34, 22 + (i % 2) * 22, 30, 20, '#2e8b57', 5); // daun foreground kanan atas
@@ -123,7 +139,7 @@ const sayurRak = (p, x, y, n = 5) => {
   }
 };
 // Gerobak sayur: bak biru rak bertingkat, roda, papan harga diegetik.
-const gerobak = (p, cx, cy, s = 1, penuh = 0) => {
+const gerobak = (p, cx, cy, s = 1, penuh = 0, papanAtas = false) => {
   const w = 300 * s, h = 190 * s;
   p.ell(cx, cy + h * 0.62, w * 0.52, 20 * s, '#6e7278', 4);               // bayangan kontak
   rect(p, cx - w / 2, cy - h / 2, w, h, '#1e88c7', 10);                   // bak gerobak
@@ -136,9 +152,18 @@ const gerobak = (p, cx, cy, s = 1, penuh = 0) => {
     p.ell(cx + 30 * s, cy - h / 2 - 96 * s, 34 * s, 28 * s, '#7ec850', 7);
     p.ell(cx - 60 * s, cy - h / 2 - 88 * s, 26 * s, 24 * s, '#e83a4f', 7);
   }
-  rect(p, cx - 92 * s, cy + h / 6, 184 * s, 62 * s, '#fff3d6', 7);        // papan harga
-  txtClean(p, 'KANGKUNG', cx, cy + h / 6 + 18 * s, 30 * s, '#06351f', 168 * s);
-  txtClean(p, 'Rp5.000', cx, cy + h / 6 + 46 * s, 32 * s, '#c21807', 168 * s);
+  if (papanAtas) {                                                        // papan gantung atas (bonus: tidak tertutup kantong)
+    const px = cx - 58 * s, py = cy - h / 2 - 104 * s;
+    p.line([[px - 60 * s, py + 62 * s], [px - 60 * s, cy - h / 2]], '#7a4a2e', 8 * s, false);
+    p.line([[px + 60 * s, py + 62 * s], [px + 60 * s, cy - h / 2]], '#7a4a2e', 8 * s, false);
+    rect(p, px - 92 * s, py, 184 * s, 62 * s, '#fff3d6', 7);
+    txtClean(p, 'KANGKUNG', px, py + 18 * s, 30 * s, '#06351f', 168 * s);
+    txtClean(p, 'Rp5.000', px, py + 46 * s, 32 * s, '#c21807', 168 * s);
+  } else {
+    rect(p, cx - 92 * s, cy + h / 6, 184 * s, 62 * s, '#fff3d6', 7);      // papan harga
+    txtClean(p, 'KANGKUNG', cx, cy + h / 6 + 18 * s, 30 * s, '#06351f', 168 * s);
+    txtClean(p, 'Rp5.000', cx, cy + h / 6 + 46 * s, 32 * s, '#c21807', 168 * s);
+  }
   p.ell(cx - w / 2 + 44 * s, cy + h / 2 + 26 * s, 34 * s, 34 * s, '#22262b', 8); // roda kiri
   p.ell(cx - w / 2 + 44 * s, cy + h / 2 + 26 * s, 14 * s, 14 * s, '#cfd6dd', 5);
   p.ell(cx + w / 2 - 44 * s, cy + h / 2 + 26 * s, 34 * s, 34 * s, '#22262b', 8); // roda kanan
@@ -210,23 +235,23 @@ const kangkung = (p, cx, cy, s, f) => {
 // Gag uang terangkat f22, 8 frame sebelum kata "ribu" f30.
 const sceneHook = (f) => (p) => {
   rumah(p, f);
-  gerobak(p, 318, 640, 0.92);
-  ibu(p, 128, 560, 0.95, f, 'smile', 'point');
+  gerobak(p, 322, 665, 0.98);
+  ibu(p, 138, 575, 1.03, f, 'smile', 'point');
   const naik = smooth(ramp(f, 22, 34));
-  const ux = 252, uy = lerp(560, 486, naik);
+  const ux = 258, uy = lerp(575, 500, naik);
   rect(p, ux - 62, uy - 30, 124, 60, '#a8d8a8', 7);                       // uang kertas
   txtClean(p, 'Rp5.000', ux, uy, 34, '#06351f', 112);
-  tukang(p, 492, 560, 0.92, f, 'smile', 'down');
+  tukang(p, 478, 575, 0.98, f, 'smile', 'down');
 };
 // 2. NAWAR close: dua wajah besar, ikat kangkung di antara mereka naik
 // f82, 8 frame sebelum kata "kangkung" f90. Tangan ibu memegang ikat.
 const sceneNawar = (f) => (p) => {
   rumah(p, f, 18);
-  gerobak(p, 330, 700, 0.8);
-  ibu(p, 150, 520, 1.18, f, 'smile', 'point');
+  gerobak(p, 335, 705, 0.86);
+  ibu(p, 152, 525, 1.24, f, 'smile', 'point');
   const naik = smooth(ramp(f, 82, 94));
   kangkung(p, 312, lerp(520, 452, naik), 1.15, f);
-  tukang(p, 478, 520, 1.12, f, 'smile', 'kangkung');
+  tukang(p, 466, 525, 1.18, f, 'smile', 'kangkung');
   txt(p, 'SATU IKAT AJA!', 300, 300, 44, '#ffffff', 360);
 };
 // 3. BONUS: kantong foreground menutupi kamera di awal (transisi),
@@ -234,12 +259,12 @@ const sceneNawar = (f) => (p) => {
 // f143, membesar lagi f158 sebelum "nambah" ke-2 f166.
 const sceneBonus = (f) => (p) => {
   rumah(p, f, -14);
-  gerobak(p, 400, 660, 0.78);
-  ibu(p, 118, 560, 0.95, f, f > 150 ? 'shock' : 'smile', 'down');
-  tukang(p, 500, 560, 0.92, f, 'smile', 'tambah');
+  gerobak(p, 425, 665, 0.84, 0, true);
+  ibu(p, 132, 575, 1.03, f, f > 150 ? 'shock' : 'smile', 'down');
+  tukang(p, 492, 575, 0.98, f, 'smile', 'tambah');
   const pop = smooth(ramp(f, 135, 147)), besar = smooth(ramp(f, 158, 172));
-  const ks = lerp(0.35, 1.0, pop) + 0.45 * besar;
-  const kx = 292, ky = 812 - 120 * ks;
+  const ks = lerp(0.35, 0.92, pop) + 0.38 * besar;
+  const kx = 252, ky = 812 - 120 * ks;
   p.poly([[kx - 105 * ks, 900], [kx - 82 * ks, ky], [kx + 82 * ks, ky], [kx + 105 * ks, 900]], '#f7c948', 10); // kantong bonus
   sayurRak(p, kx - 62 * ks, ky - 16 * ks, 3);
   txt(p, 'BONUS!', kx, 828, 52 * ks + 12, '#c21807', 190 * ks + 40);
@@ -254,29 +279,49 @@ const sceneBonus = (f) => (p) => {
 const scenePunchline = (f) => (p) => {
   rumah(p, f, 10);
   const masuk = smooth(ramp(f, 230, 252));
-  const gx = lerp(430, 352, masuk);
-  ibu(p, 122, 560, 0.95, f, 'usaha', 'seret');
-  p.line([[252, 688], [gx - 150, 668]], '#7a4a2e', 10, false);            // tali tarik ke tangan ibu
-  gerobak(p, gx, 640, 0.95, 1);
-  tukang(p, 512, 560, 0.9, f, f > 250 ? 'bengong' : 'smile', 'down');
-  // motor kosong kecil di kaki tukang, plat KOSONG terbaca
-  p.ell(462, 852, 30, 30, '#22262b', 7);
-  p.ell(556, 852, 30, 30, '#22262b', 7);
-  p.line([[462, 852], [512, 792], [556, 852]], '#c21807', 12, false);
-  rect(p, 478, 800, 76, 30, '#ffffff', 5);
-  txtClean(p, 'KOSONG', 516, 815, 20, '#c21807', 70);
+  const gx = lerp(420, 345, masuk);
+  ibu(p, 132, 575, 1.03, f, 'usaha', 'seret');
+  p.line([[270, 705], [gx - 152, 685]], '#7a4a2e', 10, false);            // tali tarik ke tangan ibu
+  gerobak(p, gx, 665, 0.98, 1);
+  tukang(p, 492, 575, 0.96, f, f > 250 ? 'bengong' : 'smile', 'down');
+  // motor kosong BERBADAN penuh di kanan gerobak, tanah sama cy820
+  p.ell(512, 824, 78, 13, '#6e7278', 4);                                  // bayangan kontak motor
+  p.ell(458, 782, 40, 40, '#22262b', 8);                                  // roda belakang
+  p.ell(458, 782, 16, 16, '#cfd6dd', 5);
+  p.ell(566, 782, 40, 40, '#22262b', 8);                                  // roda depan
+  p.ell(566, 782, 16, 16, '#cfd6dd', 5);
+  p.poly([[458, 782], [486, 716], [540, 716], [566, 782], [528, 782], [512, 748], [492, 782]], '#c21807', 8); // badan motor
+  rect(p, 472, 700, 62, 20, '#22262b', 6);                                // jok
+  p.line([[540, 716], [558, 672]], '#22262b', 11, false);                 // stang depan
+  p.line([[558, 672], [536, 664]], '#22262b', 9, false);
+  p.ell(562, 690, 13, 15, '#fff3b0', 5);                                  // lampu depan
+  p.line([[486, 796], [536, 796]], '#9aa6c8', 13, false);                 // knalpot
+  rect(p, 486, 728, 58, 28, '#ffffff', 5);                                // plat di badan
+  txtClean(p, 'KOSONG', 515, 742, 19, '#c21807', 54);
   for (let i = 0; i < 3; i++) p.line([[196, 760 + i * 34], [150, 760 + i * 34]], '#5a6a7a', 7, false); // garis gerak seret
 };
-// Susunan lapis pola rev7: SATU plane scene basis terukur
-// (x-23,6, anchor DECK+0,27, s1,95).
+// Lapis foreground jalan: aspal lokasi menutup lantai kayu kit
+// dari horizon sampai bawah frame (pola lapis SIDE rev7 x-20,7).
+// Canvas cy620 = tepi atas aspal di horizon, marka membesar ke
+// bawah (perspektif), trotoar strip di tepi atas.
+const fgJalan = (f) => (p) => {
+  rect(p, -40, 620, 680, 26, '#cbb59a', 6);                               // trotoar foreground
+  p.poly([[-40, 646], [640, 646], [640, 1040], [-40, 1040]], '#8f959d', 6); // aspal sampai bawah frame
+  for (let i = 0; i < 4; i++) p.line([[30 + i * 160, 742], [118 + i * 160, 742]], '#ffffff', 10, false);
+  for (let i = 0; i < 3; i++) p.line([[60 + i * 210, 862], [176 + i * 210, 862]], '#ffffff', 14, false);
+  for (let i = 0; i < 8; i++) p.ell(40 + i * 76, 700 + (i % 3) * 64, 16, 6, '#7d838c', 3); // tekstur aspal
+};
+// Susunan lapis pola rev7: plane scene x-23,6 anchor DECK-0,45
+// s2,28 + lapis jalan foreground x-20,7 anchor DECK-0,60 s1,15.
 export const fxAt = (f, T) => {
   const S = shotAt(f), b = Math.floor(f / 6);
-  const SCENE = (draw) => FX(`scene-${b}`, draw, [-23.6, DECK + 0.27, 0], 1.95, { order: 4 });
+  const SCENE = (draw) => FX(`scene-${b}`, draw, [-23.6, DECK - 0.45, 0], 2.28, { order: 4 });
+  const JALAN = FX(`jalan-${b}`, fgJalan(f), [-20.7, DECK - 0.60, 0], 1.15, { order: 8 });
   switch (S.id) {
-    case 'hook': return [SCENE(sceneHook(f))];
-    case 'nawar': return [SCENE(sceneNawar(f))];
-    case 'bonus': return [SCENE(sceneBonus(f))];
-    case 'punchline': return [SCENE(scenePunchline(f))];
+    case 'hook': return [SCENE(sceneHook(f)), JALAN];
+    case 'nawar': return [SCENE(sceneNawar(f)), JALAN];
+    case 'bonus': return [SCENE(sceneBonus(f)), JALAN];
+    case 'punchline': return [SCENE(scenePunchline(f)), JALAN];
     default: return [];
   }
 };
