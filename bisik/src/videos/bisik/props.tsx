@@ -198,8 +198,8 @@ const HayBales = ({ p }: any) => (
 // BERLAWANAN papan lokasi, lebih rendah dari papan. Posisi semua
 // papan/balon divalidasi simulasi proyeksi kamera: bbox layar tidak
 // terpotong dan tidak saling menimpa di kedua still pasangan.
-const Whisper = ({ c, t, i = 0, text = '...', dx = 0.35 }: any) => c ? (
-  <Speech p={[c.p[0] + dx, 2.2, c.p[2]]} text={text} t={t} i={i} w={0.62} s={0.52} fg="#5d6d9e" tail={-dx * 0.5} />
+const Whisper = ({ c, t, i = 0, text = '...', dx = 0.35, dy = 0 }: any) => c ? (
+  <Speech p={[c.p[0] + dx, 2.2 + dy, c.p[2]]} text={text} t={t} i={i} w={0.62} s={0.52} fg="#5d6d9e" tail={-dx * 0.5} />
 ) : null;
 const Shout = ({ c, t, text, s = 0.88, dx = 0.6, y = 2.35 }: any) => c ? (<>
   <Speech p={[c.p[0] + dx, y, c.p[2]]} text={text} t={t} i={9} w={1.05} s={s} fg="#c0392b" tail={-dx * 0.45} />
@@ -230,7 +230,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         <Box p={[-0.62, 0.72, 0.3]} s={[0.5, 0.6, 0.34]} color="#8a5a33" />
         <Cyl p={[-0.62, 1.06, 0.3]} r={0.17} h={0.07} color="#ffd93b" emissive="#ffb400" rx={Math.PI / 2.6} />
       </group>}
-      <Shout c={hero} t={t} text="MAAF!" s={0.8} dx={0.84} y={2.23} />
+      <Shout c={hero} t={t} text="MAAF!" s={0.8} dx={0.84} y={2.72} />
       {hero && dad && <group position={[
         lerp(hero.p[0] + 0.45, dad.p[0] - 0.62, k),
         1.25 + Math.sin(k * Math.PI) * 0.55,
@@ -328,7 +328,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     </>); }
     case 6: return (<>
       <TextSign p={[-0.35, 3.5, -3.0]} lines={['ATURAN: JANGAN', 'BERTERIAK!']} w={1.9} />
-      <group position={[1.25, 2.7, -2.3]} scale={[0.8, 0.8, 0.8]}>
+      <group position={[0.98, 3.02, -2.5]} scale={[0.62, 0.62, 0.62]}>
         <Cone p={[-0.05, 0, 0]} r={0.3} h={0.55} color="#e67e22" rz={Math.PI / 2} />
         <Cyl p={[0.32, 0, 0]} r={0.09} h={0.22} color="#96281b" rz={Math.PI / 2} />
         <mesh position={[0, 0, 0.18]}><ringGeometry args={[0.42, 0.54, 32]} />
@@ -364,7 +364,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <Shout c={hero} t={t} text="KENAPA?" s={0.9} dx={0.6} y={2.45} />
     </>);
     case 9: { const dad = byWho('dad'); return (<>
-      <Ball p={[1.35, 2.75, -4.2]} r={0.95} color="#ff8c42" emissive="#ff7b2e" />
+      <Ball p={[0.92, 3.02, -4.4]} r={0.5} color="#ff8c42" emissive="#ff7b2e" />
       {dad && <>
         <Elderly p={[dad.p[0], 0, dad.p[2]]} />
         {/* janggut di dagu, mulut bebas (cacat QC) */}
@@ -386,12 +386,14 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <Whisper c={byWho('maya')} t={t} i={1} dx={-0.35} />
       <Flag p={[-1.82, 0, -1.9]} color="#e67e22" t={t} i={5} />
     </>); }
-    case 11: { const kk = Math.min(1, t / 3.67); const cz = -3.3 + 3.9 * Math.pow(kk, 1.7); return (<>
+    case 11: { const kk = Math.min(1, t / 3.67); const cz = -3.3 + 3.9 * Math.pow(kk, 1.7);
+      const cx = -0.06 + 0.44 * Math.pow(kk, 1.7); return (<>
       <TextSign p={[-0.95, 3.65, -3.9]} lines={['PASAR', 'LABU']} w={1.3} bg="#b5651d" fg="#ffffff" />
-      {/* gerobak meluncur nyata: z -3,3 -> +0,6 makin cepat */}
-      <PumpkinCart p={[0.28, 0, cz]} t={t} roll={(cz + 3.3) / 0.52} rope />
+      {/* gerobak meluncur nyata: z -3,3 -> +0,6 dan x -0,06 -> 0,38
+          (perpindahan layar terbaca antar-still, revisi QC beat 11) */}
+      <PumpkinCart p={[cx, 0, cz]} t={t} roll={(cz + 3.3) / 0.52} rope />
       {[-0.5, 0, 0.5].map((dy, i) => (
-        <Box key={i} p={[0.28 + dy * 0.8, 1.3 + dy, cz - 1.45 - (i % 2) * 0.35]}
+        <Box key={i} p={[cx + dy * 0.8, 1.3 + dy, cz - 1.45 - (i % 2) * 0.35]}
           s={[0.09, 0.09, 0.95]} color="#ffffff" opacity={0.7} />
       ))}
       <Whisper c={byWho('leo')} t={t} i={0} text="awas..." dx={0.35} />
@@ -418,7 +420,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         <Box key={i} p={[0.75 + Math.sin(t * 5 + i * 2) * 0.3, 2.0 + dy, -2.2]}
           s={[1.15, 0.07, 0.06]} color="#ffffff" opacity={0.55} rz={(i % 2 ? -1 : 1) * 0.18} />
       ))}
-      <Whisper c={byWho('leo')} t={t} i={1} text="awas..." dx={0.35} />
+      <Whisper c={byWho('leo')} t={t} i={1} text="awas..." dx={-0.15} dy={0.02} />
       <Whisper c={byWho('maya')} t={t} i={2} text="awas..." dx={-0.4} />
     </>); }
     case 14: { const nina = byWho('nina');
@@ -442,10 +444,10 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       {/* KLIMAKS: balon utuh dalam frame, mulut teriak terbuka,
           warga minggir menyamping setelah startAt (stage) */}
       <Shout c={hero} t={t} text={t > 2.6 ? 'MINGGIR!' : 'AWAS!!'} s={1.02} dx={0.55} y={2.65} />
-      {hero && <group position={[hero.p[0], 1.4, hero.p[2] + 0.36]}>
-        <Ball p={[0, 0, 0]} r={0.12} color="#7b241c" sy={1.3} sz={0.35} />
-        <Box p={[0, 0.1, 0.03]} s={[0.15, 0.05, 0.03]} color="#ffffff" />
-        <Ball p={[0, -0.08, 0.03]} r={0.06} color="#e57373" sy={0.7} sz={0.4} />
+      {hero && <group position={[hero.p[0], 1.14, hero.p[2] + 0.37]}>
+        <Ball p={[0, 0, 0]} r={0.075} color="#7b241c" sy={1.2} sz={0.35} />
+        <Box p={[0, 0.055, 0.03]} s={[0.105, 0.04, 0.03]} color="#ffffff" />
+        <Ball p={[0, -0.05, 0.03]} r={0.042} color="#e57373" sy={0.7} sz={0.4} />
       </group>}
       <PumpkinCart p={[0.3, 0, cz]} t={t} roll={(cz + 3.2) / 0.52} rope />
       {[-0.5, 0.5].map((dy, i) => (
