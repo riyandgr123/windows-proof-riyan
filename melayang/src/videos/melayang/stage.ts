@@ -39,10 +39,10 @@ export const SHOTS: Record<number, Cast[]> = {
   7: [c('kid', 0, -1.0, 'sad', 0.28, { sway: 0.05, lookAmp: 1.0 }),
     c('leo', -0.98, -1.8, 'wow', 0.4), c('maya', 0.98, -1.8, 'wow', 0.4)],
   8: [c('mrsgreen', 0, -2.85, 'neutral', 0.3, { hover: 0.7 }),
-    c('leo', -0.85, -1.35, 'laugh', 0.35, { wave: 0.8, hover: 0.78 }),
-    c('maya', 0.85, -1.35, 'laugh', 0.35, { wave: 0.8, hover: 0.78 }),
-    c('nina', -0.85, -2.3, 'grin', 0.35, { hover: 0.85 }),
-    c('sam', 0.85, -2.3, 'grin', 0.35, { hover: 0.85 }),
+    c('leo', -0.85, -1.35, 'laugh', 0.35, { wave: 0.8, hover: 0.98 }),
+    c('maya', 0.85, -1.35, 'laugh', 0.35, { wave: 0.8, hover: 0.98 }),
+    c('nina', -0.85, -2.3, 'grin', 0.35, { hover: 1.08 }),
+    c('sam', 0.85, -2.3, 'grin', 0.35, { hover: 1.08 }),
     c('kid', 0, -0.35, 'sad', 0.38, { lookAmp: 0.9 })],
   9: [c('dad', -0.48, -0.35, 'smile', 0.1, { wave: 0.4, hover: 0.45 }),
     c('kid', 0.65, -0.55, 'neutral', 0.25, { lookAmp: 0.55 })],
@@ -64,29 +64,29 @@ export const SHOTS: Record<number, Cast[]> = {
     c('kid', -0.75, -0.7, 'worried', 0.3, { lookAmp: 0.85 }),
     c('leo', -1.05, -2.6, 'scared', 0.25, { sway: 0.07 })],
   // 14 adik + warga di balik gerbang terkunci (z=-3,1, gerbang z=-2,55)
-  14: [c('nina', -0.4, -3.1, 'sad', 0.08, { wave: 0.9, hover: 0.5, tremble: true }),
-    c('sam', 0.45, -3.2, 'scared', 0.08, { hover: 0.55, tremble: true }),
+  14: [c('nina', -0.4, -3.1, 'sad', 0.08, { wave: 0.9, hover: 0.88, tremble: true }),
+    c('sam', 0.45, -3.2, 'scared', 0.08, { hover: 0.95, tremble: true }),
     c('kid', -0.85, -0.55, 'scared', 0.3, { lookAmp: 0.95 })],
   // 15 hero sadar di depan celah
   15: [c('kid', -0.35, -0.9, 'wow', 0.25, { wave: 0.75, lookAmp: 0.95 }),
     c('leo', 0.95, -2.2, 'scared', 0.15, { hover: 0.8, sway: 0.06 })],
   // 16 KLIMAKS berlutut/merangkak: hero kneel, maju pelan ke celah
-  16: [c('kid', -0.15, -0.55, 'grin', 0.16, { kneel: 1, lookAmp: 0.4 }),
+  16: [c('kid', -0.12, -0.38, 'grin', 0.06, { kneel: 1, lookAmp: 0.4 }),
     c('leo', -1.0, -2.0, 'wow', 0.15, { hover: 0.75, sway: 0.05 }),
     c('maya', 1.05, -2.2, 'wow', 0.15, { hover: 0.75, sway: 0.05 })],
   // 17 gerbang terbuka, adik melayang keluar, hero angkat kunci
   17: [c('kid', -0.45, -0.5, 'grin', 0.25, { wave: 1 }),
-    c('nina', 0.35, -1.9, 'laugh', 0.45, { wave: 0.9 }),
-    c('sam', 1.0, -2.6, 'smile', 0.4, { wave: 0.9 }),
-    c('leo', -1.05, -1.7, 'smile', 0.3, { wave: 0.9 })],
+    c('nina', 0.3, -1.8, 'laugh', 0.4, { wave: 0.9, hover: 0.85 }),
+    c('sam', 1.0, -2.35, 'smile', 0.35, { wave: 0.9, hover: 0.95 }),
+    c('leo', -1.05, -1.7, 'smile', 0.3, { wave: 0.9, hover: 0.75 })],
   18: [c('kid', -0.55, -0.9, 'grin', 0.4, { wave: 0.85, lookAmp: 0.5 }),
     c('leo', 0.75, -1.9, 'smile', 0.45, { wave: 0.6 }),
     c('maya', 0.7, -3.0, 'smile', 0.45, { wave: 0.6 })],
   // 19 dua kubu: kiri warga melayang tinggi, kanan hero menapak
-  19: [c('leo', -1.0, -1.7, 'smile', 0.3, { wave: 0.7, hover: 0.85 }),
-    c('sam', -0.45, -2.7, 'smile', 0.3, { wave: 0.7, hover: 0.95 }),
+  19: [c('leo', -1.0, -1.7, 'smile', 0.3, { wave: 0.7, hover: 0.98 }),
+    c('sam', -0.45, -2.7, 'smile', 0.3, { wave: 0.7, hover: 1.08 }),
     c('kid', 0.55, -1.0, 'grin', 0.4, { wave: 0.85 }),
-    c('nina', 1.05, -2.2, 'smile', 0.35, { wave: 0.7, hover: 0.7 })],
+    c('nina', 1.05, -2.05, 'smile', 0.3, { wave: 0.7, hover: 1.0 })],
 };
 const STEP_LEN = (who: string) => (who === 'kid' ? 0.5 : 0.55);
 const smooth = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
@@ -122,7 +122,7 @@ export const animateCast = (cast: Cast, t: number, seed = 0): Animated => {
   return {
     who: cast.who,
     p: [cast.p[0] + vx * tx + swayX + trembleX,
-        hover + bob - kneel * 0.06,
+        hover + bob - kneel * 0.32,
         cast.p[2] + cast.speed * tMove],
     ry: cast.ry + (cast.sway ? Math.sin(t * 2.6 + seed * 2.1) * 0.22 * (1 - fall) : 0),
     expr: cast.expr,
@@ -136,7 +136,7 @@ export const animateCast = (cast: Cast, t: number, seed = 0): Animated => {
     phase,
     fall,
     // Berlutut condong jauh ke depan meraih celah; jalan condong ringan
-    lean: kneel ? 0.42 : cast.speed > 0.8 ? 0.12 : cast.speed > 0.05 ? 0.05 : 0,
+    lean: kneel ? 0.3 : cast.speed > 0.8 ? 0.12 : cast.speed > 0.05 ? 0.05 : 0,
     hover,
     kneel,
   };

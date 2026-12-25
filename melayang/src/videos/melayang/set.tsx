@@ -371,10 +371,11 @@ export const MelayangSet = ({ shot, f }: { shot: number; f: number }) => {
       {/* bayangan: warga melayang terpisah dari kaki, hero menempel */}
       {live.map((c) => (
         <mesh key={'sh' + c.who} rotation={[-Math.PI / 2, 0, 0]}
-          position={[c.p[0] + (c.hover > 0 ? 0.24 : 0), 0.045, c.p[2] - c.fall * 0.55]}
-          scale={[c.hover > 0 ? 0.78 : 1, (c.hover > 0 ? 0.78 : 1) + c.fall * 1.6, 1]} renderOrder={2}>
+          position={[c.p[0] + (c.hover > 0 ? 0.22 + c.hover * 0.3 : 0), 0.045, c.p[2] - c.fall * 0.55]}
+          scale={[c.hover > 0 ? Math.max(0.58, 0.85 - c.hover * 0.22) : 1,
+            (c.hover > 0 ? Math.max(0.58, 0.85 - c.hover * 0.22) : 1) + c.fall * 1.6, 1]} renderOrder={2}>
           <circleGeometry args={[0.42, 22]} />
-          <meshBasicMaterial color="#14142b" transparent opacity={c.hover > 0 ? 0.2 : 0.34} depthWrite={false} />
+          <meshBasicMaterial color="#14142b" transparent opacity={c.hover > 0 ? 0.17 : 0.34} depthWrite={false} />
         </mesh>
       ))}
       {/* Hover melayang diangkat wrapper grup (pasti terbaca walau

@@ -81,15 +81,23 @@ const Flag = ({ p, color, t, i }: any) => (
 // digambar di posisi cast (kit tidak punya parameter usia).
 const Elderly = ({ p, bun = false }: any) => (
   <group position={p}>
-    <Ball p={[0, 1.88, -0.04]} r={0.37} color="#f2f2f2" sy={0.52} sz={0.95} />
-    {bun && <Ball p={[0, 2.02, -0.3]} r={0.2} color="#e8e8e8" />}
-    {[-0.15, 0.15].map((dx) => (
-      <mesh key={dx} position={[dx, 1.58, 0.34]}>
-        <ringGeometry args={[0.1, 0.135, 20]} />
+    {/* rambut putih menempel di atas+sisi kepala, bukan piringan belakang */}
+    <Ball p={[0, 1.97, -0.02]} r={0.34} color="#f2f2f2" sy={0.45} sz={0.95} />
+    {[-0.33, 0.33].map((dx) => (
+      <Ball key={dx} p={[dx, 1.74, 0.02]} r={0.16} color="#f2f2f2" sy={1.15} />
+    ))}
+    {bun && <Ball p={[0, 2.08, -0.28]} r={0.19} color="#e8e8e8" />}
+    {/* kacamata kecil pas di mata (QC: cincin raksasa meleset) */}
+    {[-0.13, 0.13].map((dx) => (
+      <mesh key={dx} position={[dx, 1.63, 0.37]}>
+        <ringGeometry args={[0.072, 0.102, 20]} />
         <meshBasicMaterial color="#2c3e50" />
       </mesh>
     ))}
-    <Box p={[0, 1.58, 0.34]} s={[0.12, 0.035, 0.03]} color="#2c3e50" />
+    <Box p={[0, 1.65, 0.37]} s={[0.1, 0.03, 0.03]} color="#2c3e50" />
+    {[-0.3, 0.3].map((dx) => (
+      <Box key={dx} p={[dx, 1.68, 0.2]} s={[0.035, 0.035, 0.34]} color="#2c3e50" />
+    ))}
   </group>
 );
 
@@ -105,7 +113,7 @@ const Burst = ({ p, t, s = 1 }: any) => (
 
 
 // Kunci emas BESAR berkilau: cincin + batang + gigi, emissive.
-const GoldKey = ({ p, rz = 0, s = 1, t = 0 }: any) => (
+const GoldKey = ({ p, rz = 0, s = 1, t = 0, sparkle = true }: any) => (
   <group position={p} rotation={[0, Math.sin(t * 2.2) * 0.18, rz]} scale={[s, s, s]}>
     <mesh position={[0, 0.34, 0]}>
       <torusGeometry args={[0.2, 0.075, 10, 28]} />
@@ -114,7 +122,7 @@ const GoldKey = ({ p, rz = 0, s = 1, t = 0 }: any) => (
     <Box p={[0, -0.12, 0]} s={[0.13, 0.62, 0.09]} color="#f7c948" emissive="#d4a017" />
     <Box p={[0.14, -0.3, 0]} s={[0.17, 0.11, 0.09]} color="#f7c948" emissive="#d4a017" />
     <Box p={[0.12, -0.46, 0]} s={[0.13, 0.11, 0.09]} color="#f7c948" emissive="#d4a017" />
-    {[[-0.34, 0.42], [0.36, 0.3], [0.3, -0.42]].map(([dx, dy], i) => (
+    {sparkle && [[-0.34, 0.42], [0.36, 0.3], [0.3, -0.42]].map(([dx, dy], i) => (
       <group key={i} position={[dx, dy, 0.06]} rotation={[0, 0, t * 3 + i]}>
         <Box p={[0, 0, 0]} s={[0.05, 0.24, 0.03]} color="#fff3b0" emissive="#ffdf5e" />
         <Box p={[0, 0, 0]} s={[0.24, 0.05, 0.03]} color="#fff3b0" emissive="#ffdf5e" />
@@ -126,17 +134,21 @@ const GoldKey = ({ p, rz = 0, s = 1, t = 0 }: any) => (
 // Celah batu sempit di alun-alun: dua batu miring + celah gelap
 // di tengah; kunci di dalam celah terlihat sebagian berkilau.
 export const CRACK: [number, number] = [0.55, -1.15];
-const StoneCrack = ({ keyY = 0.3, t = 0, showKey = true }: any) => (
+// Posisi kunci di celah (dipakai beat 11 mendarat s.d. 17 terangkat):
+// ring utuh di atas batu, batang+gigi terbaca di mulut celah gelap.
+export const KEY_IN_CRACK: [number, number, number] = [CRACK[0] - 0.02, 0.55, CRACK[1] + 0.42];
+const StoneCrack = ({ t = 0, showKey = true }: any) => (
   <group position={[CRACK[0], 0, CRACK[1]]}>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]} scale={[1.25, 0.8, 1]} renderOrder={2}>
       <circleGeometry args={[0.78, 24]} />
       <meshBasicMaterial color="#14142b" transparent opacity={0.28} depthWrite={false} />
     </mesh>
-    <Box p={[-0.52, 0.34, 0]} s={[0.72, 0.72, 0.85]} color="#8d959e" rz={0.16} ry={0.12} />
-    <Box p={[0.55, 0.3, -0.05]} s={[0.68, 0.64, 0.8]} color="#7a828c" rz={-0.14} ry={-0.1} />
-    <Box p={[-0.1, 0.16, 0.28]} s={[0.42, 0.34, 0.5]} color="#9aa3ad" rz={0.3} />
-    <Box p={[0.02, 0.3, 0.05]} s={[0.3, 0.62, 0.6]} color="#23232e" />
-    {showKey && <GoldKey p={[0.02, keyY, 0.18]} rz={0.5} s={0.95} t={t} />}
+    <Box p={[-0.58, 0.34, 0]} s={[0.72, 0.72, 0.85]} color="#8d959e" rz={0.16} ry={0.12} />
+    <Box p={[0.6, 0.3, -0.05]} s={[0.68, 0.64, 0.8]} color="#7a828c" rz={-0.14} ry={-0.1} />
+    <Box p={[-0.34, 0.13, 0.34]} s={[0.38, 0.28, 0.46]} color="#9aa3ad" rz={0.3} />
+    {/* mulut celah gelap lebar di antara dua batu */}
+    <Box p={[0, 0.32, 0.08]} s={[0.42, 0.66, 0.62]} color="#23232e" />
+    {showKey && <GoldKey p={[-0.02, 0.55, 0.42]} rz={0.35} s={0.85} t={t} sparkle={false} />}
   </group>
 );
 
@@ -179,19 +191,46 @@ const FestivalGate = ({ open = 0, t = 0 }: any) => (
 // Lengan meraih: dari bahu cast ke titik target, tangan bola di ujung.
 // Dipakai warga meraih celah (ujung BERHENTI jauh di atas kunci =
 // jarak tak sampai terbaca) dan hero berlutut masuk celah.
-const ReachArm = ({ from, to, skin = '#f2c094' }: any) => {
+const Seg = ({ from, to, r, color }: any) => {
   const dx = to[0] - from[0], dy = to[1] - from[1], dz = to[2] - from[2];
   const len = Math.hypot(dx, dy, dz);
   const rz = Math.atan2(dy, dx) - Math.PI / 2;
   const ry = -Math.atan2(dz, Math.hypot(dx, dy));
   return (
-    <group position={[(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2]}
+    <mesh position={[(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2]}
       rotation={[0, ry, rz]}>
-      <Box p={[0, 0, 0]} s={[0.17, len, 0.17]} color={skin} />
-      <Ball p={[0, len / 2, 0]} r={0.14} color={skin} />
-    </group>
+      <cylinderGeometry args={[r, r * 0.88, len, 14]} />
+      <meshStandardMaterial color={color} roughness={0.85} />
+    </mesh>
   );
 };
+// Lengan JELAS lengan (veto QC plank kayu): bahu bola sleeve menyatu
+// torso -> lengan atas sleeve tebal -> siku bola -> lengan bawah kulit
+// -> manset -> tangan bola + jari. bend = arah tekuk siku keluar/ke kamera.
+const ReachArm = ({ from, to, skin = '#f2c094', sleeve = '#7d3c98', bend = [0, 0.2, 0.3] }: any) => {
+  const elbow = [(from[0] + to[0]) / 2 + bend[0], (from[1] + to[1]) / 2 + bend[1],
+    (from[2] + to[2]) / 2 + bend[2]];
+  return (<>
+    <Ball p={from} r={0.19} color={sleeve} />
+    <Seg from={from} to={elbow} r={0.155} color={sleeve} />
+    <Ball p={elbow} r={0.135} color={sleeve} />
+    <Seg from={elbow} to={to} r={0.105} color={skin} />
+    <Ball p={[lerp(elbow[0], to[0], 0.82), lerp(elbow[1], to[1], 0.82), lerp(elbow[2], to[2], 0.82)]}
+      r={0.125} color={sleeve} />
+    <Ball p={to} r={0.155} color={skin} />
+    {[-0.09, 0, 0.09].map((dx) => (
+      <Ball key={dx} p={[to[0] + dx, to[1] - 0.1, to[2] + 0.1]} r={0.058} color={skin} />
+    ))}
+  </>);
+};
+// Garis jarak putus-putus TEBAL kontras tangan -> kunci (tak sampai).
+const GapDashes = ({ from, to }: any) => (<>
+  {[0.18, 0.42, 0.66, 0.9].map((k, i) => (
+    <Box key={i} p={[lerp(from[0], to[0], k), lerp(from[1], to[1], k), lerp(from[2], to[2], k) + 0.12]}
+      s={[0.11, 0.16, 0.05]} color={i % 2 ? '#ffffff' : '#e74c3c'}
+      emissive={i % 2 ? undefined : '#c0392b'} />
+  ))}
+</>);
 
 // Pusaran angin kecil di bawah kaki warga melayang (mengayuh udara).
 const AirSwirls = ({ c, t }: any) => c && c.hover > 0 ? (<>
@@ -245,7 +284,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     </>); }
     case 3: { const k = clamp01((t - 2.2) / 1.1); return (<>
       <TextSign p={[0.7, 3.5, -3.1]} lines={['KANTOR', 'POS']} w={1.45} bg="#2471a3" fg="#ffffff" />
-      <group position={[0.98, 0, 0.92]} rotation={[0, -0.3, 0]}>
+      <group position={[0.8, 0, 0.92]} rotation={[0, -0.3, 0]}>
         <Box p={[0, 0.58, 0]} s={[0.6, 0.98, 0.48]} color="#c0392b" />
         <Box p={[0, 1.14, 0]} s={[0.7, 0.16, 0.56]} color="#96281b" />
         <Box p={[0, 0.92, 0.29]} s={[0.5, 0.09, 0.04]} color="#20202c" />
@@ -343,9 +382,9 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         <Box p={[0, 4.05, 0]} s={[6.1, 0.55, 0.9]} color="#a63d2f" />
         <Box p={[0, 1.05, 0.28]} s={[1.25, 2.1, 0.1]} color="#4a2f1d" />
         {[-2.1, 2.1].map((x) => <Box key={x} p={[x, 2.35, 0.28]} s={[1.15, 1.15, 0.08]} color="#dff3ff" />)}
-        <Cyl p={[1.6, 3.25, 0.32]} r={0.42} h={0.09} color="#ffffff" rx={Math.PI / 2} />
-        <Box p={[1.6, 3.38, 0.38]} s={[0.07, 0.3, 0.04]} color="#20202c" />
-        <Box p={[1.72, 3.25, 0.38]} s={[0.26, 0.07, 0.04]} color="#20202c" />
+        <Cyl p={[1.32, 3.25, 0.32]} r={0.42} h={0.09} color="#ffffff" rx={Math.PI / 2} />
+        <Box p={[1.32, 3.38, 0.38]} s={[0.07, 0.3, 0.04]} color="#20202c" />
+        <Box p={[1.44, 3.25, 0.38]} s={[0.26, 0.07, 0.04]} color="#20202c" />
       </group>
       <TextSign p={[-0.55, 3.45, -3.12]} lines={['SEKOLAH']} w={1.85} bg="#2471a3" fg="#ffffff" post={false} />
       {swirls}
@@ -354,7 +393,15 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <Ball p={[0.92, 3.1, -4.4]} r={0.5} color="#ff8c42" emissive="#ff7b2e" />
       {dad && <>
         <Elderly p={[dad.p[0], dad.p[1], dad.p[2]]} />
-        <Ball p={[dad.p[0], dad.p[1] + 1.16, dad.p[2] + 0.27]} r={0.15} color="#f2f2f2" sy={0.85} sz={0.5} />
+        {/* cardigan marun menutup jaket hijau petugas = identitas kakek */}
+        <Box p={[dad.p[0] - 0.26, dad.p[1] + 0.92, dad.p[2] + 0.31]} s={[0.42, 0.88, 0.1]} color="#7b2d26" />
+        <Box p={[dad.p[0] + 0.26, dad.p[1] + 0.92, dad.p[2] + 0.31]} s={[0.42, 0.88, 0.1]} color="#7b2d26" />
+        {[1.18, 0.92, 0.66].map((dy) => (
+          <Ball key={dy} p={[dad.p[0], dad.p[1] + dy, dad.p[2] + 0.38]} r={0.055} color="#f7c948" />
+        ))}
+        {/* jenggot putih pas dagu (QC: bola di dada) + kumis */}
+        <Ball p={[dad.p[0], dad.p[1] + 1.3, dad.p[2] + 0.3]} r={0.18} color="#f2f2f2" sy={1.3} sz={0.55} />
+        <Box p={[dad.p[0], dad.p[1] + 1.46, dad.p[2] + 0.38]} s={[0.3, 0.07, 0.06]} color="#f2f2f2" />
         <Box p={[dad.p[0] - 0.66, dad.p[1] + 0.66, dad.p[2] + 0.3]} s={[0.09, 1.1, 0.09]} color="#6b4a2b" rz={-0.08} />
         <Ball p={[dad.p[0] - 0.61, dad.p[1] + 1.24, dad.p[2] + 0.3]} r={0.13} color="#8d5524" />
       </>}
@@ -371,41 +418,39 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       {swirls}
     </>);
     case 11: { const k = clamp01((t - 0.9) / 1.6);
-      const ky = lerp(2.1, 0.32, k * k);
       return (<>
       <FestivalGate open={0} t={t} />
-      <TextSign p={[-0.95, 3.9, -3.3]} lines={['KUNCI', 'JATUH!']} w={1.25} bg="#f7c948" fg="#7e5109" />
+      {/* papan DI DEPAN balok gerbang (z=-2,18 > gerbang -2,55), utuh */}
+      <TextSign p={[-0.9, 3.58, -2.18]} lines={['KUNCI', 'JATUH!']} w={1.22} bg="#f7c948" fg="#7e5109" post={false} />
       <Officer c={dad} />
       <StoneCrack showKey={false} t={t} />
       {/* kunci jatuh dari tangan petugas ke celah, mendarat di celah */}
-      <GoldKey p={[lerp(1.27, CRACK[0] + 0.02, k), ky, lerp(-1.75, CRACK[1] + 0.18, k)]}
-        rz={lerp(-0.25, 0.5, k)} s={1.1} t={t} />
+      <GoldKey p={[lerp(1.02, KEY_IN_CRACK[0], k), lerp(2.1, KEY_IN_CRACK[1], k * k), lerp(-1.85, KEY_IN_CRACK[2], k)]}
+        rz={lerp(-0.25, 0.35, k)} s={lerp(1.1, 0.85, k)} t={t} sparkle={k < 1} />
       {k >= 1 && <Burst p={[CRACK[0], 0.75, CRACK[1] + 0.2]} t={t} s={0.65} />}
       {swirls}
     </>); }
     case 12: { const leo = byWho('leo'); const maya = byWho('maya'); return (<>
       <FestivalGate open={0} t={t} />
-      <TextSign p={[-0.95, 3.9, -3.3]} lines={['TAK', 'SAMPAI!']} w={1.25} bg="#5d6d9e" fg="#ffffff" />
+      <TextSign p={[-0.9, 3.58, -2.18]} lines={['TAK', 'SAMPAI!']} w={1.22} bg="#5d6d9e" fg="#ffffff" post={false} />
       <StoneCrack t={t} />
-      {/* tangan warga meraih turun tapi BERHENTI +-0,65 di atas kunci */}
-      {leo && <ReachArm from={[leo.p[0] + 0.42, leo.p[1] + 1.25, leo.p[2] + 0.15]}
-        to={[CRACK[0] - 0.28, 1.02, CRACK[1] + 0.25]} />}
-      {maya && <ReachArm from={[maya.p[0] - 0.42, maya.p[1] + 1.25, maya.p[2] + 0.15]}
-        to={[CRACK[0] + 0.34, 1.08, CRACK[1] + 0.25]} skin="#c68642" />}
-      {/* garis putus-putus jarak tangan -> kunci (tak sampai terbaca) */}
-      {[0, 1, 2].map((i) => (
-        <Box key={i} p={[CRACK[0] - 0.28, 0.88 - i * 0.17, CRACK[1] + 0.28]}
-          s={[0.05, 0.1, 0.03]} color="#ffffff" opacity={0.8} />
-      ))}
+      {/* tangan warga meraih turun tapi BERHENTI +-0,35 di atas ring kunci */}
+      {leo && <ReachArm from={[leo.p[0] + 0.36, leo.p[1] + 1.2, leo.p[2] + 0.3]}
+        to={[CRACK[0] - 0.3, 1.46, CRACK[1] + 0.45]} sleeve="#f7c948" bend={[-0.22, 0.16, 0.3]} />}
+      {maya && <ReachArm from={[maya.p[0] - 0.36, maya.p[1] + 1.2, maya.p[2] + 0.3]}
+        to={[CRACK[0] + 0.36, 1.52, CRACK[1] + 0.45]} skin="#c68642" sleeve="#e74c3c" bend={[0.22, 0.16, 0.3]} />}
+      <GapDashes from={[CRACK[0] - 0.3, 1.34, CRACK[1] + 0.45]} to={[KEY_IN_CRACK[0] - 0.08, 1.1, KEY_IN_CRACK[2]]} />
+      <GapDashes from={[CRACK[0] + 0.36, 1.4, CRACK[1] + 0.45]} to={[KEY_IN_CRACK[0] + 0.1, 1.1, KEY_IN_CRACK[2]]} />
       {swirls}
     </>); }
     case 13: return (<>
       <FestivalGate open={0} t={t} />
-      <TextSign p={[-0.95, 3.9, -3.3]} lines={['POS', 'PETUGAS']} w={1.35} bg="#2471a3" fg="#ffffff" />
+      <TextSign p={[-0.9, 3.58, -2.18]} lines={['POS', 'PETUGAS']} w={1.32} bg="#2471a3" fg="#ffffff" post={false} />
       <Officer c={dad} />
       <StoneCrack t={t} />
-      {dad && <ReachArm from={[dad.p[0] + 0.42, dad.p[1] + 1.25, dad.p[2] + 0.15]}
-        to={[CRACK[0] + 0.3, 1.05, CRACK[1] + 0.25]} skin="#8d5524" />}
+      {dad && <ReachArm from={[dad.p[0] + 0.4, dad.p[1] + 1.22, dad.p[2] + 0.3]}
+        to={[CRACK[0] + 0.32, 1.48, CRACK[1] + 0.45]} skin="#8d5524" sleeve="#1e8449" bend={[0.24, 0.14, 0.3]} />}
+      <GapDashes from={[CRACK[0] + 0.32, 1.36, CRACK[1] + 0.45]} to={[KEY_IN_CRACK[0] + 0.08, 1.1, KEY_IN_CRACK[2]]} />
       {swirls}
     </>);
     case 14: return (<>
@@ -424,29 +469,53 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       </group>}
       {swirls}
     </>);
-    case 16: { const got = t >= 2.6; return (<>
+    case 16: { const reach = clamp01((t - 0.4) / 1.8);
+      const rk = reach * reach * (3 - 2 * reach);
+      return (<>
       <FestivalGate open={0} t={t} />
-      <StoneCrack showKey={!got} t={t} />
-      {/* lutut hero kontak tanah di depan celah */}
+      {/* kunci TETAP di celah sepanjang beat 16; terangkat baru beat 17 */}
+      <StoneCrack t={t} />
       {hero && <>
-        <Box p={[hero.p[0] - 0.24, 0.11, hero.p[2] + 0.52]} s={[0.3, 0.22, 0.34]} color="#2c3e70" />
-        <Box p={[hero.p[0] + 0.26, 0.11, hero.p[2] + 0.46]} s={[0.3, 0.22, 0.34]} color="#2c3e70" />
-        {/* tangan masuk celah: ujung di mulut celah, tidak menembus batu */}
-        <ReachArm from={[hero.p[0] + 0.4, 0.95, hero.p[2] + 0.42]}
-          to={got ? [CRACK[0] - 0.05, 0.85, CRACK[1] + 0.3]
-                  : [CRACK[0] - 0.02, 0.42, CRACK[1] + 0.3]} />
+        {/* tulang kering+lutut menyatu di bawah paha (badan turun kneel
+            stage -0,32), sepatu di belakang; bukan blok lepas di depan */}
+        {[-0.24, 0.24].map((dx) => (
+          <React.Fragment key={'leg' + dx}>
+          <Box key={'shin' + dx} p={[hero.p[0] + dx, 0.1, hero.p[2] - 0.1]}
+            s={[0.3, 0.2, 0.78]} color="#2c3e70" />
+          <Box key={'shoe' + dx} p={[hero.p[0] + dx, 0.09, hero.p[2] - 0.54]}
+            s={[0.3, 0.18, 0.34]} color="#f2f2f2" />
+          </React.Fragment>))}
+        {/* tangan bergerak masuk mulut celah, menggenggam batang kunci,
+            di antara dua batu (tidak menembus batu) */}
+        <ReachArm from={[hero.p[0] + 0.38, 0.92, hero.p[2] + 0.34]}
+          to={[lerp(hero.p[0] + 0.48, KEY_IN_CRACK[0] + 0.02, rk),
+               lerp(0.38, 0.5, rk),
+               lerp(hero.p[2] + 0.42, KEY_IN_CRACK[2] + 0.04, rk)]}
+          sleeve="#7d3c98" bend={[0.18, 0.24, 0.26]} />
       </>}
-      {/* kunci baru terangkat SETELAH tangan masuk (gag tidak bocor) */}
-      {got && <GoldKey p={[CRACK[0] - 0.05, 1.05, CRACK[1] + 0.32]} rz={0.3} s={1.15} t={t} />}
-      {got && <Burst p={[CRACK[0], 1.35, CRACK[1] + 0.3]} t={t} s={0.7} />}
       {swirls}
     </>); }
-    case 17: { const open = clamp01((t - 0.6) / 1.8); return (<>
+    case 17: { const open = clamp01((t - 0.95) / 1.6);
+      const liftRaw = clamp01(t / 0.95);
+      const lift = liftRaw * liftRaw * (3 - 2 * liftRaw);
+      const hand: [number, number, number] = hero
+        ? [lerp(KEY_IN_CRACK[0] + 0.02, hero.p[0] + 0.66, lift),
+           lerp(0.5, 1.78, lift) + Math.sin(lift * Math.PI) * 0.22,
+           lerp(KEY_IN_CRACK[2] + 0.04, hero.p[2] + 0.42, lift)]
+        : [0, 0, 0];
+      return (<>
       <FestivalGate open={open} t={t} />
-      <TextSign p={[-0.95, 3.9, -3.3]} lines={['GERBANG', 'TERBUKA!']} w={1.45} bg="#1e8449" fg="#ffffff" />
+      <TextSign p={[-0.9, 3.58, -2.18]} lines={['GERBANG', 'TERBUKA!']} w={1.38} bg="#1e8449" fg="#ffffff" post={false} />
       <StoneCrack showKey={false} t={t} />
-      {/* kunci di tangan hero terangkat */}
-      {hero && <GoldKey p={[hero.p[0] + 0.68, 1.95, hero.p[2] + 0.3]} rz={-0.3} s={1.2} t={t} />}
+      {/* kunci terangkat DARI celah DI TANGAN hero seiring "Kunci emas
+          terangkat!" (t=0 beat 17); sparkle hanya selama/sesudah naik */}
+      {hero && <>
+        <ReachArm from={[hero.p[0] + 0.38, 1.24, hero.p[2] + 0.32]} to={hand}
+          sleeve="#7d3c98" bend={[0.2, 0.18, 0.28]} />
+        <GoldKey p={[hand[0], hand[1] + lerp(0.05, 0.3, lift), hand[2] + 0.06]}
+          rz={lerp(0.35, -0.25, lift)} s={lerp(0.85, 1.15, lift)} t={t} sparkle={lift > 0.12} />
+        {lift > 0.75 && <Burst p={[hand[0], hand[1] + 0.55, hand[2] + 0.1]} t={t} s={0.65} />}
+      </>}
       {Array.from({ length: 26 }, (_, i) => (
         <Box key={i} p={[(i % 2 ? 1 : -1) * (1.6 + (i * 37 % 13) / 10),
           4.4 - ((t * 1.4 + i * 29) % 42) / 10, -2.4 + (i % 5) * 0.35]}
