@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,132,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,120,120,520,1
+Style: Hook,Arial,190,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,12,5,8,100,100,260,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.20,Hook,,0,0,0,,{\fs170}BELI SAYUR 5 RIBU\N{\c&H3DD8FF&\fs170}PULANG SEGEROBAK?!
+Dialogue: 0,0:00:00.11,0:00:00.46,Cap,,0,0,0,,{\c&H3DD8FF&}Ibu{\c&HFFFFFF&} cuma bawa
+Dialogue: 0,0:00:00.46,0:00:00.77,Cap,,0,0,0,,Ibu {\c&H3DD8FF&}cuma{\c&HFFFFFF&} bawa
+Dialogue: 0,0:00:00.77,0:00:01.04,Cap,,0,0,0,,Ibu cuma {\c&H3DD8FF&}bawa{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.04,0:00:01.26,Cap,,0,0,0,,{\c&H3DD8FF&}lima{\c&HFFFFFF&} ribu
+Dialogue: 0,0:00:01.26,0:00:02.16,Cap,,0,0,0,,lima {\c&H3DD8FF&}ribu{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.73,0:00:03.15,Cap,,0,0,0,,{\c&H3DD8FF&}Nawar{\c&HFFFFFF&} satu ikat
+Dialogue: 0,0:00:03.15,0:00:03.46,Cap,,0,0,0,,Nawar {\c&H3DD8FF&}satu{\c&HFFFFFF&} ikat
+Dialogue: 0,0:00:03.46,0:00:03.74,Cap,,0,0,0,,Nawar satu {\c&H3DD8FF&}ikat{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.74,0:00:04.64,Cap,,0,0,0,,{\c&H3DD8FF&}kangkung{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.36,0:00:05.94,Cap,,0,0,0,,{\c&H3DD8FF&}Bonusnya{\c&HFFFFFF&} nambah
+Dialogue: 0,0:00:05.94,0:00:06.51,Cap,,0,0,0,,Bonusnya {\c&H3DD8FF&}nambah{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.61,0:00:06.92,Cap,,0,0,0,,{\c&H3DD8FF&}terus{\c&HFFFFFF&} nambah
+Dialogue: 0,0:00:06.92,0:00:07.82,Cap,,0,0,0,,terus {\c&H3DD8FF&}nambah{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.48,0:00:09.33,Cap,,0,0,0,,{\c&H3DD8FF&}Pulang-pulang{\c&HFFFFFF&} bawa segerobak
+Dialogue: 0,0:00:09.61,0:00:09.93,Cap,,0,0,0,,Pulang-pulang {\c&H3DD8FF&}bawa{\c&HFFFFFF&} segerobak
+Dialogue: 0,0:00:09.93,0:00:10.83,Cap,,0,0,0,,Pulang-pulang bawa {\c&H3DD8FF&}segerobak{\c&HFFFFFF&}
