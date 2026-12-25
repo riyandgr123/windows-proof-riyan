@@ -183,7 +183,7 @@ const drawEhman = (f) => (p) => {
     phone(p,430,470,0.95);
     txt(p,'KODE BUKU',185,740,38,'#7df9ff');
     txt(p,'TELEPON',430,740,38,'#ffe98a');
-    txt(p,'PETUNJUKNYA...',300,205,52,'#ff8fa3');
+    txt(p,'PETUNJUKNYA...',300,205,44,'#ff8fa3');
   } else { panel(p,300,500,520,660,'#241432'); stars(p,f);
     post(p,300,540,230,520); qr(p,300,420,150); cicada(p,300,640,0.5);
     txt(p,'POSTER QR',300,205,60,'#ffe98a');
@@ -193,7 +193,7 @@ const drawFact = (f) => (p) => {
   if (f < 700) { panel(p,300,500,520,660,'#0a2e3a');
     txt(p,'SITUS',300,280,72,'#7df9ff'); txt(p,'TERSEMBUNYI',300,375,56,'#ffffff');
     txt(p,'DITANYA SOAL:',300,520,42,'#ffe98a');
-    txt(p,'KEBEBASAN + PRIVASI',300,620,42,'#ff8fa3');
+    txt(p,'KEBEBASAN + PRIVASI',300,620,34,'#ff8fa3');
     cicada(p,300,770,0.45);
   } else { panel(p,300,500,520,660,'#2a1a08');
     txt(p,'2013',175,430,84,'#ffe98a'); txt(p,'2014',425,430,84,'#7df9ff');
@@ -213,9 +213,9 @@ const drawFrequency = (f) => (p) => {
     txt(p,'LALU HILANG...',300,785,50,'#7df9ff'); }
 };
 const drawTheory = (f) => (p) => { panel(p,300,500,540,680,'#101a38');
-  txt(p,'INTELIJEN?',165,330,40,'#ff8fa3');
+  txt(p,'INTELIJEN?',160,330,36,'#ff8fa3');
   p.arc(165,520,72,72,0,360,12,'#e83a4f'); txt(p,'?',165,520,88,'#ffffff');
-  txt(p,'PERKUMPULAN',445,300,36,'#7df9ff'); txt(p,'RAHASIA?',445,360,40,'#7df9ff');
+  txt(p,'PERKUMPULAN',450,300,32,'#7df9ff'); txt(p,'RAHASIA?',450,360,36,'#7df9ff');
   cicada(p,445,560,0.62);
   txt(p,'TEORI',300,205,72,'#ffe98a');
   txt(p,'BELUM TERBUKTI',300,800,44,'#ffffff'); };
