@@ -443,11 +443,11 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     case 16: { const kk = Math.min(1, t / 4.6); const cz = -3.2 + 2.45 * Math.pow(kk, 1.5); return (<>
       {/* KLIMAKS: balon utuh dalam frame, mulut teriak terbuka,
           warga minggir menyamping setelah startAt (stage) */}
-      {t >= 3.7 && <Shout c={hero} t={t} text={t > 4.65 ? 'MINGGIR!' : 'AWAS!!'} s={1.02} dx={0.55} y={2.65} />}
-      {hero && t >= 3.7 && <group position={[hero.p[0], 1.14, hero.p[2] + 0.38]}>
-        <Ball p={[0, 0, 0]} r={0.135} color="#7b241c" sy={1.3} sz={0.35} />
-        <Box p={[0, 0.1, 0.03]} s={[0.19, 0.055, 0.03]} color="#ffffff" />
-        <Ball p={[0, -0.09, 0.03]} r={0.075} color="#e57373" sy={0.7} sz={0.4} />
+      {t >= 3.7 && <Shout c={hero} t={t} text={t > 4.35 ? 'MINGGIR!' : 'AWAS!!'} s={1.02} dx={0.55} y={2.65} />}
+      {hero && t >= 3.7 && <group position={[hero.p[0] - 0.05, 1.08, hero.p[2] + 0.38]}>
+        <Ball p={[0, 0, 0]} r={0.09} color="#7b241c" sy={1.15} sz={0.35} />
+        <Box p={[0, 0.06, 0.03]} s={[0.13, 0.04, 0.03]} color="#ffffff" />
+        <Ball p={[0, -0.055, 0.03]} r={0.05} color="#e57373" sy={0.7} sz={0.4} />
       </group>}
       <PumpkinCart p={[0.3, 0, cz]} t={t} roll={(cz + 3.2) / 0.52} rope />
       {[-0.5, 0.5].map((dy, i) => (
