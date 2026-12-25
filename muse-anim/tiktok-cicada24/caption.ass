@@ -13,7 +13,7 @@ Style: Label,Arial,110,&H0000D8FF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
-Dialogue: 1,0:00:00.00,0:00:02.60,Hook,,0,0,0,,GAMBAR HITAM\N{\c&H3D3DFF&}MENCARI ORANG CERDAS!
+Dialogue: 1,0:00:00.00,0:00:02.60,Hook,,0,0,0,,3301 MENCARI\N{\c&H3D3DFF&}ORANG CERDAS!
 Dialogue: 1,0:00:46.10,0:00:50.58,Label,,0,0,0,,TEORI — BELUM TERBUKTI
 Dialogue: 0,0:00:00.00,0:00:00.52,Cap,,0,0,0,,{\c&H3DD8FF&}Sebuah{\c&HFFFFFF&} gambar hitam
 Dialogue: 0,0:00:00.54,0:00:00.80,Cap,,0,0,0,,Sebuah {\c&H3DD8FF&}gambar{\c&HFFFFFF&} hitam
