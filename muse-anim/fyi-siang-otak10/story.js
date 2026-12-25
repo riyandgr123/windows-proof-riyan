@@ -164,21 +164,21 @@ const sceneHook = (t) => (p) => {
   rect(p, -40, 560, 680, 190, '#7a2e4a', 10);
   rect(p, -40, 560, 680, 54, '#93395c', 8);
   for (let i = 0; i < 4; i++) p.line([[110 + i * 140, 620], [110 + i * 140, 740]], '#5e2240', 8, false);
-  rect(p, 66, 596, 64, 104, '#ffd93d', 9);                               // bantal sofa kiri hero
-  p.ell(98, 648, 22, 22, '#e83a4f', 6);
+  rect(p, 84, 596, 64, 104, '#ffd93d', 9);                               // bantal sofa kiri hero (revisi 2: ikut geser kanan)
+  p.ell(116, 648, 22, 22, '#e83a4f', 6);
   // badan hero duduk sofa (kontak dudukan), digeser ke tengah agar utuh
-  p.poly([[154, 640], [302, 640], [326, 850], [130, 850]], '#ffd93d', 10);
-  p.ell(228, 660, 72, 34, '#ffd93d', 8);
-  p.line([[172, 700], [126, 810]], '#ffd93d', 38, false);
-  p.ell(122, 824, 30, 25, '#f5c9a0', 9);
-  p.line([[290, 690], [348, 600]], '#ffd93d', 38, false);                // lengan menunjuk otak baterai
-  p.ell(356, 592, 29, 24, '#f5c9a0', 9);
-  headFront(p, 228, 538, 100, t, 1, 'o');                                // wajah besar utuh
+  p.poly([[172, 640], [320, 640], [344, 850], [148, 850]], '#ffd93d', 10);
+  p.ell(246, 660, 72, 34, '#ffd93d', 8);
+  p.line([[190, 700], [144, 810]], '#ffd93d', 38, false);
+  p.ell(140, 824, 30, 25, '#f5c9a0', 9);                                 // revisi 2: tangan kiri lepas dari tepi frame
+  p.line([[308, 690], [366, 600]], '#ffd93d', 38, false);                // lengan menunjuk otak baterai
+  p.ell(374, 592, 29, 24, '#f5c9a0', 9);
+  headFront(p, 246, 538, 100, t, 1, 'o');                                // wajah besar utuh (revisi 2: hero +18px)
   // gelembung pikir kepala -> otak
-  p.ell(314, 452, 10, 7, '#d6ecff', 6); p.ell(322, 482, 13, 10, '#d6ecff', 6);
+  p.ell(322, 452, 10, 7, '#d6ecff', 6); p.ell(330, 482, 13, 10, '#d6ecff', 6);
   const fill = t < 11 ? 0.10 : lerp(0.10, 1, smooth(ramp(t, 11, 34)));
   const blink = t < 11 && Math.floor(t / 4) % 2 === 0;
-  brainBattery(p, 408, 388, 1.02, t, blink ? 0.04 : fill, fill > 0.9 ? '100%' : '10%');
+  brainBattery(p, 416, 378, 0.98, t, blink ? 0.04 : fill, fill > 0.9 ? '100%' : '10%'); // revisi 2: geser kanan-atas, tepi baterai x343, kepala setinggi baterai berakhir x329, tidak menutup wajah
   // TV kanan bawah: superhero siluet + stempel BOHONG (utuh, tidak terpotong kanan)
   rect(p, 322, 648, 164, 124, '#160f24', 10);
   rect(p, 332, 658, 144, 104, '#2a4a8a', 6);
@@ -408,17 +408,20 @@ const sceneEnergi = (f) => (p) => {
   p.ell(456, 342, 11, 11, '#160f24', 6);
   if (f >= 569) txtClean(p, '20%', 456, 438, 58, '#e83a4f', 140);
   else txtClean(p, '0%', 456, 438, 48, '#9aa6c8', 120);
-  // menara display timbangan kiri (revisi 1): otak kecil + dial + label 2% besar terbaca
-  rect(p, 96, 566, 24, 276, '#2a6ea8', 8);                               // tiang display ke platform
-  rect(p, 44, 420, 128, 146, '#fff3d6', 10);
-  p.ell(108, 452, 34, 22, '#f28bb4', 7);                                 // otak yang ditimbang (tanpa label mini)
-  p.line([[108, 432], [108, 472]], '#7a2440', 6, false);
-  p.ell(108, 502, 27, 27, '#ffffff', 8);                                 // dial timbangan
+  // menara display timbangan kiri-atas (revisi 2): kotak tinggi x12-146
+  // y262-502 menjauhi hero (kepala kiri x134, label berakhir x140 setinggi
+  // y456 kepala mulai x141), otak kecil di atas, dial tengah, label 2%
+  // ukuran 84 besar di bawah dial, tidak bertumpuk/tidak tertutup lengan.
+  rect(p, 68, 502, 22, 384, '#2a6ea8', 8);                               // tiang display ke lantai
+  rect(p, 12, 262, 134, 240, '#fff3d6', 10);
+  p.ell(79, 302, 36, 23, '#f28bb4', 7);                                  // otak yang ditimbang
+  p.line([[79, 281], [79, 323]], '#7a2440', 6, false);
+  p.ell(79, 372, 34, 34, '#ffffff', 8);                                  // dial timbangan
   const sang = lerp(Math.PI * 0.8, Math.PI * 1.05, smooth(ramp(f, 527, 542)));
-  p.line([[108, 502], [108 + 20 * Math.cos(sang), 502 + 20 * Math.sin(sang)]], '#e83a4f', 8, false);
-  p.ell(108, 502, 6, 6, '#160f24', 5);
-  if (f >= 527) txtClean(p, '2%', 108, 548, 54, '#2a6ea8', 110);
-  else txtClean(p, '0%', 108, 548, 46, '#9aa6c8', 100);
+  p.line([[79, 372], [79 + 26 * Math.cos(sang), 372 + 26 * Math.sin(sang)]], '#e83a4f', 9, false);
+  p.ell(79, 372, 7, 7, '#160f24', 5);
+  if (f >= 527) txtClean(p, '2%', 79, 456, 84, '#2a6ea8', 128);
+  else txtClean(p, '0%', 79, 456, 72, '#9aa6c8', 128);
   // hero berdiri di timbangan raksasa (kontak kaki jelas)
   p.line([[196, 690], [178, 812]], '#2a4a8a', 40, false);
   p.line([[238, 690], [258, 812]], '#2a4a8a', 40, false);
