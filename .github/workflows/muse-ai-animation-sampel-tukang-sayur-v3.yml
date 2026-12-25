@@ -1,0 +1,81 @@
+name: Muse AI Animation Sampel Tukang Sayur V3 Dunia 3D
+
+# Sampel v3 25 Des 2026: DUNIA 3D (kit roblox riyenz30
+# muse-ai-animation-skill, Three.js) + karakter berdimensi
+# overlay lembut. Menggantikan arah v2 stickman plane canvas
+# datar yang ditolak Riyan. HANYA mode=stills di workflow ini:
+# gerbang 5 frame gag 36/96/150/246/285, sheet + sheet_captioned.
+# Native still 1080x1920 (komposisi kit 720x1280 --scale=1.5).
+# Tanpa data pribadi, token read-only, setup kit tidak dijalankan.
+# Sampel saja: bukan upload channel mana pun.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills saja (gerbang sebelum video)"
+        required: true
+        default: "stills"
+        type: choice
+        options:
+          - stills
+
+permissions:
+  contents: read
+
+concurrency:
+  group: muse-ai-animation-sampel-tukang-sayur-v3
+  cancel-in-progress: false
+
+env:
+  PROJECT: ${{ github.workspace }}\.tmp\tukangsayur-v3-project
+  SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
+  COMP: TukangSayur
+  TOTAL_FRAMES: "312"
+  STILL_FRAMES: "36,96,150,246,285"
+
+jobs:
+  stills:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup-tukangsayur-v3
+      - name: Render gerbang stills v3 frame gag (uang, kangkung, bonus, seret, bengong)
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, stills/a, stills/captioned | Out-Null
+          foreach ($fr in $env:STILL_FRAMES.Split(',')) {
+            $out = "stills/a/f{0:d4}.png" -f [int]$fr
+            npx remotion still src/index.ts $env:COMP $out --frame=$fr --scale=1.5 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+            if ($LASTEXITCODE -ne 0) { throw "still frame $fr gagal" }
+          }
+          Pop-Location
+      - name: Sheet + stills ber-caption (komposisi final hook+caption)
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          Copy-Item (Join-Path $env:GITHUB_WORKSPACE 'tukangsayur-v3\caption.ass') caption.ass -Force
+          foreach ($fr in 36,96,150,246,285) {
+            $t = $fr / 24.0 + 0.05
+            $in = "stills/a/f{0:d4}.png" -f $fr
+            $out = "stills/captioned/f{0:d4}.jpg" -f $fr
+            ffmpeg -y -v error -loop 1 -framerate 24 -t $t -i $in -vf "ass=caption.ass,select='eq(n\,$fr)'" -frames:v 1 $out
+            if (-not (Test-Path $out)) { throw "stills ber-caption gagal: $out" }
+          }
+          ffmpeg -y -v error -i stills/a/f0036.png -i stills/a/f0096.png -i stills/a/f0150.png -i stills/a/f0246.png -i stills/a/f0285.png -filter_complex "[0:v]scale=432:768[a];[1:v]scale=432:768[b];[2:v]scale=432:768[c];[3:v]scale=432:768[d];[4:v]scale=432:768[e];[a][b][c][d][e]hstack=inputs=5" stills/sheet_a.jpg
+          ffmpeg -y -v error -i stills/captioned/f0036.jpg -i stills/captioned/f0096.jpg -i stills/captioned/f0150.jpg -i stills/captioned/f0246.jpg -i stills/captioned/f0285.jpg -filter_complex "[0:v]scale=432:768[a];[1:v]scale=432:768[b];[2:v]scale=432:768[c];[3:v]scale=432:768[d];[4:v]scale=432:768[e];[a][b][c][d][e]hstack=inputs=5" stills/sheet_captioned.jpg
+          Get-ChildItem stills -Recurse -File | ForEach-Object { Write-Host "$($_.FullName) $($_.Length) byte" }
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sampel-tukang-sayur-v3-stills
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}\.tmp\tukangsayur-v3-project\kit-extract\**\stills\**
+            ${{ github.workspace }}\.tmp\tukangsayur-v3-project\audit.log
