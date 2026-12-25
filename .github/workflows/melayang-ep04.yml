@@ -1,0 +1,175 @@
+name: Melayang episode 04 roblox (Cerita Sebelum Tidur ID)
+
+# Gerbang: run mode=stills dulu -> QC independen >=85 -> baru mode=full.
+# Mode dibaca dari melayang/mode.txt (push) atau input dispatch.
+# Audio biner dikirim base64 (melayang/audio/audio-final.mp3.b64),
+# di-decode di adapt.py (public) dan di job merge.
+# Native render 1080x1920 (komposisi kit 720x1280 --scale=1.5), master
+# upscale lanczos 2160x3840 + caption ASS di resolusi final, preview 540x960.
+# Tanpa data pribadi, token read-only, setup kit tidak pernah dijalankan.
+
+on:
+  push:
+    paths:
+      - "melayang/**"
+      - ".github/workflows/melayang-ep04.yml"
+      - ".github/actions/roblox-setup-melayang/**"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills = gerbang 3 still saja; full = segmen paralel + merge"
+        type: choice
+        options: [stills, full]
+        default: stills
+
+permissions:
+  contents: read
+
+concurrency:
+  group: melayang-ep04
+  cancel-in-progress: false
+
+env:
+  PROJECT: ${{ github.workspace }}\.tmp\melayang-project
+  SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
+  COMP: Melayang
+  TOTAL_FRAMES: "2064"
+  STILL_FRAMES: "8,85,101,184,200,264,280,393,409,498,514,590,606,723,739,835,851,973,989,1084,1100,1183,1199,1294,1310,1390,1406,1492,1508,1588,1604,1703,1719,1814,1830,1934,1950,2056"
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ -f melayang/mode.txt ]; then
+            echo "mode=$(tr -d ' \r\n' < melayang/mode.txt)" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=stills" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+  stills:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup-melayang
+      - name: "Render gerbang still BERPASANGAN per beat 1-19 (awal+8 & akhir-8 frame: gerak kamera+karakter+latar khas wajib terbukti tiap beat)"
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, stills | Out-Null
+          foreach ($fr in $env:STILL_FRAMES.Split(',')) {
+            npx remotion still src/index.ts $env:COMP "stills/f$fr.png" --frame=$fr --scale=1.5 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+            if ($LASTEXITCODE -ne 0) { throw "still frame $fr gagal" }
+          }
+          Pop-Location
+      - name: Still kontrol contoh kit 03_roblox_10s (bukti engine render di runner)
+        continue-on-error: true
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:VIDEO = '03_roblox_10s'
+          npx remotion still src/index.ts Preview "stills/control-03.png" --frame=150 --scale=1.5 --gl=swiftshader --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+          Write-Host "control exit: $LASTEXITCODE"
+          Pop-Location
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: melayang-beat-stills
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}\.tmp\melayang-project\kit-extract\**\stills\*.png
+            ${{ github.workspace }}\.tmp\melayang-project\audit.log
+
+  segments:
+    if: needs.decide.outputs.mode == 'full'
+    needs: [decide, stills]
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults: { run: { shell: pwsh } }
+    strategy:
+      fail-fast: false
+      matrix:
+        seg: 
+          - { n: 1, range: "0-343" }
+          - { n: 2, range: "344-687" }
+          - { n: 3, range: "688-1031" }
+          - { n: 4, range: "1032-1375" }
+          - { n: 5, range: "1376-1719" }
+          - { n: 6, range: "1720-2063" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup-melayang
+      - name: Render segmen ${{ matrix.seg.n }} frame ${{ matrix.seg.range }}
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, out | Out-Null
+          npx remotion render src/index.ts $env:COMP "out/seg-${{ matrix.seg.n }}.mp4" --frames=${{ matrix.seg.range }} --scale=1.5 --codec=h264 --crf=16 --timeout=240000 --concurrency=3 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+          if ($LASTEXITCODE -ne 0) { throw "segmen ${{ matrix.seg.n }} gagal" }
+          Pop-Location
+          # Flatten: salin ke root workspace agar artifact tidak bersarang
+          # (path glob upload-artifact mempertahankan struktur kit-extract\...\out\seg-*.mp4,
+          # sehingga merge lama yang mencari segs\seg-*.mp4 non-rekursif menemukan 0 file)
+          $segFile = Get-ChildItem "$env:PROJECT\kit-extract" -Recurse -Filter "seg-${{ matrix.seg.n }}.mp4" | Select-Object -First 1
+          if (-not $segFile) { throw "file segmen ${{ matrix.seg.n }} tidak ditemukan di $env:PROJECT\kit-extract" }
+          Copy-Item $segFile.FullName "${{ github.workspace }}\seg-${{ matrix.seg.n }}.mp4" -Force
+          Get-Item "${{ github.workspace }}\seg-${{ matrix.seg.n }}.mp4" | Format-List FullName, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: melayang-seg-${{ matrix.seg.n }}
+          retention-days: 7
+          if-no-files-found: error
+          path: seg-${{ matrix.seg.n }}.mp4
+
+  merge:
+    if: needs.decide.outputs.mode == 'full'
+    needs: [decide, segments]
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: melayang-seg-*, path: segs, merge-multiple: true }
+      - name: Gabung segmen, master 2160x3840 + caption, preview ringan
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          # Rekursif: tahan struktur bersarang artifact lama/baru
+          # (segs\seg-1.mp4 maupun segs\kit-extract\...\out\seg-1.mp4)
+          Write-Host "isi segs:"
+          Get-ChildItem segs -Recurse -File | ForEach-Object { Write-Host "  $($_.FullName) ($($_.Length) byte)" }
+          $files = @(Get-ChildItem segs -Recurse -Filter 'seg-*.mp4' -File | Sort-Object Name)
+          Write-Host "segmen: $($files.Count) (expect 6)"
+          if ($files.Count -ne 6) { throw "jumlah segmen $($files.Count) != 6" }
+          $files | ForEach-Object { "file '$($_.FullName)'" } | Set-Content concat.txt -Encoding ascii
+          New-Item -ItemType Directory -Force out | Out-Null
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy out\joined-1080x1920.mp4
+          # Audio dari base64 teks (snapshot push hanya UTF-8)
+          $b64 = Get-Content melayang\audio\audio-final.mp3.b64 -Raw
+          [IO.File]::WriteAllBytes("melayang\audio\audio-final.mp3", [Convert]::FromBase64String($b64))
+          Get-Item melayang\audio\audio-final.mp3 | Format-List FullName, Length
+          ffmpeg -y -i out\joined-1080x1920.mp4 -i melayang\audio\audio-final.mp3 `
+            -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=melayang/caption.ass" `
+            -map 0:v -map 1:a -c:v libx264 -b:v 38M -maxrate 48M -bufsize 96M -preset medium -pix_fmt yuv420p -r 24 `
+            -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -shortest -map_metadata -1 -fflags +bitexact -movflags +faststart `
+            out\melayang-master-2160x3840.mp4
+          ffmpeg -y -i out\melayang-master-2160x3840.mp4 -vf "scale=540:960" `
+            -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p -c:a aac -b:a 96k `
+            -map_metadata -1 -fflags +bitexact -movflags +faststart out\melayang-preview.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 out\melayang-master-2160x3840.mp4
+          ffprobe -v error -show_entries stream=width,height -show_entries format=duration,size -of default=noprint_wrappers=1 out\melayang-preview.mp4
+          ffmpeg -y -v error -i out\melayang-master-2160x3840.mp4 -vf "select='eq(n\,46)+eq(n\,142)+eq(n\,232)+eq(n\,336)+eq(n\,453)+eq(n\,552)+eq(n\,664)+eq(n\,787)+eq(n\,912)+eq(n\,1036)+eq(n\,1141)+eq(n\,1246)+eq(n\,1350)+eq(n\,1449)+eq(n\,1548)+eq(n\,1653)+eq(n\,1766)+eq(n\,1882)+eq(n\,2003)',scale=432:768,tile=5x4" -frames:v 1 out\qc-sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: melayang-proof
+          retention-days: 7
+          path: out\*
