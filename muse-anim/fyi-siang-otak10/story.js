@@ -148,47 +148,49 @@ const brainBattery = (p, cx, cy, s, f, frac, label) => {
 // "bohong" f64), pohon natal kecil kiri latar, karpet foreground.
 const sceneHook = (t) => (p) => {
   rect(p, -40, -40, 680, 1080, '#1f6a6e', 2);                            // dinding teal (hero kuning kontras)
-  // pohon natal libur kiri latar
-  p.poly([[92, 300], [140, 430], [44, 430]], '#2e8a3e', 8);
-  p.poly([[92, 380], [156, 540], [28, 540]], '#257a34', 8);
-  rect(p, 80, 540, 24, 40, '#8a5a34', 7);
-  [[92, 350], [70, 430], [118, 460], [92, 510], [60, 520]].forEach(([x, y], i) =>
-    p.ell(x, y, 11, 11, ['#ffd93d', '#e83a4f', '#7ec8f7', '#ff8fa3', '#ffd93d'][i], 5));
-  txt(p, '★', 92, 282, 40, '#ffd93d', 50);
-  // bingkai foto keluarga kanan atas
-  rect(p, 448, 240, 86, 76, '#8a5a34', 8); rect(p, 457, 249, 68, 58, '#ffe9b8', 5);
-  p.ell(478, 282, 12, 15, '#f5c9a0', 5); p.ell(506, 286, 10, 13, '#f5c9a0', 5);
+  // pohon natal libur kiri latar, utuh di atas kabinet (revisi 1: tidak terpotong tepi)
+  rect(p, 62, 452, 66, 108, '#8a5a34', 8);                               // kabinet samping sofa
+  rect(p, 72, 466, 46, 38, '#a86a3e', 6);
+  p.poly([[112, 282], [146, 372], [78, 372]], '#2e8a3e', 8);
+  p.poly([[112, 352], [160, 430], [64, 430]], '#257a34', 8);
+  rect(p, 100, 424, 24, 32, '#8a5a34', 7);
+  [[112, 318], [90, 388], [136, 392], [112, 414]].forEach(([x, y], i) =>
+    p.ell(x, y, 10, 10, ['#ffd93d', '#e83a4f', '#7ec8f7', '#ff8fa3'][i], 5));
+  txt(p, '★', 112, 264, 38, '#ffd93d', 48);
+  // bingkai foto keluarga tengah-atas (revisi 1: digeser dari tepi kanan)
+  rect(p, 262, 232, 76, 68, '#8a5a34', 8); rect(p, 271, 241, 58, 50, '#ffe9b8', 5);
+  p.ell(292, 268, 10, 13, '#f5c9a0', 5); p.ell(316, 272, 9, 11, '#f5c9a0', 5);
   // sofa besar
   rect(p, -40, 560, 680, 190, '#7a2e4a', 10);
   rect(p, -40, 560, 680, 54, '#93395c', 8);
   for (let i = 0; i < 4; i++) p.line([[110 + i * 140, 620], [110 + i * 140, 740]], '#5e2240', 8, false);
-  rect(p, 56, 596, 120, 104, '#ffd93d', 9);                              // bantal sofa
-  p.ell(116, 648, 26, 26, '#e83a4f', 6);
-  // badan hero duduk sofa (kontak dudukan)
-  p.poly([[120, 640], [268, 640], [292, 850], [96, 850]], '#ffd93d', 10);
-  p.ell(194, 660, 72, 34, '#ffd93d', 8);
-  p.line([[138, 700], [92, 810]], '#ffd93d', 38, false);
-  p.ell(88, 824, 30, 25, '#f5c9a0', 9);
-  p.line([[256, 700], [322, 780]], '#ffd93d', 38, false);                // lengan menunjuk TV/otak
-  p.ell(330, 788, 29, 24, '#f5c9a0', 9);
-  headFront(p, 194, 538, 108, t, 1, 'o');                                // wajah besar utuh kiri
+  rect(p, 66, 596, 64, 104, '#ffd93d', 9);                               // bantal sofa kiri hero
+  p.ell(98, 648, 22, 22, '#e83a4f', 6);
+  // badan hero duduk sofa (kontak dudukan), digeser ke tengah agar utuh
+  p.poly([[154, 640], [302, 640], [326, 850], [130, 850]], '#ffd93d', 10);
+  p.ell(228, 660, 72, 34, '#ffd93d', 8);
+  p.line([[172, 700], [126, 810]], '#ffd93d', 38, false);
+  p.ell(122, 824, 30, 25, '#f5c9a0', 9);
+  p.line([[290, 690], [348, 600]], '#ffd93d', 38, false);                // lengan menunjuk otak baterai
+  p.ell(356, 592, 29, 24, '#f5c9a0', 9);
+  headFront(p, 228, 538, 100, t, 1, 'o');                                // wajah besar utuh
   // gelembung pikir kepala -> otak
-  p.ell(312, 486, 13, 10, '#d6ecff', 6); p.ell(338, 472, 17, 13, '#d6ecff', 6);
+  p.ell(314, 452, 10, 7, '#d6ecff', 6); p.ell(322, 482, 13, 10, '#d6ecff', 6);
   const fill = t < 11 ? 0.10 : lerp(0.10, 1, smooth(ramp(t, 11, 34)));
   const blink = t < 11 && Math.floor(t / 4) % 2 === 0;
-  brainBattery(p, 432, 392, 1.42, t, blink ? 0.04 : fill, fill > 0.9 ? '100%' : '10%');
-  // TV kanan bawah: superhero siluet + stempel BOHONG
-  rect(p, 356, 640, 176, 132, '#160f24', 10);
-  rect(p, 366, 650, 156, 112, '#2a4a8a', 6);
-  p.ell(444, 688, 20, 24, '#f5c9a0', 6);                                 // kepala superhero
-  p.poly([[444, 706], [404, 762], [484, 762]], '#e83a4f', 7);            // jubah
-  p.poly([[424, 706], [464, 706], [458, 762], [430, 762]], '#2a6ea8', 6);
-  p.line([[444, 772], [444, 806]], '#160f24', 12, false);
-  p.line([[396, 806], [492, 806]], '#160f24', 12, false);
+  brainBattery(p, 408, 388, 1.02, t, blink ? 0.04 : fill, fill > 0.9 ? '100%' : '10%');
+  // TV kanan bawah: superhero siluet + stempel BOHONG (utuh, tidak terpotong kanan)
+  rect(p, 322, 648, 164, 124, '#160f24', 10);
+  rect(p, 332, 658, 144, 104, '#2a4a8a', 6);
+  p.ell(404, 694, 19, 23, '#f5c9a0', 6);                                 // kepala superhero
+  p.poly([[404, 712], [366, 762], [442, 762]], '#e83a4f', 7);            // jubah
+  p.poly([[386, 712], [422, 712], [417, 762], [391, 762]], '#2a6ea8', 6);
+  p.line([[404, 772], [404, 800]], '#160f24', 12, false);
+  p.line([[362, 800], [446, 800]], '#160f24', 12, false);
   if (t >= 58) {                                                         // stempel menghantam sebelum "bohong"
     const sc = 1 + 0.5 * Math.exp(-(t - 58) * 0.35);
-    const g = p.g; g.save(); g.translate(444, 706); g.rotate(-0.22); g.scale(sc, sc);
-    g.strokeStyle = '#e83a4f'; g.lineWidth = 7; g.strokeRect(-82, -30, 164, 60);
+    const g = p.g; g.save(); g.translate(404, 706); g.rotate(-0.22); g.scale(sc, sc);
+    g.strokeStyle = '#e83a4f'; g.lineWidth = 7; g.strokeRect(-78, -30, 156, 60);
     g.font = '900 44px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillStyle = '#e83a4f'; g.fillText('BOHONG', 0, 2); g.restore();
   }
@@ -228,8 +230,9 @@ const sceneIdent = (f) => (p) => {
       p.ell(d.cx - 21, 448, 17, 17, '#d6ecff', 5); p.ell(d.cx + 21, 448, 17, 17, '#d6ecff', 5); }
     if (d.label === 'FILM') { rect(p, d.cx - 46, 382, 92, 34, '#160f24', 7); // papan clapper film
       for (let i = 0; i < 4; i++) p.poly([[d.cx - 46 + i * 24, 382], [d.cx - 34 + i * 24, 382], [d.cx - 40 + i * 24, 398], [d.cx - 52 + i * 24, 398]], '#ffffff', 4); }
-    p.poly([[d.cx - 66, 706], [d.cx + 66, 706], [d.cx + 74, 776], [d.cx - 74, 776]], '#7a2e4a', 8);
-    txtClean(p, d.label, d.cx, 742, 38, '#ffe9b8', 128);
+    p.poly([[d.cx - 66, 716], [d.cx + 66, 716], [d.cx + 74, 776], [d.cx - 74, 776]], '#7a2e4a', 8); // keset polos
+    rect(p, d.cx - 68, 190, 136, 54, '#7a2e4a', 8);                      // plakat label di atas pintu (revisi 1)
+    txtClean(p, d.label, d.cx, 218, 36, '#ffe9b8', 126);
   });
   p.poly([[-40, 782], [640, 782], [640, 1040], [-40, 1040]], '#5e4630', 8);
   p.poly([[110, 814], [490, 814], [548, 1040], [52, 1040]], '#4a2e6e', 8);
@@ -268,11 +271,17 @@ const sceneAB = (f) => (p) => {
   p.poly([[62, 232], [106, 232], [96, 440], [56, 440]], '#e87a9a', 7);
   rect(p, -40, 520, 680, 220, '#7a2e4a', 10);                            // sofa
   rect(p, -40, 520, 680, 54, '#93395c', 8);
-  rect(p, 84, 560, 300, 150, '#ffffff', 11);                             // bantal besar
+  for (let i = 0; i < 3; i++) p.line([[180 + i * 150, 578], [180 + i * 150, 700]], '#5e2240', 8, false); // jahitan sandaran sofa
+  [[105, 620], [255, 620], [405, 620]].forEach(([x, y]) => p.ell(x, y, 9, 9, '#5e2240', 5)); // kancing sandaran
+  rect(p, 84, 560, 300, 150, '#d96a8a', 11);                             // bantal sofa berwarna (revisi 1, bukan bantal tidur)
+  rect(p, 100, 576, 268, 118, '#e87a9a', 6);
   headFront(p, 234, 622, 102, f, 1, f >= 293 ? 'smile' : 'yawn', f >= 293 ? 'open' : 'closed');
   p.poly([[-40, 730], [330, 694], [640, 744], [640, 1040], [-40, 1040]], '#2a6ea8', 10); // selimut foreground
   p.poly([[-40, 730], [330, 694], [640, 744], [640, 812], [330, 764], [-40, 796]], '#3580bd', 6);
   for (let i = 0; i < 4; i++) p.line([[60 + i * 150, 820], [116 + i * 150, 990]], '#1f5585', 7, false);
+  // sandaran tangan sofa kiri-kanan di depan selimut (revisi 1: terbaca sofa, bukan kasur)
+  rect(p, 40, 560, 92, 220, '#93395c', 10); p.ell(86, 560, 46, 30, '#a84a6e', 8);
+  rect(p, 468, 560, 92, 220, '#93395c', 10); p.ell(514, 560, 46, 30, '#a84a6e', 8);
   // lengan kaos kuning menusuk gelembung
   const poke = smooth(ramp(f, 252, 290));
   p.line([[300, 736], [lerp(360, 428, poke), lerp(700, 540, poke)]], '#ffd93d', 38, false);
@@ -397,8 +406,19 @@ const sceneEnergi = (f) => (p) => {
   const ang = lerp(Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * 0.8, jump);
   p.line([[456, 342], [456 + 52 * Math.cos(ang), 342 + 52 * Math.sin(ang)]], '#e83a4f', 11, false);
   p.ell(456, 342, 11, 11, '#160f24', 6);
-  if (f >= 569) txtClean(p, '20%', 456, 436, 52, '#e83a4f', 130);
-  else txtClean(p, '0%', 456, 436, 44, '#9aa6c8', 110);
+  if (f >= 569) txtClean(p, '20%', 456, 438, 58, '#e83a4f', 140);
+  else txtClean(p, '0%', 456, 438, 48, '#9aa6c8', 120);
+  // menara display timbangan kiri (revisi 1): otak kecil + dial + label 2% besar terbaca
+  rect(p, 96, 566, 24, 276, '#2a6ea8', 8);                               // tiang display ke platform
+  rect(p, 44, 420, 128, 146, '#fff3d6', 10);
+  p.ell(108, 452, 34, 22, '#f28bb4', 7);                                 // otak yang ditimbang (tanpa label mini)
+  p.line([[108, 432], [108, 472]], '#7a2440', 6, false);
+  p.ell(108, 502, 27, 27, '#ffffff', 8);                                 // dial timbangan
+  const sang = lerp(Math.PI * 0.8, Math.PI * 1.05, smooth(ramp(f, 527, 542)));
+  p.line([[108, 502], [108 + 20 * Math.cos(sang), 502 + 20 * Math.sin(sang)]], '#e83a4f', 8, false);
+  p.ell(108, 502, 6, 6, '#160f24', 5);
+  if (f >= 527) txtClean(p, '2%', 108, 548, 54, '#2a6ea8', 110);
+  else txtClean(p, '0%', 108, 548, 46, '#9aa6c8', 100);
   // hero berdiri di timbangan raksasa (kontak kaki jelas)
   p.line([[196, 690], [178, 812]], '#2a4a8a', 40, false);
   p.line([[238, 690], [258, 812]], '#2a4a8a', 40, false);
@@ -410,16 +430,9 @@ const sceneEnergi = (f) => (p) => {
   p.line([[272, 552], [340, 470]], '#ffd93d', 36, false);                // menunjuk meteran
   p.ell(348, 462, 27, 23, '#f5c9a0', 9);
   headFront(p, 218, 424, 84, f, 1, f >= 569 ? 'o' : 'smile');
-  // timbangan: platform + dial + label 2%
+  // platform timbangan (dial + label 2% di menara display kiri, revisi 1)
   rect(p, 92, 842, 252, 44, '#2a6ea8', 10);
   rect(p, 92, 842, 252, 16, '#3580bd', 6);
-  p.ell(218, 928, 62, 52, '#ffffff', 9);
-  const sang = lerp(Math.PI * 0.8, Math.PI * 1.05, smooth(ramp(f, 527, 542)));
-  p.line([[218, 928], [218 + 44 * Math.cos(sang), 928 + 44 * Math.sin(sang)]], '#e83a4f', 9, false);
-  p.ell(218, 928, 9, 9, '#160f24', 5);
-  if (f >= 527) txtClean(p, '2%', 218, 1012, 54, '#2a6ea8', 110);
-  // otak kecil melayang di samping kepala (yang ditimbang 2%)
-  brainBattery(p, 120, 330, 0.62, f, 1, '100%');
   // lantai dapur + karpet foreground
   p.poly([[-40, 886], [640, 886], [640, 1040], [-40, 1040]], '#c8a878', 8);
   for (let i = 0; i < 6; i++) p.line([[40 + i * 110, 896], [10 + i * 110, 1030]], '#a8885e', 6, false);
