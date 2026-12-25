@@ -1,0 +1,108 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,132,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,10,4,2,120,120,520,1
+Style: Hook,Arial,190,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,12,5,8,100,100,260,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.90,Hook,,0,0,0,,{\fs170}CUMA 10% OTAK?\N{\c&H3DD8FF&\fs170}BOHONG BESAR!
+Dialogue: 0,0:00:00.10,0:00:00.33,Cap,,0,0,0,,{\c&H3DD8FF&}Kamu{\c&HFFFFFF&} cuma pakai
+Dialogue: 0,0:00:00.33,0:00:00.53,Cap,,0,0,0,,Kamu {\c&H3DD8FF&}cuma{\c&HFFFFFF&} pakai
+Dialogue: 0,0:00:00.53,0:00:00.72,Cap,,0,0,0,,Kamu cuma {\c&H3DD8FF&}pakai{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.72,0:00:00.99,Cap,,0,0,0,,{\c&H3DD8FF&}sepuluh{\c&HFFFFFF&} persen otak
+Dialogue: 0,0:00:00.99,0:00:01.23,Cap,,0,0,0,,sepuluh {\c&H3DD8FF&}persen{\c&HFFFFFF&} otak
+Dialogue: 0,0:00:01.23,0:00:01.68,Cap,,0,0,0,,sepuluh persen {\c&H3DD8FF&}otak{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.41,0:00:02.66,Cap,,0,0,0,,{\c&H3DD8FF&}Itu{\c&HFFFFFF&} bohong besar
+Dialogue: 0,0:00:02.66,0:00:02.90,Cap,,0,0,0,,Itu {\c&H3DD8FF&}bohong{\c&HFFFFFF&} besar
+Dialogue: 0,0:00:02.90,0:00:03.36,Cap,,0,0,0,,Itu bohong {\c&H3DD8FF&}besar{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.09,0:00:04.41,Cap,,0,0,0,,{\c&H3DD8FF&}Siapa{\c&HFFFFFF&} yang bilang
+Dialogue: 0,0:00:04.41,0:00:04.53,Cap,,0,0,0,,Siapa {\c&H3DD8FF&}yang{\c&HFFFFFF&} bilang
+Dialogue: 0,0:00:04.53,0:00:04.70,Cap,,0,0,0,,Siapa yang {\c&H3DD8FF&}bilang{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.70,0:00:04.85,Cap,,0,0,0,,{\c&H3DD8FF&}ini{\c&HFFFFFF&} ke kamu
+Dialogue: 0,0:00:04.85,0:00:04.92,Cap,,0,0,0,,ini {\c&H3DD8FF&}ke{\c&HFFFFFF&} kamu
+Dialogue: 0,0:00:04.92,0:00:05.33,Cap,,0,0,0,,ini ke {\c&H3DD8FF&}kamu{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.56,0:00:06.05,Cap,,0,0,0,,{\c&H3DD8FF&}guru{\c&HFFFFFF&} teman atau
+Dialogue: 0,0:00:06.27,0:00:06.71,Cap,,0,0,0,,guru {\c&H3DD8FF&}teman{\c&HFFFFFF&} atau
+Dialogue: 0,0:00:06.89,0:00:07.12,Cap,,0,0,0,,guru teman {\c&H3DD8FF&}atau{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.12,0:00:07.48,Cap,,0,0,0,,{\c&H3DD8FF&}film{\c&HFFFFFF&} Komentar Otakmu
+Dialogue: 0,0:00:08.22,0:00:08.91,Cap,,0,0,0,,film {\c&H3DD8FF&}Komentar{\c&HFFFFFF&} Otakmu
+Dialogue: 0,0:00:09.64,0:00:09.99,Cap,,0,0,0,,film Komentar {\c&H3DD8FF&}Otakmu{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.99,0:00:10.46,Cap,,0,0,0,,{\c&H3DD8FF&}malas{\c&HFFFFFF&} atau mitosnya
+Dialogue: 0,0:00:10.63,0:00:10.84,Cap,,0,0,0,,malas {\c&H3DD8FF&}atau{\c&HFFFFFF&} mitosnya
+Dialogue: 0,0:00:10.84,0:00:11.17,Cap,,0,0,0,,malas atau {\c&H3DD8FF&}mitosnya{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.17,0:00:11.29,Cap,,0,0,0,,{\c&H3DD8FF&}yang{\c&HFFFFFF&} ngawur Mitosnya
+Dialogue: 0,0:00:11.29,0:00:11.73,Cap,,0,0,0,,yang {\c&H3DD8FF&}ngawur{\c&HFFFFFF&} Mitosnya
+Dialogue: 0,0:00:12.47,0:00:13.23,Cap,,0,0,0,,yang ngawur {\c&H3DD8FF&}Mitosnya{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.96,0:00:14.14,Cap,,0,0,0,,{\c&H3DD8FF&}Di{\c&HFFFFFF&} lab pemindaian
+Dialogue: 0,0:00:14.14,0:00:14.45,Cap,,0,0,0,,Di {\c&H3DD8FF&}lab{\c&HFFFFFF&} pemindaian
+Dialogue: 0,0:00:14.70,0:00:15.15,Cap,,0,0,0,,Di lab {\c&H3DD8FF&}pemindaian{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.15,0:00:15.33,Cap,,0,0,0,,{\c&H3DD8FF&}tidak{\c&HFFFFFF&} menemukan satu
+Dialogue: 0,0:00:15.33,0:00:15.71,Cap,,0,0,0,,tidak {\c&H3DD8FF&}menemukan{\c&HFFFFFF&} satu
+Dialogue: 0,0:00:15.71,0:00:15.93,Cap,,0,0,0,,tidak menemukan {\c&H3DD8FF&}satu{\c&HFFFFFF&}
+Dialogue: 0,0:00:15.93,0:00:16.19,Cap,,0,0,0,,{\c&H3DD8FF&}wilayah{\c&HFFFFFF&} otak pun
+Dialogue: 0,0:00:16.19,0:00:16.40,Cap,,0,0,0,,wilayah {\c&H3DD8FF&}otak{\c&HFFFFFF&} pun
+Dialogue: 0,0:00:16.40,0:00:16.55,Cap,,0,0,0,,wilayah otak {\c&H3DD8FF&}pun{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.55,0:00:16.68,Cap,,0,0,0,,{\c&H3DD8FF&}yang{\c&HFFFFFF&} selalu mati
+Dialogue: 0,0:00:16.68,0:00:16.93,Cap,,0,0,0,,yang {\c&H3DD8FF&}selalu{\c&HFFFFFF&} mati
+Dialogue: 0,0:00:16.93,0:00:17.36,Cap,,0,0,0,,yang selalu {\c&H3DD8FF&}mati{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.09,0:00:18.45,Cap,,0,0,0,,{\c&H3DD8FF&}Bahkan{\c&HFFFFFF&} saat tidur
+Dialogue: 0,0:00:18.45,0:00:18.62,Cap,,0,0,0,,Bahkan {\c&H3DD8FF&}saat{\c&HFFFFFF&} tidur
+Dialogue: 0,0:00:18.62,0:00:19.04,Cap,,0,0,0,,Bahkan saat {\c&H3DD8FF&}tidur{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.27,0:00:19.56,Cap,,0,0,0,,{\c&H3DD8FF&}seluruh{\c&HFFFFFF&} otakmu tetap
+Dialogue: 0,0:00:19.56,0:00:19.88,Cap,,0,0,0,,seluruh {\c&H3DD8FF&}otakmu{\c&HFFFFFF&} tetap
+Dialogue: 0,0:00:19.88,0:00:20.10,Cap,,0,0,0,,seluruh otakmu {\c&H3DD8FF&}tetap{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.10,0:00:20.36,Cap,,0,0,0,,{\c&H3DD8FF&}aktif{\c&HFFFFFF&} bekerja Beratnya
+Dialogue: 0,0:00:20.36,0:00:20.91,Cap,,0,0,0,,aktif {\c&H3DD8FF&}bekerja{\c&HFFFFFF&} Beratnya
+Dialogue: 0,0:00:21.65,0:00:21.98,Cap,,0,0,0,,aktif bekerja {\c&H3DD8FF&}Beratnya{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.98,0:00:22.19,Cap,,0,0,0,,{\c&H3DD8FF&}cuma{\c&HFFFFFF&} dua persen
+Dialogue: 0,0:00:22.19,0:00:22.32,Cap,,0,0,0,,cuma {\c&H3DD8FF&}dua{\c&HFFFFFF&} persen
+Dialogue: 0,0:00:22.32,0:00:22.56,Cap,,0,0,0,,cuma dua {\c&H3DD8FF&}persen{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.56,0:00:23.11,Cap,,0,0,0,,{\c&H3DD8FF&}badanmu{\c&HFFFFFF&} tapi membakar
+Dialogue: 0,0:00:23.36,0:00:23.59,Cap,,0,0,0,,badanmu {\c&H3DD8FF&}tapi{\c&HFFFFFF&} membakar
+Dialogue: 0,0:00:23.59,0:00:23.94,Cap,,0,0,0,,badanmu tapi {\c&H3DD8FF&}membakar{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.94,0:00:24.09,Cap,,0,0,0,,{\c&H3DD8FF&}dua{\c&HFFFFFF&} puluh persen
+Dialogue: 0,0:00:24.09,0:00:24.24,Cap,,0,0,0,,dua {\c&H3DD8FF&}puluh{\c&HFFFFFF&} persen
+Dialogue: 0,0:00:24.24,0:00:24.48,Cap,,0,0,0,,dua puluh {\c&H3DD8FF&}persen{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.48,0:00:25.07,Cap,,0,0,0,,{\c&H3DD8FF&}energimu{\c&HFFFFFF&} Kalau sembilan
+Dialogue: 0,0:00:25.82,0:00:26.00,Cap,,0,0,0,,energimu {\c&H3DD8FF&}Kalau{\c&HFFFFFF&} sembilan
+Dialogue: 0,0:00:26.00,0:00:26.30,Cap,,0,0,0,,energimu Kalau {\c&H3DD8FF&}sembilan{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.30,0:00:26.42,Cap,,0,0,0,,{\c&H3DD8FF&}puluh{\c&HFFFFFF&} persen nganggur
+Dialogue: 0,0:00:26.42,0:00:26.66,Cap,,0,0,0,,puluh {\c&H3DD8FF&}persen{\c&HFFFFFF&} nganggur
+Dialogue: 0,0:00:26.66,0:00:27.12,Cap,,0,0,0,,puluh persen {\c&H3DD8FF&}nganggur{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.36,0:00:27.63,Cap,,0,0,0,,{\c&H3DD8FF&}cedera{\c&HFFFFFF&} kecil tidak
+Dialogue: 0,0:00:27.63,0:00:27.90,Cap,,0,0,0,,cedera {\c&H3DD8FF&}kecil{\c&HFFFFFF&} tidak
+Dialogue: 0,0:00:27.90,0:00:28.09,Cap,,0,0,0,,cedera kecil {\c&H3DD8FF&}tidak{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.09,0:00:28.26,Cap,,0,0,0,,{\c&H3DD8FF&}akan{\c&HFFFFFF&} terasa Nyatanya
+Dialogue: 0,0:00:28.26,0:00:28.75,Cap,,0,0,0,,akan {\c&H3DD8FF&}terasa{\c&HFFFFFF&} Nyatanya
+Dialogue: 0,0:00:29.49,0:00:30.15,Cap,,0,0,0,,akan terasa {\c&H3DD8FF&}Nyatanya{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.36,0:00:30.67,Cap,,0,0,0,,{\c&H3DD8FF&}hampir{\c&HFFFFFF&} semua area
+Dialogue: 0,0:00:30.67,0:00:30.91,Cap,,0,0,0,,hampir {\c&H3DD8FF&}semua{\c&HFFFFFF&} area
+Dialogue: 0,0:00:30.91,0:00:31.06,Cap,,0,0,0,,hampir semua {\c&H3DD8FF&}area{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.06,0:00:31.48,Cap,,0,0,0,,{\c&H3DD8FF&}rusak{\c&HFFFFFF&} ada kemampuan
+Dialogue: 0,0:00:31.66,0:00:31.86,Cap,,0,0,0,,rusak {\c&H3DD8FF&}ada{\c&HFFFFFF&} kemampuan
+Dialogue: 0,0:00:31.86,0:00:32.22,Cap,,0,0,0,,rusak ada {\c&H3DD8FF&}kemampuan{\c&HFFFFFF&}
+Dialogue: 0,0:00:32.22,0:00:32.66,Cap,,0,0,0,,{\c&H3DD8FF&}hilang{\c&HFFFFFF&} Kirim ke
+Dialogue: 0,0:00:33.39,0:00:33.64,Cap,,0,0,0,,hilang {\c&H3DD8FF&}Kirim{\c&HFFFFFF&} ke
+Dialogue: 0,0:00:33.64,0:00:33.69,Cap,,0,0,0,,hilang Kirim {\c&H3DD8FF&}ke{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.69,0:00:34.03,Cap,,0,0,0,,{\c&H3DD8FF&}saudara{\c&HFFFFFF&} yang libur
+Dialogue: 0,0:00:34.03,0:00:34.14,Cap,,0,0,0,,saudara {\c&H3DD8FF&}yang{\c&HFFFFFF&} libur
+Dialogue: 0,0:00:34.14,0:00:34.34,Cap,,0,0,0,,saudara yang {\c&H3DD8FF&}libur{\c&HFFFFFF&}
+Dialogue: 0,0:00:34.34,0:00:34.57,Cap,,0,0,0,,{\c&H3DD8FF&}ini{\c&HFFFFFF&} masih percaya
+Dialogue: 0,0:00:34.57,0:00:34.80,Cap,,0,0,0,,ini {\c&H3DD8FF&}masih{\c&HFFFFFF&} percaya
+Dialogue: 0,0:00:34.80,0:00:35.11,Cap,,0,0,0,,ini masih {\c&H3DD8FF&}percaya{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.11,0:00:35.29,Cap,,0,0,0,,{\c&H3DD8FF&}film{\c&HFFFFFF&} itu Jadi
+Dialogue: 0,0:00:35.29,0:00:35.68,Cap,,0,0,0,,film {\c&H3DD8FF&}itu{\c&HFFFFFF&} Jadi
+Dialogue: 0,0:00:36.41,0:00:36.68,Cap,,0,0,0,,film itu {\c&H3DD8FF&}Jadi{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.68,0:00:36.86,Cap,,0,0,0,,{\c&H3DD8FF&}kamu{\c&HFFFFFF&} tidak cuma
+Dialogue: 0,0:00:36.86,0:00:37.06,Cap,,0,0,0,,kamu {\c&H3DD8FF&}tidak{\c&HFFFFFF&} cuma
+Dialogue: 0,0:00:37.06,0:00:37.24,Cap,,0,0,0,,kamu tidak {\c&H3DD8FF&}cuma{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.24,0:00:37.45,Cap,,0,0,0,,{\c&H3DD8FF&}pakai{\c&HFFFFFF&} sepuluh persen
+Dialogue: 0,0:00:37.45,0:00:37.75,Cap,,0,0,0,,pakai {\c&H3DD8FF&}sepuluh{\c&HFFFFFF&} persen
+Dialogue: 0,0:00:37.75,0:00:37.96,Cap,,0,0,0,,pakai sepuluh {\c&H3DD8FF&}persen{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.96,0:00:38.40,Cap,,0,0,0,,{\c&H3DD8FF&}otak{\c&HFFFFFF&}
