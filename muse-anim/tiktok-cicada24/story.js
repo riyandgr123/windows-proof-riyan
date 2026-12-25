@@ -111,7 +111,10 @@ const book = (p,cx,cy,w,h,cover='#5a2e1e') => {
 };
 const glyphs = (p,x,y,n,col='#5a4632') => { for(let i=0;i<n;i++){
   const gx=x+(i%6)*44, gy=y+Math.floor(i/6)*52;
-  p.arc(gx,gy,15,19,0,300,7,col); p.line([[gx+12,gy-16],[gx+20,gy+14]],col,6,false); } };
+  p.line([[gx,gy-20],[gx,gy+20]],col,7,false);
+  if(i%3===0){ p.line([[gx,gy-18],[gx+18,gy-4]],col,6,false); p.line([[gx,gy-2],[gx+18,gy+12]],col,6,false); }
+  else if(i%3===1){ p.line([[gx,gy-16],[gx+17,gy]],col,6,false); p.line([[gx+17,gy],[gx,gy+16]],col,6,false); }
+  else { p.line([[gx,gy-18],[gx-16,gy-2]],col,6,false); p.line([[gx,gy+2],[gx+16,gy+18]],col,6,false); } } };
 const post = (p,cx,cy,w,h) => {
   p.poly([[cx-w/2,cy-h/2],[cx+w/2,cy-h/2],[cx+w/2,cy+h/2],[cx-w/2,cy+h/2]],'#6e4a2a',14);
   p.line([[cx-w/4,cy-h/2+10],[cx-w/4,cy+h/2-10]],'#4a2e18',8,false);
@@ -179,8 +182,8 @@ const drawTelescope = (f) => (p) => {
 };
 const drawEhman = (f) => (p) => {
   if (f < 470) { panel(p,300,500,520,660,'#10261c');
-    book(p,185,470,240,300); glyphs(p,110,400,12);
-    phone(p,430,470,0.95);
+    book(p,170,470,215,280); glyphs(p,100,405,12);
+    phone(p,435,465,1.18);
     txt(p,'KODE BUKU',185,740,38,'#7df9ff');
     txt(p,'TELEPON',430,740,38,'#ffe98a');
     txt(p,'PETUNJUKNYA...',300,205,44,'#ff8fa3');
@@ -191,10 +194,13 @@ const drawEhman = (f) => (p) => {
 };
 const drawFact = (f) => (p) => {
   if (f < 700) { panel(p,300,500,520,660,'#0a2e3a');
-    txt(p,'SITUS',300,280,72,'#7df9ff'); txt(p,'TERSEMBUNYI',300,375,56,'#ffffff');
-    txt(p,'DITANYA SOAL:',300,520,42,'#ffe98a');
-    txt(p,'KEBEBASAN + PRIVASI',300,620,34,'#ff8fa3');
-    cicada(p,300,770,0.45);
+    p.poly([[90,235],[510,235],[510,300],[90,300]],'#1c2436',8);
+    p.dot(125,268,13,'#ff5c3a'); p.dot(165,268,13,'#ffe98a'); p.dot(205,268,13,'#2ea86a');
+    txt(p,'.onion',385,268,40,'#7df9ff');
+    txt(p,'SITUS TERSEMBUNYI',300,375,48,'#ffffff');
+    cicada(p,300,520,0.62);
+    txt(p,'DITANYA SOAL:',300,685,40,'#ffe98a');
+    txt(p,'KEBEBASAN + PRIVASI',300,760,36,'#ff8fa3');
   } else { panel(p,300,500,520,660,'#2a1a08');
     txt(p,'2013',175,430,84,'#ffe98a'); txt(p,'2014',425,430,84,'#7df9ff');
     txt(p,'BABAK BARU',300,255,58,'#ff8fa3');
@@ -213,18 +219,18 @@ const drawFrequency = (f) => (p) => {
     txt(p,'LALU HILANG...',300,785,50,'#7df9ff'); }
 };
 const drawTheory = (f) => (p) => { panel(p,300,500,540,680,'#101a38');
-  txt(p,'INTELIJEN?',160,330,36,'#ff8fa3');
-  p.arc(165,520,72,72,0,360,12,'#e83a4f'); txt(p,'?',165,520,88,'#ffffff');
-  txt(p,'PERKUMPULAN',450,300,32,'#7df9ff'); txt(p,'RAHASIA?',450,360,36,'#7df9ff');
-  cicada(p,445,560,0.62);
+  txt(p,'INTELIJEN?',160,320,42,'#ff8fa3');
+  p.arc(165,530,88,88,0,360,14,'#e83a4f'); txt(p,'?',165,530,108,'#ffffff');
+  txt(p,'PERKUMPULAN',450,295,36,'#7df9ff'); txt(p,'RAHASIA?',450,355,42,'#7df9ff');
+  cicada(p,445,555,0.8);
   txt(p,'TEORI',300,205,72,'#ffe98a');
   txt(p,'BELUM TERBUKTI',300,800,44,'#ffffff'); };
-const drawDebate = (f) => (p) => { const bob=Math.sin(f*0.16)*14;
-  panel(p,145,430+bob,230,330,'#4a2418'); txt(p,'INTEL?',145,360+bob,40,'#ffb46c');
-  txt(p,'?',145,540+bob,110,'#ff8fa3');
-  panel(p,455,430-bob,230,330,'#12365e'); txt(p,'RAHASIA?',455,360-bob,36,'#7df9ff');
-  cicada(p,455,500-bob,0.5);
-  txt(p,'VS',300,430,34,'#ffe98a'); };
+const drawDebate = (f) => (p) => { const bob=Math.sin(f*0.16)*12;
+  panel(p,150,500+bob,260,500,'#4a2418'); txt(p,'INTEL?',150,330+bob,52,'#ffb46c');
+  txt(p,'?',150,560+bob,170,'#ff8fa3');
+  panel(p,450,500-bob,260,500,'#12365e'); txt(p,'RAHASIA?',450,330-bob,46,'#7df9ff');
+  cicada(p,450,540-bob,0.72);
+  txt(p,'VS',300,500,44,'#ffe98a'); };
 export const fxAt = (f, T) => {
   const S = shotAt(f), bucket = Math.floor(f / 6);
   const P = (name, draw, pos, s) => FX(`${name}-${bucket}`, draw, pos, s, { order: 6 });
