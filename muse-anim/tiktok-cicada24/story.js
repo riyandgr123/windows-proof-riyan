@@ -197,7 +197,7 @@ const drawFact = (f) => (p) => {
     p.poly([[90,235],[510,235],[510,300],[90,300]],'#1c2436',8);
     p.dot(125,268,13,'#ff5c3a'); p.dot(165,268,13,'#ffe98a'); p.dot(205,268,13,'#2ea86a');
     txt(p,'.onion',385,268,40,'#7df9ff');
-    txt(p,'SITUS TERSEMBUNYI',300,375,48,'#ffffff');
+    txt(p,'SITUS TERSEMBUNYI',300,375,39,'#ffffff');
     cicada(p,300,520,0.62);
     txt(p,'DITANYA SOAL:',300,685,40,'#ffe98a');
     txt(p,'KEBEBASAN + PRIVASI',300,760,36,'#ff8fa3');
