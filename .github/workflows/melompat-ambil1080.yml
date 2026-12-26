@@ -1,0 +1,37 @@
+name: Melompat ambil1080 ep05
+
+on:
+  push:
+    paths:
+      - ".github/workflows/melompat-ambil1080.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ambil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: melompat-proof
+          run-id: 51934673141
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: proof
+      - name: Chunk preview1080 base64 dan commit balik
+        run: |
+          ls -la proof
+          mkdir -p melompat-results1080
+          split -b 700000 -d -a 3 proof/di-kota-ini-semua-orang-wajib-melompat-kecuali-aku.mp4 melompat-results1080/part-
+          for f in melompat-results1080/part-*; do base64 -w0 "$f" > "$f.b64.txt"; rm "$f"; done
+          sha256sum proof/di-kota-ini-semua-orang-wajib-melompat-kecuali-aku.mp4 > melompat-results1080/sha256.txt
+          wc -c proof/di-kota-ini-semua-orang-wajib-melompat-kecuali-aku.mp4 >> melompat-results1080/sha256.txt
+          ls melompat-results1080 | wc -l >> melompat-results1080/sha256.txt
+          git config user.name "melompat-ep05"
+          git config user.email "actions@github.com"
+          git add melompat-results1080
+          git commit -m "Melompat ep05 preview1080 chunks dari artifact run 51934673141"
+          for i in 1 2 3; do git push origin HEAD:main && break; git fetch origin main; git rebase origin/main; done
