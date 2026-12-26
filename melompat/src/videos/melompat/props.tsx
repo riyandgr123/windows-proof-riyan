@@ -125,7 +125,7 @@ const GoldBell = ({ p, rz = 0, s = 1, t = 0, sparkle = true }: any) => (
     <Cone p={[0, 0.02, 0]} r={0.42} h={0.62} color="#ffd93b" />
     <Cyl p={[0, -0.3, 0]} r={0.46} h={0.13} color="#f7c948" emissive="#d4a017" />
     <Ball p={[0, -0.36, 0]} r={0.13} color="#ff8c42" emissive="#ff7b2e" />
-    {sparkle && [[-0.48, 0.34], [0.5, 0.22], [0.46, -0.32]].map(([dx, dy], i) => (
+    {sparkle && [[-0.18, 0.52], [0.5, 0.28], [0.48, -0.3]].map(([dx, dy], i) => (
       <group key={i} position={[dx, dy, 0.06]} rotation={[0, 0, t * 3 + i]}>
         <Box p={[0, 0, 0]} s={[0.04, 0.16, 0.03]} color="#fff3b0" emissive="#ffdf5e" />
         <Box p={[0, 0, 0]} s={[0.16, 0.04, 0.03]} color="#fff3b0" emissive="#ffdf5e" />
@@ -273,10 +273,10 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
           dipegang dua tangan, roti menari kecil di atas nampan */}
       {leo && <>
         <group position={[leo.p[0], leo.p[1], leo.p[2]]}>
-          <Cyl p={[0, 1.98, 0]} r={0.29} h={0.22} color="#ffffff" />
-          <Ball p={[0, 2.14, 0]} r={0.32} color="#ffffff" sy={0.72} />
+          <Cyl p={[0, 1.44, 0]} r={0.27} h={0.2} color="#ffffff" />
+          <Ball p={[0, 1.6, 0]} r={0.3} color="#ffffff" sy={0.72} />
         </group>
-        <group position={[leo.p[0], leo.p[1] + 0.88, leo.p[2] + 0.55]}
+        <group position={[leo.p[0], leo.p[1] + 0.62, leo.p[2] + 0.52]}
           rotation={[Math.sin(t * 7) * 0.05, 0, Math.sin(t * 5.3) * 0.06]}>
           <Box p={[0, 0, 0]} s={[1.05, 0.08, 0.62]} color="#8d959e" />
           {[-0.32, 0, 0.32].map((dx, i) => (
@@ -384,7 +384,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       // fase 1 jatuh memantul di tanah depan panggung, fase 2
       // menggelinding masuk mulut kolong sampai posisi BELL_UNDER
       const k1 = clamp01(k / 0.55), k2 = clamp01((k - 0.55) / 0.45);
-      const bx = k < 0.55 ? lerp(1.18, 0.85, k1) : lerp(0.85, BELL_UNDER[0], k2);
+      const bx = k < 0.55 ? lerp(1.02, 0.85, k1) : lerp(0.85, BELL_UNDER[0], k2);
       const by = k < 0.55
         ? lerp(1.45, 0.42, k1 * k1) + Math.abs(Math.sin(k1 * Math.PI * 2)) * 0.3 * (1 - k1)
         : 0.42;
@@ -394,15 +394,15 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <TextSign p={[0, 4.0, -2.75]} lines={['LONCENG', 'JATUH!']} w={1.4} bg="#f7c948" fg="#7e5109" post={false} />
       <Officer c={dad} />
       <GoldBell p={[bx, by, bz]} rz={k < 0.55 ? lerp(-0.12, 0.3, k1) : Math.sin(k2 * Math.PI * 3) * 0.18 * (1 - k2)}
-        s={lerp(0.85, 0.95, k)} t={t} sparkle={k < 0.9} />
+        s={lerp(0.85, 0.95, k)} t={t} sparkle={false} />
       {dust}
     </>); }
     case 13: { const leo = byWho('leo'); const maya = byWho('maya'); return (<>
       <StageDeck t={t} />
       <TextSign p={[0, 4.0, -2.75]} lines={['MENTOK', 'ATAPNYA!']} w={1.4} bg="#5d6d9e" fg="#ffffff" post={false} />
       {/* bintang benturan di balok atap kolong, di samping kepala */}
-      {leo && leo.hopH > 0.12 && <Burst p={[leo.p[0] - 0.48, 1.5, -1.55]} t={t} s={0.5} />}
-      {maya && maya.hopH > 0.12 && <Burst p={[maya.p[0] + 0.48, 1.5, -1.55]} t={t} s={0.5} />}
+      {leo && leo.hopH > 0.3 && <Burst p={[leo.p[0] - 0.52, 1.62, -1.45]} t={t} s={0.5} />}
+      {maya && maya.hopH > 0.3 && <Burst p={[maya.p[0] + 0.52, 1.62, -1.45]} t={t} s={0.5} />}
       {dust}
     </>); }
     case 14: return (<>

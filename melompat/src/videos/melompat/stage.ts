@@ -41,7 +41,7 @@ export const SHOTS: Record<number, Cast[]> = {
     c('sam', -0.62, -3.15, 'smile', 0.06, { hover: 0.65, hopPhase: 0.33 }),
     c('kid', 0.68, -1.05, 'wow', 0.38, { lookAmp: 0.7 })],
   // 4 tukang roti (leo) melompat bawa nampan, roti menari (props)
-  4: [c('leo', -0.42, -1.55, 'grin', 0.38, { hover: 0.6, arms: { flex: 1.1, abd: 0, elbow: 0.1 } }),
+  4: [c('leo', -0.42, -1.55, 'grin', 0.38, { hover: 0.6, arms: { flex: 1.0, abd: 0, elbow: 0.1 } }),
     c('kid', 0.68, -0.9, 'wow', 0.36, { lookAmp: 0.75 }),
     c('maya', 1.08, -2.55, 'smile', 0.45, { hover: 0.8 })],
   // 5 nenek pogo di pasar (mom + tongkat pogo props)
@@ -77,16 +77,16 @@ export const SHOTS: Record<number, Cast[]> = {
     c('maya', 1.12, -1.3, 'grin', 0.35, { wave: 0.7, hover: 0.9 })],
   // 12 lonceng jatuh menggelinding ke kolong panggung (props)
   12: [c('kid', -0.85, -0.65, 'wow', 0.32, { lookAmp: 0.9 }),
-    c('dad', 0.75, -0.95, 'scared', 0.12, { hover: 0.55, tremble: true }),
+    c('dad', 0.62, -0.95, 'scared', 0.12, { hover: 0.55, tremble: true }),
     c('leo', -1.18, -1.35, 'scared', 0.3, { hover: 0.7 })],
   // 13 warga melompat mencoba masuk kolong, kepala mentok atap
-  13: [c('leo', -0.8, -1.45, 'scared', 0.04, { hover: 0.5, hopPhase: -0.08, kneel: 0.4, tremble: true, pitch: -0.8, arms: { flex: 0.3, abd: 0.3, elbow: 0.1 } }),
-    c('maya', 0.95, -1.45, 'scared', 0.04, { hover: 0.5, hopPhase: -0.45, kneel: 0.4, tremble: true, pitch: -0.8, arms: { flex: 0.3, abd: 0.3, elbow: 0.1 } }),
-    c('kid', -1.05, -0.3, 'worried', 0.28, { lookAmp: 0.9 })],
+  13: [c('leo', -0.72, -1.05, 'scared', 0.04, { hover: 0.72, hopPhase: 0.05, tremble: true, pitch: 0.35, arms: { flex: 1.2, abd: 0.05, elbow: 0.08 } }),
+    c('maya', 0.85, -1.05, 'scared', 0.04, { hover: 0.72, hopPhase: -0.32, tremble: true, pitch: 0.35, arms: { flex: 1.2, abd: 0.05, elbow: 0.08 } }),
+    c('kid', -1.18, -0.25, 'worried', 0.28, { lookAmp: 0.9 })],
   // 14 petugas melompat berputar-putar, tak bisa menunduk masuk
   14: [c('dad', 0.45, -1.55, 'angry', 0.06, { hover: 0.65, kneel: 0.3, tremble: true, spin: 1, pitch: 0.45, arms: { flex: 1.1, abd: 0.05, elbow: 0.08 } }),
     c('kid', -0.9, -0.5, 'worried', 0.3, { lookAmp: 0.85 }),
-    c('leo', -1.05, -1.1, 'scared', 0.25, { hover: 0.7 })],
+    c('leo', -1.1, -0.95, 'scared', 0.25, { hover: 0.7 })],
   // 15 adik menunggu DI ATAS panggung (baseY=deck), lompat kecil sedih
   15: [c('nina', -0.9, -1.95, 'sad', 0.05, { hover: 0.12, hopPhase: -0.35, baseY: 1.64, tremble: true }),
     c('sam', 0.85, -1.95, 'scared', 0.05, { hover: 0.14, hopPhase: -0.72, baseY: 1.64, tremble: true }),
@@ -96,8 +96,8 @@ export const SHOTS: Record<number, Cast[]> = {
     c('leo', 1.0, -1.25, 'scared', 0.15, { hover: 0.75 })],
   // 17 KLIMAKS: hero menunduk jalan pelan masuk kolong, meraih lonceng
   17: [c('kid', -0.2, -2.8, 'smile', 0.1, { kneel: 1, lookAmp: 0.25, pitch: 0.78, arms: { flex: 1.6, abd: 0.05, elbow: 0.05 } }),
-    c('leo', -1.28, -1.55, 'wow', 0.12, { hover: 0.7 }),
-    c('maya', 1.28, -1.55, 'wow', 0.12, { hover: 0.75 })],
+    c('leo', -1.15, -1.5, 'wow', 0.12, { hover: 0.7 }),
+    c('maya', 1.15, -1.5, 'wow', 0.12, { hover: 0.75 })],
   // 18 lonceng berbunyi: hero bangkit angkat lonceng, semua bersorak
   18: [c('kid', 0.1, -1.1, 'grin', 0.28, { armLift: true, lookAmp: 0.3 }),
     c('nina', -0.82, -1.95, 'laugh', 0.08, { wave: 0.9, hover: 0.22, baseY: 1.64 }),
