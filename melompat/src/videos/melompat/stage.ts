@@ -27,10 +27,10 @@ const c = (who: string, x: number, z: number, expr: string, speed = 0.45, extra:
 
 export const SHOTS: Record<number, Cast[]> = {
   // 1 hook: papan aturan + warga melompat besar, hero jalan pelan
-  1: [c('kid', -0.4, -0.3, 'wow', 0.36, { lookAmp: 0.5, wave: 0.55 }),
-    c('leo', 0.82, -1.1, 'grin', 0.4, { hover: 1.12, hopPhase: 0.64 }),
-    c('maya', 1.05, -2.45, 'smile', 0.4, { hover: 1.05, hopPhase: 0.27 }),
-    c('sam', 0.25, -2.8, 'grin', 0.4, { hover: 1.0, hopPhase: 0.9 })],
+  1: [c('kid', -0.3, -0.25, 'wow', 0.3, { lookAmp: 0.5, wave: 0.55 }),
+    c('leo', 0.92, -1.0, 'grin', 0.22, { hover: 1.18, hopPhase: -0.356 }),
+    c('maya', 0.22, -2.05, 'smile', 0.25, { hover: 1.05, hopPhase: -0.726 }),
+    c('sam', -0.95, -1.05, 'grin', 0.22, { hover: 1.12, hopPhase: -0.096 })],
   // 2 harga: petugas melompat ambil koin hero yang jalan biasa
   2: [c('dad', 0.32, -0.85, 'angry', 0.14, { wave: 0.9, hover: 0.62 }),
     c('kid', -0.88, -1.25, 'worried', 0.32, { lookAmp: 0.8 }),
@@ -41,17 +41,17 @@ export const SHOTS: Record<number, Cast[]> = {
     c('sam', -0.62, -3.15, 'smile', 0.06, { hover: 0.65, hopPhase: 0.33 }),
     c('kid', 0.68, -1.05, 'wow', 0.38, { lookAmp: 0.7 })],
   // 4 tukang roti (leo) melompat bawa nampan, roti menari (props)
-  4: [c('leo', -0.42, -1.55, 'grin', 0.38, { hover: 0.6, arms: { flex: 1.0, abd: 0, elbow: 0.1 } }),
-    c('kid', 0.68, -0.9, 'wow', 0.36, { lookAmp: 0.75 }),
-    c('maya', 1.08, -2.55, 'smile', 0.45, { hover: 0.8 })],
+  4: [c('leo', -0.55, -1.25, 'grin', 0.3, { hover: 0.52, hopPhase: 0.021, arms: { flex: 0.72, abd: 0, elbow: 0.08 } }),
+    c('kid', 0.68, -0.85, 'wow', 0.34, { lookAmp: 0.75 }),
+    c('maya', 1.0, -2.3, 'smile', 0.42, { hover: 0.8, hopPhase: 0.266 })],
   // 5 nenek pogo di pasar (mom + tongkat pogo props)
   5: [c('mom', -0.38, -1.75, 'grin', 0.32, { hover: 0.9, arms: { flex: 1.15, abd: 0, elbow: 0.08 } }),
     c('kid', 0.62, -1.0, 'wow', 0.36, { lookAmp: 0.85 }),
     c('sam', 1.08, -2.85, 'smile', 0.45, { hover: 0.7 })],
   // 6 polisi lalu lintas melompat di persimpangan
-  6: [c('dad', 0.1, -1.9, 'grin', 0.1, { hover: 0.85, wave: 0.95 }),
-    c('kid', -0.85, -0.8, 'wow', 0.34, { lookAmp: 0.8 }),
-    c('leo', 1.05, -2.7, 'smile', 0.45, { hover: 0.75 })],
+  6: [c('dad', 0.05, -1.55, 'grin', 0.06, { hover: 0.82, hopPhase: 0.069, wave: 0.95 }),
+    c('kid', -0.85, -0.75, 'wow', 0.3, { lookAmp: 0.8 }),
+    c('leo', 0.98, -1.95, 'smile', 0.3, { hover: 0.78, hopPhase: 0.27 })],
   // 7 papan aturan JANGAN BERJALAN BIASA
   7: [c('kid', -0.55, -0.9, 'wow', 0.3, { wave: 0.7, lookAmp: 0.6 }),
     c('leo', 0.62, -2.5, 'grin', 0.45, { hover: 0.85 }),
@@ -71,22 +71,22 @@ export const SHOTS: Record<number, Cast[]> = {
   10: [c('mom', -0.5, -0.5, 'smile', 0.08, { hover: 0.3, wave: 0.45 }),
     c('kid', 0.62, -0.65, 'neutral', 0.24, { lookAmp: 0.55 })],
   // 11 festival: petugas melompat membawa lonceng emas besar
-  11: [c('kid', -0.85, -0.65, 'wow', 0.36, { lookAmp: 0.9 }),
-    c('dad', 0.1, -1.15, 'grin', 0.28, { hover: 0.65, arms: { flex: 2.0, abd: 0.05, elbow: 0.1 } }),
-    c('leo', -1.12, -1.35, 'grin', 0.4, { wave: 0.7, hover: 0.85 }),
-    c('maya', 1.12, -1.3, 'grin', 0.35, { wave: 0.7, hover: 0.9 })],
+  11: [c('kid', -0.85, -0.6, 'wow', 0.34, { lookAmp: 0.9 }),
+    c('dad', 0.12, -1.35, 'grin', 0.18, { hover: 0.55, hopPhase: -0.327, arms: { flex: 1.25, abd: 0.05, elbow: 0.08 } }),
+    c('leo', -1.05, -1.6, 'grin', 0.35, { wave: 0.7, hover: 0.85, hopPhase: 0.279 }),
+    c('maya', 1.05, -1.6, 'grin', 0.32, { wave: 0.7, hover: 0.9, hopPhase: -0.085 })],
   // 12 lonceng jatuh menggelinding ke kolong panggung (props)
-  12: [c('kid', -0.85, -0.65, 'wow', 0.32, { lookAmp: 0.9 }),
-    c('dad', 0.62, -0.95, 'scared', 0.12, { hover: 0.55, tremble: true }),
-    c('leo', -1.18, -1.35, 'scared', 0.3, { hover: 0.7 })],
+  12: [c('kid', -0.84, -0.65, 'wow', 0.16, { lookAmp: 0.9 }),
+    c('dad', 0.48, -1.2, 'scared', 0.04, { hover: 0.35, hopPhase: -0.294, tremble: true, arms: { flex: 1.25, abd: 0.05, elbow: 0.08 } }),
+    c('leo', 1.18, -2.05, 'scared', 0.25, { hover: 0.7, hopPhase: 0.297 })],
   // 13 warga melompat mencoba masuk kolong, kepala mentok atap
-  13: [c('leo', -0.72, -1.05, 'scared', 0.04, { hover: 0.72, hopPhase: 0.05, tremble: true, pitch: 0.35, arms: { flex: 1.2, abd: 0.05, elbow: 0.08 } }),
-    c('maya', 0.85, -1.05, 'scared', 0.04, { hover: 0.72, hopPhase: -0.32, tremble: true, pitch: 0.35, arms: { flex: 1.2, abd: 0.05, elbow: 0.08 } }),
-    c('kid', -1.18, -0.25, 'worried', 0.28, { lookAmp: 0.9 })],
+  13: [c('leo', -0.38, -2.1, 'scared', 0.02, { hover: 0.32, hopPhase: 0.078, tremble: true, pitch: 0.5, arms: { flex: 1.2, abd: 0.05, elbow: 0.08 } }),
+    c('maya', 0.82, -1.5, 'scared', 0.02, { hover: 0, tremble: true, arms: { flex: 0.9, abd: 0.05, elbow: 0.08 } }),
+    c('kid', -0.82, -0.35, 'worried', 0.22, { lookAmp: 0.9 })],
   // 14 petugas melompat berputar-putar, tak bisa menunduk masuk
-  14: [c('dad', 0.45, -1.55, 'angry', 0.06, { hover: 0.65, kneel: 0.3, tremble: true, spin: 1, pitch: 0.45, arms: { flex: 1.1, abd: 0.05, elbow: 0.08 } }),
-    c('kid', -0.9, -0.5, 'worried', 0.3, { lookAmp: 0.85 }),
-    c('leo', -1.1, -0.95, 'scared', 0.25, { hover: 0.7 })],
+  14: [c('dad', 0.3, -1.5, 'angry', 0.04, { hover: 0.6, hopPhase: 0.076, kneel: 0.12, tremble: true, spin: 1, pitch: 0.18, arms: { flex: 1.1, abd: 0.05, elbow: 0.08 } }),
+    c('kid', -0.82, -0.5, 'worried', 0.22, { lookAmp: 0.85 }),
+    c('leo', 1.12, -2.0, 'scared', 0.2, { hover: 0.7, hopPhase: 0.297 })],
   // 15 adik menunggu DI ATAS panggung (baseY=deck), lompat kecil sedih
   15: [c('nina', -0.9, -1.95, 'sad', 0.05, { hover: 0.12, hopPhase: -0.35, baseY: 1.64, tremble: true }),
     c('sam', 0.85, -1.95, 'scared', 0.05, { hover: 0.14, hopPhase: -0.72, baseY: 1.64, tremble: true }),
@@ -95,14 +95,14 @@ export const SHOTS: Record<number, Cast[]> = {
   16: [c('kid', -0.45, -0.8, 'wow', 0.24, { lookAmp: 0.95, pitch: 0.16, arms: { flex: 0.95, abd: 0.12, elbow: 0.08 } }),
     c('leo', 1.0, -1.25, 'scared', 0.15, { hover: 0.75 })],
   // 17 KLIMAKS: hero menunduk jalan pelan masuk kolong, meraih lonceng
-  17: [c('kid', -0.2, -2.8, 'smile', 0.1, { kneel: 1, lookAmp: 0.25, pitch: 0.78, arms: { flex: 1.6, abd: 0.05, elbow: 0.05 } }),
-    c('leo', -1.15, -1.5, 'wow', 0.12, { hover: 0.7 }),
-    c('maya', 1.15, -1.5, 'wow', 0.12, { hover: 0.75 })],
+  17: [c('kid', -0.35, -1.72, 'smile', 0.04, { kneel: 0.25, lookAmp: 0.25, pitch: 0.22, arms: { flex: 1.45, abd: 0.05, elbow: 0.05 } }),
+    c('leo', -0.82, -2.45, 'wow', 0.03, { hover: 0.16, hopPhase: -0.296, baseY: 1.64, wave: 0.6 }),
+    c('maya', 0.82, -2.45, 'wow', 0.03, { hover: 0, baseY: 1.64, wave: 0.6 })],
   // 18 lonceng berbunyi: hero bangkit angkat lonceng, semua bersorak
-  18: [c('kid', 0.1, -1.1, 'grin', 0.28, { armLift: true, lookAmp: 0.3 }),
-    c('nina', -0.82, -1.95, 'laugh', 0.08, { wave: 0.9, hover: 0.22, baseY: 1.64 }),
-    c('sam', 1.2, -1.4, 'smile', 0.25, { wave: 0.9, hover: 0.85 }),
-    c('leo', -1.2, -1.5, 'smile', 0.25, { wave: 0.9, hover: 0.85 })],
+  18: [c('kid', 0.05, -1.05, 'grin', 0.24, { armLift: true, lookAmp: 0.3 }),
+    c('nina', -0.82, -1.95, 'laugh', 0.06, { wave: 0.9, hover: 0.22, hopPhase: -0.298, baseY: 1.64 }),
+    c('sam', 1.15, -2.1, 'smile', 0.18, { wave: 0.9, hover: 0.85, hopPhase: 0.303 }),
+    c('leo', -1.02, -1.5, 'smile', 0.18, { wave: 0.9, hover: 0.85, hopPhase: -0.067 })],
   // 19 papan kecuali Raka
   19: [c('kid', -0.55, -0.9, 'grin', 0.38, { wave: 0.85, lookAmp: 0.5 }),
     c('leo', 0.98, -1.95, 'grin', 0.45, { wave: 0.6, hover: 0.9 }),
@@ -129,7 +129,7 @@ export type Animated = {
 // persis di tangan asli hero): dari menunduk meraih -> berdiri angkat.
 export const liftPose = (t: number) => {
   const k = smooth(t / 1.1);
-  return { k, flex: 1.5 + (2.65 - 1.5) * k, pitch: 0.35 * (1 - k), drop: 0 };
+  return { k, flex: 1.3 + (1.75 - 1.3) * k, pitch: 0.2 * (1 - k), drop: 0 };
 };
 
 export const animateCast = (cast: Cast, t: number, seed = 0): Animated => {
@@ -168,7 +168,7 @@ export const animateCast = (cast: Cast, t: number, seed = 0): Animated => {
     p: [cast.p[0] + vx * tx + swayX + trembleX,
         baseY + hopH + (lift ? lift.drop : 0),
         cast.p[2] + cast.speed * tMove],
-    ry: cast.ry + (cast.spin ? t * 2.6 : 0)
+    ry: cast.ry + (cast.spin ? Math.sin(t * 2.4) * 0.6 * cast.spin : 0)
       + (cast.sway ? Math.sin(t * 2.6 + seed * 2.1) * 0.22 * (1 - fall) : 0),
     expr: cast.expr,
     walk: phase,
