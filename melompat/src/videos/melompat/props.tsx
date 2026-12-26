@@ -239,7 +239,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     .map((c: any, i: number) => <DustRing key={'du' + c.who} c={c} t={t + i} />);
   switch (shot) {
     case 1: return (<>
-      <TextSign p={[-0.55, 3.02, -2.65]} lines={['SEMUA WAJIB', 'MELOMPAT!']} w={1.95} />
+      <TextSign p={[-0.3, 3.28, -2.65]} lines={['SEMUA WAJIB', 'MELOMPAT!']} w={1.95} />
       <Flag p={[-1.85, 0, -2.3]} color="#5d6d9e" t={t} i={0} />
       <Flag p={[1.7, 0, -2.3]} color="#3498db" t={t} i={1} />
       {dust}
@@ -278,7 +278,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
           <Cyl p={[0, 1.12, 0]} r={0.26} h={0.18} color="#ffffff" />
           <Ball p={[0, 1.26, 0]} r={0.27} color="#ffffff" sy={0.7} />
         </group>
-        <group position={[leo.p[0], leo.p[1] + 0.44, leo.p[2] + 0.4]}
+        <group position={[leo.p[0], leo.p[1] + 0.48, leo.p[2] + 0.38]}
           rotation={[Math.sin(t * 7) * 0.05, 0, Math.sin(t * 5.3) * 0.06]}>
           <Box p={[0, 0, 0]} s={[1.0, 0.07, 0.55]} color="#8d959e" />
           {[-0.3, 0, 0.3].map((dx, i) => (
@@ -322,9 +322,9 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <TextSign p={[-1.0, 3.4, -3.25]} lines={['LALU', 'LINTAS']} w={1.35} bg="#2471a3" fg="#ffffff" />
       <Officer c={dad} />
       {/* kendaraan berhenti diatur polisi melompat */}
-      <Car p={[-2.05, 0, -4.5]} color="#e74c3c" s={0.92} />
-      <Car p={[2.05, 0, -4.5]} color="#3498db" s={0.92} />
-      <Car p={[1.15, 0, -6.4]} color="#f7c948" s={0.85} />
+      <Car p={[-2.2, 0, -4.7]} color="#e74c3c" s={0.92} />
+      <Car p={[2.35, 0, -4.7]} color="#3498db" s={0.92} />
+      <Car p={[1.3, 0, -6.6]} color="#f7c948" s={0.85} />
       {/* rambu berhenti menghadap kamera di tangan polisi */}
       {dad && <group position={[dad.p[0] - 0.8, dad.p[1] + 1.3, dad.p[2] + 0.35]}>
         <Cyl p={[0, -0.42, 0]} r={0.045} h={0.85} color="#6b4a2b" />
@@ -377,7 +377,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <TextSign p={[0, 3.7, -2.75]} lines={['FESTIVAL!']} w={1.6} bg="#c0392b" fg="#ffe66d" post={false} />
       <Officer c={dad} />
       {/* lonceng emas tergantung di ring pada tangan petugas melompat */}
-      {dad && (() => { const h = handPos(dad, 1.25); return <GoldBell p={[h[0], h[1] - 0.375, h[2] - 0.06]} rz={-0.1} s={0.72} t={t} sparkle={false} />; })()}
+      {dad && (() => { const h = handPos(dad, 1.25); return <GoldBell p={[h[0] + 0.07, h[1] - 0.42, h[2] - 0.12]} rz={-0.1} s={0.68} t={t} sparkle={false} />; })()}
       <Flag p={[-1.9, 0, -1.6]} color="#e74c3c" t={t} i={5} />
       <Flag p={[1.9, 0, -1.6]} color="#f7c948" t={t} i={6} />
       {dust}
@@ -385,10 +385,10 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     case 12: { // fase 1 jatuh dari tangan petugas memantul di tanah
       // depan panggung, fase 2 menggelinding masuk kolong terlihat
       const k1 = clamp01(t / 1.1), k2 = clamp01((t - 1.1) / 1.5);
-      const bx = k2 > 0 ? lerp(0.72, 0.25, k2) : lerp(1.0, 0.72, k1);
+      const bx = k2 > 0 ? lerp(0.72, 0.02, k2) : lerp(1.0, 0.72, k1);
       const by = k2 > 0 ? lerp(0.34, 0.4, k2)
         : lerp(0.82, 0.34, k1 * k1) + Math.abs(Math.sin(k1 * Math.PI * 2)) * 0.22 * (1 - k1);
-      const bz = k2 > 0 ? lerp(-1.18, -2.32, k2) : lerp(-0.62, -1.18, k1);
+      const bz = k2 > 0 ? lerp(-1.18, -2.28, k2) : lerp(-0.62, -1.18, k1);
       return (<>
       <StageDeck t={t} showBell={false} />
       <TextSign p={[0, 3.8, -2.75]} lines={['LONCENG', 'JATUH!']} w={1.4} bg="#f7c948" fg="#7e5109" post={false} />
@@ -400,9 +400,9 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     case 13: { const leo = byWho('leo'); const maya = byWho('maya'); return (<>
       <StageDeck t={t} showBell={false} />
       <TextSign p={[0, 3.78, -2.75]} lines={['MENTOK', 'ATAPNYA!']} w={1.4} bg="#5d6d9e" fg="#ffffff" post={false} />
-      <GoldBell p={[0.28, 0.4, -2.45]} s={0.85} t={t} />
+      <GoldBell p={[0.48, 0.4, -2.45]} s={0.85} t={t} />
       {/* bintang benturan persis di titik kontak kepala Leo-lis atap */}
-      {leo && leo.hopH > 0.18 && <Burst p={[leo.p[0], 1.34, -1.6]} t={t} s={0.42} />}
+      {leo && leo.hopH > 0.18 && <Burst p={[leo.p[0], 1.54, -1.4]} t={t} s={0.42} />}
       {dust}
     </>); }
     case 14: return (<>
@@ -426,19 +426,19 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
           jalan pelan masuk mulut kolong, lengan ASLI kit meraihnya.
           Tanpa prop kaki/lengan tambahan. */}
       <StageDeck t={t} showBell={false} />
-      {hero && (() => { const h = handPos(hero, 1.45, 0.22); return <GoldBell p={[h[0], h[1] - 0.354, h[2] - 0.07]} rz={-0.08} s={0.68} t={t} sparkle={false} />; })()}
+      {hero && <GoldBell p={[hero.p[0] + 0.44, 0.42, hero.p[2] + 0.18]} rz={-0.08} s={0.62} t={t} sparkle={false} />}
       {dust}
     </>);
     case 18: { const lp = liftPose(t);
       return (<>
       <StageDeck t={t} showBell={false} />
-      <TextSign p={[0, 3.8, -2.75]} lines={['FESTIVAL', 'DIMULAI!']} w={1.45} bg="#1e8449" fg="#ffffff" post={false} />
+      <TextSign p={[0, 3.62, -2.75]} lines={['FESTIVAL', 'DIMULAI!']} w={1.45} bg="#1e8449" fg="#ffffff" post={false} />
       {/* lonceng DIPEGANG tangan asli hero, berbunyi (garis bunyi) */}
       {hero && <>
-        <GoldBell p={[hero.p[0] + 0.52, 0.44, hero.p[2] + 0.44]}
-          rz={Math.sin(t * 9) * 0.16 * lp.k} s={0.8} t={t} sparkle={false} />
+        <GoldBell p={[hero.p[0] + 0.46, 0.42, hero.p[2] + 0.2]}
+          rz={Math.sin(t * 9) * 0.16 * lp.k} s={0.68} t={t} sparkle={false} />
         {lp.k > 0.6 && [0, 1].map((i) => (
-          <mesh key={i} position={[hero.p[0] + 0.52, 0.48, hero.p[2] + 0.5]}>
+          <mesh key={i} position={[hero.p[0] + 0.46, 0.46, hero.p[2] + 0.26]}>
             <ringGeometry args={[0.46 + i * 0.16 + Math.sin(t * 6 + i) * 0.03,
               0.51 + i * 0.16 + Math.sin(t * 6 + i) * 0.03, 28]} />
             <meshBasicMaterial color="#ffe66d" transparent opacity={0.45 - i * 0.18} depthWrite={false} />

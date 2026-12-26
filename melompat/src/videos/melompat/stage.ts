@@ -30,7 +30,7 @@ export const SHOTS: Record<number, Cast[]> = {
   1: [c('kid', -0.3, -0.25, 'wow', 0.3, { lookAmp: 0.5, wave: 0.55 }),
     c('leo', 0.92, -1.0, 'grin', 0.22, { hover: 1.18, hopPhase: -0.356 }),
     c('maya', 0.22, -2.05, 'smile', 0.25, { hover: 1.05, hopPhase: -0.726 }),
-    c('sam', -0.95, -1.05, 'grin', 0.22, { hover: 1.12, hopPhase: -0.096 })],
+    c('sam', -1.0, -1.05, 'grin', 0.22, { hover: 1.02, hopPhase: -0.096 })],
   // 2 harga: petugas melompat ambil koin hero yang jalan biasa
   2: [c('dad', 0.32, -0.85, 'angry', 0.14, { wave: 0.9, hover: 0.62 }),
     c('kid', -0.88, -1.25, 'worried', 0.32, { lookAmp: 0.8 }),
@@ -51,7 +51,7 @@ export const SHOTS: Record<number, Cast[]> = {
   // 6 polisi lalu lintas melompat di persimpangan
   6: [c('dad', 0.05, -1.55, 'grin', 0.06, { hover: 0.82, hopPhase: 0.069, wave: 0.95 }),
     c('kid', -0.85, -0.75, 'wow', 0.3, { lookAmp: 0.8 }),
-    c('leo', 0.98, -1.95, 'smile', 0.3, { hover: 0.78, hopPhase: 0.27 })],
+    c('leo', 0.88, -1.95, 'smile', 0.3, { hover: 0.78, hopPhase: 0.27 })],
   // 7 papan aturan JANGAN BERJALAN BIASA
   7: [c('kid', -0.55, -0.9, 'wow', 0.3, { wave: 0.7, lookAmp: 0.6 }),
     c('leo', 0.62, -2.5, 'grin', 0.45, { hover: 0.85 }),
@@ -74,14 +74,14 @@ export const SHOTS: Record<number, Cast[]> = {
   11: [c('kid', -0.85, -0.6, 'wow', 0.34, { lookAmp: 0.9 }),
     c('dad', 0.12, -1.35, 'grin', 0.18, { hover: 0.55, hopPhase: -0.327, arms: { flex: 1.25, abd: 0.05, elbow: 0.08 } }),
     c('leo', -1.05, -1.6, 'grin', 0.35, { wave: 0.7, hover: 0.85, hopPhase: 0.279 }),
-    c('maya', 1.05, -1.6, 'grin', 0.32, { wave: 0.7, hover: 0.9, hopPhase: -0.085 })],
+    c('maya', 1.14, -1.78, 'grin', 0.32, { wave: 0.7, hover: 0.9, hopPhase: -0.085 })],
   // 12 lonceng jatuh menggelinding ke kolong panggung (props)
   12: [c('kid', -0.84, -0.65, 'wow', 0.16, { lookAmp: 0.9 }),
     c('dad', 0.48, -1.2, 'scared', 0.04, { hover: 0.35, hopPhase: -0.294, tremble: true, arms: { flex: 1.25, abd: 0.05, elbow: 0.08 } }),
     c('leo', 1.18, -2.05, 'scared', 0.25, { hover: 0.7, hopPhase: 0.297 })],
   // 13 warga melompat mencoba masuk kolong, kepala mentok atap
-  13: [c('leo', -0.38, -2.1, 'scared', 0.02, { hover: 0.32, hopPhase: 0.078, tremble: true, pitch: 0.5, arms: { flex: 1.2, abd: 0.05, elbow: 0.08 } }),
-    c('maya', 0.82, -1.5, 'scared', 0.02, { hover: 0, tremble: true, arms: { flex: 0.9, abd: 0.05, elbow: 0.08 } }),
+  13: [c('leo', 0.05, -1.62, 'scared', 0.02, { hover: 0.42, hopPhase: 0.078, tremble: true, pitch: 0.15, arms: { flex: 1.2, abd: 0.05, elbow: 0.08 } }),
+    c('maya', 1.02, -1.5, 'scared', 0.02, { hover: 0, tremble: true, arms: { flex: 0.9, abd: 0.05, elbow: 0.08 } }),
     c('kid', -0.82, -0.35, 'worried', 0.22, { lookAmp: 0.9 })],
   // 14 petugas melompat berputar-putar, tak bisa menunduk masuk
   14: [c('dad', 0.3, -1.5, 'angry', 0.04, { hover: 0.6, hopPhase: 0.076, kneel: 0.12, tremble: true, spin: 1, pitch: 0.18, arms: { flex: 1.1, abd: 0.05, elbow: 0.08 } }),
@@ -96,8 +96,8 @@ export const SHOTS: Record<number, Cast[]> = {
     c('leo', 1.0, -1.25, 'scared', 0.15, { hover: 0.75 })],
   // 17 KLIMAKS: hero menunduk jalan pelan masuk kolong, meraih lonceng
   17: [c('kid', -0.35, -1.72, 'smile', 0.04, { kneel: 0.25, lookAmp: 0.25, pitch: 0.22, arms: { flex: 1.45, abd: 0.05, elbow: 0.05 } }),
-    c('leo', -0.82, -2.45, 'wow', 0.03, { hover: 0.16, hopPhase: -0.296, baseY: 1.64, wave: 0.6 }),
-    c('maya', 0.82, -2.45, 'wow', 0.03, { hover: 0, baseY: 1.64, wave: 0.6 })],
+    c('leo', -0.88, -2.05, 'wow', 0.03, { hover: 0.55, hopPhase: -0.296, wave: 0.6 }),
+    c('maya', 0.88, -2.05, 'wow', 0.03, { hover: 0, wave: 0.6 })],
   // 18 lonceng berbunyi: hero bangkit angkat lonceng, semua bersorak
   18: [c('kid', 0.05, -1.05, 'grin', 0.24, { armLift: true, lookAmp: 0.3 }),
     c('nina', -0.82, -1.95, 'laugh', 0.06, { wave: 0.9, hover: 0.22, hopPhase: -0.298, baseY: 1.64 }),
