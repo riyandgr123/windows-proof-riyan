@@ -89,11 +89,9 @@ const Flag = ({ p, color, t, i }: any) => (
 // digambar di posisi cast persis (menempel, ikut jalan di garis).
 const Elderly = ({ p, bun = false }: any) => (
   <group position={p}>
-    <Ball p={[0, 1.93, -0.02]} r={0.3} color="#f2f2f2" sy={0.5} sz={0.95} />
-    {[-0.31, 0.31].map((dx) => (
-      <Ball key={dx} p={[dx, 1.7, 0.02]} r={0.13} color="#f2f2f2" sy={1.15} />
-    ))}
-    {bun && <Ball p={[0, 2.0, -0.24]} r={0.16} color="#e8e8e8" />}
+    {/* revisi1: TANPA kap/bola putih melayang di atas kepala;
+        hanya sanggul abu kecil MENEMPEL rambut belakang */}
+    {bun && <Ball p={[0, 1.76, -0.25]} r={0.15} color="#d9d9d9" />}
     {[-0.13, 0.13].map((dx) => (
       <mesh key={dx} position={[dx, 1.63, 0.37]}>
         <ringGeometry args={[0.072, 0.102, 20]} />
@@ -110,10 +108,11 @@ const Elderly = ({ p, bun = false }: any) => (
 // Topi petugas MENEMPEL kepala (posisi cast persis incl. baseY
 // garis, tanpa spin — veto topi melayang ep05 beat 14).
 const Officer = ({ c }: any) => c ? (
-  <group position={[c.p[0], c.p[1], c.p[2]]} rotation={[(c.pitch ?? 0) + (c.lean ?? 0), 0, c.roll ?? 0]}>
-    <Cyl p={[0, 1.9, 0]} r={0.37} h={0.34} color="#2471a3" />
-    <Cyl p={[0, 1.74, 0.16]} r={0.44} h={0.08} color="#1a5276" />
-    <Ball p={[0, 1.98, 0.34]} r={0.11} color="#ffd93b" emissive="#ffb400" />
+  <group position={[c.p[0], c.p[1], c.p[2]]}
+    rotation={[(c.pitch ?? 0) + (c.lean ?? 0), c.ry ?? 0, c.roll ?? 0]}>
+    <Cyl p={[0, 1.95, 0]} r={0.37} h={0.32} color="#2471a3" />
+    <Cyl p={[0, 1.81, 0.14]} r={0.42} h={0.07} color="#1a5276" />
+    <Ball p={[0, 2.02, 0.33]} r={0.11} color="#ffd93b" emissive="#ffb400" />
     {/* tali dagu: topi terikat, tak mungkin terlepas */}
     <Box p={[-0.34, 1.58, 0.1]} s={[0.05, 0.34, 0.05]} color="#1a5276" />
     <Box p={[0.34, 1.58, 0.1]} s={[0.05, 0.34, 0.05]} color="#1a5276" />
@@ -175,15 +174,15 @@ const RedBall = ({ shot, t }: any) => {
 // Garis putus-putus merah di tanah: jarak garis-ke-bola yang
 // tak tersampai tangan/rantai warga (beat 13-15).
 const GapDashes = ({ shot }: any) => {
-  const x0 = LINE_X[shot] - LINE_W / 2, x1 = -0.95 + BALL_R;
+  const x0 = LINE_X[shot] - LINE_W / 2, x1 = -1.25 + BALL_R;
   const n = 5;
   return (<>
     {Array.from({ length: n }, (_, i) => {
       const x = x0 + (x1 - x0) * (i + 0.5) / n;
-      return <Box key={i} p={[x, 0.05, -1.7]} s={[0.16, 0.03, 0.16]} color="#e74c3c" />;
+      return <Box key={i} p={[x, 0.05, -2.05]} s={[0.16, 0.03, 0.16]} color="#e74c3c" />;
     })}
     {/* tanda X di ujung dekat bola */}
-    <group position={[x1 - 0.28, 0.06, -1.7]}>
+    <group position={[x1 - 0.28, 0.06, -2.05]}>
       <Box p={[0, 0, 0]} s={[0.5, 0.03, 0.11]} color="#e74c3c" ry={0.7} />
       <Box p={[0, 0, 0]} s={[0.5, 0.03, 0.11]} color="#e74c3c" ry={-0.7} />
     </group>
@@ -215,16 +214,18 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <Flag p={[-1.95, 0, -2.4]} color="#5d6d9e" t={t} i={0} />
       <Flag p={[1.85, 0, -2.4]} color="#3498db" t={t} i={1} />
     </>);
-    case 2: { const hand = dad ? handPos(dad, 1.25, 0, 1) : null; return (<>
+    case 2: return (<>
       <TextSign p={[-0.85, 2.95, -3.4]} lines={['KLAKSON!', 'PELUIT!']} w={1.35} bg="#f7c948" fg="#7e2418" />
       <Officer c={dad} />
-      {/* peluit merah DI TANGAN asli petugas + lengkung bunyi */}
-      {hand && <>
-        <group position={hand}>
-          <Box p={[0, 0, 0.08]} s={[0.14, 0.14, 0.3]} color="#e74c3c" />
-          <Cyl p={[0, 0.1, 0]} r={0.09} h={0.12} color="#c0392b" />
+      {/* peluit merah DITIUP: corong di samping mulut petugas,
+          tangan asli terangkat ke mulut (flex 1,9), wajah bebas */}
+      {dad && <>
+        <group position={[dad.p[0] + 0.26, dad.p[1] + 1.5, dad.p[2] + 0.42]} rotation={[0, -0.55, 0]}>
+          <Box p={[0, 0, 0]} s={[0.15, 0.15, 0.34]} color="#e74c3c" />
+          <Box p={[-0.1, 0.02, -0.2]} s={[0.09, 0.09, 0.18]} color="#c0392b" />
+          <Cyl p={[0, 0.12, 0.05]} r={0.1} h={0.13} color="#c0392b" />
         </group>
-        <SoundArcs p={[hand[0] + 0.18, hand[1] + 0.12, hand[2] + 0.15]} t={t} />
+        <SoundArcs p={[dad.p[0] + 0.55, dad.p[1] + 1.62, dad.p[2] + 0.55]} t={t} />
       </>}
       {/* klakson di sepatu hero (luar garis) + lengkung bunyi */}
       {hero && <>
@@ -234,7 +235,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         </group>
         <SoundArcs p={[hero.p[0] + 0.55, 0.3, hero.p[2] + 0.55]} t={t + 1} color="#ffb400" />
       </>}
-    </>); }
+    </>);
     case 3: return (<>
       <TextSign p={[-0.7, 2.95, -3.45]} lines={['ANTRE', 'ROTI']} w={1.3} bg="#b5651d" fg="#ffffff" />
       {/* kios roti di ujung antrean, roti di rak kios */}
@@ -254,16 +255,22 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
           (arms.flex 1,45), roti menapak nampan */}
       {leo && <>
         <group position={[leo.p[0], leo.p[1], leo.p[2]]}>
-          <Cyl p={[0, 2.0, 0]} r={0.3} h={0.26} color="#ffffff" />
-          <Ball p={[0, 2.18, 0]} r={0.34} color="#ffffff" sy={0.72} />
-          <Box p={[0, 0.82, 0.34]} s={[0.64, 0.8, 0.08]} color="#fff8e7" />
+          {/* topi chef MENEMPEL kepala + tali dagu */}
+          <Cyl p={[0, 1.86, 0]} r={0.31} h={0.24} color="#ffffff" />
+          <Ball p={[0, 2.03, 0]} r={0.33} color="#ffffff" sy={0.7} />
+          <Box p={[-0.3, 1.62, 0.08]} s={[0.05, 0.3, 0.05]} color="#e8e0cc" />
+          <Box p={[0.3, 1.62, 0.08]} s={[0.05, 0.3, 0.05]} color="#e8e0cc" />
+          <Box p={[0, 0.6, 0.33]} s={[0.62, 0.66, 0.08]} color="#fff8e7" />
         </group>
-        <group position={[leo.p[0], leo.p[1] + 1.1, leo.p[2] + 0.6]}
-          rotation={[Math.sin(t * 5) * 0.04, 0, Math.sin(t * 4.1) * 0.05]}>
-          <Box p={[0, 0, 0]} s={[1.18, 0.08, 0.68]} color="#8d959e" />
-          {[-0.36, 0, 0.36].map((dx, i) => (
-            <Ball key={i} p={[dx, 0.16 + Math.abs(Math.sin(t * 5 + i * 2.1)) * 0.04, 0]}
-              r={0.2} color="#e8a856" sy={0.78} />
+        {/* nampan setinggi pinggang/perut: tepi persis di kedua
+            tangan asli (flex 0,72 -> tangan y0,73 z+0,51 x+-0,48),
+            wajah bebas jauh di atas roti */}
+        <group position={[leo.p[0], leo.p[1] + 0.78, leo.p[2] + 0.52]}
+          rotation={[Math.sin(t * 5) * 0.03, 0, Math.sin(t * 4.1) * 0.04]}>
+          <Box p={[0, 0, 0]} s={[1.05, 0.07, 0.55]} color="#8d959e" />
+          {[-0.33, 0, 0.33].map((dx, i) => (
+            <Ball key={i} p={[dx, 0.15 + Math.abs(Math.sin(t * 5 + i * 2.1)) * 0.03, 0]}
+              r={0.17} color="#e8a856" sy={0.78} />
           ))}
         </group>
       </>}
@@ -327,10 +334,10 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       </group>
       <TextSign p={[-0.85, 2.95, -3.45]} lines={['SEKOLAH']} w={1.6} bg="#2471a3" fg="#ffffff" post={false} />
     </>);
-    case 10: { const mom = byWho('mom'); return (<>
+    case 10: return (<>
       <TextSign p={[-0.72, 2.88, -3.35]} lines={['JALANMU SENDIRI', 'BUKAN TERSESAT']} w={1.85} bg="#fff3d6" fg="#1e8449" />
-      {mom && <Ball p={[mom.p[0], mom.p[1] + 1.94, mom.p[2] - 0.22]} r={0.16} color="#3e2723" />}
-    </>); }
+      {/* revisi1: TANPA bola hitam melayang di atas sanggul ibu */}
+    </>);
     case 11: return (<>
       <TextSign p={[-0.8, 2.95, -3.5]} lines={['FESTIVAL', 'BOLA!']} w={1.4} bg="#c0392b" fg="#ffe66d" />
       <Officer c={dad} />
@@ -344,23 +351,23 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <RedBall shot={shot} t={t} />
     </>);
     case 13: return (<>
-      <TextSign p={[0.15, 2.95, -3.6]} lines={['HANYA BISA', 'MENATAP…']} w={1.5} bg="#5d6d9e" fg="#ffffff" />
+      <TextSign p={[-0.55, 2.95, -3.7]} lines={['HANYA BISA', 'MENATAP…']} w={1.5} bg="#5d6d9e" fg="#ffffff" />
       <RedBall shot={shot} t={t} />
       <GapDashes shot={shot} />
     </>);
     case 14: return (<>
-      <TextSign p={[0.15, 2.95, -3.6]} lines={['TAK', 'SAMPAI!']} w={1.3} bg="#2471a3" fg="#ffffff" />
+      <TextSign p={[-0.55, 2.95, -3.7]} lines={['TAK', 'SAMPAI!']} w={1.3} bg="#2471a3" fg="#ffffff" />
       <Officer c={dad} />
       <RedBall shot={shot} t={t} />
       <GapDashes shot={shot} />
     </>);
     case 15: return (<>
-      <TextSign p={[0.15, 2.95, -3.6]} lines={['RANTAI WARGA', 'TAK SAMPAI!']} w={1.7} bg="#46538a" fg="#ffffff" />
+      <TextSign p={[-0.5, 2.95, -3.8]} lines={['RANTAI WARGA', 'TAK SAMPAI!']} w={1.6} bg="#46538a" fg="#ffffff" />
       <RedBall shot={shot} t={t} />
       <GapDashes shot={shot} />
     </>);
     case 16: return (<>
-      <TextSign p={[0.1, 2.95, -3.6]} lines={['FESTIVAL', 'BERHENTI…']} w={1.5} bg="#46538a" fg="#ffffff" />
+      <TextSign p={[-0.55, 2.95, -3.7]} lines={['FESTIVAL', 'BERHENTI…']} w={1.5} bg="#46538a" fg="#ffffff" />
       <Officer c={dad} />
       <RedBall shot={shot} t={t} />
     </>);
@@ -374,7 +381,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <RedBall shot={shot} t={t} />
     </>);
     case 18: return (<>
-      <TextSign p={[-0.85, 2.95, -3.6]} lines={['AKU DORONG', 'BOLANYA!']} w={1.45} bg="#1e8449" fg="#ffffff" />
+      <TextSign p={[-0.7, 2.95, -3.9]} lines={['AKU DORONG', 'BOLANYA!']} w={1.45} bg="#1e8449" fg="#ffffff" />
       <RedBall shot={shot} t={t} />
     </>);
     case 19: return (<>
