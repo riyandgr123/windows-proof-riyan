@@ -385,7 +385,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     case 12: { // fase 1 jatuh dari tangan petugas memantul di tanah
       // depan panggung, fase 2 menggelinding masuk kolong terlihat
       const k1 = clamp01(t / 1.1), k2 = clamp01((t - 1.1) / 1.5);
-      const bx = k2 > 0 ? lerp(0.72, 0.02, k2) : lerp(1.0, 0.72, k1);
+      const bx = k2 > 0 ? lerp(0.72, -0.18, k2) : lerp(1.0, 0.72, k1);
       const by = k2 > 0 ? lerp(0.34, 0.4, k2)
         : lerp(0.82, 0.34, k1 * k1) + Math.abs(Math.sin(k1 * Math.PI * 2)) * 0.22 * (1 - k1);
       const bz = k2 > 0 ? lerp(-1.18, -2.28, k2) : lerp(-0.62, -1.18, k1);
@@ -426,6 +426,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
           jalan pelan masuk mulut kolong, lengan ASLI kit meraihnya.
           Tanpa prop kaki/lengan tambahan. */}
       <StageDeck t={t} showBell={false} />
+      <TextSign p={[0, 3.45, -2.75]} lines={['DAPAT!']} w={1.3} bg="#1e8449" fg="#ffe66d" post={false} />
       {hero && <GoldBell p={[hero.p[0] + 0.44, 0.42, hero.p[2] + 0.18]} rz={-0.08} s={0.62} t={t} sparkle={false} />}
       {dust}
     </>);
