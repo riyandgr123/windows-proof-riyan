@@ -238,7 +238,7 @@ const Location = ({ shot, f, t, lit, night }: any) => {
       ))}
       <Planter p={[-3.0, 0, -1.4]} big />
     </>);
-    case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: return (<>
+    case 11: case 12: case 13: case 14: case 15: case 16: case 17: return (<>
       {/* taman festival: bunting tinggi, kios tepi, pohon taman */}
       <Bunting z={-4.4} y={4.8} f={f} />
       <Stall p={[-3.05, 0, -3.2]} color="#e74c3c" ry={0.38} lit={lit} />
@@ -247,6 +247,17 @@ const Location = ({ shot, f, t, lit, night }: any) => {
       <Crate p={[-2.85, 0, 3.2]} ry={0.4} />
       <Crate p={[2.9, 0, 2.5]} ry={-0.3} />
       <Planter p={[-2.85, 0, 1.2]} big /><Planter p={[2.85, 0, 1.2]} big />
+    </>);
+    case 18: return (<>
+      {/* revisi2 PROFIL: TIDAK ada pohon/pot/peti foreground
+          kiri yang memotong hero utuh; dekor kiri jauh latar,
+          kanan tepi saja */}
+      <Bunting z={-4.4} y={4.8} f={f} />
+      <Stall p={[-3.4, 0, -3.6]} color="#e74c3c" ry={0.38} lit={lit} />
+      <Stall p={[3.05, 0, -3.2]} color="#3498db" ry={-0.38} lit={lit} />
+      <Tree p={[-4.3, 0, -3.6]} s={1.1} /><Tree p={[3.4, 0, -0.8]} s={1.05} />
+      <Crate p={[2.9, 0, 2.5]} ry={-0.3} />
+      <Planter p={[2.85, 0, 1.2]} big />
     </>);
     case 20: return (<> {/* dua kubu: biru tim garis vs merah tim bebas */}
       {[[-3.1, '#2471a3'], [3.1, '#c0392b']].map(([x, col]: any, i) => (
@@ -328,7 +339,8 @@ export const GarisPutihSet = ({ shot, f }: { shot: number; f: number }) => {
       ))}
       {/* rumput taman festival: rumpun bunga tepi, bukan di garis */}
       {[11, 12, 13, 14, 15, 16, 17, 18].includes(shot) &&
-        [[-2.3, -2.6], [-2.5, 0.6], [2.4, -2.2], [2.5, 1.4], [-1.9, -4.2]].map(([x, z], i) => (
+        (shot === 18 ? [[2.4, -2.2], [2.5, 1.4]] // revisi2: jalur profil hero-bola bersih
+          : [[-2.3, -2.6], [-2.5, 0.6], [2.4, -2.2], [2.5, 1.4], [-1.9, -4.2]]).map(([x, z], i) => (
           <group key={i} position={[x, 0, z]}>
             <Ball p={[0, 0.22, 0]} r={0.34} color="#2f8f4e" sy={0.7} />
             {[-0.18, 0.14].map((dx, j) => (

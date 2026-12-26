@@ -47,7 +47,7 @@ export const SHOTS: Record<number, Cast[]> = {
     w(1, 'maya', -1.95, 'smile', 0.44),
     w(1, 'sam', -3.05, 'grin', 0.44)],
   // 2 harga: petugas DI garis meniup peluit, sepatu hero klakson
-  2: [w(2, 'dad', -1.5, 'angry', 0.1, { arms: { flex: 1.9, abd: 0.3, elbow: 0.35 } }),
+  2: [w(2, 'dad', -1.5, 'angry', 0.1, { arms: { flex: 1.85, abd: 0.05, elbow: 0.35 } }),
     c('kid', -0.72, -0.55, 'worried', 0.3, { lookAmp: 0.8, tremble: true }),
     w(2, 'leo', -3.6, 'smile', 0.2)],
   // 3 antre roti berbaris lurus di garis, hero jalan di rumput
@@ -56,9 +56,12 @@ export const SHOTS: Record<number, Cast[]> = {
     w(3, 'sam', -2.95, 'smile', 0.09),
     c('kid', -0.85, -0.7, 'wow', 0.38, { lookAmp: 0.7 })],
   // 4 tukang roti DI garis memegang nampan roti dua tangan asli
-  4: [w(4, 'leo', -1.35, 'grin', 0.3, { arms: { flex: 0.72, abd: 0.05, elbow: 0.15 } }),
+  // revisi2: leo lebih dekat/besar, maya jauh latar lambat agar
+  // kepala/torso maya tidak terbaca sebagai tukang roti di
+  // belakang nampan; tangan flex 0,55 di tepi bawah nampan kecil
+  4: [w(4, 'leo', -1.05, 'grin', 0.22, { arms: { flex: 0.55, abd: 0.02, elbow: 0.1 } }),
     c('kid', -0.82, -0.75, 'wow', 0.36, { lookAmp: 0.75 }),
-    w(4, 'maya', -2.85, 'smile', 0.42)],
+    w(4, 'maya', -3.4, 'smile', 0.18)],
   // 5 nenek pelan DI garis, tongkat mengetuk garis (props)
   5: [w(5, 'mom', -1.75, 'grin', 0.26, { arms: { flex: 0.85, abd: 0.1, elbow: 0.2 } }),
     c('kid', -0.8, -0.8, 'wow', 0.36, { lookAmp: 0.85 }),
@@ -101,21 +104,31 @@ export const SHOTS: Record<number, Cast[]> = {
     w(13, 'sam', -3.05, 'worried', 0.14, { arms: { flex: 1.1, abd: 0.15, elbow: 0.1 }, pitch: 0.2 }),
     c('kid', 0.0, -0.55, 'worried', 0.14, { lookAmp: 0.9 })],
   // 14 petugas mengulurkan tangan asli dari garis, tak sampai
-  14: [w(14, 'dad', -1.95, 'angry', 0.08, { ry: -0.95, pitch: 0.28, tremble: true,
-      arms: { flex: 1.5, abd: 0.05, elbow: 0.05 } }),
-    c('kid', -0.05, -0.5, 'worried', 0.14, { lookAmp: 0.85 }),
-    w(14, 'leo', -3.1, 'scared', 0.14)],
+  // revisi2: hero KELUAR foreground (kecil latar kanan rumput,
+  // tidak menutupi petugas); petugas PROFIL ry -1,58 menghadap
+  // bola, badan miring roll 0,16 ke bola, pitch kecil agar wajah
+  // bebas brim, kedua lengan asli flex 1,5 terentang ke bola
+  14: [w(14, 'dad', -1.95, 'angry', 0.08, { ry: -1.58, pitch: 0.05, roll: 0.16, tremble: true,
+      arms: { flex: 1.5, abd: 0.03, elbow: 0.05 } }),
+    c('kid', 1.35, -4.7, 'worried', 0.1, { lookAmp: 0.85 }),
+    w(14, 'leo', -3.6, 'scared', 0.14)],
   // 15 rantai warga: berbaris di garis, badan miring ke bola,
   // tangan asli terentang berpegangan, tetap tak sampai
-  15: [w(15, 'sam', -3.3, 'worried', 0.03, { ry: -0.65, pitch: 0.28,
-      arms: { flex: 0.9, abd: 0.08, elbow: 0.08 } }),
-    c('maya', 0.55, -3.02, 'scared', 0.03, { ry: -0.65, pitch: 0.28, baseY: LINE_TOP,
-      arms: { flex: 0.9, abd: 0.08, elbow: 0.08 } }),
-    c('leo', 0.35, -2.74, 'scared', 0.03, { ry: -0.65, pitch: 0.28,
-      arms: { flex: 0.9, abd: 0.08, elbow: 0.08 } }),
-    c('nina', 0.15, -2.46, 'scared', 0.03, { ry: -0.65, pitch: 0.3,
-      arms: { flex: 1.45, abd: 0.08, elbow: 0.05 } }),
-    c('kid', -0.55, -0.45, 'worried', 0.14, { lookAmp: 0.9 })],
+  // revisi2: rantai DIAGONAL bercelah jarak antar badan 0,60
+  // dari anchor sam DI GARIS (0,75,-4,45) menjulur ke bola
+  // (-1,25,-2,05), arah (-0,66,0,75) ry -0,72; tangan flex 0,95
+  // memegang badan warga depannya, ujung nina flex 1,5
+  // terentang ke bola bercelah; hero keluar foreground latar
+  // kanan kecil tidak menutupi rantai
+  15: [w(15, 'sam', -4.45, 'worried', 0.03, { ry: -0.72, pitch: 0.08, roll: 0.1,
+      arms: { flex: 0.95, abd: 0.05, elbow: 0.08 } }),
+    c('maya', 0.35, -4.0, 'scared', 0.03, { ry: -0.72, pitch: 0.08, roll: 0.1,
+      arms: { flex: 0.95, abd: 0.05, elbow: 0.08 } }),
+    c('leo', -0.04, -3.55, 'scared', 0.03, { ry: -0.72, pitch: 0.08, roll: 0.1,
+      arms: { flex: 0.95, abd: 0.05, elbow: 0.08 } }),
+    c('nina', -0.44, -3.1, 'scared', 0.03, { ry: -0.72, pitch: 0.08, roll: 0.1,
+      arms: { flex: 1.5, abd: 0.03, elbow: 0.05 } }),
+    c('kid', 1.45, -4.9, 'worried', 0.1, { lookAmp: 0.9 })],
   // 16 festival berhenti: semua di garis sedih menatap bola
   16: [w(16, 'dad', -1.5, 'sad', 0.12, { arms: { flex: 0.7, abd: 0.2, elbow: 0.2 } }),
     w(16, 'maya', -2.6, 'sad', 0.12),
@@ -127,10 +140,14 @@ export const SHOTS: Record<number, Cast[]> = {
     w(17, 'maya', -2.95, 'worried', 0.15)],
   // 18 KLIMAKS: hero jalan di rumput mendorong bola merah
   // kembali ke garis (posisi dari ballAt, tangan asli menyentuh)
-  18: [c('kid', -1.87, -3.07, 'grin', 0.4, { pushBall: true, ry: 0.55, pitch: 0.22,
-      arms: { flex: 1.25, abd: 0.1, elbow: 0.05 }, lookAmp: 0.3 }),
-    w(18, 'leo', -4.1, 'wow', 0.08, { wave: 0.7 }),
-    w(18, 'maya', -4.9, 'wow', 0.08, { wave: 0.7 })],
+  // revisi2: staging PROFIL samping tegas: hero UTUH di kiri
+  // bola (offset x-0,93, z sama), ry 1,57 profil menghadap
+  // bola, roll -0,12 miring mendorong, kedua tangan asli
+  // flex 1,2 menempel permukaan bola r0,6 (simulasi kontak)
+  18: [c('kid', -2.17, -2.05, 'grin', 0.4, { pushBall: true, ry: 1.57, pitch: 0, roll: -0.12,
+      arms: { flex: 1.2, abd: 0.02, elbow: 0.05 }, lookAmp: 0.3 }),
+    w(18, 'leo', -5.6, 'wow', 0.08, { wave: 0.7 }),
+    w(18, 'maya', -6.5, 'wow', 0.08, { wave: 0.7 })],
   // 19 bola sampai di garis, semua bersorak, papan kecuali Raka
   19: [c('kid', -0.62, -0.7, 'grin', 0.36, { wave: 0.85, lookAmp: 0.5 }),
     w(19, 'leo', -1.5, 'grin', 0.3, { wave: 0.8 }),
@@ -151,6 +168,7 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 // rumput -> 13-17 diam di rumput -> 18 didorong hero kembali
 // ke tepi garis -> 19 di garis -> 20 di rumput kubu bebas.
 export const BALL_R = 0.68;
+export const BALL_R18 = 0.6; // revisi2: bola beat 18 lebih kecil agar hero utuh + dua tangan menempel terbaca profil
 export const ballAt = (shot: number, t: number): { p: [number, number, number]; roll: number } => {
   switch (shot) {
     case 11: { const z = -2.62 + t * 0.22; return { p: [LINE_X[11], LINE_TOP + BALL_R, z], roll: t * 0.22 / BALL_R }; }
@@ -158,8 +176,8 @@ export const ballAt = (shot: number, t: number): { p: [number, number, number]; 
       return { p: [lerp(0.7, -1.25, k), lerp(LINE_TOP + BALL_R, BALL_R, k), lerp(-1.82, -2.05, k)],
         roll: k * 1.95 / BALL_R }; }
     case 18: { const k = smooth((t - 0.4) / 2.6);
-      return { p: [lerp(-1.25, 0.05, k), BALL_R, lerp(-2.05, -1.55, k)],
-        roll: 2.3 + k * 1.39 / BALL_R }; }
+      return { p: [lerp(-1.25, 0.05, k), BALL_R18, lerp(-2.05, -1.55, k)],
+        roll: 2.3 + k * 1.39 / BALL_R18 }; }
     case 19: return { p: [LINE_X[19], LINE_TOP + BALL_R, -3.65], roll: 4.1 };
     case 20: return { p: [1.42, 0.55, -3.15], roll: 4.1 };
     default: return { p: [-1.25, BALL_R, -2.05], roll: 2.3 }; // 13-17 rumput jauh dari garis
@@ -188,12 +206,13 @@ export const animateCast = (cast: Cast, t: number, seed = 0, shot = 1): Animated
   let pz = cast.p[2] + cast.speed * tMove;
   let dist = v * tMove;
   if (cast.pushBall) {
-    // Hero di samping-belakang bola (x-0,58, z-0,96), wajah
-    // bebas di kiri bola, ry 0,55 menghadap diagonal bola+kamera;
-    // kedua tangan flex 1,25 menyentuh permukaan bola
-    // (jarak tangan ke pusat ~= r=0,68, dibuktikan simulasi).
+    // Hero PROFIL di kiri bola persis segaris sumbu x (x-0,93,
+    // z sama dengan bola), kamera tegak lurus garis hero-bola;
+    // kedua tangan asli flex 1,2 + roll -0,12 menempel
+    // permukaan bola r=0,6 (jarak tangan-pusat ~= 0,6, simulasi
+    // dimensi kit kid bahu 0,84 lengan 0,5 xo 0,46).
     const b = ballAt(18, t).p;
-    px = b[0] - 0.58; pz = b[2] - 0.96;
+    px = b[0] - 0.93; pz = b[2];
     const k = clamp01((t - 0.4) / 2.6);
     dist = 0.4 * Math.min(t, 0.4) + k * Math.hypot(1.3, 0.5);
   }

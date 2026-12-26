@@ -11,7 +11,7 @@
 // TANPA balon kata, TANPA mulut overlay. Primitif/TextSign
 // sama pilot/ep03/ep05 (terbukti render).
 import React, { useMemo } from 'react';
-import { ballAt, BALL_R, LINE_X, LINE_W, LINE_TOP } from './stage';
+import { ballAt, BALL_R, BALL_R18, LINE_X, LINE_W, LINE_TOP } from './stage';
 import * as THREE from 'three';
 
 export const Box = ({ p, s, color, ry = 0, rx = 0, rz = 0, emissive, opacity }: any) => (
@@ -110,21 +110,27 @@ const Elderly = ({ p, bun = false }: any) => (
 const Officer = ({ c }: any) => c ? (
   <group position={[c.p[0], c.p[1], c.p[2]]}
     rotation={[(c.pitch ?? 0) + (c.lean ?? 0), c.ry ?? 0, c.roll ?? 0]}>
-    <Cyl p={[0, 1.95, 0]} r={0.37} h={0.32} color="#2471a3" />
-    <Cyl p={[0, 1.81, 0.14]} r={0.42} h={0.07} color="#1a5276" />
-    <Ball p={[0, 2.02, 0.33]} r={0.11} color="#ffd93b" emissive="#ffb400" />
+    {/* revisi2: brim NAIK y1,88 r0,38 z0,08 di atas mata,
+        topi tetap menempel kepala (dasar tabung y1,85) */}
+    <Cyl p={[0, 2.0, 0]} r={0.36} h={0.3} color="#2471a3" />
+    <Cyl p={[0, 1.88, 0.08]} r={0.38} h={0.07} color="#1a5276" />
+    <Ball p={[0, 2.06, 0.31]} r={0.11} color="#ffd93b" emissive="#ffb400" />
     {/* tali dagu: topi terikat, tak mungkin terlepas */}
     <Box p={[-0.34, 1.58, 0.1]} s={[0.05, 0.34, 0.05]} color="#1a5276" />
     <Box p={[0.34, 1.58, 0.1]} s={[0.05, 0.34, 0.05]} color="#1a5276" />
   </group>
 ) : null;
 
-// Posisi tangan ASLI kit (bahu +-0,48/1,32, lengan 0,78, flex
+// Posisi tangan ASLI kit (dimensi per who di bawah, flex
 // rotasi bahu kit + pitch badan) — hanya untuk menaruh prop
 // PERSIS di tangan karakter. TIDAK ada lengan prop.
 export const handPos = (c: any, flex: number, pitch = 0, side = 1): [number, number, number] => {
-  const hy = 1.32 - 0.78 * Math.cos(flex), hz = 0.78 * Math.sin(flex);
-  return [c.p[0] + side * 0.48,
+  // revisi2: dimensi kit ASLI per karakter (ep05), bukan
+  // 1,32/0,78 seragam yang membuat kontak tangan meleset
+  const dim = c.who === 'kid' ? { sh: 0.84, arm: 0.5, xo: 0.46 }
+    : c.who === 'dad' ? { sh: 1.28, arm: 0.68, xo: 0.52 } : { sh: 1.05, arm: 0.58, xo: 0.48 };
+  const hy = dim.sh - dim.arm * Math.cos(flex), hz = dim.arm * Math.sin(flex);
+  return [c.p[0] + side * dim.xo,
     c.p[1] + hy * Math.cos(pitch) - hz * Math.sin(pitch),
     c.p[2] + hy * Math.sin(pitch) + hz * Math.cos(pitch)];
 };
@@ -148,7 +154,7 @@ const SoundArcs = ({ p, t, color = '#ffe66d' }: any) => (
 // ballAt) + bayangan kontak elips tepat di bawahnya.
 const RedBall = ({ shot, t }: any) => {
   const b = ballAt(shot, t);
-  const r = shot === 20 ? 0.55 : BALL_R;
+  const r = shot === 20 ? 0.55 : shot === 18 ? BALL_R18 : BALL_R; // revisi2 bola beat18 r0,6
   const groundY = (shot === 11 || shot === 19) ? LINE_TOP : 0;
   return (<>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[b.p[0], groundY + 0.05, b.p[2]]}
@@ -217,15 +223,18 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     case 2: return (<>
       <TextSign p={[-0.85, 2.95, -3.4]} lines={['KLAKSON!', 'PELUIT!']} w={1.35} bg="#f7c948" fg="#7e2418" />
       <Officer c={dad} />
-      {/* peluit merah DITIUP: corong di samping mulut petugas,
-          tangan asli terangkat ke mulut (flex 1,9), wajah bebas */}
+      {/* revisi2: peluit KECIL tepat di TENGAH MULUT petugas
+          (y1,47 = mulut dad, z+0,36 di bibir), corong merah
+          menghadap kamera + ujung kuning di bibir; tangan asli
+          terangkat setinggi mulut (flex 1,85), lengkung bunyi
+          berawal dari peluit */}
       {dad && <>
-        <group position={[dad.p[0] + 0.26, dad.p[1] + 1.5, dad.p[2] + 0.42]} rotation={[0, -0.55, 0]}>
-          <Box p={[0, 0, 0]} s={[0.15, 0.15, 0.34]} color="#e74c3c" />
-          <Box p={[-0.1, 0.02, -0.2]} s={[0.09, 0.09, 0.18]} color="#c0392b" />
-          <Cyl p={[0, 0.12, 0.05]} r={0.1} h={0.13} color="#c0392b" />
+        <group position={[dad.p[0], dad.p[1] + 1.47, dad.p[2] + 0.36]}>
+          <Cone p={[0, 0, 0.1]} r={0.1} h={0.2} color="#e74c3c" rx={Math.PI / 2} />
+          <Ball p={[0, 0, -0.02]} r={0.055} color="#ffd93b" emissive="#ffb400" />
+          <Box p={[0, 0.09, 0.02]} s={[0.07, 0.07, 0.14]} color="#c0392b" />
         </group>
-        <SoundArcs p={[dad.p[0] + 0.55, dad.p[1] + 1.62, dad.p[2] + 0.55]} t={t} />
+        <SoundArcs p={[dad.p[0] + 0.3, dad.p[1] + 1.56, dad.p[2] + 0.52]} t={t} />
       </>}
       {/* klakson di sepatu hero (luar garis) + lengkung bunyi */}
       {hero && <>
@@ -255,22 +264,29 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
           (arms.flex 1,45), roti menapak nampan */}
       {leo && <>
         <group position={[leo.p[0], leo.p[1], leo.p[2]]}>
-          {/* topi chef MENEMPEL kepala + tali dagu */}
-          <Cyl p={[0, 1.86, 0]} r={0.31} h={0.24} color="#ffffff" />
-          <Ball p={[0, 2.03, 0]} r={0.33} color="#ffffff" sy={0.7} />
-          <Box p={[-0.3, 1.62, 0.08]} s={[0.05, 0.3, 0.05]} color="#e8e0cc" />
-          <Box p={[0.3, 1.62, 0.08]} s={[0.05, 0.3, 0.05]} color="#e8e0cc" />
-          <Box p={[0, 0.6, 0.33]} s={[0.62, 0.66, 0.08]} color="#fff8e7" />
+          {/* revisi2: topi chef TURUN MENEMPEL rambut leo
+              (kepala warga pusat y~1,32 atas ~1,55): tabung
+              y1,58 dasar 1,47 menyentuh rambut, kuncup y1,74
+              r0,3; tali dagu terlihat; celemek + syal merah
+              membedakan tukang roti */}
+          <Cyl p={[0, 1.58, 0]} r={0.29} h={0.22} color="#ffffff" />
+          <Ball p={[0, 1.74, 0]} r={0.3} color="#ffffff" sy={0.65} />
+          <Box p={[-0.29, 1.38, 0.08]} s={[0.05, 0.34, 0.05]} color="#e8e0cc" />
+          <Box p={[0.29, 1.38, 0.08]} s={[0.05, 0.34, 0.05]} color="#e8e0cc" />
+          <Box p={[0, 1.02, 0.34]} s={[0.5, 0.16, 0.08]} color="#c0392b" />
+          <Box p={[0, 0.55, 0.33]} s={[0.66, 0.7, 0.08]} color="#fff8e7" />
         </group>
-        {/* nampan setinggi pinggang/perut: tepi persis di kedua
-            tangan asli (flex 0,72 -> tangan y0,73 z+0,51 x+-0,48),
-            wajah bebas jauh di atas roti */}
-        <group position={[leo.p[0], leo.p[1] + 0.78, leo.p[2] + 0.52]}
+        {/* revisi2: nampan LEBIH RENDAH+KECIL (y+0,63, lebar
+            0,82 < jarak tangan +-0,48) agar kedua tangan asli
+            flex 0,55 (y0,56 z+0,3 x+-0,48) terlihat memegang
+            tepi samping nampan dari bawah; roti r0,13 puncak
+            y~0,85 jauh di bawah dagu, wajah utuh bebas */}
+        <group position={[leo.p[0], leo.p[1] + 0.63, leo.p[2] + 0.36]}
           rotation={[Math.sin(t * 5) * 0.03, 0, Math.sin(t * 4.1) * 0.04]}>
-          <Box p={[0, 0, 0]} s={[1.05, 0.07, 0.55]} color="#8d959e" />
-          {[-0.33, 0, 0.33].map((dx, i) => (
-            <Ball key={i} p={[dx, 0.15 + Math.abs(Math.sin(t * 5 + i * 2.1)) * 0.03, 0]}
-              r={0.17} color="#e8a856" sy={0.78} />
+          <Box p={[0, 0, 0]} s={[0.82, 0.07, 0.42]} color="#8d959e" />
+          {[-0.26, 0, 0.26].map((dx, i) => (
+            <Ball key={i} p={[dx, 0.12 + Math.abs(Math.sin(t * 5 + i * 2.1)) * 0.02, 0]}
+              r={0.13} color="#e8a856" sy={0.75} />
           ))}
         </group>
       </>}
