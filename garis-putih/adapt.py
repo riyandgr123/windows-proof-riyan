@@ -34,7 +34,7 @@ for pat in ['src/videos/_template/*','src/engine/render/Video.tsx','src/engine/c
         L('== HEAD', os.path.relpath(p,code)); L(open(p,encoding='utf-8',errors='replace').read()[:6000])
 # install our video + audio
 dst = os.path.join(code,'src','videos','garis-putih'); os.makedirs(dst, exist_ok=True)
-for f in glob.glob(os.path.join(WS,'garis-putih','src','videos','garis-putih','*')):
+for f in glob.glob(os.path.join(WS,'garis-putih','src','videos','garisputih','*')):
     shutil.copy(f, dst); L('installed', os.path.basename(f))
 pub = os.path.join(code,'public','garis-putih'); os.makedirs(pub, exist_ok=True)
 audios = glob.glob(os.path.join(WS,'garis-putih','audio','*'))
@@ -73,7 +73,7 @@ roots = glob.glob(os.path.join(code,'src','Root.tsx'))
 if roots:
     rp = roots[0]; t = open(rp,encoding='utf-8').read()
     if 'GarisPutih' not in t:
-        t = "import { GarisPutih } from './videos/garisputih/GarisPutih';\nimport { TOTAL_FRAMES, FPS } from './videos/garisputih/timeline';\n" + t
+        t = "import { GarisPutih } from './videos/garis-putih/GarisPutih';\nimport { TOTAL_FRAMES, FPS } from './videos/garis-putih/timeline';\n" + t
         comp = '<Composition id="GarisPutih" component={GarisPutih} durationInFrames={TOTAL_FRAMES} fps={FPS} width={720} height={1280} />'
         if '</>' in t: t = t.replace('</>', comp + '</>', 1)
         elif '</Composition>' in t: t = t.replace('</Composition>', '</Composition>' + comp, 1)
