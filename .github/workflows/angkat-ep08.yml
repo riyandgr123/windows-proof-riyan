@@ -108,7 +108,7 @@ jobs:
             $labels += "[v$i]"
           }
           $layoutParts = @()
-          for ($i = 0; $i -lt $stills.Count; i++) {
+          for ($i = 0; $i -lt $stills.Count; $i++) {
             $layoutParts += "$(($i % 5) * 270)_$([Math]::Floor($i / 5) * 480)"
           }
           $fc = ($parts -join ';') + ';' + $labels + "xstack=inputs=$($stills.Count):layout=$($layoutParts -join '|'):shortest=1"
