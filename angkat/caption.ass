@@ -1,0 +1,83 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 2160
+PlayResY: 3840
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Arial,175,&H0000FFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,85,100,0,0,1,14,4,2,90,90,380,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.64,Cap,,0,0,0,,{\k6}Di {\k23}kota {\k36}ini,
+Dialogue: 0,0:00:01.10,0:00:01.94,Cap,,0,0,0,,{\k30}semua {\k18}orang {\k36}wajib
+Dialogue: 0,0:00:01.94,0:00:02.74,Cap,,0,0,0,,{\k24}angkat {\k28}kedua {\k28}tangan
+Dialogue: 0,0:00:02.74,0:00:03.24,Cap,,0,0,0,,{\k12}ke {\k38}atas.
+Dialogue: 0,0:00:03.52,0:00:04.88,Cap,,0,0,0,,{\k26}Turunkan {\k90}tangan, {\k20}alarm
+Dialogue: 0,0:00:04.88,0:00:05.74,Cap,,0,0,0,,{\k22}kota {\k48}berbunyi {\k16}dan
+Dialogue: 0,0:00:05.74,0:00:06.58,Cap,,0,0,0,,{\k28}semua {\k56}menatapmu!
+Dialogue: 0,0:00:06.81,0:00:07.49,Cap,,0,0,0,,{\k23}Antre {\k23}roti {\k22}pun
+Dialogue: 0,0:00:07.50,0:00:08.26,Cap,,0,0,0,,{\k24}tangan {\k14}ke {\k38}atas,
+Dialogue: 0,0:00:08.72,0:00:09.02,Cap,,0,0,0,,{\k30}maju
+Dialogue: 0,0:00:09.29,0:00:09.59,Cap,,0,0,0,,{\k30}selangkah-selangkah
+Dialogue: 0,0:00:09.64,0:00:09.94,Cap,,0,0,0,,{\k30}pelan.
+Dialogue: 0,0:00:10.30,0:00:10.76,Cap,,0,0,0,,{\k18}Tukang {\k28}roti
+Dialogue: 0,0:00:10.76,0:00:11.62,Cap,,0,0,0,,{\k56}menyeimbangkan {\k30}nampan
+Dialogue: 0,0:00:11.62,0:00:12.30,Cap,,0,0,0,,{\k34}roti {\k14}di {\k20}atas
+Dialogue: 0,0:00:12.30,0:00:12.78,Cap,,0,0,0,,{\k48}kepalanya.
+Dialogue: 0,0:00:13.24,0:00:14.16,Cap,,0,0,0,,{\k14}Nenek {\k38}berjalan {\k40}pelan,
+Dialogue: 0,0:00:14.64,0:00:15.28,Cap,,0,0,0,,{\k24}kedua {\k40}tangannya
+Dialogue: 0,0:00:15.28,0:00:16.22,Cap,,0,0,0,,{\k38}gemetar {\k16}di {\k40}atas.
+Dialogue: 0,0:00:16.50,0:00:17.08,Cap,,0,0,0,,{\k24}Polisi {\k34}mengatur
+Dialogue: 0,0:00:17.08,0:00:18.56,Cap,,0,0,0,,{\k84}kendaraan, {\k38}tangannya
+Dialogue: 0,0:00:18.56,0:00:19.22,Cap,,0,0,0,,{\k28}tetap {\k24}tegak {\k14}ke
+Dialogue: 0,0:00:19.22,0:00:19.56,Cap,,0,0,0,,{\k34}langit.
+Dialogue: 0,0:00:19.76,0:00:20.34,Cap,,0,0,0,,{\k22}Hanya {\k16}ada {\k20}satu
+Dialogue: 0,0:00:20.34,0:00:21.50,Cap,,0,0,0,,{\k52}aturan: {\k22}jangan
+Dialogue: 0,0:00:21.50,0:00:22.41,Cap,,0,0,0,,{\k38}turunkan {\k43}tangan {\k11}di
+Dialogue: 0,0:00:22.39,0:00:22.78,Cap,,0,0,0,,{\k9}kota {\k30}ini.
+Dialogue: 0,0:00:23.14,0:00:24.37,Cap,,0,0,0,,{\k76}Masalahnya, {\k22}bahuku
+Dialogue: 0,0:00:24.58,0:00:25.32,Cap,,0,0,0,,{\k24}cepat {\k28}pegal {\k22}dan
+Dialogue: 0,0:00:25.56,0:00:26.08,Cap,,0,0,0,,{\k24}tanganku {\k28}turun
+Dialogue: 0,0:00:26.08,0:00:26.38,Cap,,0,0,0,,{\k30}sendiri.
+Dialogue: 0,0:00:26.38,0:00:27.53,Cap,,0,0,0,,{\k76}Jadi {\k22}tanganku
+Dialogue: 0,0:00:27.65,0:00:28.20,Cap,,0,0,0,,{\k35}satu-satunya {\k20}yang
+Dialogue: 0,0:00:28.20,0:00:29.28,Cap,,0,0,0,,{\k52}bebas, {\k32}tapi
+Dialogue: 0,0:00:29.78,0:00:30.08,Cap,,0,0,0,,{\k30}ditertawakan.
+Dialogue: 0,0:00:30.28,0:00:31.52,Cap,,0,0,0,,{\k20}Ibu {\k82}bilang, {\k22}tangan
+Dialogue: 0,0:00:31.52,0:00:32.38,Cap,,0,0,0,,{\k32}bebas {\k20}bukan {\k34}berarti
+Dialogue: 0,0:00:32.38,0:00:33.58,Cap,,0,0,0,,{\k24}kamu {\k84}malas, {\k12}Nak.
+Dialogue: 0,0:00:33.76,0:00:34.82,Cap,,0,0,0,,{\k30}Hari {\k30}festival {\k46}tiba,
+Dialogue: 0,0:00:35.54,0:00:36.34,Cap,,0,0,0,,{\k14}balon {\k18}udara {\k48}raksasa
+Dialogue: 0,0:00:36.34,0:00:37.59,Cap,,0,0,0,,{\k44}diikat {\k59}di {\k22}alun-alun.
+Dialogue: 0,0:00:37.77,0:00:38.50,Cap,,0,0,0,,{\k40}Tiba-tiba {\k32}talinya
+Dialogue: 0,0:00:38.50,0:00:39.92,Cap,,0,0,0,,{\k62}putus, {\k20}balon {\k30}meluncur
+Dialogue: 0,0:00:39.92,0:00:40.66,Cap,,0,0,0,,{\k26}turun {\k48}perlahan!
+Dialogue: 0,0:00:40.98,0:00:41.86,Cap,,0,0,0,,{\k18}Semua {\k34}warga {\k36}mengangkat
+Dialogue: 0,0:00:41.86,0:00:43.22,Cap,,0,0,0,,{\k58}tangan, {\k22}tapi {\k28}tali
+Dialogue: 0,0:00:43.22,0:00:44.12,Cap,,0,0,0,,{\k16}rendah {\k24}tak {\k50}tertangkap.
+Dialogue: 0,0:00:44.42,0:00:45.26,Cap,,0,0,0,,{\k22}Polisi {\k36}melompat {\k26}tangan
+Dialogue: 0,0:00:45.26,0:00:46.34,Cap,,0,0,0,,{\k10}ke {\k78}atas, {\k20}tetap
+Dialogue: 0,0:00:46.34,0:00:47.22,Cap,,0,0,0,,{\k16}tak {\k20}bisa {\k52}meraihnya.
+Dialogue: 0,0:00:47.70,0:00:48.30,Cap,,0,0,0,,{\k18}Nenek {\k18}dan {\k24}warga
+Dialogue: 0,0:00:48.30,0:00:49.48,Cap,,0,0,0,,{\k74}berbaris, {\k18}tali
+Dialogue: 0,0:00:49.48,0:00:50.42,Cap,,0,0,0,,{\k38}meluncur {\k28}lewat {\k28}kaki
+Dialogue: 0,0:00:50.42,0:00:50.72,Cap,,0,0,0,,{\k30}mereka.
+Dialogue: 0,0:00:51.10,0:00:52.02,Cap,,0,0,0,,{\k38}Festival {\k54}berhenti.
+Dialogue: 0,0:00:53.20,0:00:54.48,Cap,,0,0,0,,{\k32}Balon {\k84}turun, {\k12}tak
+Dialogue: 0,0:00:54.48,0:00:55.04,Cap,,0,0,0,,{\k16}ada {\k14}yang {\k26}berani
+Dialogue: 0,0:00:55.04,0:00:55.92,Cap,,0,0,0,,{\k48}menurunkan {\k40}tangan.
+Dialogue: 0,0:00:55.92,0:00:57.10,Cap,,0,0,0,,{\k52}Lalu {\k16}aku {\k50}sadar,
+Dialogue: 0,0:00:57.46,0:00:58.26,Cap,,0,0,0,,{\k40}hanya {\k22}tanganku {\k14}yang
+Dialogue: 0,0:00:58.26,0:00:59.04,Cap,,0,0,0,,{\k28}bebas {\k16}di {\k34}bawah.
+Dialogue: 0,0:00:59.26,0:01:00.08,Cap,,0,0,0,,{\k22}Aku {\k32}menangkap {\k28}tali
+Dialogue: 0,0:01:00.08,0:01:00.78,Cap,,0,0,0,,{\k22}rendah {\k24}itu {\k24}dan
+Dialogue: 0,0:01:00.78,0:01:02.01,Cap,,0,0,0,,{\k70}mengikatnya {\k25}ke {\k22}pasak.
+Dialogue: 0,0:01:02.04,0:01:02.76,Cap,,0,0,0,,{\k22}Balon {\k16}naik {\k34}lagi!
+Dialogue: 0,0:01:03.84,0:01:04.72,Cap,,0,0,0,,{\k36}Semua {\k52}bersorak:
+Dialogue: 0,0:01:05.14,0:01:05.74,Cap,,0,0,0,,{\k38}kecuali {\k22}Raka!
+Dialogue: 0,0:01:06.24,0:01:07.09,Cap,,0,0,0,,{\k30}Kamu {\k29}tim {\k22}angkat
+Dialogue: 0,0:01:07.16,0:01:07.96,Cap,,0,0,0,,{\k28}tangan, {\k32}atau {\k20}tim
+Dialogue: 0,0:01:07.96,0:01:08.54,Cap,,0,0,0,,{\k28}tangan {\k30}bebas
+Dialogue: 0,0:01:08.59,0:01:08.89,Cap,,0,0,0,,{\k25}bersamaku?
