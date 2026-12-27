@@ -255,9 +255,11 @@ const Location = ({ shot, f, t, lit, night }: any) => {
     case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 19: return (<>
       {/* taman festival: bunting tinggi, kios tepi, pohon taman */}
       <Bunting z={-4.6} y={4.55} f={f} />
-      <Stall p={[-2.6, 0, -4.55]} color="#e74c3c" ry={0.38} lit={lit} />
-      <Stall p={[2.6, 0, -4.55]} color="#3498db" ry={-0.38} lit={lit} />
-      <Tree p={[-3.25, 0, -4.45]} s={0.92} /><Tree p={[3.25, 0, -4.45]} s={0.88} />
+      {/* kios/pohon jauh di latar: cast seberang (x s.d. 2,45,
+          z -4,35) tidak tertanam/tertutup kios */}
+      <Stall p={[-3.2, 0, -5.0]} color="#e74c3c" ry={0.38} lit={lit} />
+      <Stall p={[3.2, 0, -5.0]} color="#3498db" ry={-0.38} lit={lit} />
+      <Tree p={[-3.6, 0, -4.8]} s={0.92} /><Tree p={[3.6, 0, -4.8]} s={0.88} />
       <Crate p={[-2.85, 0, 3.2]} ry={0.4} />
       <Crate p={[2.9, 0, 2.5]} ry={-0.3} />
       <Planter p={[-2.85, 0, 1.2]} big /><Planter p={[2.85, 0, 1.2]} big />

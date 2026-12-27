@@ -308,7 +308,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <FootTrail x={-0.9} z={-1.35} dir={1} n={4} />
     </>);
     case 3: return (<>{signs}
-      <group position={[2.05, 0, -3.55]} rotation={[0, -0.3, 0]}>
+      <group position={[2.4, 0, -3.8]} rotation={[0, -0.3, 0]}>
         <Box p={[0, 0.55, 0]} s={[1.6, 1.1, 0.95]} color="#a9713f" />
         {[-0.72, 0.72].map((dx) => <Box key={dx} p={[dx, 1.35, -0.38]} s={[0.1, 1.9, 0.1]} color="#6b4a2b" />)}
         <Box p={[0, 2.18, 0]} s={[1.95, 0.14, 1.4]} color="#e67e22" />
@@ -411,8 +411,10 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       {shot === 14 && <PoliceVest c={dad} />}
       {shot === 15 && <Cane c={mom} />}
       {shot === 17 && hero && <StraightArrow x={0.15} z={-1.55} s={0.9} />}
-      <Flag p={[-1.68, 0, -1.55]} color="#e74c3c" t={t} i={5} />
-      <Flag p={[1.72, 0, -1.55]} color="#f7c948" t={t} i={6} />
+      {/* bendera sisi di LATAR seberang (bukan foreground tepi
+          dekat): tidak menutup wajah cast seberang beat 11-17 */}
+      <Flag p={[-2.6, 0, -4.35]} color="#e74c3c" t={t} i={5} />
+      <Flag p={[2.75, 0, -4.35]} color="#f7c948" t={t} i={6} />
     </>);
     case 18: return (<>{signs}
       <RiverBridge t={t} />
