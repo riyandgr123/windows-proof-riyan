@@ -124,7 +124,7 @@ const Cones = ({ pts }: any) => (<>
 const Location = ({ shot, f, t, lit, night }: any) => {
   switch (shot) {
     case 1: case 19: return (<> {/* alun-alun: air mancur, gerbang kota, bunting */}
-      <group position={[-3.35, 0, -3.6]}>
+      <group position={[-2.25, 0, -3.6]}>
         <Cyl p={[0, 0.42, 0]} r={1.15} h={0.85} color="#7fb3d5" />
         <Cyl p={[0, 0.88, 0]} r={0.95} h={0.12} color="#aee6ff" emissive="#7fd4ff" />
         <Cyl p={[0, 1.35, 0]} r={0.17} h={1.15} color="#5d8fb5" />
@@ -133,12 +133,12 @@ const Location = ({ shot, f, t, lit, night }: any) => {
           <Ball key={i} p={[dx, 1.55 + Math.sin(f / 6 + i * 2) * 0.14, 0.2]} r={0.13} color="#e8f7ff" />
         ))}
       </group>
-      <group position={[3.35, 0, -3.6]}>
+      <group position={[2.25, 0, -3.6]}>
         <Box p={[0, 1.7, 0]} s={[0.34, 3.4, 0.34]} color="#a63d2f" />
         <Box p={[0, 3.55, 0]} s={[1.5, 0.34, 0.5]} color="#c0392b" />
         <Ball p={[0, 3.05, 0.3]} r={0.3} color="#f7c948" emissive="#d4a017" />
       </group>
-      <Bunting z={-3.4} y={4.5} f={f} />
+      <Bunting z={-4.2} y={4.35} f={f} />
       <Planter p={[-2.85, 0, 3.1]} big /><Planter p={[2.85, 0, 2.2]} big />
     </>);
     case 2: return (<> {/* pos petugas: palang bergaris, pos jaga, kerucut */}
@@ -150,7 +150,7 @@ const Location = ({ shot, f, t, lit, night }: any) => {
         <Ball p={[-2.3, 1.78, 0.1]} r={0.17} color="#e74c3c" emissive="#c0392b" />
         <Ball p={[2.3, 1.78, 0.1]} r={0.17} color="#2ecc71" emissive="#1e8449" />
       </group>
-      <group position={[3.15, 0, -1.6]} rotation={[0, -0.4, 0]}>
+      <group position={[2.35, 0, -2.2]} rotation={[0, -0.4, 0]}>
         <Box p={[0, 1.05, 0]} s={[1.5, 2.1, 1.3]} color="#d6eaf8" />
         <Box p={[0, 2.3, 0]} s={[1.85, 0.4, 1.6]} color="#2471a3" />
         <Box p={[0, 1.45, 0.68]} s={[1.05, 0.85, 0.08]} color="#dff3ff" />
@@ -176,18 +176,18 @@ const Location = ({ shot, f, t, lit, night }: any) => {
         <Box p={[-0.42, 1.02, 0]} s={[0.42, 0.1, 0.3]} color="#6b4a2b" />
         <Box p={[0.62, 0.95, 0]} s={[0.5, 0.42, 0.42]} color="#a9713f" />
       </group>
-      <Bunting z={-3.6} y={4.35} f={f} />
+      <Bunting z={-4.2} y={4.3} f={f} />
     </>);
     case 5: return (<> {/* pasar pagi: kios sayur dua sisi, peti, bunting */}
-      <Stall p={[-2.95, 0, -3.3]} color="#e67e22" ry={0.38} />
-      <Stall p={[2.95, 0, -3.3]} color="#27ae60" ry={-0.38} />
-      <Stall p={[-3.3, 0, -0.6]} color="#f7c948" ry={0.85} />
-      <Stall p={[3.3, 0, -0.6]} color="#e74c3c" ry={-0.85} />
-      <Bunting z={-3.8} y={4.4} f={f} />
+      <Stall p={[-2.2, 0, -3.3]} color="#e67e22" ry={0.38} />
+      <Stall p={[2.2, 0, -3.3]} color="#27ae60" ry={-0.38} />
+      <Stall p={[-2.6, 0, -1.2]} color="#f7c948" ry={0.85} />
+      <Stall p={[2.6, 0, -1.2]} color="#e74c3c" ry={-0.85} />
+      <Bunting z={-4.3} y={4.35} f={f} />
       <Crate p={[-2.8, 0, 2.9]} ry={0.4} /><Crate p={[2.85, 0, 2.3]} ry={-0.3} />
     </>);
     case 6: case 7: return (<> {/* persimpangan: lampu lalu lintas, kerucut */}
-      <group position={[2.85, 0, 2.6]}>
+      <group position={[2.3, 0, 0.6]}>
         <Cyl p={[0, 1.75, 0]} r={0.09} h={3.5} color="#2c3e50" />
         <Box p={[0, 3.55, 0]} s={[0.52, 1.35, 0.42]} color="#20202c" />
         <Ball p={[0, 3.98, 0.24]} r={0.15} color="#e74c3c" emissive="#c0392b" />
@@ -203,15 +203,15 @@ const Location = ({ shot, f, t, lit, night }: any) => {
       ))}
       <Box p={[0, 0.78, -3.4]} s={[7.6, 0.11, 0.07]} color="#f2f2f2" />
       <Planter p={[-2.8, 0, 3.0]} big /><Planter p={[2.9, 0, 3.3]} big />
-      <Tree p={[-3.5, 0, -1.8]} s={1.2} /><Tree p={[3.6, 0, -2.3]} s={1.05} />
+      <Tree p={[-2.45, 0, -2.2]} s={1.2} /><Tree p={[2.5, 0, -2.5]} s={1.05} />
     </>);
     case 9: return (<> {/* halaman sekolah: tiang bendera, perosotan */}
-      <group position={[-3.15, 0, -2.7]}>
+      <group position={[-2.25, 0, -2.9]}>
         <Cyl p={[0, 2.4, 0]} r={0.06} h={4.8} color="#95a5a6" />
         <Box p={[0.48, 4.42, 0]} s={[0.92, 0.3, 0.04]} color="#e74c3c" rz={Math.sin(f / 8) * 0.06} />
         <Box p={[0.48, 4.12, 0]} s={[0.92, 0.3, 0.04]} color="#ffffff" rz={Math.sin(f / 8) * 0.06} />
       </group>
-      <group position={[3.3, 0, -2.5]} rotation={[0, -0.5, 0]}>
+      <group position={[2.35, 0, -2.7]} rotation={[0, -0.5, 0]}>
         <Box p={[0, 1.15, 0]} s={[0.75, 2.3, 0.75]} color="#3498db" />
         <Box p={[0, 0.75, 1.25]} s={[0.62, 0.12, 2.3]} color="#f7c948" rx={0.52} />
         <Ball p={[0, 2.55, 0]} r={0.34} color="#e74c3c" />
@@ -220,7 +220,7 @@ const Location = ({ shot, f, t, lit, night }: any) => {
     </>);
     case 10: return (<> {/* teras ibu senja: fasad hangat, kursi goyang, tanaman */}
       <Facade w={9.2} h={4.3} wall="#f9e2c0" roof="#8a5a33" door="#6b4a2b" win="#ffe9a8" cols={4} />
-      <group position={[2.9, 0, -2.4]} rotation={[0, -0.45, 0]}>
+      <group position={[2.2, 0, -2.6]} rotation={[0, -0.45, 0]}>
         <Box p={[0, 0.55, 0]} s={[0.85, 0.13, 0.8]} color="#a9713f" />
         <Box p={[0, 1.12, -0.36]} s={[0.85, 1.05, 0.12]} color="#8a5a33" rx={-0.14} />
         <Box p={[-0.36, 0.16, 0]} s={[0.1, 0.1, 1.15]} color="#6b4a2b" />
@@ -239,10 +239,10 @@ const Location = ({ shot, f, t, lit, night }: any) => {
     </>);
     case 11: case 12: case 13: case 14: case 15: case 16: case 17: return (<>
       {/* taman festival: bunting tinggi, kios tepi, pohon taman */}
-      <Bunting z={-4.4} y={4.8} f={f} />
-      <Stall p={[-3.05, 0, -3.2]} color="#e74c3c" ry={0.38} lit={lit} />
-      <Stall p={[3.05, 0, -3.2]} color="#3498db" ry={-0.38} lit={lit} />
-      <Tree p={[-3.4, 0, -0.8]} s={1.15} /><Tree p={[3.4, 0, -0.8]} s={1.05} />
+      <Bunting z={-4.6} y={4.55} f={f} />
+      <Stall p={[-2.25, 0, -3.4]} color="#e74c3c" ry={0.38} lit={lit} />
+      <Stall p={[2.25, 0, -3.4]} color="#3498db" ry={-0.38} lit={lit} />
+      <Tree p={[-2.4, 0, -1.6]} s={1.15} /><Tree p={[2.4, 0, -1.6]} s={1.05} />
       <Crate p={[-2.85, 0, 3.2]} ry={0.4} />
       <Crate p={[2.9, 0, 2.5]} ry={-0.3} />
       <Planter p={[-2.85, 0, 1.2]} big /><Planter p={[2.85, 0, 1.2]} big />
@@ -251,15 +251,15 @@ const Location = ({ shot, f, t, lit, night }: any) => {
       {/* PROFIL klimaks: tidak ada pohon/pot/peti foreground
           kiri yang memotong hero utuh; dekor kiri jauh latar,
           kanan tepi saja */}
-      <Bunting z={-4.4} y={4.8} f={f} />
-      <Stall p={[-3.4, 0, -3.6]} color="#e74c3c" ry={0.38} lit={lit} />
-      <Stall p={[3.05, 0, -3.2]} color="#3498db" ry={-0.38} lit={lit} />
-      <Tree p={[-4.3, 0, -3.6]} s={1.1} /><Tree p={[3.4, 0, -0.8]} s={1.05} />
+      <Bunting z={-4.6} y={4.55} f={f} />
+      <Stall p={[-2.35, 0, -3.6]} color="#e74c3c" ry={0.38} lit={lit} />
+      <Stall p={[2.25, 0, -3.4]} color="#3498db" ry={-0.38} lit={lit} />
+      <Tree p={[-2.6, 0, -3.4]} s={1.1} /><Tree p={[2.4, 0, -1.6]} s={1.05} />
       <Crate p={[2.9, 0, 2.5]} ry={-0.3} />
       <Planter p={[2.85, 0, 1.2]} big />
     </>);
     case 20: return (<> {/* dua kubu: biru tim jongkok vs merah tim berdiri */}
-      {[[-3.1, '#2471a3'], [3.1, '#c0392b']].map(([x, col]: any, i) => (
+      {[[-2.25, '#2471a3'], [2.25, '#c0392b']].map(([x, col]: any, i) => (
         <group key={x} position={[x, 0, -3.0]}>
           <Box p={[0, 1.9, 0]} s={[0.34, 3.8, 0.34]} color={col} />
           <Ball p={[0, 4.05, 0]} r={0.42} color={i ? '#e74c3c' : '#4ecdc4'}
@@ -355,18 +355,18 @@ export const JongkokSet = ({ shot, f }: { shot: number; f: number }) => {
           Semua kaki menapak tanah (sit kit: kaki di lantai). */}
       {live.filter((c) => c.sit > 0.5).map((c) => (
         <mesh key={'ring' + c.who} rotation={[-Math.PI / 2, 0, 0]}
-          position={[c.p[0], 0.035, c.p[2] + 0.12]} renderOrder={1}>
-          <ringGeometry args={[0.58, 0.74, 30]} />
+          position={[c.p[0], 0.035, c.p[2] + 0.05]} renderOrder={1}>
+          <ringGeometry args={[0.5, 0.64, 30]} />
           <meshBasicMaterial color="#f7c948" transparent opacity={0.92} depthWrite={false} />
         </mesh>
       ))}
       {live.map((c) => (
         <mesh key={'sh' + c.who} rotation={[-Math.PI / 2, 0, 0]}
           position={[c.p[0], c.baseY + 0.045, c.p[2] + (c.sit > 0.5 ? 0.1 : 0)]}
-          scale={[c.sit > 0.5 ? 1.25 : 1, c.sit > 0.5 ? 1.15 : 1, 1]}
+          scale={[c.sit > 0.5 ? 1.15 : 1, c.sit > 0.5 ? 1.05 : 1, 1]}
           renderOrder={2}>
-          <circleGeometry args={[0.42, 22]} />
-          <meshBasicMaterial color="#14142b" transparent opacity={0.34} depthWrite={false} />
+          <circleGeometry args={[0.38, 22]} />
+          <meshBasicMaterial color="#14142b" transparent opacity={0.28} depthWrite={false} />
         </mesh>
       ))}
       {/* Karakter kit: jongkok = sit + sitFix ASLI kit (paha
@@ -379,11 +379,11 @@ export const JongkokSet = ({ shot, f }: { shot: number; f: number }) => {
           <group position={[-c.p[0], 0, -c.p[2]]}>
             {/* condong = lean torso ASLI kit (mengikuti ry 3/4),
                 nod mengangkat wajah ke kamera; kaki tetap menapak */}
-            <Roblox c={{ ...c, p: [c.p[0], 0, c.p[2]], sitFix: true,
+            <Roblox c={{ ...c, p: [c.p[0], c.baseY, c.p[2]], sitFix: true,
               lean: c.lean + c.pitch, nod: c.nod } as any} />
             {c.who === 'kid' && (
               <Box p={[c.p[0] - Math.sin(c.ry) * 0.45,
-                0.95 - DIM.kid.sitDrop * c.sit
+                c.baseY + 0.95 - DIM.kid.sitDrop * c.sit
                   + Math.abs(Math.sin(c.phase * Math.PI)) * 0.045,
                 c.p[2] - Math.cos(c.ry) * 0.45]}
                 s={[0.52, 0.68, 0.3]} color="#f7c948" ry={c.ry} />

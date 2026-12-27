@@ -2,9 +2,13 @@
 // (Raka). MEKANIK JONGKOK: API kit ASLI `sit` 0..1 + `sitFix`
 // (roblox.tsx: paha slerp ke depan horizontal, betis turun,
 // pinggul turun ke tinggi betis, kaki tetap di lantai) dipakai
-// sit=0,92 untuk semua warga + pitch condong 0,16 + lengan asli
-// ke arah lutut = jongkok terbaca di still (kepala warga turun
-// 0,14-0,26 m terukur dari spec kit, paha horizontal). Hero
+// sit=1,0 untuk semua warga + ry profil 3/4 +-0,95 + lean
+// condong 0,42 + tangan IK asli di lutut = jongkok terbaca
+// profil (paha horizontal, lutut menekuk, betis+sepatu depan).
+// REVISI2: meraih bintang BUKAN arms.flex (rev1 ter-render
+// mengepal di dada) melainkan IK hands kit target lurus ke
+// atas yang TERJANGKAU (<=0,97x panjang lengan dari bahu;
+// target tak terjangkau membuat IK kit melipat lengan). Hero
 // Raka sit=0 SELALU berdiri tegak menapak, kecuali beat 8
 // mencoba jongkok sit=0,55 lalu oleng (lutut kram).
 // TANPA topi/aksesori kepala, TANPA balon kata/mulut overlay,
@@ -30,149 +34,172 @@ const c = (who: string, x: number, z: number, expr: string, speed = 0.2, extra: 
   ({ who, p: [x, 0, z], ry: 0, speed, expr, hover: 0, ...extra });
 // Warga jongkok: sit kit + condong depan, jalan jongkok pelan.
 const j = (who: string, x: number, z: number, expr: string, speed = 0.18, extra: Partial<Cast> = {}): Cast =>
-  c(who, x, z, expr, speed, { sit: SIT_WARGA, ry: x >= 0.15 ? -0.62 : 0.62, ...extra });
+  c(who, x, z, expr, speed, { sit: SIT_WARGA, ry: x >= 0.15 ? -0.95 : 0.95, ...extra });
 
-export const SHOTS: Record<number, Cast[]> = {
-  // 1 hook: hero tegak besar depan, warga jongkok massal belakang
-  1: [c('kid', -0.68, -0.12, 'wow', 0.3, { lookAmp: 0.5, wave: 0.55 }),
-    j('leo', 0.58, -1.0, 'grin', 0.22),
-    j('maya', 1.0, -2.05, 'smile', 0.2),
-    j('sam', -0.05, -2.35, 'grin', 0.2),
-    j('nina', 0.72, -3.25, 'smile', 0.2)],
-  // 2 harga: alarm kota berbunyi, warga jongkok menatap hero tegak
-  2: [c('kid', -0.72, -0.55, 'worried', 0.3, { lookAmp: 0.85, tremble: true }),
-    j('dad', 0.62, -1.55, 'angry', 0.08, { ry: -0.85, arms: { flex: 1.4, abd: 0.18, elbow: 0.08 } }),
-    j('leo', 1.02, -2.7, 'wow', 0.16, { ry: -0.75, arms: { flex: 1.35, abd: 0.2, elbow: 0.08 } }),
-    j('maya', -0.05, -2.9, 'wow', 0.16, { ry: 0.4, arms: { flex: 1.3, abd: 0.2, elbow: 0.08 } })],
-  // 3 antre roti jongkok berbaris maju selangkah-selangkah
-  3: [j('leo', -0.55, -1.35, 'smile', 0.07),
-    j('maya', -0.55, -2.3, 'grin', 0.07),
-    j('sam', -0.55, -3.25, 'smile', 0.07),
-    c('kid', 0.72, -0.8, 'wow', 0.36, { lookAmp: 0.75 })],
-  // 4 tukang roti jongkok memegang nampan dua tangan asli (props)
-  4: [j('leo', -0.5, -1.0, 'grin', 0.12, { ry: 0.45, arms: { flex: 0.95, abd: 0.32, elbow: 0.12 } }),
-    c('kid', 0.78, -0.75, 'wow', 0.34, { lookAmp: 0.75 }),
-    j('maya', 0.95, -3.2, 'smile', 0.16)],
-  // 5 nenek jongkok pelan, tongkat mengetuk tanah (props)
-  5: [j('mom', -0.5, -1.2, 'grin', 0.12, { ry: 0.5, arms: { flex: 0.85, abd: 0.3, elbow: 0.15 } }),
-    c('kid', 0.75, -0.8, 'wow', 0.34, { lookAmp: 0.85 }),
-    j('sam', 0.95, -3.0, 'smile', 0.18)],
-  // 6 polisi jongkok mengatur kendaraan, tangan melambai tegas
-  6: [j('dad', -0.1, -1.45, 'grin', 0.05, { ry: 0.35, handAmp: 0.09, hands: { l: [0.58, 1.32, 0.38], r: [-0.72, 0.82, 0.25] } }),
-    c('kid', -1.0, -0.65, 'wow', 0.3, { lookAmp: 0.8 }),
-    j('leo', 1.05, -3.3, 'smile', 0.16)],
-  // 7 papan aturan JANGAN BERDIRI TEGAK
-  7: [c('kid', -0.75, -0.7, 'wow', 0.3, { wave: 0.65, lookAmp: 0.6 }),
-    j('leo', 0.6, -1.7, 'grin', 0.2),
-    j('maya', 0.95, -2.75, 'smile', 0.2)],
-  // 8 hero mencoba jongkok: lutut kram, oleng mau terjungkal
-  8: [c('kid', -0.35, -0.7, 'sad', 0.06, { sit: 0.85, wobble: true, lookAmp: 0.9, pitch: 0.3,
-      arms: { flex: 0.15, abd: 1.35, elbow: 0.08 } }),
-    j('leo', 0.85, -1.9, 'wow', 0.1),
-    j('maya', -1.05, -2.9, 'wow', 0.1)],
-  // 9 sekolah: guru + teman jongkok menertawakan hero tegak
-  9: [j('mrsgreen', 0, -3.35, 'neutral', 0.05),
-    j('leo', -1.05, -1.7, 'laugh', 0.07, { ry: 0.55, arms: { flex: 1.45, abd: 0.22, elbow: 0.06 } }),
-    j('maya', 1.05, -1.7, 'laugh', 0.07, { ry: -0.55, arms: { flex: 1.45, abd: 0.22, elbow: 0.06 } }),
-    j('nina', 0.5, -2.6, 'laugh', 0.07, { ry: -0.4, arms: { flex: 1.4, abd: 0.22, elbow: 0.06 } }),
-    c('kid', -0.25, -0.4, 'sad', 0.3, { lookAmp: 0.9 })],
-  // 10 ibu jongkok kalimat tanaman, senja teras
-  10: [j('mom', -0.55, -1.35, 'smile', 0.06, { wave: 0.45 }),
-    c('kid', 0.55, -0.75, 'neutral', 0.24, { lookAmp: 0.55 })],
-  // 11 festival: bintang emas di gerbang alun-alun (props)
-  11: [c('kid', -0.9, -0.6, 'wow', 0.34, { lookAmp: 0.9 }),
-    j('maya', 0.95, -1.55, 'grin', 0.18, { wave: 0.7 }),
-    j('sam', -0.25, -3.3, 'smile', 0.16),
-    j('leo', 0.95, -3.15, 'grin', 0.16)],
-  // 12 bintang miring, tali hampir putus (props starAt)
-  12: [c('kid', -0.88, -0.6, 'wow', 0.2, { lookAmp: 0.9 }),
-    j('dad', 0.85, -1.8, 'scared', 0.05, { tremble: true, pitch: -0.1, nod: -0.35,
-      arms: { flex: 2.3, abd: 0.35, elbow: 0.05 } }),
-    j('leo', 1.0, -3.1, 'scared', 0.14)],
-  // 13 warga jongkok mengulurkan tangan asli, tak sampai bintang
-  13: [j('maya', -0.55, -1.95, 'scared', 0.04, { pitch: -0.1, nod: -0.35,
-      arms: { flex: 2.5, abd: 0.38, elbow: 0.05 } }),
-    j('sam', 0.6, -2.05, 'scared', 0.04, { pitch: -0.1, nod: -0.35,
-      arms: { flex: 2.5, abd: 0.38, elbow: 0.05 } }),
-    j('nina', 0.92, -2.5, 'worried', 0.04, { pitch: -0.1, nod: -0.35,
-      arms: { flex: 2.45, abd: 0.38, elbow: 0.05 } }),
-    c('kid', -1.05, -0.45, 'worried', 0.18, { lookAmp: 0.9 })],
-  // 14 polisi jongkok tangan paling tinggi, tetap tak sampai
-  14: [j('dad', 1.0, -1.9, 'angry', 0.04, { ry: -0.55, pitch: -0.1, nod: -0.35, tremble: true,
-      arms: { flex: 2.55, abd: 0.34, elbow: 0.05 } }),
-    c('kid', -0.95, -0.55, 'worried', 0.18, { lookAmp: 0.85 }),
-    j('leo', -0.5, -2.2, 'scared', 0.1, { pitch: -0.1, nod: -0.35,
-      arms: { flex: 2.5, abd: 0.38, elbow: 0.05 } })],
-  // 15 nenek + warga jongkok bersama, ujung tangan tetap jauh
-  15: [j('mom', -0.65, -1.95, 'scared', 0.04, { pitch: -0.1, nod: -0.35,
-      arms: { flex: 2.5, abd: 0.36, elbow: 0.05 } }),
-    j('maya', 0.4, -2.05, 'scared', 0.04, { pitch: -0.1, nod: -0.35,
-      arms: { flex: 2.5, abd: 0.38, elbow: 0.05 } }),
-    j('sam', 0.9, -2.4, 'worried', 0.04, { pitch: -0.1, nod: -0.35,
-      arms: { flex: 2.45, abd: 0.38, elbow: 0.05 } }),
-    c('kid', -1.15, -0.5, 'worried', 0.16, { lookAmp: 0.9 })],
-  // 16 festival berhenti: semua jongkok sedih, bintang miring
-  16: [j('dad', 0.7, -1.9, 'sad', 0.05, { arms: { flex: 0.5, abd: 0.25, elbow: 0.25 } }),
-    j('maya', -0.55, -2.2, 'sad', 0.05),
-    c('kid', -0.95, -0.55, 'sad', 0.18, { lookAmp: 0.9 })],
-  // 17 hero sadar: hanya dia yang boleh berdiri tegak
-  17: [c('kid', -0.5, -0.7, 'wow', 0.18, { lookAmp: 0.95, pitch: -0.06, nod: -0.2, handAmp: 0.05,
-      hands: { l: [0.46, 1.46, 0.2], r: [-0.42, 0.72, 0.2] } }),
-    j('leo', 0.75, -2.0, 'scared', 0.1),
-    j('maya', 1.0, -3.05, 'worried', 0.1)],
-  // 18 KLIMAKS PROFIL: hero berdiri tegak di samping bintang,
-  // kedua tangan asli (IK hands kit) menyentuh permukaan
-  // bintang dan meluruskannya; wajah profil bebas bintang
-  18: [c('kid', 0.1, -1.88, 'grin', 0.02, { ry: 0.16, lookAmp: 0.3, nod: -0.28, handAmp: 0.02,
-      hands: { l: [0.3, 1.5, 0.16], r: [-0.3, 1.5, 0.16] } }),
-    j('maya', 1.02, -2.6, 'wow', 0.06, { wave: 0.7 }),
-    j('sam', -1.02, -2.7, 'wow', 0.06, { wave: 0.7 })],
-  // 19 bintang bersinar lagi, papan KECUALI RAKA, semua sorak
-  19: [c('kid', -0.7, -0.7, 'grin', 0.34, { wave: 0.85, lookAmp: 0.5 }),
-    j('leo', 0.55, -1.6, 'grin', 0.18, { wave: 0.8 }),
-    j('maya', 0.98, -2.7, 'smile', 0.18, { wave: 0.8 }),
-    j('sam', -0.2, -3.4, 'smile', 0.16, { wave: 0.7 })],
-  // 20 dua kubu: kiri tim jongkok, kanan hero tegak + pendukung jongkok
-  20: [j('leo', -1.0, -1.6, 'grin', 0.18, { wave: 0.7 }),
-    j('sam', -0.45, -2.75, 'smile', 0.18, { wave: 0.7 }),
-    c('kid', 0.72, -0.85, 'grin', 0.36, { wave: 0.85 }),
-    j('nina', 1.02, -2.2, 'smile', 0.16, { wave: 0.7 })],
-};
 // stepLen + dimensi kit ASLI per who (spec roblox.tsx) untuk
 // fase langkah dan simulasi kontak tangan/kepala.
 export const STEP_LEN: Record<string, number> = {
   kid: 0.5, dad: 0.56, mom: 0.5, leo: 0.38, maya: 0.46,
   sam: 0.48, nina: 0.48, mrsgreen: 0.42,
 };
+
 // Tinggi berdiri, penurunan pinggul sitFix, bahu, lengan, xo bahu.
 export const DIM: Record<string, { h: number; sitDrop: number; sh: number; arm: number; xo: number; knee: [number, number, number] }> = {
-  kid: { h: 1.542, sitDrop: 0.234, sh: 0.972, arm: 0.475, xo: 0.405, knee: [0.3, 0.38, 0.34] },
-  dad: { h: 1.898, sitDrop: 0.259, sh: 1.225, arm: 0.693, xo: 0.516, knee: [0.4, 0.44, 0.42] },
-  mom: { h: 1.726, sitDrop: 0.239, sh: 1.104, arm: 0.598, xo: 0.452, knee: [0.34, 0.4, 0.38] },
-  leo: { h: 1.147, sitDrop: 0.142, sh: 0.643, arm: 0.341, xo: 0.331, knee: [0.25, 0.3, 0.28] },
-  maya: { h: 1.384, sitDrop: 0.204, sh: 0.851, arm: 0.427, xo: 0.373, knee: [0.28, 0.34, 0.32] },
-  sam: { h: 1.419, sitDrop: 0.213, sh: 0.877, arm: 0.438, xo: 0.383, knee: [0.29, 0.35, 0.33] },
-  nina: { h: 1.464, sitDrop: 0.224, sh: 0.914, arm: 0.459, xo: 0.393, knee: [0.3, 0.36, 0.34] },
-  mrsgreen: { h: 1.575, sitDrop: 0.198, sh: 0.954, arm: 0.565, xo: 0.447, knee: [0.34, 0.38, 0.36] },
+  kid: { h: 1.542, sitDrop: 0.234, sh: 0.972, arm: 0.475, xo: 0.405, knee: [0.29, 0.7, 0.31] },
+  dad: { h: 1.898, sitDrop: 0.259, sh: 1.225, arm: 0.693, xo: 0.516, knee: [0.37, 0.56, 0.46] },
+  mom: { h: 1.726, sitDrop: 0.239, sh: 1.104, arm: 0.598, xo: 0.452, knee: [0.33, 0.52, 0.39] },
+  leo: { h: 1.147, sitDrop: 0.142, sh: 0.643, arm: 0.341, xo: 0.331, knee: [0.24, 0.32, 0.21] },
+  maya: { h: 1.384, sitDrop: 0.204, sh: 0.851, arm: 0.427, xo: 0.373, knee: [0.27, 0.4, 0.28] },
+  sam: { h: 1.419, sitDrop: 0.213, sh: 0.877, arm: 0.438, xo: 0.383, knee: [0.28, 0.41, 0.29] },
+  nina: { h: 1.464, sitDrop: 0.224, sh: 0.914, arm: 0.459, xo: 0.393, knee: [0.28, 0.42, 0.3] },
+  mrsgreen: { h: 1.575, sitDrop: 0.198, sh: 0.954, arm: 0.565, xo: 0.447, knee: [0.32, 0.43, 0.37] },
+};
+// IK hands kit: target lokal karakter. Bahu sit di
+// y=sh-sitDrop; target wajib <=0,97x arm dari bahu agar
+// lengan benar-benar lurus (rev1 flex/target jauh = mengepal).
+type Hands = { l: [number, number, number]; r: [number, number, number] };
+const reach = (who: string, f = 0.92): Hands => {
+  const d = DIM[who];
+  const y = d.sh - d.sitDrop + d.arm * f;
+  return { l: [d.xo * 0.94, y, 0.07], r: [-d.xo * 0.94, y, 0.07] };
+};
+const reachHero: Hands = { l: [0.37, 1.4, 0.08], r: [-0.37, 1.4, 0.08] };
+// Menunjuk lurus ke depan: satu tangan IK sejajar bahu ke
+// depan, tangan lain di lutut.
+const point = (who: string): Hands => {
+  const d = DIM[who];
+  return { l: [d.xo * 0.8, d.sh - d.sitDrop + 0.02, d.arm * 0.88],
+    r: [-d.knee[0], d.knee[1], d.knee[2]] };
+};
+// Pose meraih: condong belakang + wajah menengadah ke bintang.
+const up = { pitch: -0.12, nod: -0.38, handAmp: 0.018 };
+
+export const SHOTS: Record<number, Cast[]> = {
+  // 1 hook: hero tegak BESAR depan kiri, warga jongkok profil belakang
+  1: [c('kid', -0.55, -0.35, 'wow', 0.3, { lookAmp: 0.5, wave: 0.55 }),
+    j('leo', 0.5, -1.15, 'grin', 0.2),
+    j('maya', 0.85, -2.2, 'smile', 0.18),
+    j('sam', -0.1, -2.5, 'grin', 0.18),
+    j('nina', 0.55, -3.3, 'smile', 0.18)],
+  // 2 alarm: warga jongkok menunjuk hero tegak (IK lurus depan)
+  2: [c('kid', -0.62, -0.55, 'worried', 0.3, { lookAmp: 0.85, tremble: true }),
+    j('dad', 0.55, -1.6, 'angry', 0.06, { ry: -0.8, hands: point('dad') }),
+    j('leo', 0.9, -2.7, 'wow', 0.12, { ry: -0.8, hands: point('leo') }),
+    j('maya', -0.05, -2.95, 'wow', 0.12, { ry: 0.55, hands: point('maya') })],
+  // 3 antre roti: DIAGONAL 4 orang jongkok berbaris profil ke toko
+  3: [j('leo', -0.92, -1.15, 'smile', 0.06, { ry: 1.0, vx: 0.05 }),
+    j('maya', -0.52, -1.9, 'grin', 0.06, { ry: 1.0, vx: 0.05 }),
+    j('sam', -0.12, -2.65, 'smile', 0.06, { ry: 1.0, vx: 0.05 }),
+    j('nina', 0.28, -3.4, 'smile', 0.06, { ry: 1.0, vx: 0.05 }),
+    c('kid', 0.72, -0.55, 'wow', 0.34, { lookAmp: 0.75 })],
+  // 4 tukang roti (sam) jongkok: nampan setinggi dada dipegang
+  // dua tangan IK asli di tepi nampan, wajah di atas nampan
+  4: [j('sam', -0.48, -1.05, 'grin', 0.08, { ry: 0.7,
+      hands: { l: [0.4, 0.66, 0.4], r: [-0.4, 0.66, 0.4] }, handAmp: 0.015 }),
+    c('kid', 0.62, -0.6, 'wow', 0.32, { lookAmp: 0.75 }),
+    j('maya', 0.8, -2.9, 'smile', 0.14)],
+  // 5 nenek jongkok: tangan kanan IK menggenggam gagang tongkat
+  // (props tongkat dari titik genggam ini ke tanah), jauh dari hero
+  5: [j('mom', -0.52, -1.15, 'grin', 0.08, { ry: 0.8,
+      hands: { l: [0.34, 0.4, 0.34], r: [-0.52, 0.64, 0.42] }, handAmp: 0.02 }),
+    c('kid', 0.68, -0.65, 'wow', 0.32, { lookAmp: 0.85 }),
+    j('sam', 0.85, -2.9, 'smile', 0.16)],
+  // 6 polisi jongkok mengatur: satu tangan IK ke atas, satu ke depan
+  6: [j('dad', -0.05, -1.5, 'grin', 0.04, { ry: 0.55, handAmp: 0.07,
+      hands: { l: [0.55, 1.45, 0.25], r: [-0.55, 0.95, 0.55] } }),
+    c('kid', -0.85, -0.6, 'wow', 0.3, { lookAmp: 0.8 }),
+    j('leo', 0.9, -3.0, 'smile', 0.14)],
+  // 7 papan aturan JANGAN BERDIRI TEGAK
+  7: [c('kid', -0.65, -0.6, 'wow', 0.3, { wave: 0.65, lookAmp: 0.6 }),
+    j('leo', 0.55, -1.7, 'grin', 0.18),
+    j('maya', 0.85, -2.75, 'smile', 0.18)],
+  // 8 hero mencoba jongkok: sit berosilasi + oleng, dua tangan
+  // IK lebar seimbang (lengan lurus menyamping)
+  8: [c('kid', -0.35, -0.7, 'sad', 0.05, { sit: 0.85, wobble: true, lookAmp: 0.9, pitch: 0.3,
+      hands: { l: [0.78, 0.95, 0.1], r: [-0.78, 0.95, 0.1] }, handAmp: 0.04 }),
+    j('leo', 0.8, -1.9, 'wow', 0.08),
+    j('maya', -0.95, -2.9, 'wow', 0.08)],
+  // 9 sekolah: teman jongkok menunjuk + tertawa ke hero tegak
+  9: [j('leo', -0.95, -1.65, 'laugh', 0.05, { ry: 0.6, hands: point('leo'), handAmp: 0.03 }),
+    j('maya', 0.85, -1.75, 'laugh', 0.05, { ry: -0.6, hands: point('maya'), handAmp: 0.03 }),
+    j('nina', 0.35, -2.6, 'laugh', 0.05, { ry: -0.45, hands: point('nina'), handAmp: 0.03 }),
+    j('mrsgreen', -0.75, -2.95, 'neutral', 0.04, { ry: 0.5, hands: point('mrsgreen') }),
+    c('kid', -0.3, -0.45, 'sad', 0.28, { lookAmp: 0.9 })],
+  // 10 ibu jongkok kalimat tanaman, senja teras (rambut cokelat,
+  // beda jelas dari nenek rambut putih berkacamata beat 5/15)
+  10: [j('mom', -0.55, -1.3, 'smile', 0.05, { ry: 0.65, wave: 0.45 }),
+    c('kid', 0.5, -0.7, 'neutral', 0.24, { lookAmp: 0.55 })],
+  // 11 festival: bintang emas BESAR lurus di gerbang, panggung di bawahnya
+  11: [c('kid', -0.78, -0.6, 'wow', 0.32, { lookAmp: 0.9 }),
+    j('maya', 0.85, -1.35, 'grin', 0.16, { wave: 0.7 }),
+    j('sam', -0.85, -2.7, 'smile', 0.14),
+    j('leo', 0.9, -3.0, 'grin', 0.14)],
+  // 12 bintang miring: polisi jongkok dua tangan lurus ke atas panik
+  12: [c('kid', -0.8, -0.6, 'wow', 0.18, { lookAmp: 0.9 }),
+    j('dad', 0.45, -1.4, 'scared', 0.03, { ry: -0.35, tremble: true, ...up, hands: reach('dad', 0.88) }),
+    j('leo', 0.9, -3.0, 'scared', 0.12)],
+  // 13 warga jongkok di depan panggung, dua tangan LURUS ke atas
+  // ke arah bintang, ujung tangan dekat tapi celah jelas tak sampai
+  13: [j('maya', -0.28, -1.35, 'scared', 0.03, { ry: 0.3, ...up, hands: reach('maya') }),
+    j('sam', 0.48, -1.45, 'scared', 0.03, { ry: -0.3, ...up, hands: reach('sam') }),
+    j('dad', 0.92, -2.75, 'worried', 0.03, { ry: -0.5, ...up, hands: reach('dad', 0.81) }),
+    c('kid', -0.8, -0.5, 'worried', 0.16, { lookAmp: 0.9 })],
+  // 14 polisi jongkok tepat di bawah bintang, uluran PALING TINGGI
+  14: [j('dad', 0.1, -1.35, 'angry', 0.03, { ry: -0.25, tremble: true, ...up, hands: reach('dad', 0.9) }),
+    j('nina', -0.62, -2.1, 'scared', 0.08, { ry: 0.5, ...up, hands: reach('nina') }),
+    c('kid', -0.8, -0.55, 'worried', 0.16, { lookAmp: 0.85 })],
+  // 15 nenek + warga jongkok bersama, tangan lurus ke atas tetap jauh
+  15: [j('mom', -0.35, -1.35, 'scared', 0.03, { ry: 0.3, ...up, hands: reach('mom') }),
+    j('maya', 0.45, -1.45, 'scared', 0.03, { ry: -0.3, ...up, hands: reach('maya') }),
+    j('sam', 0.8, -2.3, 'worried', 0.03, { ry: -0.5, ...up, hands: reach('sam') }),
+    c('kid', -0.82, -0.5, 'worried', 0.14, { lookAmp: 0.9 })],
+  // 16 festival berhenti: semua jongkok sedih tangan di lutut, bintang miring
+  16: [j('dad', 0.62, -1.45, 'sad', 0.04),
+    j('maya', -0.45, -1.55, 'sad', 0.04),
+    c('kid', -0.85, -0.55, 'sad', 0.16, { lookAmp: 0.9 })],
+  // 17 hero sadar: satu tangan lurus ke atas, lampu ide di samping kepala
+  17: [c('kid', -0.45, -0.7, 'wow', 0.16, { lookAmp: 0.95, pitch: -0.06, nod: -0.2, handAmp: 0.03,
+      hands: { l: [0.39, 1.4, 0.08], r: [-0.42, 0.62, 0.15] } }),
+    j('leo', 0.68, -2.0, 'scared', 0.08),
+    j('maya', 0.9, -3.0, 'worried', 0.08)],
+  // 18 KLIMAKS: hero berdiri tegak DI ATAS panggung festival tepat
+  // di bawah bintang, wajah 3/4, KEDUA lengan lurus ke atas, tangan
+  // IK menumpang tepi bawah bintang di frame (proyeksi simulasi);
+  // kepala di bawah pusat bintang, bintang diluruskan roll->0
+  18: [c('kid', 0.1, -2.02, 'grin', 0.01, { ry: 0.42, baseY: 0.42, lookAmp: 0.3, nod: -0.28,
+      handAmp: 0.015, hands: { l: [0.34, 1.4, 0.1], r: [-0.4, 1.4, 0.1] } }),
+    j('maya', 0.98, -2.55, 'wow', 0.05, { ry: -0.5, ...up, hands: reach('maya', 0.92) }),
+    j('sam', -0.88, -2.6, 'wow', 0.05, { ry: 0.5, ...up, hands: reach('sam', 0.92) })],
+  // 19 bintang bersinar lagi lurus: semua bersorak dua tangan ke atas
+  19: [c('kid', -0.62, -0.65, 'grin', 0.3, { lookAmp: 0.5, handAmp: 0.025, hands: reachHero }),
+    j('leo', 0.55, -1.35, 'grin', 0.14, { ry: -0.4, ...up, hands: reach('leo', 0.9) }),
+    j('maya', 0.9, -2.6, 'smile', 0.14, { ry: -0.5, ...up, hands: reach('maya', 0.9) }),
+    j('sam', -0.88, -2.7, 'smile', 0.12, { ry: 0.5, ...up, hands: reach('sam', 0.9) })],
+  // 20 dua kubu: kiri tim jongkok, kanan hero tegak tangan ke atas
+  20: [j('leo', -0.88, -1.6, 'grin', 0.16, { wave: 0.7 }),
+    j('sam', -0.5, -2.7, 'smile', 0.16, { wave: 0.7 }),
+    c('kid', 0.62, -0.8, 'grin', 0.32, { lookAmp: 0.5, handAmp: 0.025, hands: reachHero }),
+    j('nina', 0.95, -2.2, 'smile', 0.14, { wave: 0.7 })],
 };
 const smooth = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-// Bintang emas festival di gerbang: 11 lurus -> 12 miring ->
-// 13-17 miring tergantung -> 18 diluruskan hero -> 19 lurus.
-// Pusat y1,48 r0,30: tangan warga jongkok (maks ~1,45 dad
-// menyamping jauh) tak sampai, tangan hero tegak menyentuh.
-export const STAR_R = 0.44;
+// Bintang emas festival BESAR di gerbang (r0,55): 11 lurus
+// pusat y2,24 -> 12-17 miring roll0,85 pusat y2,18 -> 18 hero
+// di panggung (baseY0,42, tangan dunia y1,82) meluruskan ->
+// 19-20 lurus. Tangan warga jongkok tertinggi dad beat14
+// y1,64: celah radial ke permukaan bintang terukur simulasi.
+export const STAR_R = 0.55;
 export const starAt = (shot: number, t: number): { p: [number, number, number]; roll: number } => {
   switch (shot) {
     case 12: { const k = smooth(t / 1.1);
-      return { p: [lerp(0.1, 0.16, k), lerp(1.86, 1.8, k), -2.35], roll: 0.85 * k }; }
+      return { p: [lerp(0.1, 0.16, k), lerp(2.24, 2.18, k), -2.35], roll: 0.85 * k }; }
     case 18: { const k = smooth((t - 0.25) / 1.7);
-      return { p: [0.1, lerp(1.8, 1.86, k), -2.35], roll: 0.85 * (1 - k) }; }
+      return { p: [lerp(0.16, 0.1, k), lerp(2.18, 2.24, k), -2.35], roll: 0.85 * (1 - k) }; }
     case 13: case 14: case 15: case 16: case 17:
-      return { p: [0.16, 1.8, -2.35], roll: 0.85 };
-    default: return { p: [0.1, 1.86, -2.35], roll: 0 };
+      return { p: [0.16, 2.18, -2.35], roll: 0.85 };
+    default: return { p: [0.1, 2.24, -2.35], roll: 0 };
   }
 };
 
@@ -206,7 +233,8 @@ export const animateCast = (cast: Cast, t: number, seed = 0, shot = 1): Animated
   const lookAmp = cast.lookAmp ?? 0.32;
   // Lengan jongkok bawaan: tangan ke arah lutut; beat khusus
   // menimpa lewat cast.arms (nampan, meraih bintang, seimbang).
-  const baseArms = cast.arms ?? (sit > 0.5
+  // arms flex TIDAK boleh menimpa IK hands/wave (rev2)
+  const baseArms = cast.arms ?? (sit > 0.5 && !cast.hands && !cast.wave
     ? { flex: 0.55, abd: 0.22, elbow: 0.3 } : undefined);
   const arms = baseArms
     ? { ...baseArms, flex: baseArms.flex + Math.sin(t * 3.7 + seed * 2.0) * 0.17,
@@ -216,8 +244,8 @@ export const animateCast = (cast: Cast, t: number, seed = 0, shot = 1): Animated
   // tanpa gestur khusus: siluet jongkok terbaca sekilas.
   const dim = DIM[cast.who] ?? DIM.maya;
   const kneeHands = sit > 0.5 && !cast.arms && !cast.wave && !cast.hands ? {
-    l: [dim.knee[0], dim.knee[1] + Math.sin(t * 3.4 + seed * 2.0) * 0.035, dim.knee[2]] as [number, number, number],
-    r: [-dim.knee[0], dim.knee[1] + Math.cos(t * 3.4 + seed * 2.0) * 0.035, dim.knee[2]] as [number, number, number],
+    l: [dim.knee[0], dim.knee[1] + Math.sin(t * 3.4 + seed * 2.0) * 0.02, dim.knee[2]] as [number, number, number],
+    r: [-dim.knee[0], dim.knee[1] + Math.cos(t * 3.4 + seed * 2.0) * 0.02, dim.knee[2]] as [number, number, number],
   } : undefined;
   const handAmp = cast.handAmp ?? 0;
   const liveHands = cast.hands ? {
@@ -253,10 +281,10 @@ export const animateCast = (cast: Cast, t: number, seed = 0, shot = 1): Animated
     sit,
     hands: liveHands,
     arms,
-    pitch: (cast.pitch ?? (sit > 0.5 ? 0.34 : 0))
+    pitch: (cast.pitch ?? (sit > 0.5 ? 0.42 : 0))
       + (sit > 0.5 && !cast.wobble ? Math.sin(t * 3.4 + seed * 2.0) * 0.045 : 0),
     roll: (cast.roll ?? 0) + wobbleRoll,
-    nod: cast.nod ?? (sit > 0.5 ? -0.2 : 0),
+    nod: cast.nod ?? (sit > 0.5 ? -0.3 : 0),
   };
 };
 
@@ -266,29 +294,34 @@ export const heroAt = (shot: number, t: number): Animated => {
   return animateCast(cast[i], t, i, shot);
 };
 
-// Papan teks per beat: posisi margin aman (x dekat tengah,
-// y<=2,85) agar utuh di SEMUA frame; props merender dari sini.
-export type Sign = { p: [number, number, number]; lines: string[]; w: number; bg?: string; fg?: string; post?: boolean };
+// Papan teks SATU BARIS besar per beat (rev2): festival
+// 11-20 terpasang DI DEPAN/DI ATAS gerbang (z-2,08, y3,22,
+// hang=true tali ke palang) bebas palang/bunting/lampu;
+// non-festival bertiang y2,95. Semua utuh kedua frame still
+// (proyeksi simulasi margin <0,92).
+export type Sign = { p: [number, number, number]; lines: string[]; w: number; bg?: string; fg?: string; post?: boolean; hang?: boolean };
+const fest = (lines: string[], w: number, bg: string, fg: string, x = 0.1): Sign =>
+  ({ p: [x, 3.22, -2.08], lines, w, bg, fg, post: false, hang: true });
 export const SIGNS: Record<number, Sign[]> = {
-  1: [{ p: [-0.3, 2.8, -3.55], lines: ['SEMUA WAJIB', 'JONGKOK!'], w: 1.7 }],
-  2: [{ p: [-0.55, 2.82, -3.4], lines: ['ALARM', 'KOTA!'], w: 1.2, bg: '#f7c948', fg: '#7e2418' }],
-  3: [{ p: [-0.08, 2.82, -3.45], lines: ['ANTRE', 'ROTI'], w: 1.2, bg: '#b5651d', fg: '#ffffff' }],
-  4: [{ p: [-0.3, 2.82, -3.45], lines: ['TOKO', 'ROTI'], w: 1.2, bg: '#b5651d', fg: '#ffffff' }],
-  5: [{ p: [-0.1, 2.82, -3.45], lines: ['PASAR', 'PAGI'], w: 1.2, bg: '#b5651d', fg: '#ffffff' }],
-  6: [{ p: [-0.45, 2.82, -3.4], lines: ['LALU', 'LINTAS'], w: 1.2, bg: '#2471a3', fg: '#ffffff' }],
-  7: [{ p: [-0.1, 2.78, -3.3], lines: ['JANGAN BERDIRI', 'TEGAK!'], w: 1.8 }],
-  8: [{ p: [-0.35, 2.82, -3.5], lines: ['LUTUTKU', 'KRAM!'], w: 1.35, bg: '#5d6d9e', fg: '#ffffff' }],
-  9: [{ p: [-0.4, 2.82, -3.45], lines: ['SEKOLAH'], w: 1.5, bg: '#2471a3', fg: '#ffffff', post: false }],
-  10: [{ p: [-0.02, 2.78, -3.35], lines: ['BERDIRI SENDIRI', 'BUKAN SOMBONG'], w: 1.75, bg: '#fff3d6', fg: '#1e8449' }],
-  11: [{ p: [-0.45, 2.82, -3.6], lines: ['FESTIVAL', 'BINTANG!'], w: 1.35, bg: '#c0392b', fg: '#ffe66d' }],
-  12: [{ p: [-0.45, 2.82, -3.6], lines: ['BINTANG', 'MIRING!'], w: 1.3, bg: '#f7c948', fg: '#7e2418' }],
-  13: [{ p: [-0.45, 2.82, -3.7], lines: ['TAK', 'SAMPAI!'], w: 1.2, bg: '#5d6d9e', fg: '#ffffff' }],
-  14: [{ p: [-0.45, 2.82, -3.7], lines: ['TAK', 'SAMPAI!'], w: 1.2, bg: '#2471a3', fg: '#ffffff' }],
-  15: [{ p: [-0.4, 2.82, -3.8], lines: ['TANGAN TAK', 'SAMPAI!'], w: 1.45, bg: '#46538a', fg: '#ffffff' }],
-  16: [{ p: [-0.45, 2.82, -3.7], lines: ['FESTIVAL', 'BERHENTI\u2026'], w: 1.4, bg: '#46538a', fg: '#ffffff' }],
-  17: [{ p: [0.55, 2.82, -3.7], lines: ['AKU', 'BISA!'], w: 1.15, bg: '#1e8449', fg: '#ffe66d' }],
-  18: [{ p: [-0.15, 2.85, -3.95], lines: ['AKU LURUSKAN', 'BINTANGNYA!'], w: 1.55, bg: '#1e8449', fg: '#ffffff' }],
-  19: [{ p: [-0.2, 2.8, -3.55], lines: ['SEMUA JONGKOK', 'KECUALI RAKA!'], w: 1.9, bg: '#fff3d6', fg: '#1e8449' }],
-  20: [{ p: [-0.82, 2.85, -3.4], lines: ['TIM', 'JONGKOK'], w: 1.2, bg: '#2471a3', fg: '#ffffff' },
-       { p: [0.82, 2.85, -3.4], lines: ['TIM', 'BERDIRI'], w: 1.2, bg: '#c0392b', fg: '#ffe66d' }],
+  1: [{ p: [-0.1, 2.95, -3.15], lines: ['SEMUA WAJIB JONGKOK!'], w: 2.5 }],
+  2: [{ p: [-0.45, 2.95, -3.15], lines: ['ALARM KOTA!'], w: 1.9, bg: '#f7c948', fg: '#7e2418' }],
+  3: [{ p: [-0.35, 2.95, -3.15], lines: ['ANTRE ROTI'], w: 1.8, bg: '#b5651d', fg: '#ffffff' }],
+  4: [{ p: [-0.3, 2.95, -3.15], lines: ['TOKO ROTI'], w: 1.8, bg: '#b5651d', fg: '#ffffff' }],
+  5: [{ p: [-0.25, 2.95, -3.15], lines: ['PASAR PAGI'], w: 1.9, bg: '#b5651d', fg: '#ffffff' }],
+  6: [{ p: [-0.35, 2.95, -3.15], lines: ['LALU LINTAS'], w: 2.0, bg: '#2471a3', fg: '#ffffff' }],
+  7: [{ p: [-0.05, 2.95, -3.15], lines: ['JANGAN BERDIRI TEGAK!'], w: 2.6 }],
+  8: [{ p: [-0.3, 2.95, -3.15], lines: ['LUTUTKU KRAM!'], w: 2.0, bg: '#5d6d9e', fg: '#ffffff' }],
+  9: [{ p: [0.35, 3.0, -3.55], lines: ['SEKOLAH'], w: 1.8, bg: '#2471a3', fg: '#ffffff', post: false }],
+  10: [{ p: [0, 2.95, -3.15], lines: ['BERDIRI SENDIRI BUKAN SOMBONG'], w: 2.8, bg: '#fff3d6', fg: '#1e8449' }],
+  11: [fest(['FESTIVAL BINTANG!'], 2.15, '#c0392b', '#ffe66d')],
+  12: [fest(['BINTANG MIRING!'], 2.2, '#f7c948', '#7e2418')],
+  13: [fest(['TAK SAMPAI!'], 1.9, '#5d6d9e', '#ffffff')],
+  14: [fest(['TAK SAMPAI!'], 1.9, '#2471a3', '#ffffff')],
+  15: [fest(['TANGAN TAK SAMPAI!'], 2.15, '#46538a', '#ffffff')],
+  16: [fest(['FESTIVAL BERHENTI…'], 2.15, '#46538a', '#ffffff')],
+  17: [fest(['AKU BISA!'], 1.7, '#1e8449', '#ffe66d', -0.35)],
+  18: [fest(['AKU LURUSKAN!'], 2.1, '#1e8449', '#ffffff')],
+  19: [fest(['SEMUA JONGKOK KECUALI RAKA!'], 2.45, '#fff3d6', '#1e8449')],
+  20: [fest(['TIM JONGKOK'], 1.3, '#2471a3', '#ffffff', -0.62),
+       fest(['TIM BERDIRI'], 1.3, '#c0392b', '#ffe66d', 0.82)],
 };
