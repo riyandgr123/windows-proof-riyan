@@ -356,7 +356,7 @@ export const JongkokSet = ({ shot, f }: { shot: number; f: number }) => {
       {live.filter((c) => c.sit > 0.5).map((c) => (
         <mesh key={'ring' + c.who} rotation={[-Math.PI / 2, 0, 0]}
           position={[c.p[0], 0.035, c.p[2] + 0.12]} renderOrder={1}>
-          <ringGeometry args={[0.5, 0.62, 30]} />
+          <ringGeometry args={[0.58, 0.74, 30]} />
           <meshBasicMaterial color="#f7c948" transparent opacity={0.92} depthWrite={false} />
         </mesh>
       ))}
@@ -375,9 +375,12 @@ export const JongkokSet = ({ shot, f }: { shot: number; f: number }) => {
           Ransel kuning hero mengikuti penurunan jongkok beat 8. */}
       {live.map((c) => (
         <group key={c.who} position={[c.p[0], c.p[1], c.p[2]]}
-          rotation={[c.lean + c.pitch, 0, c.roll]}>
+          rotation={[0, 0, c.roll]}>
           <group position={[-c.p[0], 0, -c.p[2]]}>
-            <Roblox c={{ ...c, p: [c.p[0], 0, c.p[2]], sitFix: true } as any} />
+            {/* condong = lean torso ASLI kit (mengikuti ry 3/4),
+                nod mengangkat wajah ke kamera; kaki tetap menapak */}
+            <Roblox c={{ ...c, p: [c.p[0], 0, c.p[2]], sitFix: true,
+              lean: c.lean + c.pitch, nod: c.nod } as any} />
             {c.who === 'kid' && (
               <Box p={[c.p[0] - Math.sin(c.ry) * 0.45,
                 0.95 - DIM.kid.sitDrop * c.sit
