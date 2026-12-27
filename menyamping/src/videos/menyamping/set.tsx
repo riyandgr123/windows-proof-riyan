@@ -124,7 +124,7 @@ const Cones = ({ pts }: any) => (<>
 // |x|>=2,6: tidak menutup hero/papan/balon, tidak ditabrak cast.
 const Location = ({ shot, f, t, lit, night }: any) => {
   switch (shot) {
-    case 1: case 6: return (<> {/* alun-alun: air mancur, gerbang kota, bunting */}
+    case 1: return (<> {/* alun-alun: air mancur, gerbang kota, bunting */}
       <group position={[-2.25, 0, -3.6]}>
         <Cyl p={[0, 0.42, 0]} r={1.15} h={0.85} color="#7fb3d5" />
         <Cyl p={[0, 0.88, 0]} r={0.95} h={0.12} color="#aee6ff" emissive="#7fd4ff" />
@@ -140,6 +140,20 @@ const Location = ({ shot, f, t, lit, night }: any) => {
         <Ball p={[0, 3.05, 0.3]} r={0.3} color="#f7c948" emissive="#d4a017" />
       </group>
       <Bunting z={-4.2} y={4.35} f={f} />
+      <Planter p={[-2.85, 0, 3.1]} big /><Planter p={[2.85, 0, 2.2]} big />
+    </>);
+    case 6: return (<> {/* alun-alun debat: dekor jauh-kecil, panah/papan fokus */}
+      <group position={[-2.75, 0, -4.1]}>
+        <Cyl p={[0, 0.42, 0]} r={1.0} h={0.85} color="#7fb3d5" />
+        <Cyl p={[0, 0.88, 0]} r={0.82} h={0.12} color="#aee6ff" emissive="#7fd4ff" />
+        <Ball p={[0, 1.85, 0]} r={0.3} color="#cfefff" emissive="#aee6ff" sy={1.25} />
+      </group>
+      <group position={[2.8, 0, -4.1]}>
+        <Box p={[0, 1.35, 0]} s={[0.3, 2.7, 0.3]} color="#a63d2f" />
+        <Box p={[0, 2.85, 0]} s={[1.25, 0.3, 0.45]} color="#c0392b" />
+        <Ball p={[0, 2.45, 0.28]} r={0.26} color="#f7c948" emissive="#d4a017" />
+      </group>
+      <Bunting z={-4.4} y={4.35} f={f} />
       <Planter p={[-2.85, 0, 3.1]} big /><Planter p={[2.85, 0, 2.2]} big />
     </>);
     case 2: return (<> {/* pos petugas: palang bergaris, pos jaga, kerucut */}
@@ -241,23 +255,20 @@ const Location = ({ shot, f, t, lit, night }: any) => {
     case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 19: return (<>
       {/* taman festival: bunting tinggi, kios tepi, pohon taman */}
       <Bunting z={-4.6} y={4.55} f={f} />
-      <Stall p={[-2.35, 0, -4.0]} color="#e74c3c" ry={0.38} lit={lit} />
-      <Stall p={[2.35, 0, -4.0]} color="#3498db" ry={-0.38} lit={lit} />
-      {/* pohon tepi JAUH dari papan kiri + balon kanan (revisi1) */}
-      <Tree p={[-3.05, 0, -3.95]} s={0.92} /><Tree p={[3.05, 0, -3.95]} s={0.88} />
+      <Stall p={[-2.6, 0, -4.55]} color="#e74c3c" ry={0.38} lit={lit} />
+      <Stall p={[2.6, 0, -4.55]} color="#3498db" ry={-0.38} lit={lit} />
+      <Tree p={[-3.25, 0, -4.45]} s={0.92} /><Tree p={[3.25, 0, -4.45]} s={0.88} />
       <Crate p={[-2.85, 0, 3.2]} ry={0.4} />
       <Crate p={[2.9, 0, 2.5]} ry={-0.3} />
       <Planter p={[-2.85, 0, 1.2]} big /><Planter p={[2.85, 0, 1.2]} big />
     </>);
     case 18: return (<>
-      {/* PROFIL klimaks: jalur hero-tali-pasak bersih, dekor
-          kiri jauh latar, kanan tepi saja */}
-      <Bunting z={-4.6} y={4.55} f={f} />
-      <Stall p={[-2.35, 0, -4.0]} color="#e74c3c" ry={0.38} lit={lit} />
-      <Stall p={[2.35, 0, -4.0]} color="#3498db" ry={-0.38} lit={lit} />
-      <Tree p={[-3.05, 0, -3.95]} s={0.92} /><Tree p={[3.05, 0, -3.95]} s={0.88} />
-      <Crate p={[2.9, 0, 2.5]} ry={-0.3} />
-      <Planter p={[2.85, 0, 1.2]} big />
+      {/* KLIMAKS bersih: hero solo di papan + bendera besar;
+          TANPA kios/atap di belakang kain, dekor tepi jauh saja */}
+      <Bunting z={-4.8} y={4.7} f={f} />
+      <Tree p={[-3.3, 0, -4.5]} s={0.92} /><Tree p={[3.3, 0, -4.5]} s={0.88} />
+      <Crate p={[-2.9, 0, 2.6]} ry={0.4} />
+      <Planter p={[2.9, 0, 1.6]} big />
     </>);
     case 20: return (<> {/* dua kubu: biru tim menyamping vs merah tim berdiri */}
       {[[-2.25, '#2471a3'], [2.25, '#c0392b']].map(([x, col]: any, i) => (

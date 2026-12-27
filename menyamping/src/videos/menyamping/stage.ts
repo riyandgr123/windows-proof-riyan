@@ -59,69 +59,68 @@ export const SHOTS: Record<number, Cast[]> = {
   // 1 hook frame 0: barisan warga menyamping kanan + papan
   // aturan besar, hero BESAR kiri jalan lurus ke kamera
   1: [hero(-0.68, -0.85, 'wow', 0.3, { lookAmp: 0.5 }),
-    w('leo', 0.1, -1.6, 'grin', 0.24),
-    w('maya', 0.9, -2.7, 'smile', -0.22)],
+    w('leo', -0.05, -1.6, 'grin', 0.22),
+    w('maya', 1.0, -2.7, 'smile', -0.22)],
   // 2 harga <10 dtk: lonceng kota + warga menyamping menatap
   // hero yang jalan lurus (menara alarm kanan jauh di props)
-  2: [hero(-0.7, -0.9, 'worried', 0.3, { lookAmp: 0.85, tremble: true }),
-    w('dad', 0.55, -1.7, 'angry', -0.24, { ry: -0.18 }),
-    w('leo', -0.25, -2.75, 'wow', 0.28, { ry: 0.15 })],
+  2: [hero(-0.72, -0.9, 'worried', 0.3, { lookAmp: 0.85, tremble: true }),
+    w('dad', 0.62, -1.62, 'angry', -0.22, { ry: -0.18 })],
   // 3 antre roti menyamping berbaris: tiga warga sebaris
   // bergeser menyamping searah, hero jalan lurus melewati
-  3: [w('leo', -0.55, -1.7, 'smile', 0.22),
-    w('maya', -0.08, -2.2, 'grin', 0.22),
-    w('sam', 0.58, -3.3, 'smile', 0.22),
-    hero(-1.25, -0.9, 'wow', 0.34, { lookAmp: 0.75 })],
+  3: [w('leo', -0.85, -1.55, 'smile', 0.22),
+    w('maya', -0.3, -2.35, 'grin', 0.22),
+    w('sam', 0.32, -3.15, 'smile', 0.22),
+    hero(-1.28, -0.9, 'wow', 0.34, { lookAmp: 0.75 })],
   // 4 tukang roti (dad) menyamping bawa nampan di depan dada,
   // tangan asli IK di tepi nampan, wajah utuh di atasnya
-  4: [c('dad', -0.65, -1.15, 'grin', 0.03, { vx: 0.27, nod: -0.08, handAmp: 0.01,
-      hands: { l: [0.38, 0.95, 0.42], r: [-0.38, 0.95, 0.42] } }),
-    hero(0.72, -0.95, 'wow', 0.32, { lookAmp: 0.75 })],
+  4: [c('dad', -0.12, -1.2, 'grin', 0.03, { vx: 0.22, nod: -0.08, handAmp: 0.01,
+      hands: { l: [0.36, 0.95, 0.42], r: [-0.36, 0.95, 0.42] } }),
+    hero(0.95, -0.95, 'wow', 0.32, { lookAmp: 0.75 })],
   // 5 nenek (mom) menyamping pelan bertongkat (tongkat props
   // menempel cast, tangan asli ke gagangnya), hero kagum
-  5: [c('mom', -0.55, -1.3, 'grin', 0.03, { vx: 0.22, nod: -0.05, handAmp: 0.01,
+  5: [c('mom', -0.42, -1.32, 'grin', 0.03, { vx: 0.22, nod: -0.05, handAmp: 0.01,
       hands: { r: [-0.55, 0.85, 0.3] } }),
-    hero(0.72, -0.95, 'wow', 0.32, { lookAmp: 0.85 })],
+    hero(0.85, -0.95, 'wow', 0.32, { lookAmp: 0.85 })],
   // 6 debat A/B sebelum detik 20: papan JANGAN JALAN LURUS,
   // warga menyamping kiri vs hero jalan lurus kanan
-  6: [w('leo', -0.95, -2.0, 'grin', 0.22),
-    w('maya', -0.5, -2.9, 'smile', 0.22),
+  6: [w('leo', -0.45, -1.8, 'grin', 0.22),
+    w('maya', 0.35, -3.0, 'smile', -0.22),
     hero(0.85, -0.9, 'wow', 0.3, { lookAmp: 0.7 })],
   // 7 polisi (dad+rompi props, tanpa topi) menyamping atur
   // lalu lintas, satu tangan asli menunjuk kendaraan
-  7: [c('dad', -0.95, -1.65, 'grin', 0.03, { vx: 0.26, nod: -0.05, handAmp: 0.015,
+  7: [c('dad', -0.42, -1.62, 'grin', 0.03, { vx: 0.26, nod: -0.05, handAmp: 0.015,
       hands: { l: [0.42, 1.18, 0.55] } }),
-    hero(0.72, -0.95, 'wow', 0.3, { lookAmp: 0.8 })],
+    hero(0.82, -0.95, 'wow', 0.3, { lookAmp: 0.8 })],
   // 8 hero mencoba menyamping: oleng + jatuh duduk (sit
   // wobble), tangan asli melebar menjaga seimbang
   8: [c('kid', -0.4, -0.95, 'sad', 0.02, { vx: 0.1, wobble: true, lookAmp: 0.9,
       handAmp: 0.03, hands: { l: [0.62, 0.95, 0.1], r: [-0.62, 0.95, 0.1] } }),
-    w('leo', 0.35, -1.95, 'wow', 0.22)],
+    w('leo', 0.2, -1.95, 'wow', 0.22)],
   // 9 sekolah: guru (mrsgreen) + teman menyamping tertawa,
   // hero jalan lurus sendiri di depan
-  9: [w('mrsgreen', -0.68, -2.0, 'laugh', -0.22),
-    w('leo', 0.95, -1.85, 'laugh', -0.22),
-    hero(-0.25, -0.85, 'sad', 0.3, { lookAmp: 0.9 })],
+  9: [w('mrsgreen', 0.2, -2.35, 'laugh', -0.22),
+    w('leo', 0.72, -1.62, 'laugh', -0.22),
+    hero(-0.85, -0.85, 'sad', 0.3, { lookAmp: 0.9 })],
   // 10 ibu menyamping pelan kalimat tanaman, senja teras
-  10: [w('mom', -0.95, -1.45, 'smile', 0.22, { handAmp: 0.02,
+  10: [w('mom', -0.58, -1.45, 'smile', 0.22, { handAmp: 0.02,
       hands: { l: [0.34, 0.92, 0.4] } }),
-    hero(0.6, -0.95, 'neutral', 0.28, { lookAmp: 0.55 })],
+    hero(0.75, -0.95, 'neutral', 0.28, { lookAmp: 0.55 })],
   // 11 festival sungai: bendera emas di seberang (props kanan
   // jauh), warga menyamping di tepi sungai dekat, hero kiri
-  11: [hero(-0.82, -0.9, 'wow', 0.3, { lookAmp: 0.9, nod: -0.2 }),
-    w('maya', -0.05, -1.55, 'grin', 0.22),
-    w('sam', 0.85, -2.35, 'smile', -0.22)],
+  11: [hero(-0.88, -0.88, 'wow', 0.3, { lookAmp: 0.9, nod: -0.2 }),
+    w('maya', 1.98, -4.2, 'grin', -0.22)],
   // 12 papan sempit memanjang hanya muat jalan lurus: warga
   // menyamping menatap papan, hero di ujung papan dekat
-  12: [hero(-0.55, -0.85, 'wow', 0.26, { lookAmp: 0.9, nod: -0.25 }),
-    w('dad', 0.35, -1.6, 'worried', 0.24, { ry: -0.15 }),
-    w('leo', 1.0, -3.0, 'wow', -0.22)],
+  12: [hero(-0.92, -0.85, 'wow', 0.26, { lookAmp: 0.9, nod: -0.25 }),
+    w('dad', 0.85, -1.58, 'worried', -0.22, { ry: -0.15 }),
+    w('leo', -1.22, -4.18, 'wow', 0.22)],
   // 13 warga menyamping mencoba menyeberang: maya di awal
   // papan bergeser menyamping kakinya keluar papan, sam
   // antre menyamping di tepi, hero menonton
-  13: [c('maya', 0.62, -2.42, 'scared', 0.0, { vx: -0.22, tremble: true, nod: -0.05 }),
-    w('sam', 0.0, -1.7, 'scared', -0.22),
-    hero(-1.05, -0.8, 'worried', 0.22, { lookAmp: 0.9 })],
+  13: [c('maya', 0.48, -2.75, 'scared', 0.0, { vx: -0.22, tremble: true, nod: -0.05,
+      handAmp: 0.02, hands: { l: [0.55, 1.02, 0.15], r: [-0.55, 1.02, 0.15] } }),
+    w('sam', 0.9, -1.55, 'scared', -0.22),
+    hero(-1.22, -0.8, 'worried', 0.22, { lookAmp: 0.9 })],
   // 14 polisi menyamping berputar-putar di ujung jembatan
   // (spin osilasi, wajah tetap terbaca), tetap tak bisa
   14: [c('dad', 0.15, -1.82, 'angry', 0.0, { vx: 0, spin: 1, sway: 0.06,
@@ -129,38 +128,36 @@ export const SHOTS: Record<number, Cast[]> = {
     hero(-0.85, -0.8, 'worried', 0.22, { lookAmp: 0.85 })],
   // 15 nenek + warga berbaris menyamping di tepi sungai,
   // festival terancam batal
-  15: [c('mom', -0.55, -1.6, 'scared', 0.03, { vx: 0.22, handAmp: 0.01,
+  15: [c('mom', 0.55, -1.55, 'scared', 0.03, { vx: -0.22, handAmp: 0.01,
       hands: { r: [-0.55, 0.85, 0.3] } }),
-    w('maya', 0.35, -1.95, 'scared', 0.22),
-    hero(-0.95, -0.75, 'worried', 0.2, { lookAmp: 0.9 })],
+    w('maya', 1.18, -1.62, 'scared', -0.22),
+    hero(-1.18, -0.78, 'worried', 0.2, { lookAmp: 0.9 })],
   // 16 semua terdiam menatap bendera emas di seberang
-  16: [w('dad', 0.55, -1.7, 'sad', -0.22),
+  16: [w('dad', 0.82, -1.62, 'sad', -0.22),
     hero(-0.85, -0.8, 'sad', 0.2, { lookAmp: 0.9, nod: -0.2 })],
   // 17 hero sadar: satu tangan asli menunjuk papan/bendera,
   // warga menyamping menoleh
-  17: [c('kid', -0.5, -0.9, 'wow', 0.2, { vx: 0, lookAmp: 0.95, nod: -0.15,
+  17: [c('kid', -0.65, -0.9, 'wow', 0.2, { vx: 0, lookAmp: 0.95, nod: -0.15,
       handAmp: 0.02, hands: { l: [0.34, 1.0, 0.42], r: [-0.465, 0.54, 0.16] } }),
-    w('leo', 0.75, -1.9, 'scared', -0.24),
-    w('maya', -0.15, -2.75, 'worried', 0.22)],
+    w('leo', 1.0, -1.58, 'scared', -0.22),
+    w('maya', 1.62, -4.18, 'worried', -0.22)],
   // 18 KLIMAKS profil 3/4: hero jalan lurus memanjang di
   // papan sempit menyeberangi sungai (z berubah jelas),
   // bendera emas di kedua tangan asli kit, wajah bebas;
   // warga saksi menyamping di tepi dekat kiri-kanan
-  18: [c('kid', 0.02, -3.18, 'grin', 0.42, { vx: 0.09, ry: 0.6, lookAmp: 0.25,
+  18: [c('kid', 0.05, -3.58, 'grin', 0.35, { vx: 0, ry: 0.28, lookAmp: 0.25,
       nod: -0.08, handAmp: 0.008,
-      hands: { l: [0.14, 1.02, 0.34], r: [-0.12, 0.78, 0.3] } }),
-    w('sam', 0.45, -1.9, 'wow', 0.22)],
+      hands: { l: [0.12, 1.08, 0.33], r: [-0.1, 0.76, 0.31] } })],
   // 19 festival dimulai: bendera emas tertancap (props),
   // hero satu tangan naik, warga menyamping bersorak
   19: [c('kid', -0.68, -0.9, 'grin', 0.28, { vx: 0, lookAmp: 0.5, handAmp: 0.015,
       hands: { l: [0.3, 1.32, 0.28], r: [-0.465, 0.54, 0.16] } }),
-    w('leo', 0.35, -1.6, 'grin', 0.26),
-    w('maya', 1.1, -2.6, 'smile', -0.22)],
+    w('leo', 0.05, -1.58, 'grin', 0.22)],
   // 20 dua kubu: kiri tim menyamping, kanan hero tim jalan
   // lurus, bendera emas tertancap di tengah (props)
-  20: [w('leo', -1.05, -1.65, 'grin', 0.22),
-    w('sam', -0.35, -2.7, 'smile', -0.22),
-    hero(0.72, -0.95, 'grin', 0.3, { lookAmp: 0.5 })],
+  20: [w('leo', 0.05, -1.35, 'grin', -0.22),
+    w('sam', 0.52, -1.85, 'smile', -0.22),
+    hero(0.95, -0.95, 'grin', 0.3, { lookAmp: 0.5 })],
 };
 const smooth = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -171,10 +168,15 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 // bayangan kontak di atas papan). Bendera emas tertancap
 // di seberang (1,05,-3,55) beat 11-17, di tangan hero
 // beat 18, tertancap tepi dekat (0,42,-1,55) beat 19-20.
-export const RIVER = { z0: -3.4, z1: -2.2 };
-export const PLANK = { cx: 0.15, w: 0.55, z0: -3.6, z1: -1.9, topY: 0.04 };
-export const FLAG_FAR: [number, number, number] = [0.55, 0, -3.55];
-export const FLAG_NEAR: [number, number, number] = [0.3, 0, -1.5];
+export const RIVER = { z0: -3.6, z1: -1.9 };
+export const PLANK = { cx: 0.05, w: 0.55, z0: -3.85, z1: -1.65, topY: 0.06 };
+export const FLAG_FAR: [number, number, number] = [0.98, 0, -3.92];
+export const FLAG_NEAR: [number, number, number] = [0.28, 0, -1.5];
+// Tiang bendera beat18 lokal hero: garis lewat persis kedua
+// tangan IK (l 0,18/1,12/0,35, r -0,02/0,74/0,37), kain emas
+// besar di kanan-atas wajah, tidak melintasi wajah.
+export const FLAG_POLE = { a: [-0.34, 0.41, 0.29], b: [0.69, 1.91, 0.38] };
+export const FLAG_CLOTH = { c: [0.9, 1.72, 0.36], w: 0.68, h: 0.52 };
 
 export type Animated = {
   who: string; p: [number, number, number]; ry: number; expr: string;
@@ -261,29 +263,29 @@ export const heroAt = (shot: number, t: number): Animated => {
 // utuh, jauh dari tepi, tidak tertutup objek (simulasi).
 export type Sign = { p: [number, number, number]; lines: string[]; w: number; bg?: string; fg?: string; post?: boolean; hang?: boolean };
 const fest = (lines: string[], w: number, bg: string, fg: string,
-  x = -0.85, y = 2.7): Sign =>
-  ({ p: [x, y, -2.85], lines, w, bg, fg, post: true, hang: false });
+  x = -0.05, y = 2.82): Sign =>
+  ({ p: [x, y, -4.18], lines, w, bg, fg, post: true, hang: false });
 export const SIGNS: Record<number, Sign[]> = {
   1: [{ p: [-0.05, 2.95, -3.15], lines: ['SEMUA JALAN MENYAMPING!'], w: 2.6 }],
-  2: [{ p: [-0.45, 2.95, -3.15], lines: ['LONCENG KOTA!'], w: 1.9, bg: '#f7c948', fg: '#7e2418' }],
+  2: [{ p: [-0.55, 2.95, -3.15], lines: ['LONCENG KOTA!'], w: 1.7, bg: '#f7c948', fg: '#7e2418' }],
   3: [{ p: [-0.22, 2.95, -3.15], lines: ['ANTRE ROTI'], w: 1.8, bg: '#b5651d', fg: '#ffffff' }],
-  4: [{ p: [-0.3, 2.95, -3.15], lines: ['TOKO ROTI'], w: 1.8, bg: '#b5651d', fg: '#ffffff' }],
+  4: [{ p: [0.05, 2.95, -3.15], lines: ['TOKO ROTI'], w: 1.8, bg: '#b5651d', fg: '#ffffff' }],
   5: [{ p: [-0.25, 2.95, -3.15], lines: ['PASAR PAGI'], w: 1.9, bg: '#b5651d', fg: '#ffffff' }],
-  6: [{ p: [-0.05, 2.95, -3.15], lines: ['JANGAN JALAN LURUS!'], w: 2.2 }],
-  7: [{ p: [-0.15, 2.95, -3.15], lines: ['LALU LINTAS'], w: 2.0, bg: '#2471a3', fg: '#ffffff' }],
+  6: [{ p: [0.25, 2.95, -3.15], lines: ['JANGAN JALAN LURUS!'], w: 2.0 }],
+  7: [{ p: [0.1, 2.95, -3.15], lines: ['LALU LINTAS'], w: 1.9, bg: '#2471a3', fg: '#ffffff' }],
   8: [{ p: [-0.3, 2.95, -3.15], lines: ['AKU OLENG!'], w: 1.9, bg: '#5d6d9e', fg: '#ffffff' }],
-  9: [{ p: [0.35, 3.0, -3.55], lines: ['SEKOLAH'], w: 1.8, bg: '#2471a3', fg: '#ffffff', post: false }],
-  10: [{ p: [0, 2.95, -3.15], lines: ['BUKAN MEMBANGKANG, NAK'], w: 2.7, bg: '#fff3d6', fg: '#1e8449' }],
-  11: [fest(['FESTIVAL SUNGAI!'], 1.8, '#c0392b', '#ffe66d')],
-  12: [fest(['PAPAN SEMPIT!'], 1.75, '#f7c948', '#7e2418')],
-  13: [fest(['KAKI KELUAR PAPAN!'], 1.85, '#5d6d9e', '#ffffff')],
-  14: [fest(['BERPUTAR-PUTAR!'], 1.8, '#2471a3', '#ffffff')],
-  15: [fest(['TERANCAM BATAL!'], 1.8, '#46538a', '#ffffff')],
-  16: [fest(['BENDERA DI SEBERANG!'], 1.9, '#46538a', '#ffffff')],
-  17: [fest(['AKU BISA LURUS!'], 1.75, '#1e8449', '#ffe66d')],
-  18: [fest(['AKU BAWA BENDERANYA!'], 1.7, '#1e8449', '#ffffff', -0.4, 2.7)],
-  19: [fest(['SEMUA MENYAMPING', 'KECUALI RAKA!'], 1.85,
-    '#fff3d6', '#1e8449', -0.85, 2.78)],
-  20: [fest(['TIM MENYAMPING'], 1.25, '#2471a3', '#ffffff', -0.62, 2.82),
-       fest(['TIM JALAN LURUS'], 1.25, '#c0392b', '#ffe66d', -0.62, 2.22)],
+  9: [{ p: [0.2, 3.0, -3.55], lines: ['SEKOLAH'], w: 1.8, bg: '#2471a3', fg: '#ffffff', post: false }],
+  10: [{ p: [0.15, 2.95, -3.15], lines: ['BUKAN MEMBANGKANG, NAK'], w: 2.45, bg: '#fff3d6', fg: '#1e8449' }],
+  11: [fest(['FESTIVAL SUNGAI!'], 1.7, '#c0392b', '#ffe66d')],
+  12: [fest(['PAPAN SEMPIT!'], 1.65, '#f7c948', '#7e2418')],
+  13: [fest(['KAKI KELUAR PAPAN!'], 1.75, '#5d6d9e', '#ffffff')],
+  14: [fest(['BERPUTAR-PUTAR!'], 1.7, '#2471a3', '#ffffff')],
+  15: [fest(['TERANCAM BATAL!'], 1.7, '#46538a', '#ffffff')],
+  16: [fest(['BENDERA DI SEBERANG!'], 1.8, '#46538a', '#ffffff')],
+  17: [fest(['AKU BISA LURUS!'], 1.65, '#1e8449', '#ffe66d')],
+  18: [fest(['AKU BAWA BENDERANYA!'], 1.45, '#1e8449', '#ffffff', 0.85, 2.72)],
+  19: [fest(['SEMUA MENYAMPING', 'KECUALI RAKA!'], 2.05,
+    '#fff3d6', '#1e8449', -1.0, 2.85)],
+  20: [fest(['TIM MENYAMPING'], 1.45, '#2471a3', '#ffffff', -0.35, 2.9),
+       fest(['TIM JALAN LURUS'], 1.45, '#c0392b', '#ffe66d', -0.35, 2.28)],
 };
