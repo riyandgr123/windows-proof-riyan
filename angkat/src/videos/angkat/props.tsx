@@ -1,7 +1,9 @@
 // Prop RELEVAN per beat episode 08 "Semua Orang Wajib Angkat
-// Tangan". Bahasa visual: kedua lengan warga tegak ke atas
-// (IK hands kit, stage.ts), hero tangan bebas di bawah,
-// balon udara festival bertali jelas ke pasak tanah.
+// Tangan" REVISI 1. Bahasa visual: kedua lengan warga tegak
+// lurus ke atas (IK 1,10x lengan, stage.ts), hero tangan
+// bebas diagonal turun, balon udara garis warna PENUH
+// mengelilingi selubung + gondola keranjang besar + tali
+// polyline menyambung ke pasak tertancap tanah.
 // ANTI-VETO ep03-07: TANPA topi/aksesori kepala, TANPA balon
 // kata/mulut overlay, TANPA lengan/kaki prop, TANPA objek
 // melayang tanpa jangkar (balon selalu bertali ke gondola,
@@ -62,7 +64,7 @@ export const RopeSeg = ({ a, b, r = 0.028, color = '#5d4037' }: any) => {
 export const TextSign = ({ p, lines, w = 2.4, bg = '#fff3d6', fg = '#b3392e', ry = 0, post = true, hang = false }: any) => {
   const tex = useMemo(() => {
     const cv = document.createElement('canvas');
-    cv.width = 1024; cv.height = Math.round(1024 * (lines.length === 1 ? 0.3 : lines.length * 0.34 + 0.18));
+    cv.width = 1024; cv.height = Math.round(1024 * (lines.length === 1 ? 0.3 : 0.52));
     const g = cv.getContext('2d')!;
     g.fillStyle = bg; g.fillRect(0, 0, cv.width, cv.height);
     g.strokeStyle = fg; g.lineWidth = 30; g.strokeRect(15, 15, cv.width - 30, cv.height - 30);
@@ -77,7 +79,7 @@ export const TextSign = ({ p, lines, w = 2.4, bg = '#fff3d6', fg = '#b3392e', ry
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
   }, [lines.join('|'), bg, fg]);
-  const h = w * (lines.length === 1 ? 0.3 : lines.length * 0.34 + 0.18);
+  const h = w * (lines.length === 1 ? 0.3 : 0.52);
   return (
     <group position={p} rotation={[0, ry, 0]}>
       {hang && [-w / 2 + 0.3, w / 2 - 0.3].map((px) => (
@@ -114,7 +116,7 @@ const CastGroup = ({ c, children }: any) => c ? (
 // Posisi tangan ASLI kit dunia dari target IK (ry + baseY).
 export const handWorld = (c: any, side: 'l' | 'r'): [number, number, number] => {
   const [lx, ly, lz] = c.hands[side];
-  return [c.p[0] + lx * Math.cos(c.ry) + lz * Math.sin(c.ry), c.baseY + ly,
+  return [c.p[0] + lx * Math.cos(c.ry) + lz * Math.sin(c.ry), c.p[1] + ly,
     c.p[2] - lx * Math.sin(c.ry) + lz * Math.cos(c.ry)];
 };
 
@@ -131,61 +133,100 @@ const SoundArcs = ({ p, t, color = '#ffe66d', s = 1 }: any) => (
   </group>
 );
 
-// Balon udara festival: selubung garis warna (bola + cincin
-// garis), gondola keranjang, tali selubung->gondola, tali
-// utama gondola->pasak / ujung rendah / tangan hero beat 18.
-// Pasak kayu tanah selalu tampil beat festival.
+// Balon udara festival REVISI 1: selubung garis warna PENUH
+// mengelilingi (10 gore sphere phi-slice bergantian 5 warna,
+// terbaca dari kamera depan seperti thumbnail, bukan bola
+// merah), rok kerucut bawah, gondola keranjang BESAR berpalang,
+// 4 tali selubung->gondola, tali utama polyline menyambung
+// gondola->sag/ujung rendah berkain->pasak. Pasak tertancap:
+// tiang dari tanah + kerucut terbenam + gundukan tanah +
+// bayangan kontak, tidak melayang.
 const FestivalBalloon = ({ shot, t, hero }: any) => {
   const b = balloonAt(shot, t);
   const [cx, cy, cz] = b.center;
   const [gx, gy, gz] = b.gondola;
   const stripes = ['#e74c3c', '#f7c948', '#3498db', '#2ecc71', '#ff6b9d'];
-  // Tali utama: beat 18 melewati PERSIS kedua tangan asli
-  // hero (gondola -> tangan kiri -> tangan kanan -> pasak).
+  const gondBottom: [number, number, number] = [gx, gy - 0.24, gz];
+  // Tali utama SELALU menyambung: beat 18 lewat PERSIS kedua
+  // tangan asli hero; terikat lewat sag ke pasak; putus lewat
+  // sag ke ujung rendah berkain merah.
   const ropePts: [number, number, number][] = shot === 18 && hero?.hands
-    ? [[gx, gy - 0.1, gz], handWorld(hero, 'l'), handWorld(hero, 'r'), STAKE]
-    : [[gx, gy - 0.1, gz], b.ropeEnd];
+    ? [gondBottom, handWorld(hero, 'l'), handWorld(hero, 'r'), STAKE]
+    : [gondBottom, b.ropeMid, b.ropeEnd];
   return (<>
-    {/* pasak tanah + lilitan tali */}
+    {/* pasak tertancap tanah + gundukan + bayangan kontak */}
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[STAKE[0], 0.045, STAKE[2]]}
+      renderOrder={2}>
+      <circleGeometry args={[0.36, 22]} />
+      <meshBasicMaterial color="#14142b" transparent opacity={0.3} depthWrite={false} />
+    </mesh>
     <group position={[STAKE[0], 0, STAKE[2]]}>
-      <Cone p={[0, 0.16, 0]} r={0.13} h={0.34} color="#8a5a33" rx={Math.PI} />
-      <Cyl p={[0, 0.34, 0]} r={0.09} h={0.16} color="#6b4a2b" />
-      <mesh position={[0, 0.36, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.11, 0.035, 10, 20]} />
+      <Ball p={[0, 0.02, 0]} r={0.34} color="#8a6a45" sy={0.3} />
+      <Cone p={[0, 0.12, 0]} r={0.15} h={0.36} color="#8a5a33" rx={Math.PI} />
+      <Cyl p={[0, 0.25, 0]} r={0.085} h={0.5} color="#6b4a2b" />
+      <mesh position={[0, STAKE[1], 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.12, 0.04, 10, 20]} />
         <meshStandardMaterial color="#5d4037" roughness={0.95} />
       </mesh>
+      <Ball p={[0, 0.52, 0]} r={0.1} color="#a9713f" />
     </group>
-    <group position={[cx, cy, cz]} rotation={[0, 0, b.tilt]}>
-      <Ball p={[0, 0, 0]} r={BALLOON_R} color="#e74c3c" sy={1.08} />
-      {/* garis warna vertikal: cincin bola tipis bergeser x */}
-      {[-0.48, -0.24, 0, 0.24, 0.48].map((dx, i) => (
-        <Ball key={i} p={[dx, 0, 0.01]} r={BALLOON_R * Math.sqrt(Math.max(0.05, 1 - (dx / BALLOON_R) ** 2)) * 0.995}
-          color={stripes[i]} sy={1.08} sz={0.32} />
+    {/* selubung garis warna penuh mengelilingi */}
+    <group position={[cx, cy, cz]} rotation={[0, 0.31, b.tilt]} scale={[1, 1.12, 1]}>
+      {Array.from({ length: 10 }, (_, i) => (
+        <mesh key={i}>
+          <sphereGeometry args={[BALLOON_R, 6, 16,
+            (i * Math.PI) / 5, Math.PI / 5 + 0.012]} />
+          <meshStandardMaterial color={stripes[i % 5]} roughness={0.8} />
+        </mesh>
       ))}
-      <Ball p={[-0.3, 0.42, 0.62]} r={0.2} color="#ffffff" opacity={0.35} sy={1.3} />
-      <Cyl p={[0, -BALLOON_R * 1.02, 0]} r={0.2} h={0.22} color="#a63d2f" />
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[BALLOON_R * 0.995, 0.022, 8, 40]} />
+        <meshStandardMaterial color="#ffffff" roughness={0.8} />
+      </mesh>
     </group>
+    <Ball p={[cx - 0.3, cy + 0.34, cz + 0.56]} r={0.15} color="#ffffff"
+      opacity={0.28} sy={1.3} />
+    {/* rok kerucut selubung -> mulut gondola */}
+    <mesh position={[cx, cy - BALLOON_R * 1.12 - 0.1, cz]} rotation={[0, 0, b.tilt]}>
+      <cylinderGeometry args={[0.4, 0.17, 0.42, 18]} />
+      <meshStandardMaterial color="#a63d2f" roughness={0.85} />
+    </mesh>
     {/* tali selubung -> gondola (4 sudut keranjang) */}
-    {[[-0.26, -0.2], [0.26, -0.2], [-0.26, 0.2], [0.26, 0.2]].map(([dx, dz], i) => (
-      <RopeSeg key={i} a={[cx + dx * 1.5, cy - BALLOON_R * 0.92, cz + dz * 1.5]}
-        b={[gx + dx, gy + 0.18, gz + dz]} r={0.02} />
+    {[[-0.3, -0.23], [0.3, -0.23], [-0.3, 0.23], [0.3, 0.23]].map(([dx, dz], i) => (
+      <RopeSeg key={i} a={[cx + dx * 0.55, cy - BALLOON_R * 1.12 - 0.26, cz + dz * 0.55]}
+        b={[gx + dx, gy + 0.26, gz + dz]} r={0.024} />
     ))}
-    {/* gondola keranjang anyaman */}
+    {/* gondola keranjang besar berpalang + karung pasir */}
     <group position={[gx, gy, gz]} rotation={[0, 0, b.tilt * 0.7]}>
-      <Box p={[0, 0, 0]} s={[0.58, 0.42, 0.48]} color="#a9713f" />
-      <Box p={[0, 0.14, 0]} s={[0.64, 0.08, 0.54]} color="#8a5a33" />
-      <Box p={[0, -0.12, 0]} s={[0.62, 0.07, 0.52]} color="#8a5a33" />
-      <Ball p={[-0.14, 0.3, 0]} r={0.13} color="#f7c948" emissive="#d4a017" />
-      <Ball p={[0.15, 0.3, 0.05]} r={0.13} color="#ff6b9d" />
+      <Box p={[0, 0, 0]} s={[0.66, 0.46, 0.54]} color="#a9713f" />
+      <Box p={[0, 0.2, 0]} s={[0.72, 0.09, 0.6]} color="#8a5a33" />
+      <Box p={[0, -0.18, 0]} s={[0.7, 0.08, 0.58]} color="#8a5a33" />
+      {[-0.22, 0, 0.22].map((dx) => (
+        <Box key={dx} p={[dx, 0, 0.285]} s={[0.09, 0.44, 0.03]} color="#8a5a33" />
+      ))}
+      <Ball p={[-0.42, -0.05, 0]} r={0.15} color="#c9a86a" sy={1.25} />
+      <Ball p={[0.42, -0.05, 0]} r={0.15} color="#c9a86a" sy={1.25} />
+      <Ball p={[-0.15, 0.32, 0]} r={0.13} color="#f7c948" emissive="#d4a017" />
+      <Ball p={[0.16, 0.32, 0.05]} r={0.13} color="#ff6b9d" />
     </group>
-    {/* tali utama (jangkar: pasak / ujung rendah / tangan hero) */}
+    {/* tali utama menyambung (pasak / ujung rendah / tangan hero) */}
     {ropePts.slice(0, -1).map((a, i) => (
-      <RopeSeg key={'rope' + i} a={a} b={ropePts[i + 1]} r={0.032} />
+      <RopeSeg key={'rope' + i} a={a} b={ropePts[i + 1]} r={0.028} />
     ))}
-    {/* simpul ujung tali rendah + sisa tali putus di pasak */}
+    {/* ujung tali putus: simpul + kain merah berkibar agar
+        gag tali rendah terbaca; sisa tali melingkar di tanah
+        samping pasak, tersambung ke pasak */}
     {!b.tied && <>
-      <Ball p={b.ropeEnd} r={0.075} color="#5d4037" />
-      <RopeSeg a={STAKE} b={[STAKE[0] + 0.3, 0.1, STAKE[2] + 0.22]} r={0.028} />
+      <Ball p={b.ropeEnd} r={0.085} color="#5d4037" />
+      <Box p={[b.ropeEnd[0] + 0.14, b.ropeEnd[1] - 0.05, b.ropeEnd[2]]}
+        s={[0.26, 0.17, 0.03]} color="#e74c3c"
+        rz={Math.sin(t * 6) * 0.25} ry={Math.sin(t * 4.3) * 0.4} />
+      <RopeSeg a={STAKE} b={[STAKE[0] + 0.34, 0.07, STAKE[2] + 0.26]} r={0.026} />
+      <mesh position={[STAKE[0] + 0.42, 0.06, STAKE[2] + 0.32]}
+        rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.17, 0.04, 10, 24]} />
+        <meshStandardMaterial color="#5d4037" roughness={0.95} />
+      </mesh>
     </>}
     {shot === 18 && hero?.hands && <>
       <Ball p={handWorld(hero, 'l')} r={0.07} color="#5d4037" />
@@ -224,7 +265,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     </>); 
     case 2: return (<>{signs}
       {/* menara alarm BESAR: lonceng + lampu merah + lengkung bunyi */}
-      <group position={[1.02, 0, -3.05]}>
+      <group position={[1.38, 0, -3.1]}>
         <Box p={[0, 1.05, 0]} s={[0.38, 2.1, 0.38]} color="#46538a" />
         <Box p={[0, 2.32, 0]} s={[1.1, 0.16, 0.8]} color="#a63d2f" />
         <Cone p={[0, 1.98, 0.12]} r={0.42} h={0.64} color="#f7c948" rx={Math.PI} />
@@ -232,8 +273,8 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         <Ball p={[0, 2.58, 0.12]} r={0.22 + Math.sin(t * 10) * 0.04}
           color="#e74c3c" emissive="#ff2d20" />
       </group>
-      <SoundArcs p={[1.18, 2.0, -2.8]} t={t} color="#ffb400" s={0.95} />
-      <SoundArcs p={[0.66, 2.0, -2.8]} t={t} color="#ffb400" s={-1.0} />
+      <SoundArcs p={[1.54, 2.0, -2.85]} t={t} color="#ffb400" s={0.95} />
+      <SoundArcs p={[1.02, 2.0, -2.85]} t={t} color="#ffb400" s={-1.0} />
     </>);
     case 3: return (<>{signs}
       <group position={[1.5, 0, -3.3]} rotation={[0, -0.3, 0]}>
@@ -245,18 +286,21 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         ))}
       </group>
     </>);
-    case 4: { const sam = byWho('sam'); return (<>{signs}
-      {/* tukang roti: celemek putih torso + nampan DI ATAS
-          KEPALA (y1,32) dipegang dua tangan asli tegak di
-          tepinya (target IK y1,26), wajah utuh di bawah nampan */}
-      {sam && <CastGroup c={sam}>
-        <Box p={[0, 0.72, 0.26]} s={[0.54, 0.62, 0.06]} color="#ffffff" />
-        <group position={[0, 1.32, 0.1]}
+    case 4: { const baker = byWho('dad'); return (<>{signs}
+      {/* tukang roti: celemek kecil torso + nampan JELAS DI
+          ATAS KEPALA (y2,02, celah 0,12 dari ubun-ubun dad
+          1,90) dipegang dua tangan asli tegak di bawah
+          tepinya (target IK y1,94), wajah utuh di bawah */}
+      {baker && <CastGroup c={baker}>
+        <Box p={[0, 1.0, 0.31]} s={[0.52, 0.56, 0.06]} color="#ffffff" />
+        <Box p={[0, 1.24, 0.32]} s={[0.52, 0.09, 0.04]} color="#e67e22" />
+        <group position={[0, 2.02, 0.12]}
           rotation={[Math.sin(t * 5) * 0.03, 0, Math.sin(t * 4.1) * 0.04]}>
-          <Box p={[0, 0, 0]} s={[0.8, 0.07, 0.44]} color="#8d959e" />
-          {[-0.26, 0, 0.26].map((dx, i) => (
-            <Ball key={i} p={[dx, 0.13 + Math.abs(Math.sin(t * 5 + i * 2.1)) * 0.02, 0]}
-              r={0.13} color="#e8a856" sy={0.75} />
+          <Box p={[0, 0, 0]} s={[0.92, 0.07, 0.46]} color="#8d959e" />
+          <Box p={[0, -0.055, 0]} s={[0.98, 0.04, 0.52]} color="#6e767f" />
+          {[-0.3, 0, 0.3].map((dx, i) => (
+            <Ball key={i} p={[dx, 0.14 + Math.abs(Math.sin(t * 5 + i * 2.1)) * 0.02, 0]}
+              r={0.14} color="#e8a856" sy={0.75} />
           ))}
         </group>
       </CastGroup>}
@@ -270,17 +314,19 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         <Box p={[0, 0.8, 0.36]} s={[0.64, 0.11, 0.04]} color="#f7c948" />
         <Ball p={[-0.18, 1.12, 0.38]} r={0.09} color="#ffd93b" emissive="#ffb400" />
       </CastGroup>}
-      <Car p={[-1.55, 0, -3.6]} color="#e74c3c" />
-      <Car p={[1.6, 0, -3.6]} color="#3498db" />
-      <Car p={[0.15, 0, -5.0]} color="#f7c948" />
-      {dad && <group position={[dad.p[0] + 0.88, 0, dad.p[2] + 0.35]}>
-        <Cyl p={[0, 0.55, 0]} r={0.05} h={1.1} color="#6b4a2b" />
-        <Cyl p={[0, 1.28, 0]} r={0.4} h={0.07} color="#e74c3c" rx={Math.PI / 2} />
-        <Box p={[0, 1.28, 0.06]} s={[0.54, 0.16, 0.03]} color="#ffffff" />
-      </group>}
+      <Car p={[-1.7, 0, -4.3]} color="#e74c3c" />
+      <Car p={[1.75, 0, -4.3]} color="#3498db" />
+      <Car p={[0.1, 0, -5.6]} color="#f7c948" />
+      {/* rambu berhenti KECIL di antara polisi dan anak,
+          tidak menutup wajah siapa pun (cek simulasi) */}
+      <group position={[0.3, 0, -1.15]}>
+        <Cyl p={[0, 0.5, 0]} r={0.045} h={1.0} color="#6b4a2b" />
+        <Cyl p={[0, 1.18, 0]} r={0.32} h={0.07} color="#e74c3c" rx={Math.PI / 2} />
+        <Box p={[0, 1.18, 0.06]} s={[0.44, 0.14, 0.03]} color="#ffffff" />
+      </group>
     </>);
     case 7: return (<>{signs}
-      <group position={[-1.28, 0, -2.5]}>
+      <group position={[-1.62, 0, -2.35]}>
         <Box p={[0, 0.5, 0]} s={[0.1, 1.0, 0.1]} color="#6b4a2b" />
         <mesh position={[0, 1.2, 0.06]}><ringGeometry args={[0.34, 0.45, 32]} />
           <meshBasicMaterial color="#e74c3c" /></mesh>
@@ -290,8 +336,8 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     </>);
     case 8: return (<>{signs}
       {/* lengkung pegal di samping bahu hero (bukan di wajah) */}
-      {hero && <SoundArcs p={[hero.p[0] + 0.72, 1.05, hero.p[2] + 0.35]} t={t} color="#b9c6d2" s={1.3} />}
-      {hero && <SoundArcs p={[hero.p[0] - 0.72, 1.05, hero.p[2] + 0.35]} t={t} color="#b9c6d2" s={-1.3} />}
+      {hero && <SoundArcs p={[hero.p[0] + 0.82, 0.72, hero.p[2] + 0.1]} t={t} color="#b9c6d2" s={0.85} />}
+      {hero && <SoundArcs p={[hero.p[0] - 0.82, 0.72, hero.p[2] + 0.1]} t={t} color="#b9c6d2" s={-0.85} />}
     </>);
     case 9: return (<>
       <group position={[0, 0, -3.9]}>
@@ -299,11 +345,11 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         <Box p={[0, 4.05, 0]} s={[6.1, 0.55, 0.9]} color="#a63d2f" />
         <Box p={[0, 1.05, 0.28]} s={[1.25, 2.1, 0.1]} color="#4a2f1d" />
         {[-2.1, 2.1].map((x) => <Box key={x} p={[x, 2.35, 0.28]} s={[1.15, 1.15, 0.08]} color="#dff3ff" />)}
-        <Cyl p={[-1.28, 2.85, 0.32]} r={0.4} h={0.09} color="#ffffff" rx={Math.PI / 2} />
-        <mesh position={[-1.28, 2.85, 0.38]}><ringGeometry args={[0.34, 0.42, 28]} />
+        <Cyl p={[-1.12, 2.85, 0.32]} r={0.4} h={0.09} color="#ffffff" rx={Math.PI / 2} />
+        <mesh position={[-1.12, 2.85, 0.38]}><ringGeometry args={[0.34, 0.42, 28]} />
           <meshBasicMaterial color="#20202c" /></mesh>
-        <Box p={[-1.28, 2.98, 0.4]} s={[0.07, 0.28, 0.04]} color="#20202c" />
-        <Box p={[-1.16, 2.85, 0.4]} s={[0.24, 0.07, 0.04]} color="#20202c" />
+        <Box p={[-1.12, 2.98, 0.4]} s={[0.07, 0.28, 0.04]} color="#20202c" />
+        <Box p={[-1.0, 2.85, 0.4]} s={[0.24, 0.07, 0.04]} color="#20202c" />
       </group>
       {signs}
     </>);
@@ -313,18 +359,31 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <Flag p={[-1.62, 0, -1.7]} color="#e74c3c" t={t} i={5} />
       <Flag p={[1.62, 0, -1.7]} color="#f7c948" t={t} i={6} />
     </>);
-    case 12: case 13: case 14: case 15: case 16: return (<>{signs}
+    case 12: case 13: case 15: case 16: return (<>{signs}
+      <FestivalBalloon shot={shot} t={t} hero={hero} />
+    </>);
+    case 14: return (<>{signs}
+      {/* polisi melompat tetap berompi+lencana */}
+      {dad && <CastGroup c={dad}>
+        <Box p={[0, 0.95, 0.3]} s={[0.64, 0.72, 0.07]} color="#1d4e9e" />
+        <Box p={[0, 0.8, 0.36]} s={[0.64, 0.11, 0.04]} color="#f7c948" />
+        <Ball p={[-0.18, 1.12, 0.38]} r={0.09} color="#ffd93b" emissive="#ffb400" />
+      </CastGroup>}
       <FestivalBalloon shot={shot} t={t} hero={hero} />
     </>);
     case 17: return (<>{signs}
-      {hero && <group position={[hero.p[0] - 0.62, 1.98 + Math.sin(t * 3) * 0.05, hero.p[2] + 0.2]}>
-        <Ball p={[0, 0, 0]} r={0.22} color="#ffe66d" emissive="#ffb400" />
-        <Box p={[0, -0.28, 0]} s={[0.14, 0.14, 0.14]} color="#8d959e" />
+      {/* lampu ide BERTIANG di kiri hero (tidak melayang) */}
+      <group position={[-1.22, 0, -1.35]}>
+        <Cyl p={[0, 1.0, 0]} r={0.055} h={2.0} color="#3d4451" />
+        <Cyl p={[0, 0.06, 0]} r={0.2} h={0.12} color="#2c3e50" />
+        <Ball p={[0, 2.22 + Math.sin(t * 3) * 0.03, 0]} r={0.22}
+          color="#ffe66d" emissive="#ffb400" />
+        <Box p={[0, 1.94, 0]} s={[0.15, 0.15, 0.15]} color="#8d959e" />
         {[-0.5, 0, 0.5].map((rz, i) => (
-          <Box key={i} p={[Math.sin(rz) * 0.38, Math.cos(rz) * 0.38, 0]}
+          <Box key={i} p={[Math.sin(rz) * 0.4, 2.22 + Math.cos(rz) * 0.4, 0]}
             s={[0.06, 0.18, 0.06]} color="#ffd93b" rz={-rz} />
         ))}
-      </group>}
+      </group>
       <FestivalBalloon shot={shot} t={t} hero={hero} />
     </>);
     case 18: return (<>{signs}
@@ -335,7 +394,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <Flag p={[-1.62, 0, -2.3]} color="#2ecc71" t={t} i={7} />
       <Flag p={[1.62, 0, -2.3]} color="#f7c948" t={t} i={8} />
       {Array.from({ length: 18 }, (_, i) => (
-        <Box key={i} p={[(i % 2 ? 1 : -1) * (1.35 + (i * 37 % 10) / 16),
+        <Box key={i} p={[i % 2 ? 1.5 + (i * 37 % 10) / 16 : -2.15 - (i * 37 % 10) / 20,
           3.6 - ((t * 1.2 + i * 29) % 34) / 10, -2.2 + (i % 4) * 0.3]}
           s={[0.12, 0.16, 0.03]} color={['#ff6b9d', '#ffd93b', '#4ecdc4', '#ff8c42'][i % 4]}
           ry={t * 2 + i} rz={t * 2.4 + i * 2} />

@@ -242,7 +242,8 @@ const Location = ({ shot, f, t, lit, night }: any) => {
       <Bunting z={-4.6} y={4.55} f={f} />
       <Stall p={[-2.25, 0, -3.4]} color="#e74c3c" ry={0.38} lit={lit} />
       <Stall p={[2.25, 0, -3.4]} color="#3498db" ry={-0.38} lit={lit} />
-      <Tree p={[-2.4, 0, -1.6]} s={1.15} /><Tree p={[2.4, 0, -1.6]} s={1.05} />
+      {/* pohon tepi JAUH dari papan kiri + balon kanan (revisi1) */}
+      <Tree p={[-3.05, 0, -2.5]} s={0.92} /><Tree p={[3.05, 0, -2.5]} s={0.88} />
       <Crate p={[-2.85, 0, 3.2]} ry={0.4} />
       <Crate p={[2.9, 0, 2.5]} ry={-0.3} />
       <Planter p={[-2.85, 0, 1.2]} big /><Planter p={[2.85, 0, 1.2]} big />
@@ -253,7 +254,7 @@ const Location = ({ shot, f, t, lit, night }: any) => {
       <Bunting z={-4.6} y={4.55} f={f} />
       <Stall p={[-2.35, 0, -3.6]} color="#e74c3c" ry={0.38} lit={lit} />
       <Stall p={[2.25, 0, -3.4]} color="#3498db" ry={-0.38} lit={lit} />
-      <Tree p={[-2.6, 0, -3.4]} s={1.1} /><Tree p={[2.4, 0, -1.6]} s={1.05} />
+      <Tree p={[-3.05, 0, -2.5]} s={0.92} /><Tree p={[3.05, 0, -2.5]} s={0.88} />
       <Crate p={[2.9, 0, 2.5]} ry={-0.3} />
       <Planter p={[2.85, 0, 1.2]} big />
     </>);
@@ -354,10 +355,11 @@ export const AngkatSet = ({ shot, f }: { shot: number; f: number }) => {
       {live.map((c) => (
         <mesh key={'sh' + c.who} rotation={[-Math.PI / 2, 0, 0]}
           position={[c.p[0], 0.045, c.p[2]]}
-          scale={[1, 1, 1]}
+          scale={[1 - c.hopH * 0.4, 1 - c.hopH * 0.4, 1]}
           renderOrder={2}>
           <circleGeometry args={[0.38, 22]} />
-          <meshBasicMaterial color="#14142b" transparent opacity={0.28} depthWrite={false} />
+          <meshBasicMaterial color="#14142b" transparent
+            opacity={0.28 - c.hopH * 0.3} depthWrite={false} />
         </mesh>
       ))}
       {/* Karakter kit berdiri menapak tanah; tangan warga
@@ -371,11 +373,11 @@ export const AngkatSet = ({ shot, f }: { shot: number; f: number }) => {
                 nod mengangkat wajah ke kamera; kaki tetap menapak */}
             <Roblox c={{ ...c, p: [c.p[0], c.baseY, c.p[2]], lean: c.lean + c.pitch, nod: c.nod } as any} />
             {c.who === 'kid' && (
-              <Box p={[c.p[0] - Math.sin(c.ry) * 0.45,
+              <Box p={[c.p[0] - Math.sin(c.ry) * 0.42,
                 0.95
                   + Math.abs(Math.sin(c.phase * Math.PI)) * 0.045,
-                c.p[2] - Math.cos(c.ry) * 0.45]}
-                s={[0.52, 0.68, 0.3]} color="#f7c948" ry={c.ry} />
+                c.p[2] - Math.cos(c.ry) * 0.42]}
+                s={[0.46, 0.6, 0.26]} color="#f7c948" ry={c.ry} />
             )}
           </group>
         </group>

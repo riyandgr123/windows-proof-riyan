@@ -1,21 +1,23 @@
 // Stage episode 08 "Semua Orang Wajib Angkat Tangan… Kecuali
-// Aku" (Raka). MEKANIK ANGKAT TANGAN: IK `hands` kit ASLI
-// target lurus ke atas yang TERJANGKAU (<=0,95x panjang lengan
-// dari bahu; pelajaran ep07 rev1: arms.flex/target tak
-// terjangkau ter-render mengepal di dada). Kedua lengan warga
-// tegak ke atas di SETIAP beat, tangan di samping kepala
-// (x=+-0,92*xo) tidak menutup wajah sendiri/orang lain.
-// Hero Raka kedua tangan BEBAS di bawah (target IK rendah di
-// samping badan) kecuali beat 8 mencoba angkat lalu turun
-// sendiri (droop berosilasi, bahu pegal). Hero SELALU menapak
-// tanah baseY=0 (veto ep07 beat18 melayang di panggung:
-// TIDAK ada panggung di episode ini). TANPA topi/aksesori
-// kepala, TANPA balon kata/mulut overlay, TANPA lengan/kaki
-// prop (veto ep03-07). Balon udara festival selalu bertali:
-// tali gondola->pasak (11,19,20), putus meluncur rendah
-// (12-17), ditangkap tangan asli hero profil + diikat ke
-// pasak (18, jarak tangan-tali terukur simulasi).
-// Walk = fase langkah dari jarak nyata (phase=dist/stepLen).
+// Aku" (Raka). REVISI 1 (QC stills 63/100, veto pose/papan/
+// wajah/tali/pasak/nampan/balon): MEKANIK ANGKAT TANGAN IK
+// `hands` kit ASLI target 1,09x panjang lengan NYARIS VERTIKAL
+// ke atas (stretch IK ~10% pola beat18 ep07 yang ter-render
+// lurus meregang; target lama 0,90x membuat siku menekuk
+// keluar = terbaca flex/menyerah, kepalan di bawah ubun-ubun).
+// Tangan warga kini setinggi/ di atas ubun-ubun, lengan lurus
+// tegak, x masuk 0,10 dari bahu agar tidak menutup wajah.
+// Hero Raka kedua tangan BEBAS diagonal TURUN lurus ke samping
+// paha (target 0,98x lengan; lama 0,86x siku menekuk keluar =
+// T-pose horizontal). Beat 8 droop interpolasi tegak->bebas.
+// Semua menapak tanah baseY=0 kecuali lompatan polisi beat 14
+// (hover parabola ep05, bayangan kontak tetap di tanah).
+// TANPA topi/aksesori kepala, TANPA balon kata/mulut overlay,
+// TANPA lengan/kaki prop. Balon festival di KANAN (x~0,98),
+// papan festival KIRI-BAWAH (x-0,88 y2,70) bebas balon/pohon;
+// tali SELALU polyline menyambung gondola->(sag/ujung rendah/
+// tangan hero)->pasak tertancap tanah. Walk = fase langkah
+// dari jarak nyata (phase=dist/stepLen).
 export type Cast = {
   who: string; p: [number, number, number]; ry: number;
   speed: number; vx?: number; sway?: number; hover?: number;
@@ -46,179 +48,207 @@ export const DIM: Record<string, { h: number; sitDrop: number; sh: number; arm: 
   nina: { h: 1.464, sitDrop: 0.224, sh: 0.914, arm: 0.459, xo: 0.393, knee: [0.28, 0.42, 0.3] },
   mrsgreen: { h: 1.575, sitDrop: 0.198, sh: 0.954, arm: 0.565, xo: 0.447, knee: [0.32, 0.43, 0.37] },
 };
-// IK hands kit target lokal. Warga: KEDUA tangan lurus ke
-// atas setinggi dahi di samping kepala, wajah utuh.
+// IK hands kit target lokal REVISI 1. Warga: KEDUA tangan
+// target 1,09x panjang lengan dari bahu, arah nyaris vertikal
+// (masuk 0,10 ke tengah, maju 0,05): lengan lurus tegak,
+// kepalan setinggi/di atas ubun-ubun, wajah utuh di antara
+// kedua lengan. Stretch 10% = pola IK ep07 (shrug+stretch
+// ter-render lurus), bukan shrug aneh.
 type Hands = { l: [number, number, number]; r: [number, number, number] };
-const upHands = (who: string, f = 0.9): Hands => {
+const upHands = (who: string, f = 1.09): Hands => {
   const d = DIM[who];
-  const y = d.sh + d.arm * f;
-  return { l: [d.xo * 0.92, y, 0.06], r: [-d.xo * 0.92, y, 0.06] };
+  const dx = Math.min(0.1, d.arm * 0.2);
+  const dy = Math.sqrt(Math.max(0.05, (d.arm * f) ** 2 - dx ** 2 - 0.04 ** 2));
+  const y = d.sh + dy;
+  return { l: [d.xo - dx, y, 0.04], r: [-(d.xo - dx), y, 0.04] };
 };
-// Hero: kedua tangan bebas rendah di samping badan.
-const freeHands: Hands = { l: [0.44, 0.58, 0.12], r: [-0.44, 0.58, 0.12] };
+// Hero: kedua tangan bebas DIAGONAL TURUN lurus (0,98x
+// lengan dari bahu kid) ke samping paha, sedikit keluar +
+// maju: terbaca tangan bebas di bawah seperti thumbnail,
+// bukan T-pose horizontal.
+const freeHands: Hands = { l: [0.465, 0.54, 0.16], r: [-0.465, 0.54, 0.16] };
 // Warga angkat tangan: wajah menghadap kamera, nod kecil,
 // tangan bergoyang halus (pegal) tanpa turun.
 const w = (who: string, x: number, z: number, expr: string, speed = 0.18, extra: Partial<Cast> = {}): Cast =>
-  c(who, x, z, expr, speed, { hands: upHands(who), nod: -0.08, handAmp: 0.02, ...extra });
+  c(who, x, z, expr, speed, { hands: upHands(who), nod: -0.08, handAmp: 0.012, ...extra });
 const hero = (x: number, z: number, expr: string, speed = 0.3, extra: Partial<Cast> = {}): Cast =>
   c('kid', x, z, expr, speed, { hands: freeHands, handAmp: 0.015, ...extra });
 
 export const SHOTS: Record<number, Cast[]> = {
-  // 1 hook frame 0: hero BESAR depan kiri tangan bebas,
-  // kerumunan warga tangan ke atas mengisi latar kanan
-  1: [hero(-0.55, -0.35, 'wow', 0.3, { lookAmp: 0.5 }),
-    w('leo', 0.55, -1.15, 'grin', 0.2),
-    w('maya', 0.9, -2.2, 'smile', 0.18),
-    w('sam', -0.05, -2.55, 'grin', 0.18),
-    w('nina', 0.6, -3.35, 'smile', 0.18)],
-  // 2 alarm: warga tangan ke atas menatap hero tangan bebas
-  2: [hero(-0.62, -0.55, 'worried', 0.3, { lookAmp: 0.85, tremble: true }),
-    w('dad', 0.55, -1.6, 'angry', 0.06, { ry: -0.35 }),
-    w('leo', 0.92, -2.7, 'wow', 0.12, { ry: -0.3 }),
-    w('maya', -0.02, -2.95, 'wow', 0.12, { ry: 0.3 })],
-  // 3 antre roti diagonal 4 orang tangan ke atas berbaris
-  3: [w('leo', -0.92, -1.15, 'smile', 0.06, { ry: 0.55, vx: 0.05 }),
-    w('maya', -0.52, -1.9, 'grin', 0.06, { ry: 0.55, vx: 0.05 }),
-    w('sam', -0.12, -2.65, 'smile', 0.06, { ry: 0.55, vx: 0.05 }),
-    w('nina', 0.28, -3.4, 'smile', 0.06, { ry: 0.55, vx: 0.05 }),
-    hero(0.74, -0.55, 'wow', 0.34, { lookAmp: 0.75 })],
-  // 4 tukang roti: nampan diseimbangkan DI ATAS KEPALA
-  // dipegang dua tangan asli yang tegak ke atas (props
-  // nampan persis di titik tangan ini), wajah utuh di bawah
-  4: [c('sam', -0.48, -1.05, 'grin', 0.08, { ry: 0.35, nod: -0.12, handAmp: 0.012,
-      hands: { l: [0.34, 1.26, 0.1], r: [-0.34, 1.26, 0.1] } }),
-    hero(0.62, -0.6, 'wow', 0.32, { lookAmp: 0.75 }),
-    w('maya', 0.82, -2.9, 'smile', 0.14)],
-  // 5 nenek tangan ke atas gemetar (handAmp besar), hero kagum
-  5: [w('mom', -0.52, -1.15, 'grin', 0.08, { ry: 0.3, tremble: true, handAmp: 0.02 }),
-    hero(0.64, -0.65, 'wow', 0.32, { lookAmp: 0.85 }),
-    w('sam', 0.85, -2.9, 'smile', 0.16)],
-  // 6 polisi tangan tegak ke langit mengatur kendaraan
-  6: [w('dad', -0.05, -1.5, 'grin', 0.04, { ry: 0.3, handAmp: 0.02 }),
-    hero(-0.64, -0.6, 'wow', 0.18, { lookAmp: 0.8 }),
-    w('leo', 0.9, -3.0, 'smile', 0.14)],
+  // 1 hook frame 0 REVISI: hero BESAR depan kiri tangan bebas
+  // diagonal turun, DUA warga (leo+mya) tangan tegak utuh di
+  // kanan tidak tertutup hero, dua lagi renggang di latar
+  1: [hero(-0.62, -0.4, 'wow', 0.3, { lookAmp: 0.5 }),
+    w('leo', 0.42, -1.05, 'grin', 0.12),
+    w('maya', 1.12, -2.6, 'smile', 0.06),
+    w('sam', -0.02, -3.2, 'grin', 0.06)],
+  // 2 alarm: warga tangan tegak menatap hero; menara alarm
+  // kanan jauh (props x1,35) tidak tertutup kepala dad
+  2: [hero(-0.68, -0.5, 'worried', 0.3, { lookAmp: 0.85, tremble: true }),
+    w('dad', 0.32, -1.55, 'angry', 0.06, { ry: -0.3 }),
+    w('leo', 0.95, -2.65, 'wow', 0.12, { ry: -0.3 }),
+    w('maya', -0.12, -2.95, 'wow', 0.12, { ry: 0.3 })],
+  // 3 antre roti menyamping renggang profil 3/4: wajah terpisah layar
+  3: [w('leo', -0.9, -1.7, 'smile', 0.06, { ry: 0.9, vx: 0.04 }),
+    w('maya', -0.28, -1.85, 'grin', 0.06, { ry: 0.9, vx: 0.04 }),
+    w('sam', 0.34, -2.0, 'smile', 0.06, { ry: 0.9, vx: 0.04 }),
+    hero(0.85, -0.45, 'wow', 0.34, { lookAmp: 0.75 })],
+  // 4 tukang roti (dad tinggi): nampan JELAS DI ATAS KEPALA
+  // celah 0,12 dari ubun-ubun (props y2,02), dipegang dua
+  // tangan asli tegak di bawah tepinya (target y1,94, 1,06x
+  // lengan), wajah utuh di bawah nampan
+  4: [c('dad', -0.52, -1.05, 'grin', 0.08, { ry: 0.3, nod: -0.12, handAmp: 0.012,
+      hands: { l: [0.4, 1.94, 0.12], r: [-0.4, 1.94, 0.12] } }),
+    hero(0.66, -0.55, 'wow', 0.32, { lookAmp: 0.75 })],
+  // 5 nenek tangan tegak gemetar, hero kagum
+  5: [w('mom', -0.55, -1.15, 'grin', 0.08, { ry: 0.3, tremble: true, handAmp: 0.012 }),
+    hero(0.66, -0.6, 'wow', 0.32, { lookAmp: 0.85 }),
+    w('sam', -0.05, -3.15, 'smile', 0.08)],
+  // 6 polisi (dad+rompi props) TERPISAH dari warga lain,
+  // tangan tegak mengatur; rambu kecil di antara polisi-anak
+  // (props x0,28) tidak menutup wajah siapa pun; leo kanan jauh
+  6: [w('dad', -0.32, -1.6, 'grin', 0.04, { ry: 0.25, handAmp: 0.012 }),
+    hero(-0.74, -0.55, 'wow', 0.18, { lookAmp: 0.8 }),
+    w('leo', 0.95, -2.35, 'smile', 0.14)],
   // 7 papan aturan JANGAN TURUNKAN TANGAN!
-  7: [hero(-0.65, -0.6, 'wow', 0.3, { lookAmp: 0.6 }),
-    w('leo', 0.55, -1.7, 'grin', 0.18),
-    w('maya', 0.85, -2.75, 'smile', 0.18)],
-  // 8 hero mencoba angkat tangan: naik lalu TURUN SENDIRI
-  // berosilasi (droop), bahu pegal; warga tangan tetap tegak
-  8: [c('kid', -0.35, -0.7, 'sad', 0.05, { droop: true, lookAmp: 0.9, handAmp: 0.02,
-      hands: upHands('kid', 0.9) }),
-    w('leo', 0.8, -1.9, 'wow', 0.08),
-    w('maya', -0.95, -2.9, 'wow', 0.08)],
-  // 9 sekolah: teman + guru tangan ke atas tertawa ke hero
-  9: [w('leo', -0.95, -1.65, 'laugh', 0.05, { ry: 0.35, handAmp: 0.02 }),
-    w('maya', 0.85, -1.75, 'laugh', 0.05, { ry: -0.35, handAmp: 0.02 }),
-    w('nina', 0.35, -2.6, 'laugh', 0.05, { ry: -0.25, handAmp: 0.02 }),
-    w('mrsgreen', -0.75, -2.95, 'neutral', 0.04, { ry: 0.3 }),
-    hero(-0.3, -0.45, 'sad', 0.28, { lookAmp: 0.9 })],
-  // 10 ibu tangan ke atas kalimat tanaman, senja teras
-  10: [w('mom', -0.55, -1.3, 'smile', 0.05, { ry: 0.35, handAmp: 0.03 }),
-    hero(0.5, -0.7, 'neutral', 0.24, { lookAmp: 0.55 })],
-  // 11 festival: balon udara raksasa terikat pasak, warga
-  // tangan ke atas, hero tangan bebas kagum
-  11: [hero(-0.78, -0.6, 'wow', 0.32, { lookAmp: 0.9, nod: -0.25 }),
-    w('maya', 0.85, -1.35, 'grin', 0.16, { handAmp: 0.02 }),
-    w('sam', -0.85, -2.7, 'smile', 0.14),
-    w('leo', 0.9, -3.0, 'grin', 0.14)],
-  // 12 tali putus: balon meluncur turun, polisi panik tangan tegak
-  12: [hero(-0.8, -0.6, 'wow', 0.18, { lookAmp: 0.9, nod: -0.3 }),
-    w('dad', 0.45, -1.4, 'scared', 0.03, { ry: -0.25, tremble: true, handAmp: 0.02 }),
-    w('leo', 0.9, -3.0, 'scared', 0.12)],
-  // 13 warga tangan ke atas, ujung tali RENDAH meluncur di
-  // depan kaki mereka — tangan tegak jauh dari tali rendah
-  13: [w('maya', -0.28, -1.35, 'scared', 0.03, { ry: 0.25, handAmp: 0.02 }),
-    w('sam', 0.48, -1.45, 'scared', 0.03, { ry: -0.25, handAmp: 0.02 }),
-    w('dad', 0.92, -2.75, 'worried', 0.03, { ry: -0.4 }),
-    hero(-0.82, -0.5, 'worried', 0.16, { lookAmp: 0.9 })],
-  // 14 polisi tangan ke atas paling tegak, tali rendah lewat
-  14: [w('dad', 0.1, -1.35, 'angry', 0.03, { ry: -0.2, tremble: true, handAmp: 0.02 }),
-    w('nina', -0.62, -2.1, 'scared', 0.08, { ry: 0.35 }),
-    hero(-0.82, -0.55, 'worried', 0.16, { lookAmp: 0.85 })],
-  // 15 nenek + warga berbaris tangan ke atas, tali lewat kaki
-  15: [w('mom', -0.35, -1.35, 'scared', 0.03, { ry: 0.25, tremble: true, handAmp: 0.02 }),
-    w('maya', 0.45, -1.45, 'scared', 0.03, { ry: -0.25, handAmp: 0.02 }),
-    w('sam', 0.8, -2.3, 'worried', 0.03, { ry: -0.4 }),
-    hero(-0.84, -0.5, 'worried', 0.14, { lookAmp: 0.9 })],
+  7: [hero(-0.58, -0.55, 'wow', 0.3, { lookAmp: 0.6 }),
+    w('leo', -0.09, -1.45, 'grin', 0.12),
+    w('maya', 1.02, -2.95, 'smile', 0.06)],
+  // 8 hero mencoba angkat: tangan naik tegak lalu TURUN
+  // SENDIRI ke posisi bebas diagonal (droop interpolasi)
+  8: [c('kid', -0.35, -0.65, 'sad', 0.05, { droop: true, lookAmp: 0.9, handAmp: 0.012,
+      hands: upHands('kid') }),
+    w('leo', 0.18, -1.75, 'wow', 0.06),
+    w('maya', 0.81, -2.5, 'wow', 0.05)],
+  // 9 sekolah REVISI: dua teman tertawa renggang kiri-kanan,
+  // wajah semua terpisah layar, anak kiri bebas lengan hero
+  9: [w('leo', -1.12, -1.85, 'laugh', 0.05, { ry: 0.35, handAmp: 0.012 }),
+    w('maya', 1.02, -1.7, 'laugh', 0.05, { ry: -0.35, handAmp: 0.012 }),
+    hero(-0.22, -0.42, 'sad', 0.28, { lookAmp: 0.9 })],
+  // 10 ibu tangan tegak kalimat tanaman, senja teras
+  10: [w('mom', -0.58, -1.25, 'smile', 0.05, { ry: 0.35, handAmp: 0.03 }),
+    hero(0.52, -0.65, 'neutral', 0.24, { lookAmp: 0.55 })],
+  // 11 festival: balon kanan terikat pasak kanan-depan,
+  // warga tengah-kiri tangan tegak, hero kiri tangan bebas
+  11: [hero(-0.8, -0.55, 'wow', 0.32, { lookAmp: 0.9, nod: -0.25 }),
+    w('maya', 0.35, -1.5, 'grin', 0.1, { handAmp: 0.012 }),
+    w('sam', -0.25, -2.7, 'smile', 0.14),
+    w('leo', 1.05, -3.1, 'grin', 0.06)],
+  // 12 tali putus: balon meluncur turun, gondola tetap jauh
+  // di atas/samping kepala polisi (tidak duduk di kepala)
+  12: [hero(-0.74, -0.55, 'wow', 0.18, { lookAmp: 0.9, nod: -0.3 }),
+    w('dad', 0.16, -1.5, 'scared', 0.03, { ry: -0.25, tremble: true, handAmp: 0.012 }),
+    w('leo', 0.7, -2.75, 'scared', 0.12)],
+  // 13 ujung tali RENDAH meluncur di depan kaki warga tangan
+  // tegak; tali polyline gondola->sag->ujung menyambung penuh
+  13: [w('maya', -0.42, -1.4, 'scared', 0.06, { ry: 0.25, handAmp: 0.012 }),
+    w('sam', 0.42, -1.5, 'scared', 0.06, { ry: -0.25, handAmp: 0.012 }),
+    w('dad', 0.15, -3.4, 'worried', 0.06, { ry: -0.35 }),
+    hero(-0.86, -0.5, 'worried', 0.16, { lookAmp: 0.9 })],
+  // 14 polisi MELOMPAT tangan tegak (hover parabola 0,34,
+  // kedua frame still melayang di atas bayangan kontak),
+  // tali rendah di depan kakinya tetap tak teraih
+  14: [w('dad', 0.22, -1.45, 'angry', 0.03, { ry: -0.15, tremble: true,
+      handAmp: 0.012, hover: 0.34, hopPhase: 0.078, pitch: 0.08 }),
+    w('nina', -0.35, -2.35, 'scared', 0.08, { ry: 0.35 }),
+    hero(-0.86, -0.52, 'worried', 0.16, { lookAmp: 0.85 })],
+  // 15 nenek + warga berbaris tangan tegak, tali lewat kaki
+  15: [w('mom', -0.45, -1.4, 'scared', 0.06, { ry: 0.25, tremble: true, handAmp: 0.012 }),
+    w('maya', 0.3, -1.45, 'scared', 0.06, { ry: -0.25, handAmp: 0.012 }),
+    w('sam', 0.95, -2.9, 'worried', 0.06, { ry: -0.4 }),
+    hero(-0.86, -0.5, 'worried', 0.14, { lookAmp: 0.9 })],
   // 16 festival berhenti: semua sedih tangan tetap tegak
-  16: [w('dad', 0.62, -1.45, 'sad', 0.04, { handAmp: 0.015 }),
-    w('maya', -0.45, -1.55, 'sad', 0.04, { handAmp: 0.015 }),
-    hero(-0.87, -0.55, 'sad', 0.16, { lookAmp: 0.9 })],
-  // 17 hero sadar: tangan bebasnya terangkat separuh menunjuk
-  // tali rendah, lampu ide di samping kepala
-  17: [c('kid', -0.45, -0.7, 'wow', 0.16, { lookAmp: 0.95, nod: -0.15, handAmp: 0.03,
-      hands: { l: [0.5, 0.95, 0.3], r: [-0.44, 0.58, 0.12] } }),
-    w('leo', 0.68, -2.0, 'scared', 0.08),
-    w('maya', 0.9, -3.0, 'worried', 0.08)],
-  // 18 KLIMAKS PROFIL samping (pola beat18 ep05 yang lulus):
-  // hero menapak TANAH (baseY=0) profil ry1,25 menghadap tali,
-  // KEDUA tangan asli IK menggenggam tali rendah di depan
-  // dada; tali menerus ke pasak di kanan; wajah profil bebas
-  // tali/balon; warga tangan ke atas di samping menyaksikan
+  16: [w('dad', 0.3, -1.55, 'sad', 0.04, { handAmp: 0.015 }),
+    w('maya', -0.5, -1.6, 'sad', 0.04, { handAmp: 0.015 }),
+    hero(-0.88, -0.52, 'sad', 0.16, { lookAmp: 0.9 })],
+  // 17 hero sadar: satu tangan diagonal menunjuk tali rendah,
+  // lampu ide bertiang di kiri (props), tangan lain bebas
+  17: [c('kid', -0.48, -0.65, 'wow', 0.16, { lookAmp: 0.95, nod: -0.15, handAmp: 0.03,
+      hands: { l: [0.5, 0.78, 0.36], r: [-0.465, 0.54, 0.16] } }),
+    w('leo', 0.72, -2.35, 'scared', 0.05),
+    w('maya', 0.3, -3.25, 'worried', 0.05)],
+  // 18 KLIMAKS PROFIL: hero menapak tanah profil ry1,25,
+  // KEDUA tangan asli IK vertex polyline tali gondola->
+  // tangan->tangan->pasak kanan-depan; warga saksi renggang
+  // kiri-latar + kanan-latar, wajah semua terbaca
   18: [c('kid', -0.55, -1.15, 'grin', 0.01, { ry: 1.25, lookAmp: 0.2, nod: -0.1,
       handAmp: 0.01, hands: { l: [0.22, 0.98, 0.38], r: [-0.22, 0.9, 0.38] } }),
-    w('maya', 0.88, -2.5, 'wow', 0.05, { ry: -0.4, handAmp: 0.02 }),
-    w('sam', -0.95, -2.65, 'wow', 0.05, { ry: 0.4, handAmp: 0.02 })],
-  // 19 balon naik lagi terikat pasak: semua bersorak tangan
-  // ke atas, hero tangan bebas melambai rendah
-  19: [c('kid', -0.62, -0.65, 'grin', 0.3, { lookAmp: 0.5, handAmp: 0.02,
-      hands: { l: [0.52, 0.92, 0.22], r: [-0.44, 0.58, 0.12] } }),
-    w('leo', 0.55, -1.35, 'grin', 0.14, { ry: -0.3, handAmp: 0.02 }),
-    w('maya', 0.9, -2.6, 'smile', 0.14, { ry: -0.4, handAmp: 0.02 }),
-    w('sam', -0.88, -2.7, 'smile', 0.12, { ry: 0.4, handAmp: 0.02 })],
-  // 20 dua kubu: kiri tim angkat tangan, kanan hero tangan bebas
-  20: [w('leo', -0.88, -1.6, 'grin', 0.16, { handAmp: 0.02 }),
-    w('sam', -0.5, -2.7, 'smile', 0.16, { handAmp: 0.02 }),
-    hero(0.62, -0.8, 'grin', 0.32, { lookAmp: 0.5 }),
-    w('nina', 0.95, -2.2, 'smile', 0.14, { handAmp: 0.02 })],
+    w('maya', 0.72, -2.85, 'wow', 0.05, { ry: -0.4, handAmp: 0.012 }),
+    w('sam', -1.18, -2.4, 'wow', 0.05, { ry: 0.4, handAmp: 0.012 })],
+  // 19 balon naik lagi terikat pasak: sorak tangan tegak,
+  // hero satu tangan diagonal naik, papan penutup 2 baris kiri
+  19: [c('kid', -0.66, -0.6, 'grin', 0.3, { lookAmp: 0.5, handAmp: 0.012,
+      hands: { l: [0.52, 1.28, 0.28], r: [-0.465, 0.54, 0.16] } }),
+    w('leo', 0.25, -1.4, 'grin', 0.14, { ry: -0.3, handAmp: 0.012 }),
+    w('maya', 0.85, -2.9, 'smile', 0.14, { ry: -0.4, handAmp: 0.012 }),
+    w('sam', -0.15, -2.8, 'smile', 0.12, { ry: 0.4, handAmp: 0.012 })],
+  // 20 dua kubu: kiri tim angkat (leo+sam), kanan hero tim
+  // tangan bebas; dua papan kubu bertingkat bebas balon
+  20: [w('leo', -0.88, -1.6, 'grin', 0.16, { handAmp: 0.012 }),
+    w('sam', -0.52, -2.65, 'smile', 0.16, { handAmp: 0.012 }),
+    hero(0.58, -0.72, 'grin', 0.32, { lookAmp: 0.5 })],
 };
 const smooth = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-// Balon udara festival + tali. Pasak tanah tetap di
-// [0,55, 0, -1,05]. Beat 11/19/20 tali gondola->pasak utuh;
-// 12 tali putus ujung meluncur turun ke rendah; 13-17 ujung
-// tali rendah (y~0,45) meluncur di depan kaki warga yang
-// tangannya tegak; 18 tali melewati PERSIS kedua tangan
-// hero profil lalu ke pasak (terikat), balon naik lagi.
-export const BALLOON_R = 0.8;
-export const STAKE: [number, number, number] = [0.55, 0.32, -1.05];
+// Balon udara festival + tali REVISI 1: balon di KANAN
+// (pusat x0,98, r0,68) jauh dari papan kiri; pasak tanah
+// kanan-depan [0,82,0,44,-1,12] tertancap (props: tiang +
+// kerucut terbenam + gundukan + bayangan kontak). Tali
+// SELALU polyline menyambung: terikat gondola->sag->pasak
+// (11,19,20), putus gondola->sag->ujung rendah berkain
+// merah di depan kaki warga (12-17), klimaks gondola->
+// kedua tangan hero->pasak (18). Gondola tidak pernah
+// menyentuh kepala (jarak xz / celah vertikal di simulasi).
+export const BALLOON_R = 0.68;
+export const STAKE: [number, number, number] = [0.82, 0.44, -1.12];
 export type Balloon = {
   center: [number, number, number]; gondola: [number, number, number];
+  ropeMid: [number, number, number];
   ropeEnd: [number, number, number]; tied: boolean; tilt: number;
 };
+const sag = (a: [number, number, number], b: [number, number, number],
+  k = 0.5, drop = 0.14): [number, number, number] =>
+  [lerp(a[0], b[0], k), lerp(a[1], b[1], k) - drop, lerp(a[2], b[2], k)];
 export const balloonAt = (shot: number, t: number): Balloon => {
-  const sway = Math.sin(t * 1.4) * 0.05;
+  const sway = Math.sin(t * 1.4) * 0.04;
   switch (shot) {
-    case 11: case 19: case 20:
-      return { center: [0.55 + sway, 3.3, -2.45], gondola: [0.55 + sway, 2.28, -2.45],
-        ropeEnd: STAKE, tied: true, tilt: sway * 0.6 };
+    case 11: case 19: {
+      const g: [number, number, number] = [0.98 + sway, 2.3, -2.65];
+      return { center: [0.98 + sway, 3.32, -2.65], gondola: g,
+        ropeMid: sag(g, STAKE), ropeEnd: STAKE, tied: true, tilt: sway * 0.6 }; }
+    case 20: {
+      const g: [number, number, number] = [1.34 + sway, 2.26, -2.65];
+      return { center: [1.34 + sway, 3.28, -2.65], gondola: g,
+        ropeMid: sag(g, STAKE), ropeEnd: STAKE, tied: true, tilt: sway * 0.6 }; }
     case 12: { const k = smooth(t / 1.6);
-      return { center: [lerp(0.55, 0.32, k) + sway, lerp(3.3, 2.72, k), -2.4],
-        gondola: [lerp(0.55, 0.32, k) + sway, lerp(2.28, 1.72, k), -2.4],
-        ropeEnd: [lerp(0.55, 0.1, k), lerp(0.32, 0.52, k), lerp(-1.05, -0.85, k)],
-        tied: false, tilt: 0.22 * k }; }
-    case 13: case 14: case 15:
-      return { center: [0.3 + sway, 2.62, -2.38], gondola: [0.3 + sway, 1.64, -2.38],
-        ropeEnd: [0.05 + Math.sin(t * 2.2) * 0.14, 0.46, -0.8],
-        tied: false, tilt: 0.2 };
-    case 16: case 17:
-      return { center: [0.26 + sway, 2.48, -2.38], gondola: [0.26 + sway, 1.52, -2.38],
-        ropeEnd: [0.0 + Math.sin(t * 1.6) * 0.1, 0.44, -0.82],
-        tied: false, tilt: 0.24 };
+      const g: [number, number, number] = [lerp(0.98, 0.9, k) + sway, lerp(2.3, 2.02, k), -2.62];
+      const e: [number, number, number] = [lerp(STAKE[0], 0.3, k), lerp(STAKE[1], 0.52, k), lerp(STAKE[2], -0.88, k)];
+      return { center: [g[0], g[1] + 1.02, -2.62], gondola: g,
+        ropeMid: sag(g, e, 0.55, 0.18), ropeEnd: e, tied: false, tilt: 0.18 * k }; }
+    case 13: case 14: case 15: {
+      const g: [number, number, number] = [0.9 + sway, 2.03, -2.6];
+      const e: [number, number, number] =
+        [0.0 + Math.sin(t * 2.2) * 0.12, 0.46, -0.82];
+      return { center: [0.9 + sway, 3.05, -2.6], gondola: g,
+        ropeMid: [0.05, 0.9, -1.78], ropeEnd: e, tied: false, tilt: 0.16 }; }
+    case 16: case 17: {
+      const g: [number, number, number] = [0.88 + sway, 1.9, -2.6];
+      const e: [number, number, number] =
+        [0.0 + Math.sin(t * 1.6) * 0.1, 0.44, -0.82];
+      return { center: [0.88 + sway, 2.92, -2.6], gondola: g,
+        ropeMid: [0.02, 0.86, -1.78], ropeEnd: e, tied: false, tilt: 0.2 }; }
     case 18: { const k = smooth((t - 0.3) / 1.8);
-      return { center: [lerp(0.3, 0.5, k) + sway, lerp(2.55, 3.12, k), -2.42],
-        gondola: [lerp(0.3, 0.5, k) + sway, lerp(1.58, 2.14, k), -2.42],
-        ropeEnd: STAKE, tied: true, tilt: 0.22 * (1 - k) }; }
-    default:
-      return { center: [0.55, 3.3, -2.45], gondola: [0.55, 2.28, -2.45],
-        ropeEnd: STAKE, tied: true, tilt: 0 };
+      const g: [number, number, number] = [lerp(0.9, 0.98, k) + sway, lerp(1.98, 2.28, k), -2.62];
+      return { center: [g[0], g[1] + 1.02, -2.62], gondola: g,
+        ropeMid: sag(g, STAKE), ropeEnd: STAKE, tied: true, tilt: 0.18 * (1 - k) }; }
+    default: {
+      const g: [number, number, number] = [0.98, 2.3, -2.65];
+      return { center: [0.98, 3.32, -2.65], gondola: g,
+        ropeMid: sag(g, STAKE), ropeEnd: STAKE, tied: true, tilt: 0 }; }
   }
 };
-// Titik genggam tali beat 18 = tengah kedua tangan hero
-// dunia (dihitung dari target IK + ry profil; simulasi
-// memeriksa jarak tangan ke segmen tali gondola->pasak).
+// Titik genggam tali beat 18 = tengah kedua tangan hero dunia.
 export const GRIP18: [number, number, number] = [-0.19, 0.94, -1.08];
 
 export type Animated = {
@@ -237,31 +267,48 @@ export const animateCast = (cast: Cast, t: number, seed = 0, shot = 1): Animated
   const v = Math.hypot(vx, cast.speed);
   const tMove = cast.fallAt !== undefined ? Math.min(t, cast.fallAt) : t;
   const fall = cast.fallAt !== undefined ? smooth((t - cast.fallAt) / 0.45) : 0;
-  const baseY = 0; // semua menapak tanah, tanpa panggung/melayang
+  const baseY = 0; // semua menapak tanah, tanpa panggung
+  // Lompatan parabola (beat 14 polisi): hover = amplitudo,
+  // nol persis saat mendarat, bayangan kontak tetap di tanah.
+  const hopFreq = 1.25 + cast.speed * 0.55;
+  const hopH = (cast.hover ?? 0) > 0
+    ? (cast.hover ?? 0) * Math.pow(Math.abs(Math.sin(
+        Math.PI * (t * hopFreq + seed * 0.37 + (cast.hopPhase ?? 0)))), 0.85)
+    : 0;
   const px = cast.p[0] + vx * tMove;
   const pz = cast.p[2] + cast.speed * tMove;
   const dist = v * tMove;
   const stepLen = STEP_LEN[cast.who] ?? 0.5;
   const phase = seed * 1.7 + dist / stepLen;
-  const stride = (dist > 0.02 ? smooth(tMove / 0.3) : (cast.sway ? 0.45 : 0)) * (1 - fall);
+  const stride = (hopH > 0.02 ? 0.9
+    : (dist > 0.02 ? smooth(tMove / 0.3) : (cast.sway ? 0.45 : 0))) * (1 - fall);
   const trembleX = cast.tremble ? Math.sin(t * 31 + seed * 9) * 0.012 : 0;
   const swayX = cast.sway ? Math.sin(t * 2.6 + seed * 2.1) * cast.sway * (1 - fall) : 0;
   const lookAmp = cast.lookAmp ?? 0.32;
   const handAmp = cast.handAmp ?? 0;
-  // Droop beat 8: tangan hero naik ke atas lalu turun sendiri
-  // berosilasi (pegal) — y tangan 1,40 -> 0,72 -> naik lagi.
+  // Droop beat 8 REVISI: tangan hero interpolasi posisi tegak
+  // -> posisi bebas diagonal turun (pegal), lengan tetap
+  // lurus di kedua ujung, bukan mengepal di dada.
   const droopK = cast.droop ? 0.5 + 0.5 * Math.sin(t * 2.6 - 0.6) : 0;
+  const droopTo = (h: [number, number, number], side: 'l' | 'r'):
+    [number, number, number] => {
+    const f = freeHands[side];
+    return [lerp(h[0], f[0], droopK), lerp(h[1], f[1], droopK),
+      lerp(h[2], f[2], droopK)];
+  };
   const liveHands = cast.hands ? {
-    l: cast.hands.l ? [cast.hands.l[0] + Math.sin(t * 3.2 + seed) * handAmp,
-      cast.hands.l[1] - droopK * 0.68 + Math.cos(t * 3.2 + seed) * handAmp,
-      cast.hands.l[2] + droopK * 0.1] as [number, number, number] : undefined,
-    r: cast.hands.r ? [cast.hands.r[0] + Math.cos(t * 3.2 + seed) * handAmp,
-      cast.hands.r[1] - droopK * 0.62 + Math.sin(t * 3.2 + seed) * handAmp,
-      cast.hands.r[2] + droopK * 0.1] as [number, number, number] : undefined,
+    l: cast.hands.l ? (() => { const h = droopTo(cast.hands.l, 'l');
+      return [h[0] + Math.sin(t * 3.2 + seed) * handAmp,
+        h[1] + Math.cos(t * 3.2 + seed) * handAmp, h[2]] as
+        [number, number, number]; })() : undefined,
+    r: cast.hands.r ? (() => { const h = droopTo(cast.hands.r, 'r');
+      return [h[0] + Math.cos(t * 3.2 + seed) * handAmp,
+        h[1] + Math.sin(t * 3.2 + seed) * handAmp, h[2]] as
+        [number, number, number]; })() : undefined,
   } : undefined;
   return {
     who: cast.who,
-    p: [px + swayX + trembleX, baseY, pz],
+    p: [px + swayX + trembleX, baseY + hopH, pz],
     ry: cast.ry + (cast.spin ? t * 2.6 : 0)
       + (cast.sway ? Math.sin(t * 2.6 + seed * 2.1) * 0.22 * (1 - fall) : 0),
     expr: cast.expr,
@@ -275,10 +322,10 @@ export const animateCast = (cast: Cast, t: number, seed = 0, shot = 1): Animated
     phase,
     fall,
     lean: cast.speed > 0.8 ? 0.12 : cast.speed > 0.05 ? 0.05 : 0,
-    hover: 0,
+    hover: cast.hover ?? 0,
     kneel: 0,
     baseY,
-    hopH: 0,
+    hopH,
     sit: 0,
     hands: liveHands,
     arms: undefined,
@@ -294,17 +341,22 @@ export const heroAt = (shot: number, t: number): Animated => {
   return animateCast(cast[i], t, i, shot);
 };
 
-// Papan teks SATU BARIS besar per beat: festival 11-20
-// terpasang kiri atas (x-0,55, y3,22) bebas balon di kanan;
-// non-festival bertiang y2,95. Semua utuh kedua frame still
-// (proyeksi simulasi margin <0,92).
+// Papan teks per beat REVISI 1: festival 11-20 papan
+// bertiang KIRI-BAWAH (x-0,88, y2,70, z-2,85) jauh dari
+// balon kanan (x0,98) dan pohon tepi (x+-3,0): teks utuh
+// terbaca kedua frame pasangan (cek tumpang tindih papan-
+// balon-gondola-pohon-wajah di simulasi). Beat 19 papan
+// penutup DUA BARIS besar; beat 20 dua papan kubu
+// bertingkat (kiri atas, kanan bawah bebas gondola).
+// Non-festival bertiang y2,95 seperti semula (lulus QC).
 export type Sign = { p: [number, number, number]; lines: string[]; w: number; bg?: string; fg?: string; post?: boolean; hang?: boolean };
-const fest = (lines: string[], w: number, bg: string, fg: string, x = -0.55): Sign =>
-  ({ p: [x, 3.22, -2.6], lines, w, bg, fg, post: false, hang: true });
+const fest = (lines: string[], w: number, bg: string, fg: string,
+  x = -0.82, y = 2.7): Sign =>
+  ({ p: [x, y, -2.85], lines, w, bg, fg, post: true, hang: false });
 export const SIGNS: Record<number, Sign[]> = {
   1: [{ p: [-0.1, 2.95, -3.15], lines: ['SEMUA ANGKAT TANGAN!'], w: 2.5 }],
   2: [{ p: [-0.45, 2.95, -3.15], lines: ['ALARM KOTA!'], w: 1.9, bg: '#f7c948', fg: '#7e2418' }],
-  3: [{ p: [-0.35, 2.95, -3.15], lines: ['ANTRE ROTI'], w: 1.8, bg: '#b5651d', fg: '#ffffff' }],
+  3: [{ p: [-0.22, 2.95, -3.15], lines: ['ANTRE ROTI'], w: 1.8, bg: '#b5651d', fg: '#ffffff' }],
   4: [{ p: [-0.3, 2.95, -3.15], lines: ['TOKO ROTI'], w: 1.8, bg: '#b5651d', fg: '#ffffff' }],
   5: [{ p: [-0.25, 2.95, -3.15], lines: ['PASAR PAGI'], w: 1.9, bg: '#b5651d', fg: '#ffffff' }],
   6: [{ p: [-0.35, 2.95, -3.15], lines: ['LALU LINTAS'], w: 2.0, bg: '#2471a3', fg: '#ffffff' }],
@@ -312,15 +364,16 @@ export const SIGNS: Record<number, Sign[]> = {
   8: [{ p: [-0.3, 2.95, -3.15], lines: ['BAHUKU PEGAL!'], w: 2.0, bg: '#5d6d9e', fg: '#ffffff' }],
   9: [{ p: [0.35, 3.0, -3.55], lines: ['SEKOLAH'], w: 1.8, bg: '#2471a3', fg: '#ffffff', post: false }],
   10: [{ p: [0, 2.95, -3.15], lines: ['TANGAN BEBAS BUKAN MALAS'], w: 2.8, bg: '#fff3d6', fg: '#1e8449' }],
-  11: [fest(['FESTIVAL BALON!'], 2.15, '#c0392b', '#ffe66d')],
-  12: [fest(['TALINYA PUTUS!'], 2.2, '#f7c948', '#7e2418')],
-  13: [fest(['TAK TERTANGKAP!'], 2.1, '#5d6d9e', '#ffffff')],
-  14: [fest(['TAK TERTANGKAP!'], 2.1, '#2471a3', '#ffffff')],
-  15: [fest(['TALI LEWAT KAKI!'], 2.15, '#46538a', '#ffffff')],
-  16: [fest(['FESTIVAL BERHENTI…'], 2.15, '#46538a', '#ffffff')],
-  17: [fest(['AKU BISA!'], 1.7, '#1e8449', '#ffe66d')],
-  18: [fest(['AKU IKAT TALINYA!'], 2.2, '#1e8449', '#ffffff')],
-  19: [fest(['SEMUA ANGKAT TANGAN KECUALI RAKA!'], 2.45, '#fff3d6', '#1e8449', -0.35)],
-  20: [fest(['TIM ANGKAT TANGAN'], 1.75, '#2471a3', '#ffffff', -0.68),
-       fest(['TIM TANGAN BEBAS'], 1.7, '#c0392b', '#ffe66d', 0.68)],
+  11: [fest(['FESTIVAL BALON!'], 1.75, '#c0392b', '#ffe66d')],
+  12: [fest(['TALINYA PUTUS!'], 1.75, '#f7c948', '#7e2418')],
+  13: [fest(['TAK TERTANGKAP!'], 1.75, '#5d6d9e', '#ffffff')],
+  14: [fest(['TAK TERTANGKAP!'], 1.75, '#2471a3', '#ffffff')],
+  15: [fest(['TALI LEWAT KAKI!'], 1.75, '#46538a', '#ffffff')],
+  16: [fest(['FESTIVAL BERHENTI…'], 1.75, '#46538a', '#ffffff')],
+  17: [fest(['AKU BISA!'], 1.55, '#1e8449', '#ffe66d')],
+  18: [fest(['AKU IKAT TALINYA!'], 1.8, '#1e8449', '#ffffff')],
+  19: [fest(['SEMUA ANGKAT TANGAN', 'KECUALI RAKA!'], 1.85,
+    '#fff3d6', '#1e8449', -0.82, 2.78)],
+  20: [fest(['TIM ANGKAT TANGAN'], 1.45, '#2471a3', '#ffffff', -0.64, 2.78),
+       fest(['TIM TANGAN BEBAS'], 1.25, '#c0392b', '#ffe66d', 0.12, 2.24)],
 };
