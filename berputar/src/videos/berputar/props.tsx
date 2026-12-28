@@ -259,6 +259,23 @@ const Carousel = ({ shot, t }: any) => (
     <Horse phi={HORSE_PHI + Math.PI / 2} color="#7ed6a5" saddle="#2471a3" />
     <Horse phi={HORSE_PHI + Math.PI} color="#ffd93b" saddle="#7a3b5e" />
     <Horse phi={HORSE_PHI + 3 * Math.PI / 2} color="#8ecbff" saddle="#e67e22" />
+    {/* REVISI 2 veto A: tiang pengaman tepi cakram
+        sepasang berlawanan arah, berjangkar cakram
+        biru (deckY) -> bawah lis atap, r=0,92 phi
+        +0,45 dari anak. Yang di sisi kamera dipegang
+        tangan kiri anak (kepalan persis di tiang,
+        ruas atas+bawah terlihat kedua still); warna
+        teal kontras kuda merah muda/baju kuning agar
+        pegangan terbaca. Flensa kaki di cakram. */}
+    {[CAROUSEL.gripPhi, CAROUSEL.gripPhi + Math.PI].map((phi) => (
+      <group key={'grip' + phi}
+        position={[CAROUSEL.gripR * Math.sin(phi), 0, CAROUSEL.gripR * Math.cos(phi)]}>
+        <Cyl p={[0, (CAROUSEL.deckY + CAROUSEL.lisY - 0.06) / 2, 0]}
+          r={0.05} h={CAROUSEL.lisY - 0.06 - CAROUSEL.deckY} color="#0e7c86" />
+        <Cyl p={[0, CAROUSEL.deckY + 0.03, 0]} r={0.07} h={0.06} color="#0a5a62" />
+        <Ball p={[0, CAROUSEL.lisY - 0.1, 0]} r={0.07} color="#0a5a62" />
+      </group>
+    ))}
   </group>
 );
 

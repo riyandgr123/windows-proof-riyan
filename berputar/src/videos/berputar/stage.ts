@@ -80,11 +80,26 @@ const hero = (x: number, z: number, expr: string, speed = 0.4, extra: Partial<Ca
 // baseY (dobel 2x1,24, anak terbaca di atas atap) —
 // diperbaiki di set.tsx p[1]=0, dijaga cek simulasi.
 // Anak di KUADRAN DEPAN komidi menghadap kamera miring
-// 3/4 di kedua still (theta -0,5 -> +0,5), tangan kiri
-// memegang tiang kuda sebelah TERLIHAT di bawah perut
-// kuda, tangan kanan terangkat minta tolong.
+// 3/4 di kedua still (theta -0,5 -> +0,5), tangan
+// kanan terangkat minta tolong.
+// REVISI 2 (QC stills rev1 85/100, veto A pegangan
+// tiang tidak terbaca): tiang kuda phi +0,72 berada di
+// BELAKANG badan anak (lokal z=-0,19), jadi kepalan
+// hilang di belakang badan/kuda di still akhir dan
+// bercelah di depan kaki kuda di still awal (frame
+// nyata, bukan gap lokal). Perbaikan: anak mundur
+// sedikit ke r=0,66 di cakram (kaki tetap menapak
+// cakram biru, strip cakram depan kaki terlihat) dan
+// tangan kiri memegang TIANG PENGAMAN TEPI CAKRAM di
+// SISI KAMERA: tiang vertikal berjangkar cakram->lis
+// atap pada phi +0,45, r=0,92 (sepasang berlawanan
+// arah di props), lokal anak [0,400, *, +0,168] —
+// di DEPAN bidang badan, di samping torso, kepalan
+// persis melingkupi tiang dengan ruas tiang terlihat
+// di atas+bawah kepalan di KEDUA still beat 11-18.
 export const CAROUSEL = { cx: 0.92, cz: -4.15, r: 0.78, deckY: 1.34,
-  discR: 0.98, lisY: 3.24, lisR: 1.24, roofTopY: 4.22 };
+  discR: 0.98, lisY: 3.24, lisR: 1.24, roofTopY: 4.22,
+  childR: 0.66, gripPhi: 0.45, gripR: 0.92 };
 // Kuda pertama di sudut lokal +0,72 dari anak (celah
 // antar kuda berpusat di anak: kuda lain -0,85).
 export const HORSE_PHI = 0.72;
@@ -108,17 +123,21 @@ export const carouselAngle = (shot: number, t: number): number => {
 };
 const anak = (beat: number, expr: string, extra: Partial<Cast> = {}): Cast => {
   const cs = CAROUSEL_SPIN[beat];
-  return c('leo', CAROUSEL.cx, CAROUSEL.cz + CAROUSEL.r, expr, 0, {
-    vx: 0, baseY: CAROUSEL.deckY, nod: -0.08, lookAmp: 0.12, handAmp: 0.03,
-    orbit: { cx: CAROUSEL.cx, cz: CAROUSEL.cz, r: CAROUSEL.r,
+  return c('leo', CAROUSEL.cx, CAROUSEL.cz + CAROUSEL.childR, expr, 0, {
+    // handAmp hampir nol: kepalan pegangan tidak boleh
+    // bergeser dari tiang (tremble badan tetap hidup)
+    vx: 0, baseY: CAROUSEL.deckY, nod: -0.08, lookAmp: 0.12, handAmp: 0.008,
+    orbit: { cx: CAROUSEL.cx, cz: CAROUSEL.cz, r: CAROUSEL.childR,
       phase: cs.theta0 - cs.omega * (8 / 24), speed: cs.omega },
-    // tangan kiri memegang tiang kuda sebelah (sudut
-    // +0,72 dari anak, r 0,78): tiang lokal [0,514, *,
-    // -0,193], kepalan persis di tiang di bawah perut
-    // kuda (jarak xz 0,033, IK 0,72x lengan). Tangan
-    // kanan TERANGKAT di samping kepala (minta tolong/
-    // berteriak terbaca, tidak menutup wajah).
-    hands: { l: [0.49, 0.52, -0.17], r: [-0.4, 0.84, 0.12] },
+    // REVISI 2: tangan kiri memegang tiang pengaman
+    // tepi cakram SISI KAMERA (phi +0,45, r 0,92):
+    // tiang lokal [0,92*sin0,45, *, 0,92*cos0,45-0,66]
+    // = [0,400, *, +0,168], kepalan PERSIS di tiang
+    // (gap xz ~0, IK 0,72x lengan), di depan bidang
+    // badan dan bebas kaki/perut kuda di kedua still.
+    // Tangan kanan TERANGKAT di samping kepala (minta
+    // tolong/berteriak terbaca, tidak menutup wajah).
+    hands: { l: [0.4, 0.48, 0.168], r: [-0.4, 0.84, 0.12] },
     ...extra,
   });
 };
@@ -234,16 +253,28 @@ export const SHOTS: Record<number, Cast[]> = {
     anak(15, 'sad', { tremble: true, nod: 0.15 })],
   // 16 semua pusing berputar, komidi makin kencang
   // REVISI 1: SEMUA warga pusing = DUA warga berputar
-  // (sam kiri-depan + leo kanan-depan) ekspresi sad,
-  // kepalan di samping kepala (gestur pusing, wajah
-  // bebas), badan miring roll berlawanan, kepala
-  // menunduk; komidi makin kencang di latar
-  16: [w('sam', 0.14, -1.2, 'sad', 16, -0.18,
+  // ekspresi sad, kepalan di samping kepala (gestur
+  // pusing), badan miring roll berlawanan, kepala
+  // menunduk; komidi makin kencang di latar.
+  // REVISI 2 (veto C f1548 wajah leo tertutup total
+  // kepala/lengan sam; kepalan kiri sam terproyeksi
+  // persis di wajah leo, jarak NDC 0,044): sam
+  // digeser kiri-mundur (0,14,-1,2)->(0,04,-1,3), leo
+  // kanan (0,8,-1,85)->(0,94,-1,85), kepalan sam+leo
+  // dirapatkan ke samping kepala (sam [+-0,40,1,08,
+  // 0,04], leo [+-0,38,0,80,0,04]) agar lengan tidak
+  // menjulur ke wajah leo/hero, kepalan leo utuh dari
+  // tepi kanan, dan kepalan sendiri tidak menutup
+  // wajah sendiri di still akhir. Separasi wajah
+  // sam-leo + oklusi lengan dicek simulasi.
+  16: [w('sam', 0.04, -1.3, 'sad', 16, -0.18,
       { nod: 0.1, roll: -0.08, handAmp: 0.01,
-        hands: { l: [0.48, 1.14, 0.08], r: [-0.48, 1.14, 0.08] } }),
-    w('leo', 0.8, -1.85, 'sad', 16, -0.05,
+        hands: { l: [0.4, 1.08, 0.04], r: [-0.4, 1.08, 0.04] } }),
+    w('leo', 0.94, -1.85, 'sad', 16, -0.05,
       { nod: 0.1, roll: 0.08, handAmp: 0.01,
-        hands: { l: [0.46, 0.82, 0.06], r: [-0.46, 0.82, 0.06] } }),
+        // kepalan kanan lebih lebar-rendah agar tidak
+        // menutup wajah sendiri saat profil still akhir
+        hands: { l: [0.38, 0.8, 0.04], r: [-0.44, 0.74, 0.02] } }),
     hero(-0.72, -0.95, 'sad', 0.38, { lookAmp: 0.9, nod: -0.2 }),
     anak(16, 'scared', { tremble: true, nod: -0.15 })],
   // 17 hero sadar: satu tangan asli menunjuk tombol merah;
@@ -384,7 +415,16 @@ export const SIGNS: Record<number, Sign[]> = {
   16: [{ p: [-0.85, 2.95, -3.6], lines: ['MAKIN KENCANG!'], w: 1.75, bg: '#46538a', fg: '#ffffff' }],
   17: [{ p: [-0.62, 2.9, -3.6], lines: ['AKU BISA LURUS!'], w: 1.9, bg: '#1e8449', fg: '#ffe66d' }],
   18: [],
-  19: [{ p: [-0.95, 2.95, -3.6], lines: ['SEMUA BERPUTAR', 'KECUALI RAKA!'], w: 2.0, bg: '#fff3d6', fg: '#1e8449' }],
+  // REVISI 2 (veto B f1847/f1959 huruf R "BERPUTAR"
+  // tertutup lis atap+lampu komidi yang digeser dekat
+  // revisi 1): papan diperkecil w 2,0->1,72 dan
+  // digeser kiri-bawah (-0,95,2,95)->(-1,12,2,92)
+  // sehingga tepi kanan teks ~-0,36, bebas lis/lampu
+  // (lampu terdepan x~-0,08 di bidang papan) di kedua
+  // still; tepi kiri papan tetap bermargin frame.
+  // Ray teks vs lis/atap/lampu/kuda/tiang dicek
+  // simulasi untuk semua papan beat 11-20.
+  19: [{ p: [-1.12, 2.92, -3.6], lines: ['SEMUA BERPUTAR', 'KECUALI RAKA!'], w: 1.72, bg: '#fff3d6', fg: '#1e8449' }],
   20: [{ p: [-0.3, 2.95, -3.6], lines: ['TIM BERPUTAR'], w: 1.55, bg: '#2471a3', fg: '#ffffff' },
        { p: [-0.3, 2.35, -3.6], lines: ['TIM LURUS'], w: 1.55, bg: '#c0392b', fg: '#ffe66d' }],
 };
