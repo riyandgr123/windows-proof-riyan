@@ -85,11 +85,12 @@ export const Pelan: React.FC = () => {
       >
         <color attach="background" args={[bg]} />
         <CameraRig cam={cam} fov={take.fov} target={target} roll={roll} />
-        <ambientLight intensity={tod === 'rbxnight' ? 0.95 : 0.85} />
+        {/* revisi 1: golden lebih terang agar wajah warga (maya beat17) tidak gelap */}
+        <ambientLight intensity={tod === 'golden' ? 1.05 : tod === 'rbxnight' ? 0.95 : 0.88} />
         {tod.startsWith('rbxnight') && <hemisphereLight args={['#8fa8ff', '#3a2f55', 0.55]} />}
-        <directionalLight position={[4, 7, -4]} intensity={tod.startsWith('rbxnight') ? 1.15 : 1.5} />
+        <directionalLight position={[4, 7, 6]} intensity={tod.startsWith('rbxnight') ? 1.15 : 1.35} />
         {/* key light wajah 45 derajat dari kamera */}
-        <pointLight position={[cam[0] + 1.6, 3, cam[2] - 1.2]} intensity={tod.startsWith('rbxnight') ? 40 : 10} distance={20} decay={1.6} />
+        <pointLight position={[cam[0] + 1.6, 3, cam[2] - 1.2]} intensity={tod.startsWith('rbxnight') ? 40 : tod === 'golden' ? 17 : 12} distance={20} decay={1.6} />
         <PelanSet shot={shot} f={f} />
       </ThreeCanvas>
       <Audio src={staticFile('pelan/audio-final.mp3')} />

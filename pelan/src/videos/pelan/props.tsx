@@ -1,8 +1,10 @@
 // Prop RELEVAN per beat episode 10 "Semua Orang Wajib
 // Bergerak Sangat Pelan". Bahasa visual: warga slow-motion
-// (stage speed 0,04-0,06 easing tanh) + jam pasir raksasa +
-// siput besar + jejak kaki jarang; hero bergerak normal +
-// garis gerak. ANTI-VETO ep03-09: TANPA topi/aksesori
+// (stage speed per beat linear, revisi 1) + jam pasir
+// raksasa + siput besar merayap + jejak kaki jarang; hero
+// bergerak normal TANPA balok garis gerak melayang (dihapus
+// total revisi 1, terbaca plang menembus badan/wajah warga).
+// ANTI-VETO ep03-09: TANPA topi/aksesori
 // kepala, TANPA prop dipegang tangan kecuali tali balon
 // klimaks beat 18 (kontak IK), TANPA balon kata/mulut
 // overlay, TANPA lengan/kaki prop, TANPA panggung (semua
@@ -13,7 +15,7 @@
 // 5, polisi berompi beat 7/14, balon merah bertali ke
 // tanah/tangan/tiang beat 11-20, gerbang festival).
 import React, { useMemo } from 'react';
-import { BALLOONS, BALLOON18, BALLOON_POLE, HOURGLASS, SNAIL, DIM, SIGNS } from './stage';
+import { BALLOONS, BALLOON18, BALLOON_POLE, HOURGLASS, SNAIL, SNAIL_SPEED, DIM, SIGNS } from './stage';
 import * as THREE from 'three';
 
 export const Box = ({ p, s, color, ry = 0, rx = 0, rz = 0, emissive, opacity }: any) => (
@@ -178,17 +180,6 @@ const StraightArrow = ({ x, z, s = 1 }: any) => (
   </group>
 );
 
-// Garis gerak hero normal (ngebut) di SAMPING badan, bukan
-// menutup wajah: tiga garis putih/kuning horizontal.
-const SpeedLines = ({ c, t }: any) => c ? (
-  <group position={[c.p[0], 0, c.p[2]]}>
-    {[0.55, 0.95, 1.35].map((y, i) => (
-      <Box key={i} p={[-0.85 - (i % 2) * 0.18 + Math.sin(t * 9 + i * 2) * 0.05, y, -0.05]}
-        s={[0.72 - i * 0.1, 0.07, 0.04]} color={i % 2 ? '#ffe66d' : '#ffffff'} />
-    ))}
-  </group>
-) : null;
-
 // Jam pasir RAKSASA objek aturan: rangka kayu menapak tanah
 // + bayangan kontak, dua kerucut kaca, pasir emas menetes
 // sangat pelan (butir jatuh lambat). Tinggi total ~2,5.
@@ -214,9 +205,11 @@ const Hourglass = ({ p, t }: any) => (
 
 // Siput BESAR di tanah: badan hijau memanjang, cangkang
 // oranye spiral (cakram + ring), kepala + antena bermata.
-// Bergerak sangat pelan (geser z lambat dari t).
+// Merayap LINEAR sangat pelan SNAIL_SPEED (revisi 1: posisi
+// berubah 0,10-0,20 antar still, tidak membeku) + kepala
+// mengangguk pelan.
 const Snail = ({ p, t, s = 1 }: any) => (
-  <group position={[p[0], 0, p[2] + Math.sin(t * 0.22) * 0.05]} scale={[s, s, s]}>
+  <group position={[p[0], 0, p[2] + t * SNAIL_SPEED]} scale={[s, s, s]}>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]} renderOrder={2}>
       <circleGeometry args={[0.55, 22]} />
       <meshBasicMaterial color="#14142b" transparent opacity={0.28} depthWrite={false} />
@@ -231,7 +224,7 @@ const Snail = ({ p, t, s = 1 }: any) => (
       <ringGeometry args={[0.07, 0.14, 20]} />
       <meshBasicMaterial color="#c96a1e" />
     </mesh>
-    <Ball p={[0.08, 0.42, 0.58]} r={0.24} color="#7ec850" sy={1.15} />
+    <Ball p={[0.08, 0.42 + Math.sin(t * 2.2) * 0.035, 0.58]} r={0.24} color="#7ec850" sy={1.15} />
     {[-0.1, 0.14].map((dx) => (
       <group key={dx}>
         <Cyl p={[0.08 + dx, 0.78, 0.62]} r={0.03} h={0.42} color="#4a9e3f" rz={dx * 1.4} />
@@ -319,9 +312,8 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
   const snail = SNAIL[shot] ? <Snail p={SNAIL[shot]} t={t} /> : null;
   switch (shot) {
     case 1: return (<>{signs}{hourglass}{snail}
-      <SpeedLines c={hero} t={t} />
-      <FootTrail x={0.28} z={-0.55} n={3} />
-      <StraightArrow x={-0.68} z={-0.1} />
+      <FootTrail x={0.22} z={-0.6} n={3} />
+      <StraightArrow x={-0.58} z={-0.1} />
     </>);
     case 2: return (<>{signs}
       {/* menara alarm BESAR: lonceng + lampu merah + lengkung bunyi */}
@@ -335,7 +327,6 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       </group>
       <SoundArcs p={[0.43, 2.0, -3.2]} t={t} color="#ffb400" s={0.8} />
       <SoundArcs p={[-0.13, 2.0, -3.2]} t={t} color="#ffb400" s={-0.85} />
-      <SpeedLines c={hero} t={t} />
     </>);
     case 3: return (<>{signs}{snail}
       <group position={[2.35, 0, -3.85]} rotation={[0, -0.3, 0]}>
@@ -346,7 +337,6 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
           <Ball key={i} p={[dx, 1.26, 0.28]} r={0.2} color="#e8a856" sy={0.75} />
         ))}
       </group>
-      <SpeedLines c={hero} t={t} />
       <FootTrail x={-0.35} z={-0.5} n={3} />
     </>);
     case 4: return (<>{signs}
@@ -360,23 +350,24 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         ))}
       </group>
       {/* lengkung menguap di samping kepala tukang roti */}
-      {dad && <SoundArcs p={[dad.p[0] + 0.62, 1.62, dad.p[2] + 0.15]} t={t * 0.25}
-        color="#b9c6d2" s={0.6} />}
-      <SpeedLines c={hero} t={t} />
+      {dad && <SoundArcs p={[dad.p[0] + 0.6, 1.5, dad.p[2] + 0.15]} t={t * 0.25}
+        color="#b9c6d2" s={0.45} />}
     </>);
     case 5: return (<>{signs}
       {/* zebra cross di bawah nenek + kendaraan menunggu */}
       {[-1.5, -0.9, -0.3, 0.3, 0.9, 1.5].map((x) => (
         <Box key={x} p={[x, 0.035, -1.15]} s={[0.42, 0.03, 1.5]} color="#ffffff" />
       ))}
-      <Car p={[-1.75, 0, -3.9]} color="#e74c3c" />
-      <Car p={[1.8, 0, -3.9]} color="#3498db" />
-      <SpeedLines c={hero} t={t} />
+      {/* kendaraan MENUNGGU jelas: satu mobil merah utuh
+          berhenti di belakang zebra cross, lampu menyala,
+          garis berhenti putih di depannya (revisi 1) */}
+      <Car p={[-1.2, 0, -3.65]} color="#e74c3c" />
+      <Box p={[-1.2, 0.04, -2.42]} s={[1.35, 0.03, 0.16]} color="#ffffff" />
+      <Car p={[1.65, 0, -4.3]} color="#3498db" />
     </>);
     case 6: return (<>{signs}{hourglass}{snail}
-      <SpeedLines c={hero} t={t} />
-      <StraightArrow x={0.92} z={-0.15} s={1.1} />
-      <FootTrail x={-0.62} z={-0.7} n={3} />
+      <StraightArrow x={0.8} z={-0.15} s={1.1} />
+      <FootTrail x={-0.52} z={-0.75} n={3} />
     </>);
     case 7: return (<>{signs}
       <PoliceVest c={dad} />
@@ -387,12 +378,10 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         <Cyl p={[0, 1.18, 0]} r={0.32} h={0.07} color="#e74c3c" rx={Math.PI / 2} />
         <Box p={[0, 1.18, 0.06]} s={[0.44, 0.14, 0.03]} color="#ffffff" />
       </group>
-      <SpeedLines c={hero} t={t} />
     </>);
     case 8: return (<>{signs}
-      <SpeedLines c={hero} t={t} />
-      <StraightArrow x={-0.55} z={-0.15} s={1.1} />
-      <FootTrail x={0.55} z={-0.9} n={3} />
+      <StraightArrow x={-0.48} z={-0.15} s={1.1} />
+      <FootTrail x={0.45} z={-0.95} n={3} />
     </>);
     case 9: return (<>
       <group position={[0, 0, -3.9]}>
@@ -408,18 +397,15 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         <Box p={[-1.0, 2.85, 0.4]} s={[0.24, 0.07, 0.04]} color="#20202c" />
       </group>
       {signs}
-      <SpeedLines c={hero} t={t} />
     </>);
     case 10: return (<>{signs}
-      <SpeedLines c={hero} t={t} />
-      <FootTrail x={-0.62} z={-0.55} n={3} />
+      <FootTrail x={-0.48} z={-0.6} n={3} />
     </>);
     case 11: case 12: case 13: case 14: case 15: case 16: case 17:
       return (<>{signs}
         <FestivalGate t={t} />
         {balloon}{snail}
         {shot === 14 && <PoliceVest c={dad} />}
-        {shot === 17 && <SpeedLines c={hero} t={t} />}
         <Flag p={[-2.15, 0, -3.6]} color="#e74c3c" t={t} i={5} />
         <Flag p={[2.9, 0, -3.6]} color="#f7c948" t={t} i={6} />
       </>);
@@ -434,7 +420,6 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         return <BalloonProp c={toWorld(BALLOON18.c)} r={BALLOON18.r}
           anchor={handWorld(hero, 'l')} t={t} />;
       })()}
-      <SpeedLines c={hero} t={t} />
       <Flag p={[-2.15, 0, -3.6]} color="#2ecc71" t={t} i={7} />
       <Flag p={[2.9, 0, -3.6]} color="#f7c948" t={t} i={8} />
     </>);
@@ -450,12 +435,12 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         </group>
       )}
       {shot === 19 && Array.from({ length: 18 }, (_, i) => (
-        <Box key={i} p={[i % 2 ? 1.75 + (i * 37 % 10) / 16 : -2.3 - (i * 37 % 10) / 20,
+        <Box key={i} p={[i % 2 ? 2.05 + (i * 37 % 10) / 16 : -2.3 - (i * 37 % 10) / 20,
           3.6 - ((t * 1.2 + i * 29) % 34) / 10, -2.2 + (i % 4) * 0.3]}
           s={[0.12, 0.16, 0.03]} color={['#ff6b9d', '#ffd93b', '#4ecdc4', '#ff8c42'][i % 4]}
           ry={t * 2 + i} rz={t * 2.4 + i * 2} />
       ))}
-      {shot === 20 && <StraightArrow x={1.0} z={-0.2} s={1.05} />}
+      {shot === 20 && <StraightArrow x={0.62} z={-0.2} s={1.05} />}
     </>);
     default: return null;
   }

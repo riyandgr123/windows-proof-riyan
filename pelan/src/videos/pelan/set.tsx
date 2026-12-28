@@ -194,10 +194,12 @@ const Location = ({ shot, f, t, lit, night }: any) => {
       <Bunting z={-4.2} y={4.3} f={f} />
     </>);
     case 5: return (<> {/* pasar pagi: kios sayur dua sisi, peti, bunting */}
-      <Stall p={[-2.2, 0, -3.3]} color="#e67e22" ry={0.38} />
-      <Stall p={[2.2, 0, -3.3]} color="#27ae60" ry={-0.38} />
-      <Stall p={[-2.6, 0, -1.2]} color="#f7c948" ry={0.85} />
-      <Stall p={[2.6, 0, -1.2]} color="#e74c3c" ry={-0.85} />
+      {/* lapak digeser keluar (revisi 1) agar mobil menunggu
+          di belakang zebra cross terbaca utuh */}
+      <Stall p={[-2.75, 0, -3.7]} color="#e67e22" ry={0.38} />
+      <Stall p={[2.75, 0, -3.7]} color="#27ae60" ry={-0.38} />
+      <Stall p={[-3.05, 0, -1.2]} color="#f7c948" ry={0.85} />
+      <Stall p={[3.05, 0, -1.2]} color="#e74c3c" ry={-0.85} />
       <Bunting z={-4.3} y={4.35} f={f} />
       <Crate p={[-2.8, 0, 2.9]} ry={0.4} /><Crate p={[2.85, 0, 2.3]} ry={-0.3} />
     </>);
