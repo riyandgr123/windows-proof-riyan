@@ -70,46 +70,70 @@ const w = (who: string, x: number, z: number, expr: string, beat: number,
 const hero = (x: number, z: number, expr: string, speed = 0.4, extra: Partial<Cast> = {}): Cast =>
   c('kid', x, z, expr, speed, { vx: 0, ...extra });
 
-// Komidi putar festival: pusat, radius orbit anak, tinggi
-// cakram. Anak kecil (leo) berdiri di cakram berputar
-// bersama komidi, satu tangan memegang tiang kuda sebelah
-// (kontak lokal terukur), menghadap keluar agar wajah
-// terlihat di kedua still (fase sudut simetris +-).
-export const CAROUSEL = { cx: 0.95, cz: -4.35, r: 0.72, deckY: 1.24 };
-// Sudut komidi per beat: anak di sisi KIRI komidi
-// (theta -1,05 -> -0,45 antar still, wajah miring 3/4
-// terlihat) agar tidak segaris warga kanan-depan;
-// beat 18 anak sisi kanan (theta 0,5 -> 1,1) jauh dari
-// hero klimaks. Omega kencang 12-18, melambat 19-20.
+// Komidi putar festival (REVISI 1 QC stills 72/100):
+// pusat lebih dekat, cakram biru deckY 1,34 (cukup
+// tinggi agar kaki anak terlihat di atas kepala warga
+// depan dalam proyeksi ray), lis atap dinaikkan
+// (bawah lis 3,18) agar badan anak UTUH di bawah lis:
+// kaki 1,34 di cakram biru, kepala 2,49, celah 0,69. Akar veto lama:
+// wrapper set mengangkat baseY DAN p[1] ke kit juga
+// baseY (dobel 2x1,24, anak terbaca di atas atap) —
+// diperbaiki di set.tsx p[1]=0, dijaga cek simulasi.
+// Anak di KUADRAN DEPAN komidi menghadap kamera miring
+// 3/4 di kedua still (theta -0,5 -> +0,5), tangan kiri
+// memegang tiang kuda sebelah TERLIHAT di bawah perut
+// kuda, tangan kanan terangkat minta tolong.
+export const CAROUSEL = { cx: 0.92, cz: -4.15, r: 0.78, deckY: 1.34,
+  discR: 0.98, lisY: 3.24, lisR: 1.24, roofTopY: 4.22 };
+// Kuda pertama di sudut lokal +0,72 dari anak (celah
+// antar kuda berpusat di anak: kuda lain -0,85).
+export const HORSE_PHI = 0.72;
+// Sudut komidi per beat: theta still awal -0,5, still
+// akhir +0,5 (wajah 3/4 dua-duanya, kuadran depan).
+// Omega dituning durasi beat: delta antar still tepat
+// 2pi+1,0 rad beat 12-18 (satu putaran penuh + geser
+// kuadran depan kiri->kanan), beat 11 pelan delta 1,0
+// rad tanpa putaran penuh (festival baru mulai).
+// Beat 19-20 komidi berhenti latar, tanpa anak.
 export const CAROUSEL_SPIN: Record<number, { omega: number; theta0: number }> = {
-  11: { omega: 0.15, theta0: -1.05 }, 12: { omega: 2.01, theta0: -1.05 },
-  13: { omega: 1.94, theta0: -1.05 }, 14: { omega: 1.74, theta0: -1.05 },
-  15: { omega: 1.88, theta0: -1.05 }, 16: { omega: 1.99, theta0: -1.05 },
-  17: { omega: 1.85, theta0: -1.05 }, 18: { omega: 2.09, theta0: 0.35 },
+  11: { omega: 0.253, theta0: -0.5 }, 12: { omega: 2.132, theta0: -0.5 },
+  13: { omega: 2.057, theta0: -0.5 }, 14: { omega: 1.84, theta0: -0.5 },
+  15: { omega: 1.986, theta0: -0.5 }, 16: { omega: 2.106, theta0: -0.5 },
+  17: { omega: 1.964, theta0: -0.5 }, 18: { omega: 2.213, theta0: -0.5 },
   19: { omega: 0.12, theta0: -0.3 }, 20: { omega: 0.05, theta0: -0.3 },
 };
 export const carouselAngle = (shot: number, t: number): number => {
-  const cs = CAROUSEL_SPIN[shot] || { omega: 0.15, theta0: -1.05 };
+  const cs = CAROUSEL_SPIN[shot] || { omega: 0.253, theta0: -0.5 };
   return cs.theta0 + cs.omega * (t - 8 / 24);
 };
-const anak = (beat: number, expr: string): Cast => {
+const anak = (beat: number, expr: string, extra: Partial<Cast> = {}): Cast => {
   const cs = CAROUSEL_SPIN[beat];
   return c('leo', CAROUSEL.cx, CAROUSEL.cz + CAROUSEL.r, expr, 0, {
-    vx: 0, baseY: CAROUSEL.deckY, nod: -0.08, lookAmp: 0.2, handAmp: 0.008,
+    vx: 0, baseY: CAROUSEL.deckY, nod: -0.08, lookAmp: 0.12, handAmp: 0.03,
     orbit: { cx: CAROUSEL.cx, cz: CAROUSEL.cz, r: CAROUSEL.r,
       phase: cs.theta0 - cs.omega * (8 / 24), speed: cs.omega },
-    // tangan kiri memegang tiang kuda sebelah (sudut +0,7
-    // dari anak): tiang lokal [0,464, *, -0,169], kepalan
-    // persis di tiang (jarak xz 0,03, IK 0,63x lengan).
-    hands: { l: [0.44, 0.52, -0.15], r: [-0.4, 0.48, 0.14] },
+    // tangan kiri memegang tiang kuda sebelah (sudut
+    // +0,72 dari anak, r 0,78): tiang lokal [0,514, *,
+    // -0,193], kepalan persis di tiang di bawah perut
+    // kuda (jarak xz 0,033, IK 0,72x lengan). Tangan
+    // kanan TERANGKAT di samping kepala (minta tolong/
+    // berteriak terbaca, tidak menutup wajah).
+    hands: { l: [0.49, 0.52, -0.17], r: [-0.4, 0.84, 0.12] },
+    ...extra,
   });
 };
-// Pos tombol merah besar berjangkar tanah (beat 14/15/17/19
-// menghadap kamera; beat 18 menghadap hero dari samping).
+// Pos tombol merah besar berjangkar tanah (REVISI 1:
+// digeser kiri x1,5->1,0 agar cakram+ring UTUH
+// bermargin |NDC|<=0,82 kedua still beat 14/17; panel
+// direndahkan cy 0,73 di props agar kaki anak di
+// cakram terlihat di atas panel. Beat 18 TIDAK diubah:
+// pos + cy 0,95 persis kontak klimaks yang lulus).
 export const BUTTON_POS: Record<number, [number, number]> = {
-  14: [1.5, -1.95], 15: [1.5, -1.95], 17: [1.5, -1.95],
-  18: [1.19, -0.91], 19: [1.5, -1.95],
+  14: [1.0, -2.0], 15: [1.0, -2.0], 17: [1.0, -2.0],
+  18: [1.19, -0.91], 19: [1.0, -2.0],
 };
+export const buttonGeom = (shot: number) =>
+  shot === 18 ? { cy: 0.95, top: 1.33 } : { cy: 0.73, top: 1.11 };
 // Gasing mainan BESAR objek aturan menapak tanah (beat 1/5/20).
 export const TOPS: Record<number, [number, number, number]> = {
   1: [1.05, 0, -4.2], 5: [-0.85, 0, -4.35], 20: [-0.95, 0, -4.4],
@@ -154,11 +178,19 @@ export const SHOTS: Record<number, Cast[]> = {
   // warga berputar menonton
   8: [hero(-0.48, -0.95, 'worried', 0.45, { lookAmp: 0.9 }),
     w('leo', 0.45, -2.05, 'wow', 8, -0.2)],
-  // 9 sekolah: guru + teman berputar tertawa, hero lurus
-  // sendiri di depan
-  9: [w('mrsgreen', 0.05, -2.7, 'laugh', 9, -0.05),
-    w('leo', 0.5, -1.75, 'laugh', 9, -0.25),
-    hero(-0.75, -0.85, 'sad', 0.4, { lookAmp: 0.9 })],
+  // 9 sekolah: guru + teman berputar TERTAWA (REVISI 1:
+  // ekspresi laugh + kedua tangan asli terangkat di
+  // samping badan + kepala mendongak nod -0,22 + badan
+  // miring roll, agar tertawa terbaca bukan datar),
+  // hero lurus sendiri di depan (lookAmp diturunkan
+  // agar wajah hero tidak profil penuh still awal)
+  9: [w('mrsgreen', 0.05, -2.7, 'laugh', 9, -0.05,
+      { nod: -0.22, roll: 0.07, handAmp: 0.02,
+        hands: { l: [0.55, 1.05, 0.25], r: [-0.55, 1.05, 0.25] } }),
+    w('leo', 0.5, -1.75, 'laugh', 9, -0.25,
+      { nod: -0.22, roll: -0.07, handAmp: 0.02,
+        hands: { l: [0.4, 0.75, 0.18], r: [-0.4, 0.75, 0.18] } }),
+    hero(-0.75, -0.85, 'sad', 0.4, { lookAmp: 0.5 })],
   // 10 ibu berputar kalimat tanaman, senja teras
   10: [w('mom', -0.3, -1.7, 'smile', 10, -0.12, { speed: 0.1 }),
     hero(0.7, -0.95, 'neutral', 0.38, { lookAmp: 0.55 })],
@@ -169,35 +201,57 @@ export const SHOTS: Record<number, Cast[]> = {
   // 12 anak terjebak di atas komidi kencang berteriak,
   // warga berputar + hero menatap
   12: [hero(-0.72, -1.0, 'worried', 0.38, { lookAmp: 0.9, nod: -0.25 }),
-    w('maya', 0.28, -1.25, 'wow', 12, -0.15),
-    anak(12, 'scared')],
+    w('maya', 0.1, -1.25, 'wow', 12, -0.15),
+    // REVISI 1: berteriak = scared + tremble + tangan
+    // kanan terangkat (di anak()) + kepala mendongak
+    anak(12, 'scared', { tremble: true, nod: -0.18 })],
   // 13 warga mencoba menolong tapi semua ikut berputar
-  13: [w('maya', 0.28, -1.25, 'scared', 13, -0.2),
-    w('sam', -0.15, -2.9, 'scared', 13, 0.0),
+  // REVISI 1: menolong terbaca = kedua warga kedua
+  // tangan asli MERAIH ke depan-atas ke arah anak
+  // sambil berputar (arah raih ikut berputar, tak
+  // pernah sampai) + ekspresi worried
+  13: [w('maya', 0.1, -1.25, 'worried', 13, -0.2,
+      { nod: -0.18, handAmp: 0.015,
+        hands: { l: [0.5, 0.92, 0.22], r: [-0.5, 0.92, 0.22] } }),
+    w('leo', 0.68, -1.7, 'worried', 13, -0.1,
+      { nod: -0.18, handAmp: 0.015,
+        hands: { l: [0.46, 0.72, 0.18], r: [-0.46, 0.72, 0.18] } }),
     hero(-0.78, -0.95, 'worried', 0.38, { lookAmp: 0.9 }),
-    anak(13, 'scared')],
+    anak(13, 'scared', { tremble: true, nod: -0.15 })],
   // 14 polisi berputar menunjuk tombol merah besar, tangan
   // tak pernah sampai (arah tunjuk ikut berputar)
-  14: [w('sam', 0.22, -1.25, 'angry', 14, -0.1, { nod: -0.15,
+  14: [w('sam', 0.06, -1.25, 'angry', 14, -0.1, { nod: -0.15,
       handAmp: 0.01, hands: { l: [0.36, 1.0, 0.32] } }),
     hero(-0.8, -0.95, 'worried', 0.38, { lookAmp: 0.85 }),
-    anak(14, 'scared')],
+    anak(14, 'scared', { tremble: true, nod: -0.15 })],
   // 15 anak menangis di komidi, nenek berputar meraih
   // tombol merah tak bisa sampai + warga berputar
-  15: [w('mrsgreen', -0.05, -0.92, 'scared', 15, -0.15, { pitch: 0.06,
+  15: [w('mrsgreen', -0.18, -1.5, 'scared', 15, -0.15, { pitch: 0.06,
       handAmp: 0.01, hands: { l: [0.4, 1.0, 0.42] } }),
     hero(-0.78, -0.95, 'worried', 0.38, { lookAmp: 0.9 }),
-    anak(15, 'sad')],
+    // REVISI 1: menangis = sad + tremble + kepala
+    // menunduk nod 0,15 + tangan kanan terangkat
+    anak(15, 'sad', { tremble: true, nod: 0.15 })],
   // 16 semua pusing berputar, komidi makin kencang
-  16: [w('sam', 0.35, -1.2, 'sad', 16, -0.18),
+  // REVISI 1: SEMUA warga pusing = DUA warga berputar
+  // (sam kiri-depan + leo kanan-depan) ekspresi sad,
+  // kepalan di samping kepala (gestur pusing, wajah
+  // bebas), badan miring roll berlawanan, kepala
+  // menunduk; komidi makin kencang di latar
+  16: [w('sam', 0.14, -1.2, 'sad', 16, -0.18,
+      { nod: 0.1, roll: -0.08, handAmp: 0.01,
+        hands: { l: [0.48, 1.14, 0.08], r: [-0.48, 1.14, 0.08] } }),
+    w('leo', 0.8, -1.85, 'sad', 16, -0.05,
+      { nod: 0.1, roll: 0.08, handAmp: 0.01,
+        hands: { l: [0.46, 0.82, 0.06], r: [-0.46, 0.82, 0.06] } }),
     hero(-0.72, -0.95, 'sad', 0.38, { lookAmp: 0.9, nod: -0.2 }),
-    anak(16, 'scared')],
+    anak(16, 'scared', { tremble: true, nod: -0.15 })],
   // 17 hero sadar: satu tangan asli menunjuk tombol merah;
   // hanya dia bisa jalan lurus ke tombol itu
   17: [c('kid', -0.72, -0.95, 'wow', 0.4, { vx: 0, lookAmp: 0.95, nod: -0.15,
       handAmp: 0.02, hands: { l: [0.44, 1.18, 0.3], r: [-0.38, 0.62, 0.16] } }),
-    w('maya', 0.28, -1.25, 'worried', 17, -0.1),
-    anak(17, 'scared')],
+    w('maya', 0.1, -1.25, 'worried', 17, -0.1),
+    anak(17, 'scared', { tremble: true, nod: -0.15 })],
   // 18 KLIMAKS SOLO profil 3/4: hero berlari LURUS diagonal
   // ke pos tombol lalu berhenti menekan tombol merah besar
   // (stopAt sebelum still akhir: tangan kiri asli kontak
@@ -205,7 +259,7 @@ export const SHOTS: Record<number, Cast[]> = {
   18: [c('kid', -0.35, -2.0, 'grin', 0.32, { vx: 0.17, ry: 0.55,
       lookAmp: 0.25, nod: -0.08, handAmp: 0, stopAt: 3.41,
       hands: { l: [0.52, 0.95, 0.32] } }),
-    anak(18, 'scared')],
+    anak(18, 'scared', { tremble: true, nod: -0.15 })],
   // 19 komidi berhenti, anak turun senang berputar, ibu
   // berputar tersenyum callback, hero satu tangan naik
   19: [c('kid', -0.72, -0.9, 'grin', 0.36, { vx: 0, lookAmp: 0.5, handAmp: 0.015,
@@ -324,7 +378,10 @@ export const SIGNS: Record<number, Sign[]> = {
   13: [{ p: [-0.7, 2.9, -3.6], lines: ['SEMUA BERPUTAR!'], w: 1.8, bg: '#5d6d9e', fg: '#ffffff' }],
   14: [{ p: [-0.7, 2.9, -3.6], lines: ['TAK PERNAH SAMPAI!'], w: 1.9, bg: '#2471a3', fg: '#ffffff' }],
   15: [{ p: [-0.7, 2.9, -3.6], lines: ['TAK BISA MERAIH!'], w: 1.8, bg: '#46538a', fg: '#ffffff' }],
-  16: [{ p: [-0.62, 2.95, -3.6], lines: ['MAKIN KENCANG!'], w: 1.85, bg: '#46538a', fg: '#ffffff' }],
+  // REVISI 1: papan beat 16 digeser kiri (x -0,62 ->
+  // -0,85, w 1,75) agar tidak segaris kepala anak
+  // kuadran depan (veto 3 f1548)
+  16: [{ p: [-0.85, 2.95, -3.6], lines: ['MAKIN KENCANG!'], w: 1.75, bg: '#46538a', fg: '#ffffff' }],
   17: [{ p: [-0.62, 2.9, -3.6], lines: ['AKU BISA LURUS!'], w: 1.9, bg: '#1e8449', fg: '#ffe66d' }],
   18: [],
   19: [{ p: [-0.95, 2.95, -3.6], lines: ['SEMUA BERPUTAR', 'KECUALI RAKA!'], w: 2.0, bg: '#fff3d6', fg: '#1e8449' }],

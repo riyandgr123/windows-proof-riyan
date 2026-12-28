@@ -15,7 +15,7 @@
 // beat 6, polisi berompi beat 7/14, komidi putar+anak
 // beat 11-20, tombol merah besar beat 14/15/17/18/19).
 import React, { useMemo } from 'react';
-import { CAROUSEL, carouselAngle, BUTTON_POS, TOPS, DIM, SIGNS } from './stage';
+import { CAROUSEL, carouselAngle, BUTTON_POS, buttonGeom, HORSE_PHI, TOPS, DIM, SIGNS } from './stage';
 import * as THREE from 'three';
 
 export const Box = ({ p, s, color, ry = 0, rx = 0, rz = 0, emissive, opacity }: any) => (
@@ -208,48 +208,57 @@ const Top = ({ p, t }: any) => (
 
 // Kuda komidi lokal: tiang vertikal + badan + kepala +
 // kaki + pelana, menghadap tangensial arah putaran.
+// REVISI 1: tiang kuda dari cakram (deckY 1,34) sampai
+// lis atap (3,18) utuh terlihat; badan kuda y2,10
+// (bawah 1,93) di atas kepalan anak yang memegang
+// tiang y1,86, agar pegangan tiang TERLIHAT. Kaki kuda
+// stance sempit (dz +-0,06) agar kaki depan tidak
+// segaris ray kamera ke kepalan/tiang pegangan.
 const Horse = ({ phi, color, saddle }: any) => (
   <group position={[CAROUSEL.r * Math.sin(phi), 0, CAROUSEL.r * Math.cos(phi)]}
     rotation={[0, phi + Math.PI / 2, 0]}>
-    <Cyl p={[0, 1.91, 0]} r={0.035} h={1.6} color="#b8c4cc" />
-    <Box p={[0, 1.91, 0]} s={[0.62, 0.34, 0.3]} color={color} />
-    <Box p={[0.4, 2.2, 0]} s={[0.32, 0.36, 0.24]} color={color} rz={-0.45} />
-    <Ball p={[0.5, 2.28, 0.13]} r={0.045} color="#20202c" />
-    <Box p={[-0.38, 1.98, 0]} s={[0.12, 0.42, 0.12]} color="#5d4037" rz={0.5} />
-    <Box p={[0, 2.13, 0]} s={[0.34, 0.12, 0.36]} color={saddle} />
-    {[[-0.24, -0.1], [0.24, -0.1], [-0.24, 0.1], [0.24, 0.1]].map(([dx, dz], i) => (
-      <Box key={i} p={[dx, 1.5, dz]} s={[0.1, 0.52, 0.1]} color={color} />
+    <Cyl p={[0, 2.26, 0]} r={0.035} h={1.84} color="#b8c4cc" />
+    <Box p={[0, 2.1, 0]} s={[0.62, 0.34, 0.3]} color={color} />
+    <Box p={[0.4, 2.37, 0]} s={[0.32, 0.36, 0.24]} color={color} rz={-0.45} />
+    <Ball p={[0.5, 2.45, 0.13]} r={0.045} color="#20202c" />
+    <Box p={[-0.38, 2.17, 0]} s={[0.12, 0.42, 0.12]} color="#5d4037" rz={0.5} />
+    <Box p={[0, 2.32, 0]} s={[0.34, 0.12, 0.36]} color={saddle} />
+    {[[-0.28, -0.06], [0.28, -0.06], [-0.28, 0.06], [0.28, 0.06]].map(([dx, dz], i) => (
+      <Box key={i} p={[dx, 1.64, dz]} s={[0.09, 0.56, 0.09]} color={color} />
     ))}
   </group>
 );
 
-// Komidi putar festival: alas + cakram (atas y=0,38 =
-// deckY anak) + tiang tengah + atap kerucut + ring lampu
-// + 4 kuda, berputar carouselAngle(shot,t) bersama anak.
+// Komidi putar festival (REVISI 1): alas + drum rendah
+// + cakram biru (atas y=deckY 1,34 tempat kaki anak
+// menapak TERLIHAT) + tiang tengah + atap kerucut
+// dinaikkan (lis bawah 3,18, jauh di atas kepala anak
+// 2,49) + ring lampu + 4 kuda celah berpusat di anak,
+// berputar carouselAngle(shot,t) bersama anak.
 const Carousel = ({ shot, t }: any) => (
   <group position={[CAROUSEL.cx, 0, CAROUSEL.cz]} rotation={[0, carouselAngle(shot, t), 0]}>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.045, 0]} renderOrder={2}>
-      <circleGeometry args={[1.18, 26]} />
+      <circleGeometry args={[1.22, 26]} />
       <meshBasicMaterial color="#14142b" transparent opacity={0.28} depthWrite={false} />
     </mesh>
-    <Cyl p={[0, 0.14, 0]} r={0.98} h={0.28} color="#8a5a33" />
-    <Cyl p={[0, 0.73, 0]} r={0.9} h={0.9} color="#6b4a2b" />
-    <Cyl p={[0, 1.18, 0]} r={0.92} h={0.12} color="#3498db" />
-    <Cyl p={[0, 1.55, 0]} r={0.15} h={2.5} color="#a63d2f" />
-    <Ball p={[0, 1.55, 0]} r={0.3} color="#f7c948" emissive="#d4a017" sy={1.5} />
-    <Cone p={[0, 3.15, 0]} r={1.12} h={0.9} color="#c0392b" />
-    <Cyl p={[0, 2.72, 0]} r={1.14} h={0.12} color="#f7c948" />
-    <Ball p={[0, 3.74, 0]} r={0.18} color="#f7c948" emissive="#ffb400" />
+    <Cyl p={[0, 0.14, 0]} r={1.02} h={0.28} color="#8a5a33" />
+    <Cyl p={[0, 0.71, 0]} r={0.94} h={1.06} color="#6b4a2b" />
+    <Cyl p={[0, 1.28, 0]} r={CAROUSEL.discR} h={0.12} color="#3498db" />
+    <Cyl p={[0, 2.28, 0]} r={0.15} h={2.0} color="#a63d2f" />
+    <Ball p={[0, 2.04, 0]} r={0.3} color="#f7c948" emissive="#d4a017" sy={1.5} />
+    <Cone p={[0, 3.74, 0]} r={1.22} h={0.95} color="#c0392b" />
+    <Cyl p={[0, CAROUSEL.lisY, 0]} r={CAROUSEL.lisR} h={0.12} color="#f7c948" />
+    <Ball p={[0, 4.34, 0]} r={0.18} color="#f7c948" emissive="#ffb400" />
     {Array.from({ length: 10 }, (_, i) => {
       const a = i * Math.PI / 5;
-      return <Ball key={i} p={[Math.sin(a) * 1.06, 2.6, Math.cos(a) * 1.06]} r={0.09}
+      return <Ball key={i} p={[Math.sin(a) * 1.15, 3.1, Math.cos(a) * 1.15]} r={0.09}
         color={['#ff6b9d', '#ffd93b', '#4ecdc4'][i % 3]}
         emissive={['#ff6b9d', '#ffb400', '#2ec4b6'][i % 3]} />;
     })}
-    <Horse phi={0.7} color="#ff8fb3" saddle="#c0392b" />
-    <Horse phi={0.7 + Math.PI / 2} color="#7ed6a5" saddle="#2471a3" />
-    <Horse phi={0.7 + Math.PI} color="#ffd93b" saddle="#7a3b5e" />
-    <Horse phi={0.7 + 3 * Math.PI / 2} color="#8ecbff" saddle="#e67e22" />
+    <Horse phi={HORSE_PHI} color="#ff8fb3" saddle="#c0392b" />
+    <Horse phi={HORSE_PHI + Math.PI / 2} color="#7ed6a5" saddle="#2471a3" />
+    <Horse phi={HORSE_PHI + Math.PI} color="#ffd93b" saddle="#7a3b5e" />
+    <Horse phi={HORSE_PHI + 3 * Math.PI / 2} color="#8ecbff" saddle="#e67e22" />
   </group>
 );
 
@@ -259,6 +268,10 @@ const Carousel = ({ shot, t }: any) => (
 // sesudah). Beat 18 panel menghadap hero dari samping.
 const ButtonPost = ({ shot, t, green }: any) => {
   const [x, z] = BUTTON_POS[shot];
+  // REVISI 1: panel/cakram direndahkan cy 0,73 (beat
+  // 18 tetap cy 0,95 persis kontak klimaks lulus) agar
+  // kaki anak di cakram komidi terlihat di atas panel.
+  const cy = buttonGeom(shot).cy;
   return (
     <group position={[x, 0, z]} rotation={[0, shot === 18 ? -Math.PI / 2 : 0, 0]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.045, 0]} renderOrder={2}>
@@ -266,13 +279,13 @@ const ButtonPost = ({ shot, t, green }: any) => {
         <meshBasicMaterial color="#14142b" transparent opacity={0.3} depthWrite={false} />
       </mesh>
       <Box p={[0, 0.07, 0]} s={[0.56, 0.14, 0.56]} color="#46538a" />
-      <Box p={[0, 0.52, 0]} s={[0.34, 0.9, 0.34]} color="#5d6d9e" />
-      <Box p={[0, 0.95, 0]} s={[0.74, 0.76, 0.16]} color="#2c3e70" />
-      <Cyl p={[0, 0.95, 0.07]} r={0.37} h={0.06} color="#f7c948" rx={Math.PI / 2} />
-      <Cyl p={[0, 0.95, 0.13]} r={0.3} h={0.14} color="#e73c3c" rx={Math.PI / 2}
+      <Box p={[0, cy / 2, 0]} s={[0.34, cy + 0.02, 0.34]} color="#5d6d9e" />
+      <Box p={[0, cy, 0]} s={[0.74, 0.76, 0.16]} color="#2c3e70" />
+      <Cyl p={[0, cy, 0.07]} r={0.37} h={0.06} color="#f7c948" rx={Math.PI / 2} />
+      <Cyl p={[0, cy, 0.13]} r={0.3} h={0.14} color="#e73c3c" rx={Math.PI / 2}
         emissive="#c02828" />
-      <Ball p={[0, 0.95, 0.21]} r={0.13} color="#ff8a8a" opacity={0.9} />
-      <Ball p={[0.26, 1.27, 0.1]} r={0.09 + (green ? 0 : Math.sin(t * 10) * 0.02)}
+      <Ball p={[0, cy, 0.21]} r={0.13} color="#ff8a8a" opacity={0.9} />
+      <Ball p={[0.26, cy + 0.32, 0.1]} r={0.09 + (green ? 0 : Math.sin(t * 10) * 0.02)}
         color={green ? '#2ecc71' : '#e74c3c'} emissive={green ? '#1e8449' : '#ff2d20'} />
     </group>
   );

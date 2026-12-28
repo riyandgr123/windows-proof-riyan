@@ -382,9 +382,15 @@ export const BerputarSet = ({ shot, f }: { shot: number; f: number }) => {
         <group key={c.who} position={[c.p[0], c.p[1], c.p[2]]}
           rotation={[0, 0, c.roll]}>
           <group position={[-c.p[0], 0, -c.p[2]]}>
-            {/* condong = lean torso ASLI kit (mengikuti ry 3/4),
-                nod wajah ke kamera; kaki tetap menapak */}
-            <Roblox c={{ ...c, p: [c.p[0], c.baseY, c.p[2]], sitFix: true, lean: c.lean + c.pitch, nod: c.nod } as any} />
+            {/* REVISI 1 akar veto anak di atas atap: wrapper
+                grup SUDAH mengangkat setinggi c.p[1]=baseY,
+                jadi p[1] ke kit WAJIB 0 (pola ep06) agar
+                tidak dobel. Versi lama p[1]=c.baseY membuat
+                anak terangkat 2x1,24=2,48 di atas lis atap.
+                condong = lean torso ASLI kit (mengikuti ry
+                3/4), nod wajah ke kamera; kaki menapak
+                tanah/cakram persis di baseY. */}
+            <Roblox c={{ ...c, p: [c.p[0], 0, c.p[2]], sitFix: true, lean: c.lean + c.pitch, nod: c.nod } as any} />
             {c.who === 'kid' && (
               <Box p={[c.p[0] - Math.sin(c.ry) * 0.42,
                 0.95 - DIM.kid.sitDrop * c.sit
