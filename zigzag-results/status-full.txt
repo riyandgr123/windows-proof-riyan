@@ -1,0 +1,17 @@
+run_id=52468179485
+mode=full
+sha=2d0fe514c06fccccb08bf46b279e3fd592fa7093
+preview540_bytes=7896358
+preview540_parts=12
+codec_name=h264
+width=2160
+height=3840
+r_frame_rate=24/1
+codec_name=aac
+r_frame_rate=0/0
+duration=77.500000
+size=371323329
+width=1080
+height=1920
+duration=77.500000
+size=46173519
