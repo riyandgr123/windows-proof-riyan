@@ -1,0 +1,47 @@
+name: Zigzag ep13 ambil preview1080
+
+on:
+  push:
+    paths:
+      - ".github/workflows/zigzag-ambil1080.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  ambil:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: zigzag-proof
+          path: proof
+          run-id: 52468179485
+          github-token: ${{ github.token }}
+      - name: Chunk preview1080 base64 commit balik
+        run: |
+          ls -la proof
+          mkdir -p zigzag-results/ambil1080
+          python3 - <<'PY'
+          import base64, hashlib
+          p = "proof/di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku.mp4"
+          data = open(p, "rb").read()
+          chunk = 700000
+          n = (len(data) + chunk - 1) // chunk
+          for i in range(n):
+              part = data[i*chunk:(i+1)*chunk]
+              open(f"zigzag-results/ambil1080/part-{i:02d}.b64.txt", "w").write(base64.b64encode(part).decode())
+          open("zigzag-results/ambil1080/status.txt", "w").write(
+              f"bytes={len(data)}\nparts={n}\nsha256={hashlib.sha256(data).hexdigest()}\n")
+          print(len(data), n)
+          PY
+          git config user.name "zigzag-ep13"
+          git config user.email "actions@github.com"
+          git add zigzag-results/ambil1080
+          git commit -m "Zigzag ep13 ambil1080 chunk preview upload" || echo "tidak ada perubahan"
+          for i in 1 2 3; do
+            git push origin HEAD:main && break
+            git fetch origin main && git rebase origin/main
+          done
