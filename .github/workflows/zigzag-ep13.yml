@@ -1,0 +1,257 @@
+name: Zigzag episode 13 roblox (Cerita Sebelum Tidur ID)
+
+# Gerbang: run mode=stills dulu -> QC independen >=85 -> baru mode=full.
+# Mode dibaca dari zigzag/mode.txt (push) atau input dispatch.
+# Audio biner dikirim base64 (zigzag/audio/audio-final.mp3.b64),
+# di-decode di adapt.py (public) dan di job merge.
+# Native render 1080x1920 (komposisi kit 720x1280 --scale=1.5), master
+# upscale lanczos 2160x3840 + caption ASS di resolusi final,
+# preview upload 1080x1920 + preview ringan 540x960.
+# Hasil kecil (sheet stills, preview 540 base64, status run) di-commit
+# balik ke zigzag-results/ agar produser bisa self-check tanpa
+# unduh artifact; master+preview1080 tetap artifact untuk Sutradara.
+# Tanpa data pribadi, setup kit tidak pernah dijalankan.
+
+on:
+  push:
+    paths:
+      - "zigzag/**"
+      - ".github/workflows/zigzag-ep13.yml"
+      - ".github/actions/roblox-setup-zigzag/**"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills = gerbang still saja; full = segmen paralel + merge"
+        type: choice
+        options: [stills, full]
+        default: stills
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zigzag-ep13
+  cancel-in-progress: false
+
+env:
+  PROJECT: ${{ github.workspace }}\.tmp\zigzag-project
+  SRC: ${{ github.workspace }}\.tmp\muse-ai-animation-skill
+  COMP: Zigzag
+  TOTAL_FRAMES: "1859"
+  STILL_FRAMES: "8,101,117,208,224,308,324,403,419,533,549,633,649,722,738,810,826,891,907,983,999,1073,1089,1155,1171,1244,1260,1338,1354,1410,1426,1505,1521,1593,1609,1670,1686,1766,1782,1851"
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ -f zigzag/mode.txt ]; then
+            echo "mode=$(tr -d ' \r\n' < zigzag/mode.txt)" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=stills" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
+  stills:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup-zigzag
+      - name: "Render gerbang still BERPASANGAN per beat 1-20 (awal+8 & akhir-8 frame)"
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, stills | Out-Null
+          foreach ($fr in $env:STILL_FRAMES.Split(',')) {
+            npx remotion still src/index.ts $env:COMP "stills/f$fr.png" --frame=$fr --scale=1.5 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+            if ($LASTEXITCODE -ne 0) { throw "still frame $fr gagal" }
+          }
+          Pop-Location
+      - name: Still kontrol contoh kit 03_roblox_10s (bukti engine render di runner)
+        continue-on-error: true
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:VIDEO = '03_roblox_10s'
+          npx remotion still src/index.ts Preview "stills/control-03.png" --frame=150 --scale=1.5 --gl=swiftshader --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+          Write-Host "control exit: $LASTEXITCODE"
+          Pop-Location
+      - name: Commit balik sheet stills + status (base64 teks kecil)
+        if: always()
+        continue-on-error: true
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          $stills = Get-ChildItem "$code\stills" -Filter 'f*.png' | Sort-Object { [int]($_.BaseName.Substring(1)) }
+          Write-Host "stills: $($stills.Count)"
+          New-Item -ItemType Directory -Force zigzag-results\stills | Out-Null
+          foreach ($s in $stills) {
+            $jpg = "zigzag-results\stills\$($s.BaseName).jpg"
+            ffmpeg -y -v error -i $s.FullName -vf "scale=432:768" -q:v 6 $jpg
+            [IO.File]::WriteAllText("$jpg.b64.txt", [Convert]::ToBase64String([IO.File]::ReadAllBytes($jpg)))
+            Remove-Item $jpg
+          }
+          # Sheet via xstack 40 input terlabel (tile lama hanya
+          # mengolah input pertama -> 39/40 tile hitam di ep05).
+          $ffArgs = @('-y', '-v', 'error')
+          foreach ($st in $stills) { $ffArgs += @('-i', $st.FullName) }
+          $parts = @(); $labels = ''
+          for ($i = 0; $i -lt $stills.Count; $i++) {
+            $parts += "[$($i):v]scale=270:480[v$i]"
+            $labels += "[v$i]"
+          }
+          $layoutParts = @()
+          for ($i = 0; $i -lt $stills.Count; $i++) {
+            $layoutParts += "$(($i % 5) * 270)_$([Math]::Floor($i / 5) * 480)"
+          }
+          $fc = ($parts -join ';') + ';' + $labels + "xstack=inputs=$($stills.Count):layout=$($layoutParts -join '|'):shortest=1"
+          $ffArgs += @('-filter_complex', $fc, '-frames:v', '1', 'zigzag-results\stills-sheet.jpg')
+          & ffmpeg @ffArgs
+          if ($LASTEXITCODE -ne 0) { throw "stills-sheet xstack gagal" }
+          [IO.File]::WriteAllText("zigzag-results\stills-sheet.jpg.b64.txt", [Convert]::ToBase64String([IO.File]::ReadAllBytes("zigzag-results\stills-sheet.jpg")))
+          Remove-Item zigzag-results\stills-sheet.jpg
+          @("run_id=${{ github.run_id }}", "mode=stills", "sha=${{ github.sha }}", "stills=$($stills.Count)", "frames=$env:STILL_FRAMES") | Set-Content zigzag-results\status-stills.txt -Encoding ascii
+          git config user.name "zigzag-ep13"
+          git config user.email "actions@github.com"
+          git add zigzag-results
+          git commit -m "Zigzag ep13 stills hasil run ${{ github.run_id }}" || Write-Host "tidak ada perubahan"
+          for ($i=0; $i -lt 3; $i++) {
+            git push origin HEAD:main
+            if ($LASTEXITCODE -eq 0) { break }
+            git fetch origin main
+            git rebase origin/main
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zigzag-beat-stills
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}\.tmp\zigzag-project\kit-extract\**\stills\*.png
+            ${{ github.workspace }}\.tmp\zigzag-project\audit.log
+
+  segments:
+    if: needs.decide.outputs.mode == 'full'
+    needs: [decide, stills]
+    runs-on: windows-latest
+    timeout-minutes: 120
+    defaults: { run: { shell: pwsh } }
+    strategy:
+      fail-fast: false
+      matrix:
+        seg:
+          - { n: 1, range: "0-308" }
+          - { n: 2, range: "309-617" }
+          - { n: 3, range: "618-926" }
+          - { n: 4, range: "927-1235" }
+          - { n: 5, range: "1236-1544" }
+          - { n: 6, range: "1545-1858" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/roblox-setup-zigzag
+      - name: Render segmen ${{ matrix.seg.n }} frame ${{ matrix.seg.range }}
+        run: |
+          $code = Get-Content "$env:PROJECT\code-dir.txt"
+          Push-Location $code
+          $env:TMPDIR = "$code\tmp"; New-Item -ItemType Directory -Force $env:TMPDIR, out | Out-Null
+          npx remotion render src/index.ts $env:COMP "out/seg-${{ matrix.seg.n }}.mp4" --frames=${{ matrix.seg.range }} --scale=1.5 --codec=h264 --crf=16 --timeout=240000 --concurrency=3 --gl=swiftshader --props='{"exp":"nopost+simplelights+noshadow"}' --chromium-flags='{"use-angle":"swiftshader","enable-unsafe-swiftshader":true,"disable-gpu":false}'
+          if ($LASTEXITCODE -ne 0) { throw "segmen ${{ matrix.seg.n }} gagal" }
+          Pop-Location
+          $segFile = Get-ChildItem "$env:PROJECT\kit-extract" -Recurse -Filter "seg-${{ matrix.seg.n }}.mp4" | Select-Object -First 1
+          if (-not $segFile) { throw "file segmen ${{ matrix.seg.n }} tidak ditemukan" }
+          Copy-Item $segFile.FullName "${{ github.workspace }}\seg-${{ matrix.seg.n }}.mp4" -Force
+          Get-Item "${{ github.workspace }}\seg-${{ matrix.seg.n }}.mp4" | Format-List FullName, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zigzag-seg-${{ matrix.seg.n }}
+          retention-days: 7
+          if-no-files-found: error
+          path: seg-${{ matrix.seg.n }}.mp4
+
+  merge:
+    if: needs.decide.outputs.mode == 'full'
+    needs: [decide, segments]
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: zigzag-seg-*, path: segs, merge-multiple: true }
+      - name: Gabung segmen, master 2160x3840 + caption, preview 1080 + 540
+        run: |
+          if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y }
+          Write-Host "isi segs:"
+          Get-ChildItem segs -Recurse -File | ForEach-Object { Write-Host "  $($_.FullName) ($($_.Length) byte)" }
+          $files = @(Get-ChildItem segs -Recurse -Filter 'seg-*.mp4' -File | Sort-Object Name)
+          Write-Host "segmen: $($files.Count) (expect 6)"
+          if ($files.Count -ne 6) { throw "jumlah segmen $($files.Count) != 6" }
+          $files | ForEach-Object { "file '$($_.FullName)'" } | Set-Content concat.txt -Encoding ascii
+          New-Item -ItemType Directory -Force out | Out-Null
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy out\joined-1080x1920.mp4
+          $b64 = Get-Content zigzag\audio\audio-final.mp3.b64 -Raw
+          [IO.File]::WriteAllBytes("zigzag\audio\audio-final.mp3", [Convert]::FromBase64String($b64))
+          Get-Item zigzag\audio\audio-final.mp3 | Format-List FullName, Length
+          ffmpeg -y -i out\joined-1080x1920.mp4 -i zigzag\audio\audio-final.mp3 `
+            -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.4:5:5:0.0,ass=zigzag/caption.ass" `
+            -map 0:v -map 1:a -c:v libx264 -b:v 38M -maxrate 48M -bufsize 96M -preset medium -pix_fmt yuv420p -r 24 `
+            -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -shortest -map_metadata -1 -fflags +bitexact -movflags +faststart `
+            out\zigzag-master-2160x3840.mp4
+          ffmpeg -y -i out\joined-1080x1920.mp4 -i zigzag\audio\audio-final.mp3 `
+            -vf "ass=zigzag/caption.ass" `
+            -map 0:v -map 1:a -c:v libx264 -crf 20 -maxrate 8M -bufsize 16M -preset medium -pix_fmt yuv420p -r 24 `
+            -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -shortest -map_metadata -1 -fflags +bitexact -movflags +faststart `
+            out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku.mp4
+            out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku-preview1080.mp4
+          Copy-Item out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku.mp4 out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku-preview1080.mp4
+          ffmpeg -y -i out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku.mp4 -vf "scale=540:960" `
+            -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p -c:a aac -b:a 96k `
+            -map_metadata -1 -fflags +bitexact -movflags +faststart out\zigzag-preview.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=noprint_wrappers=1 out\zigzag-master-2160x3840.mp4 | Tee-Object out\ffprobe-master.txt
+          ffprobe -v error -show_entries stream=width,height -show_entries format=duration,size -of default=noprint_wrappers=1 out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku.mp4 | Tee-Object out\ffprobe-preview1080.txt
+          ffprobe -v error -show_entries stream=width,height -show_entries format=duration,size -of default=noprint_wrappers=1 out\zigzag-preview.mp4
+          ffmpeg -y -v error -i out\zigzag-master-2160x3840.mp4 -vf "select='eq(n\,54)+eq(n\,162)+eq(n\,266)+eq(n\,363)+eq(n\,476)+eq(n\,591)+eq(n\,685)+eq(n\,774)+eq(n\,858)+eq(n\,945)+eq(n\,1036)+eq(n\,1122)+eq(n\,1207)+eq(n\,1299)+eq(n\,1382)+eq(n\,1465)+eq(n\,1557)+eq(n\,1639)+eq(n\,1726)+eq(n\,1816)',scale=432:768,tile=5x4" -frames:v 1 out\qc-sheet.jpg
+      - name: Commit balik qc-sheet + preview540 base64 + status
+        continue-on-error: true
+        run: |
+          New-Item -ItemType Directory -Force zigzag-results | Out-Null
+          [IO.File]::WriteAllText("zigzag-results\qc-sheet.jpg.b64.txt", [Convert]::ToBase64String([IO.File]::ReadAllBytes("out\qc-sheet.jpg")))
+          $bytes = [IO.File]::ReadAllBytes("out\zigzag-preview.mp4")
+          $chunk = 700000; $n = [Math]::Ceiling($bytes.Length / $chunk)
+          for ($i=0; $i -lt $n; $i++) {
+            $len = [Math]::Min($chunk, $bytes.Length - $i*$chunk)
+            $part = New-Object byte[] $len
+            [Array]::Copy($bytes, $i*$chunk, $part, 0, $len)
+            [IO.File]::WriteAllText(("zigzag-results\preview540-{0:D2}.b64.txt" -f $i), [Convert]::ToBase64String($part))
+          }
+          @("run_id=${{ github.run_id }}", "mode=full", "sha=${{ github.sha }}", "preview540_bytes=$($bytes.Length)", "preview540_parts=$n") + (Get-Content out\ffprobe-master.txt) + (Get-Content out\ffprobe-preview1080.txt) | Set-Content zigzag-results\status-full.txt -Encoding ascii
+          git config user.name "zigzag-ep13"
+          git config user.email "actions@github.com"
+          git add zigzag-results
+          git commit -m "Zigzag ep13 full hasil run ${{ github.run_id }}" || Write-Host "tidak ada perubahan"
+          for ($i=0; $i -lt 3; $i++) {
+            git push origin HEAD:main
+            if ($LASTEXITCODE -eq 0) { break }
+            git fetch origin main
+            git rebase origin/main
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zigzag-proof
+          retention-days: 7
+          path: |
+            out\zigzag-master-2160x3840.mp4
+            out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku.mp4
+            out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku-preview1080.mp4
+            out\zigzag-preview.mp4
+            out\qc-sheet.jpg
+            out\ffprobe-master.txt
+            out\ffprobe-preview1080.txt
