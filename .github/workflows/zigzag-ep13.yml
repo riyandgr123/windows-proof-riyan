@@ -210,7 +210,6 @@ jobs:
             -map 0:v -map 1:a -c:v libx264 -crf 20 -maxrate 8M -bufsize 16M -preset medium -pix_fmt yuv420p -r 24 `
             -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k -shortest -map_metadata -1 -fflags +bitexact -movflags +faststart `
             out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku.mp4
-            out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku-preview1080.mp4
           Copy-Item out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku.mp4 out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku-preview1080.mp4
           ffmpeg -y -i out\di-kota-ini-semua-orang-wajib-jalan-zigzag-kecuali-aku.mp4 -vf "scale=540:960" `
             -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p -c:a aac -b:a 96k `
