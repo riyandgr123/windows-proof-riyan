@@ -125,7 +125,7 @@ const Cones = ({ pts }: any) => (<>
 const Location = ({ shot, f, t, lit, night }: any) => {
   switch (shot) {
     case 1: return (<> {/* alun-alun: air mancur, gerbang kota, bunting */}
-      <group position={[-2.25, 0, -3.6]}>
+      <group position={[-2.6, 0, -4.2]}>
         <Cyl p={[0, 0.42, 0]} r={1.15} h={0.85} color="#7fb3d5" />
         <Cyl p={[0, 0.88, 0]} r={0.95} h={0.12} color="#aee6ff" emissive="#7fd4ff" />
         <Cyl p={[0, 1.35, 0]} r={0.17} h={1.15} color="#5d8fb5" />
@@ -134,7 +134,7 @@ const Location = ({ shot, f, t, lit, night }: any) => {
           <Ball key={i} p={[dx, 1.55 + Math.sin(f / 6 + i * 2) * 0.14, 0.2]} r={0.13} color="#e8f7ff" />
         ))}
       </group>
-      <group position={[2.25, 0, -3.6]}>
+      <group position={[2.55, 0, -4.3]}>
         <Box p={[0, 1.7, 0]} s={[0.34, 3.4, 0.34]} color="#a63d2f" />
         <Box p={[0, 3.55, 0]} s={[1.5, 0.34, 0.5]} color="#c0392b" />
         <Ball p={[0, 3.05, 0.3]} r={0.3} color="#f7c948" emissive="#d4a017" />
@@ -390,13 +390,18 @@ export const RobotSet = ({ shot, f }: { shot: number; f: number }) => {
                 nod wajah ke kamera; kaki menapak tanah
                 persis di baseY=0. */}
             <Roblox c={{ ...c, p: [c.p[0], 0, c.p[2]], sitFix: true, lean: c.lean + c.pitch, nod: c.nod } as any} />
-            {c.who === 'kid' && (
-              <Box p={[c.p[0] - Math.sin(c.ry) * 0.42,
-                0.95 - DIM.kid.sitDrop * c.sit
-                  + Math.abs(Math.sin(c.phase * Math.PI)) * 0.045,
-                c.p[2] - Math.cos(c.ry) * 0.42]}
-                s={[0.46, 0.6, 0.26]} color="#f7c948" ry={c.ry} />
-            )}
+            {c.who === 'kid' && (() => {
+              // REVISI 1 veto 5: ransel mengikuti pitch torso
+              // (pivot pinggul y0,62) agar tidak tampak kotak
+              // kuning melayang terlepas saat hero membungkuk
+              const pit = c.pitch + c.lean, up = 0.34, back = 0.34;
+              const bx = c.p[0] + Math.sin(c.ry) * (Math.sin(pit) * up - back);
+              const by = 0.62 + Math.cos(pit) * up
+                + Math.abs(Math.sin(c.phase * Math.PI)) * 0.03;
+              const bz = c.p[2] + Math.cos(c.ry) * (Math.sin(pit) * up - back);
+              return <Box p={[bx, by, bz]} s={[0.42, 0.54, 0.24]}
+                color="#f7c948" ry={c.ry} rx={pit} />;
+            })()}
           </group>
         </group>
       ))}

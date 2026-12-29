@@ -186,7 +186,7 @@ const StraightArrow = ({ x, z, s = 1 }: any) => (
 // pelan pada poros + tiang penyangga berjangkar tanah
 // + alas, gigi keliling membuktikan putaran mekanis.
 const Gear = ({ p, t }: any) => (
-  <group position={p}>
+  <group position={[p[0], p[1], p[2]]} scale={[p[3] ?? 1, p[3] ?? 1, p[3] ?? 1]}>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.045, 0]} renderOrder={2}>
       <circleGeometry args={[0.62, 22]} />
       <meshBasicMaterial color="#14142b" transparent opacity={0.3} depthWrite={false} />
@@ -215,14 +215,16 @@ const Gear = ({ p, t }: any) => (
 // lengkung atas + bendera kecil, pintu jeruji besi
 // (jeruji vertikal sampai y1,65, palang atas/bawah,
 // gembok besar tengah) TERKUNCI beat 11-18; beat
-// 19-20 pintu terbuka miring ke dalam + gembok lepas.
+// 19-20 pintu terbuka MELIPAT 1,35 rad ke pilar (celah
+// tengah lebar jeruji terbelah jelas, revisi 1 veto 6)
+// + gembok lepas.
 // Anak kecil di balik gerbang (stage) wajahnya di
 // celah jeruji berpusat x=-1,29.
 const Gate = ({ shot, t }: any) => {
   const open = gateOpen(shot);
   const door = (side: number) => (
     <group position={[side * GATE.pillarX, 0, GATE.z]}
-      rotation={[0, open ? side * -0.85 : 0, 0]}>
+      rotation={[0, open ? side * -1.35 : 0, 0]}>
       {GATE.bars.filter((x) => side < 0 ? x < 0 : x > 0).map((x) => (
         <Cyl key={x} p={[x - side * GATE.pillarX, GATE.barTop / 2, 0]}
           r={0.035} h={GATE.barTop} color="#3d4a6b" />
@@ -287,13 +289,14 @@ const ButtonPost = ({ shot, t, green }: any) => {
       </mesh>
       <Box p={[0, 0.07, 0]} s={[0.56, 0.14, 0.56]} color="#46538a" />
       <Box p={[0, cy / 2, 0]} s={[0.34, cy + 0.02, 0.34]} color="#5d6d9e" />
-      <Box p={[0, cy, 0]} s={[0.66, 0.66, 0.16]} color="#2c3e70" />
-      <Cyl p={[0, cy, 0.07]} r={0.3} h={0.06} color="#f7c948" rx={Math.PI / 2} />
-      <Cyl p={[0, cy, 0.13]} r={0.24} h={0.14} color="#e73c3c" rx={Math.PI / 2}
-        emissive="#c02828" />
-      <Ball p={[0, cy, 0.21]} r={0.11} color="#ff8a8a" opacity={0.9} />
-      <Ball p={[0.24, cy + 0.27, 0.1]} r={0.09 + (green ? 0 : Math.sin(t * 10) * 0.02)}
-        color={green ? '#2ecc71' : '#e74c3c'} emissive={green ? '#1e8449' : '#ff2d20'} />
+      {/* REVISI 1: cakram datar bersih tanpa bola hijau
+          indikator / kenop merah muda (veto 5 kontak ambigu):
+          panel + ring kuning + cakram merah rata, kepalan
+          kontak permukaan datar terbaca bersih */}
+      <Box p={[0, cy, 0]} s={[0.6, 0.6, 0.16]} color="#2c3e70" />
+      <Cyl p={[0, cy, 0.07]} r={0.27} h={0.06} color="#f7c948" rx={Math.PI / 2} />
+      <Cyl p={[0, cy, 0.12]} r={0.21} h={0.12} color={green ? '#2ecc71' : '#e73c3c'} rx={Math.PI / 2}
+        emissive={green ? '#1e8449' : '#c02828'} />
     </group>
   );
 };
@@ -301,17 +304,19 @@ const ButtonPost = ({ shot, t, green }: any) => {
 // Rompi polisi (tanpa topi): torso biru + garis emas + lencana.
 const PoliceVest = ({ c }: any) => c ? (
   <CastGroup c={c}>
-    <Box p={[0, c.who === 'dad' ? 0.95 : 0.72, 0.3]} s={[0.64, 0.72, 0.07]} color="#1d4e9e" />
-    <Box p={[0, c.who === 'dad' ? 0.8 : 0.57, 0.36]} s={[0.64, 0.11, 0.04]} color="#f7c948" />
-    <Ball p={[-0.18, c.who === 'dad' ? 1.12 : 0.89, 0.38]} r={0.09} color="#ffd93b" emissive="#ffb400" />
+    {/* REVISI 1 veto 3: rompi diperkecil/diturunkan,
+        tepi atas jauh di bawah dagu wajah utuh bebas */}
+    <Box p={[0, c.who === 'dad' ? 0.9 : 0.64, 0.3]} s={[0.54, 0.56, 0.07]} color="#1d4e9e" />
+    <Box p={[0, c.who === 'dad' ? 0.76 : 0.52, 0.36]} s={[0.54, 0.1, 0.04]} color="#f7c948" />
+    <Ball p={[-0.16, c.who === 'dad' ? 1.04 : 0.78, 0.38]} r={0.08} color="#ffd93b" emissive="#ffb400" />
   </CastGroup>
 ) : null;
 
 // Celemek tukang roti (tanpa nampan/topi).
 const Apron = ({ c }: any) => c ? (
   <CastGroup c={c}>
-    <Box p={[0, 1.0, 0.31]} s={[0.52, 0.56, 0.06]} color="#ffffff" />
-    <Box p={[0, 1.24, 0.32]} s={[0.52, 0.09, 0.04]} color="#e67e22" />
+    <Box p={[0, 0.94, 0.31]} s={[0.5, 0.52, 0.06]} color="#ffffff" />
+    <Box p={[0, 1.16, 0.32]} s={[0.5, 0.09, 0.04]} color="#e67e22" />
   </CastGroup>
 ) : null;
 
@@ -321,7 +326,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
   const sam = byWho('sam');
   const signs = (SIGNS[shot] || []).map((sg, i) => (
     <TextSign key={'sign' + i} p={sg.p} lines={sg.lines} w={sg.w}
-      bg={sg.bg} fg={sg.fg} post={sg.post} hang={sg.hang} />
+      bg={sg.bg} fg={sg.fg} post={sg.hang ? false : sg.post} hang={false} />
   ));
   const gear = GEARS[shot] ? <Gear p={GEARS[shot]} t={t} /> : null;
   const marks = live.map((c: any) => <RobotMark key={'mark' + c.who + c.p[2].toFixed(1)} c={c} />);
@@ -330,7 +335,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     ? <ButtonPost shot={shot} t={t} green={shot >= 18} /> : null;
   switch (shot) {
     case 1: return (<>{signs}{gear}{marks}
-      <StraightArrow x={-0.58} z={-0.1} />
+      <StraightArrow x={-0.78} z={-0.05} />
     </>);
     case 2: return (<>{signs}{marks}
       {/* menara alarm BESAR: lonceng + lampu merah + lengkung bunyi */}
@@ -346,7 +351,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <SoundArcs p={[-0.13, 2.0, -3.2]} t={t} color="#ffb400" s={-0.85} />
     </>);
     case 3: return (<>{signs}{marks}
-      <group position={[2.35, 0, -3.85]} rotation={[0, -0.3, 0]}>
+      <group position={[2.75, 0, -3.95]} rotation={[0, -0.3, 0]}>
         <Box p={[0, 0.55, 0]} s={[1.6, 1.1, 0.95]} color="#a9713f" />
         {[-0.72, 0.72].map((dx) => <Box key={dx} p={[dx, 1.35, -0.38]} s={[0.1, 1.9, 0.1]} color="#6b4a2b" />)}
         <Box p={[0, 2.18, 0]} s={[1.95, 0.14, 1.4]} color="#e67e22" />
@@ -367,7 +372,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       </group>
     </>);
     case 5: return (<>{signs}{gear}{marks}
-      <StraightArrow x={0.8} z={-0.15} s={1.1} />
+      <StraightArrow x={0.88} z={-0.15} s={1.1} />
     </>);
     case 6: return (<>{signs}{marks}
       {/* zebra cross di bawah nenek + kendaraan menunggu */}
@@ -382,14 +387,14 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
       <PoliceVest c={dad} />
       <Car p={[-1.75, 0, -4.1]} color="#e74c3c" />
       <Car p={[1.8, 0, -4.1]} color="#3498db" />
-      <group position={[0.22, 0, -1.35]}>
+      <group position={[1.62, 0, -2.7]}>
         <Cyl p={[0, 0.5, 0]} r={0.045} h={1.0} color="#6b4a2b" />
         <Cyl p={[0, 1.18, 0]} r={0.32} h={0.07} color="#e74c3c" rx={Math.PI / 2} />
         <Box p={[0, 1.18, 0.06]} s={[0.44, 0.14, 0.03]} color="#ffffff" />
       </group>
     </>);
     case 8: return (<>{signs}{marks}
-      <StraightArrow x={-0.48} z={-0.15} s={1.1} />
+      <StraightArrow x={-0.6} z={-0.2} s={1.1} />
     </>);
     case 9: return (<>
       <group position={[0, 0, -3.9]}>
@@ -429,7 +434,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     </>);
     case 20: return (<>{signs}{marks}
       {gate}
-      <StraightArrow x={0.62} z={-0.2} s={1.05} />
+      <StraightArrow x={0.88} z={-0.2} s={1.05} />
     </>);
     default: return null;
   }
