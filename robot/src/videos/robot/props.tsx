@@ -287,15 +287,19 @@ const ButtonPost = ({ shot, t, green }: any) => {
         <circleGeometry args={[0.42, 20]} />
         <meshBasicMaterial color="#14142b" transparent opacity={0.3} depthWrite={false} />
       </mesh>
-      <Box p={[0, 0.07, 0]} s={[0.56, 0.14, 0.56]} color="#46538a" />
-      <Box p={[0, cy / 2, 0]} s={[0.34, cy + 0.02, 0.34]} color="#5d6d9e" />
-      {/* REVISI 1: cakram datar bersih tanpa bola hijau
-          indikator / kenop merah muda (veto 5 kontak ambigu):
-          panel + ring kuning + cakram merah rata, kepalan
-          kontak permukaan datar terbaca bersih */}
-      <Box p={[0, cy, 0]} s={[0.6, 0.6, 0.16]} color="#2c3e70" />
-      <Cyl p={[0, cy, 0.07]} r={0.27} h={0.06} color="#f7c948" rx={Math.PI / 2} />
-      <Cyl p={[0, cy, 0.12]} r={0.21} h={0.12} color={green ? '#2ecc71' : '#e73c3c'} rx={Math.PI / 2}
+      <Box p={[0, 0.07, 0]} s={[0.48, 0.14, 0.48]} color="#46538a" />
+      <Box p={[0, cy / 2, 0]} s={[0.28, cy + 0.02, 0.28]} color="#5d6d9e" />
+      {/* REVISI 2: panel KECIL 0,44x0,50 + ring r0,21 +
+          cakram datar r0,17 bersih tanpa bola/kenop:
+          panel tidak lagi memotong badan aktor krisis
+          di sampingnya, kepalan di atas cakram merah
+          terbaca, kontak klimaks permukaan datar bersih.
+          Cakram MERAH sampai beat 18 (narasi "tombol
+          merah rendah"), hijau hanya beat 19+ sesudah
+          gerbang terbuka. */}
+      <Box p={[0, cy, 0]} s={[0.44, 0.5, 0.16]} color="#2c3e70" />
+      <Cyl p={[0, cy, 0.07]} r={0.21} h={0.06} color="#f7c948" rx={Math.PI / 2} />
+      <Cyl p={[0, cy, 0.12]} r={0.17} h={0.12} color={green ? '#2ecc71' : '#e73c3c'} rx={Math.PI / 2}
         emissive={green ? '#1e8449' : '#c02828'} />
     </group>
   );
@@ -332,7 +336,7 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
   const marks = live.map((c: any) => <RobotMark key={'mark' + c.who + c.p[2].toFixed(1)} c={c} />);
   const gate = shot >= 11 ? <Gate shot={shot} t={t} /> : null;
   const button = BUTTON_POS[shot]
-    ? <ButtonPost shot={shot} t={t} green={shot >= 18} /> : null;
+    ? <ButtonPost shot={shot} t={t} green={shot >= 19} /> : null;
   switch (shot) {
     case 1: return (<>{signs}{gear}{marks}
       <StraightArrow x={-0.78} z={-0.05} />

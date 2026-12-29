@@ -391,15 +391,17 @@ export const RobotSet = ({ shot, f }: { shot: number; f: number }) => {
                 persis di baseY=0. */}
             <Roblox c={{ ...c, p: [c.p[0], 0, c.p[2]], sitFix: true, lean: c.lean + c.pitch, nod: c.nod } as any} />
             {c.who === 'kid' && (() => {
-              // REVISI 1 veto 5: ransel mengikuti pitch torso
-              // (pivot pinggul y0,62) agar tidak tampak kotak
-              // kuning melayang terlepas saat hero membungkuk
-              const pit = c.pitch + c.lean, up = 0.34, back = 0.34;
+              // REVISI 2: ransel MENEMPEL punggung (back
+              // 0,23, muka depan ransel masuk siluet torso)
+              // + mengikuti pitch torso (pivot pinggul
+              // y0,62) — tidak tampak terlepas/melayang
+              // saat hero membungkuk klimaks/hook
+              const pit = c.pitch + c.lean, up = 0.31, back = 0.23;
               const bx = c.p[0] + Math.sin(c.ry) * (Math.sin(pit) * up - back);
               const by = 0.62 + Math.cos(pit) * up
                 + Math.abs(Math.sin(c.phase * Math.PI)) * 0.03;
               const bz = c.p[2] + Math.cos(c.ry) * (Math.sin(pit) * up - back);
-              return <Box p={[bx, by, bz]} s={[0.42, 0.54, 0.24]}
+              return <Box p={[bx, by, bz]} s={[0.4, 0.52, 0.22]}
                 color="#f7c948" ry={c.ry} rx={pit} />;
             })()}
           </group>

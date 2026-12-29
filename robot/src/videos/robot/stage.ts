@@ -1,5 +1,14 @@
 // Stage episode 12 "Semua Berjalan Seperti Robot…
-// Kecuali Aku" (Raka). REVISI 1 (QC stills 71/100,
+// Kecuali Aku" (Raka). REVISI 2 TERAKHIR (QC stills
+// rev1 77/100, 5 veto tersisa): aktor krisis 13-15
+// MARCH di tempat sejajar tombol (badan utuh bebas
+// panel, kepalan lurus di atas cakram), anak beat 12
+// fokus besar celah jeruji lebar tangan mengusap
+// menangis, klimaks 18 kepalan kontak cakram MERAH,
+// hook 1 hero membungkuk profil vs dad dewasa besar,
+// guru 9 menghadap kamera tertawa. Yang lulus rev1
+// dipertahankan (pose robot profil, beat 8/19, teks
+// papan, hero tangan rendah). REVISI 1 (QC 71/100,
 // 7 veto): akar veto pose = kamera depan memforeshorten
 // lengan ke depan + target IK 0,75x lengan membuat siku
 // menekuk keluar (terbaca shrug/angkat tangan). Perbaikan
@@ -33,6 +42,7 @@ export type Cast = {
   baseY?: number; spin?: number; spinPhase?: number; hopPhase?: number;
   orbit?: { cx: number; cz: number; r: number; phase: number; speed: number };
   stopAt?: number; robot?: boolean; bend?: number; bendAt?: number; swing?: boolean;
+  march?: boolean;
   hands?: { l?: [number, number, number]; r?: [number, number, number] };
   arms?: { flex: number; abd: number; elbow: number };
   pitch?: number; roll?: number; armLift?: boolean; nod?: number; handAmp?: number;
@@ -103,19 +113,28 @@ const w = (who: string, x: number, z: number, expr: string, beat: number,
 const hero = (x: number, z: number, expr: string, speed = 0.4, extra: Partial<Cast> = {}): Cast =>
   c('kid', x, z, expr, speed, { vx: 0, ry: 0.18, pitch: 0.05,
     hands: heroHands(), swing: true, handAmp: 0, ...extra });
+// REVISI 2: warga robot MARCH kaku di tempat (kaki
+// melangkah patah-patah, posisi nyaris tetap drift
+// kecil) — staging renggang aman: aktor krisis tetap
+// sejajar tombol kedua still, tidak berjalan masuk
+// ke belakang panel (akar veto rev1 beat 13-15),
+// dad/leo hook+debat+sekolah tetap besar di frame.
+const marcher = (who: string, x: number, z: number, expr: string,
+  dir: 1 | -1, ryAbs = 1.05): Cast =>
+  c(who, x, z, expr, 0.012, { vx: dir * 0.008, robot: true, march: true,
+    ry: dir * ryAbs, pitch: 0, nod: 0, lookAmp: 0, handAmp: 0,
+    hands: robotHands(who) });
 
 // Gerbang festival terkunci beat 11-18, terbuka 19-20:
-// pilar x=+-1,95, jeruji vertikal sampai y1,65 dengan
-// celah berpusat di anak (x=-1,29 kiri, jeruji di
-// -1,5..1,44 langkah 0,42), lengkung atas y3,45 jauh
-// di atas papan. Anak kecil (leo) menunggu DI BALIK
-// gerbang z=-4,62 (rapat di balik jeruji, wajah lebih
-// besar) menapak baseY=0, pose robot tangan rapat depan
-// dada menghadap kamera (wajah menangis terbaca), di
-// celah jeruji.
+// pilar x=+-1,95, jeruji vertikal sampai y1,65, lengkung
+// atas y3,45. REVISI 2: anak (leo) di celah jeruji LEBAR
+// berpusat x=-0,87 (jeruji terdekat -1,20 & -0,54, jarak
+// 0,33 dari pusat wajah > setengah wajah 0,22 + paralaks,
+// wajah TIDAK terbelah jeruji) menunggu DI BALIK gerbang
+// z=-4,62 menapak baseY=0 menghadap kamera.
 export const GATE = { z: -4.35, pillarX: 1.95, barTop: 1.65,
-  archY: 3.45, childX: -1.29, childZ: -4.62,
-  bars: [-1.5, -1.08, -0.66, -0.24, 0.18, 0.6, 1.02, 1.44] };
+  archY: 3.45, childX: -0.87, childZ: -4.62,
+  bars: [-1.56, -1.2, -0.54, -0.18, 0.18, 0.6, 1.02, 1.44] };
 export const gateOpen = (shot: number): boolean => shot >= 19;
 const anak = (expr: string, extra: Partial<Cast> = {}): Cast =>
   c('leo', GATE.childX, GATE.childZ, expr, 0, { vx: 0, robot: true,
@@ -126,23 +145,32 @@ const anak = (expr: string, extra: Partial<Cast> = {}): Cast =>
 // robot setinggi dada 0,89-1,27), panel 0,66x0,66 atas
 // 0,83, ring r0,30. Beat 18 panel menghadap hero profil.
 export const BUTTON_POS: Record<number, [number, number]> = {
-  11: [0.92, -1.8], 12: [0.92, -1.8], 13: [0.92, -1.8],
+  11: [0.92, -1.8], 12: [0.78, -2.0], 13: [0.92, -1.8],
   14: [0.92, -1.8], 15: [0.92, -1.8], 16: [0.92, -1.8],
-  17: [0.62, -1.7], 18: [1.05, -0.91], 19: [0.92, -1.8],
+  // REVISI 2 beat 18: tombol digeser ke x0,92 agar
+  // permukaan cakram (x0,74) persis disentuh kepalan
+  // hero akhir (x0,734, gap <=0,02) — kontak nyata.
+  17: [0.62, -1.7], 18: [0.92, -0.91], 19: [0.92, -1.8],
 };
-export const buttonGeom = (_shot: number) => ({ cy: 0.5, top: 0.83 });
+// Panel diperkecil revisi 2 (0,44x0,50, atas 0,75):
+// tidak lagi memotong badan aktor krisis di sampingnya.
+export const buttonGeom = (_shot: number) => ({ cy: 0.5, top: 0.76 });
 // Gigi roda BESAR objek aturan menapak tanah (beat 1/5).
 export const GEARS: Record<number, [number, number, number, number]> = {
-  1: [1.05, 0, -3.7, 1.0], 5: [0.38, 0, -3.7, 1.15],
+  1: [1.55, 0, -4.2, 0.68], 5: [0.38, 0, -3.7, 1.15],
 };
 
 export const SHOTS: Record<number, Cast[]> = {
-  // 1 hook frame 0 REVISI: hero BESAR kiri membungkuk
-  // lentur profil (pitch 0,34, tangan rendah), warga kanan
-  // PROFIL lengan lurus horizontal ke arah hero, gigi roda
-  // besar tengah berjangkar tanah bebas warga/tiang
-  1: [hero(-0.82, -0.72, 'wow', 0.42, { ry: 0.62, pitch: 0.34, nod: -0.3, lookAmp: 0.3, vx: 0.08 }),
-    w('leo', 0.52, -2.05, 'grin', 1, -1)],
+  // 1 hook frame 0 REVISI 2 sekuat thumbnail: hero BESAR
+  // kiri MEMBUNGKUK lentur PROFIL nyata (pitch 0,55 pola
+  // klimaks beat 18 yang terbaca + nod -0,42 wajah profil
+  // bebas rambut, tangan rendah), warga DEWASA dad BESAR
+  // kanan march PROFIL lengan lurus horizontal besar ke
+  // arah hero, anak leo tengah-latar utuh terlihat (tidak
+  // hilang di belakang hero), gigi roda berjangkar kanan
+  1: [hero(-0.55, -0.7, 'wow', 0.42, { ry: 1.0, pitch: 0.55, nod: -0.42, lookAmp: 0.25, vx: 0.08 }),
+    marcher('dad', 0.66, -2.0, 'grin', -1),
+    marcher('leo', -1.2, -1.9, 'grin', 1, 1.18)],
   // 2 harga <10 dtk: dad robot profil lengan lurus ke
   // hero lentur tangan rendah, lonceng+lampu merah tengah
   2: [hero(-0.68, -0.85, 'worried', 0.4, { lookAmp: 0.7, tremble: true }),
@@ -157,9 +185,11 @@ export const SHOTS: Record<number, Cast[]> = {
   // ke depan" terbaca persis horizontal setinggi dada
   4: [w('dad', -0.38, -2.0, 'grin', 4, 1),
     hero(0.68, -0.9, 'wow', 0.4, { lookAmp: 0.65 })],
-  // 5 debat A/B sebelum detik 20: warga robot profil kiri
-  // lengan lurus + gigi roda tengah vs hero lentur kanan
-  5: [w('leo', -0.45, -1.95, 'grin', 5, 1),
+  // 5 debat A/B sebelum detik 20: anak robot DEKAT kamera
+  // march profil penuh ry1,18 lengan horizontal terbaca
+  // (revisi 2, bukan lengan pendek kecil) + gigi roda
+  // tengah vs hero lentur kanan
+  5: [marcher('leo', -0.5, -1.65, 'grin', 1, 1.18),
     w('maya', 0.02, -3.1, 'smile', 5, 1),
     hero(0.78, -0.9, 'wow', 0.34, { lookAmp: 0.6 })],
   // 6 nenek PROFIL menyeberang kaku lengan lurus ke
@@ -175,45 +205,59 @@ export const SHOTS: Record<number, Cast[]> = {
   // rambut + menoleh lookAmp, warga robot profil menonton
   8: [hero(-0.75, -1.05, 'worried', 0.36, { ry: 0.72, pitch: 0.48, nod: -0.38, lookAmp: 0.32, vx: 0.04 }),
     w('leo', 0.95, -3.7, 'wow', 8, -1)],
-  // 9 sekolah: guru + teman TERTAWA kaku PROFIL lengan
-  // lurus menghadap hero lentur sendiri di kiri
-  9: [w('mrsgreen', -0.08, -2.85, 'laugh', 9, -1),
-    w('leo', 0.48, -1.95, 'laugh', 9, -1),
+  // 9 sekolah REVISI 2: guru BESAR menghadap kamera 3/4
+  // (ry -0,42, TIDAK membelakangi) ekspresi laugh terbaca,
+  // lengan robot lurus ke depan kaku; teman leo dekat
+  // kamera march profil penuh ry-1,18 lengan horizontal;
+  // hero lentur sendiri kiri
+  9: [c('mrsgreen', 0.0, -2.0, 'laugh', 0.09, { vx: -0.04, robot: true,
+      ry: -0.42, pitch: 0, nod: 0, lookAmp: 0, handAmp: 0,
+      hands: robotHands('mrsgreen') }),
+    marcher('leo', 0.55, -1.6, 'laugh', -1, 1.18),
     hero(-0.85, -0.85, 'sad', 0.4, { lookAmp: 0.45 })],
   // 10 ibu robot PROFIL kalimat tanaman menghadap hero
   10: [w('mom', -0.38, -2.0, 'smile', 10, 1),
     hero(0.72, -0.9, 'neutral', 0.38, { lookAmp: 0.5 })],
   // 11 festival: gerbang terkunci, anak di balik gerbang,
   // maya robot profil lengan lurus ke arah tombol rendah
-  11: [hero(-0.32, -0.95, 'wow', 0.4, { lookAmp: 0.75, nod: -0.15 }),
-    w('maya', 0.62, -2.5, 'worried', 11, 1),
+  11: [hero(-0.1, -0.95, 'wow', 0.4, { lookAmp: 0.75, nod: -0.15 }),
+    w('maya', 0.78, -2.6, 'worried', 11, 1),
     anak('grin')],
-  // 12 FOKUS anak balik gerbang menangis: anak rapat
-  // jeruji wajah besar bebas tiang (papan gantung tanpa
-  // tiang tanah), hero kanan menatap, tanpa warga pengalih
-  12: [hero(0.35, -1.85, 'worried', 0.34, { ry: -0.35, lookAmp: 0.5, nod: -0.2 }),
-    anak('sad', { tremble: true })],
-  // 13 maya PROFIL di belakang-kanan tombol, lengan lurus
-  // horizontal melewati DI ATAS tombol rendah (terukur),
-  // hero kiri jauh, anak balik gerbang
-  13: [w('maya', 1.18, -2.35, 'worried', 13, -1),
-    hero(-0.14, -0.9, 'worried', 0.38, { lookAmp: 0.75 }),
+  // 12 FOKUS anak balik gerbang MENANGIS REVISI 2: kamera
+  // dekat fokus anak (wajah ~52px still 432), wajah di
+  // celah jeruji lebar bebas belahan, sad + tremble +
+  // KEDUA TANGAN TERANGKAT MENGUSAP pipi (target tangan
+  // di sisi wajah, bukan pose robot dada) terbaca frame
+  // utuh; hero tengah-kanan dekat gerbang menatap anak,
+  // tidak menutup anak/tombol
+  12: [hero(0.6, -3.0, 'worried', 0.34, { ry: -0.55, lookAmp: 0.5, nod: -0.2 }),
+    anak('sad', { tremble: true,
+      hands: { l: [0.36, 0.88, 0.2], r: [-0.36, 0.88, 0.2] } })],
+  // 13-15 KRISIS REVISI 2 staging renggang: aktor march
+  // DI SAMPING tombol sejajar kamera (x1,42 z-1,82 vs
+  // tombol 0,92,-1,8), badan UTUH bebas panel kecil,
+  // skala besar, kepalan dekat lurus horizontal persis
+  // DI ATAS cakram merah (x kepalan ~0,94), kepala tegak
+  // tak bisa menunduk meraih tombol rendah; hero kiri
+  // renggang tidak mendominasi foreground, anak gerbang
+  13: [marcher('maya', 1.42, -1.82, 'worried', -1),
+    hero(0.02, -1.4, 'worried', 0.38, { ry: 0.35, lookAmp: 0.75 }),
     anak('scared', { tremble: true })],
-  // 14 polisi PROFIL utuh wajah bebas jauh dari hero:
-  // lengan lurus horizontal melewati di atas tombol
-  14: [w('sam', 1.12, -2.42, 'angry', 14, -1),
-    hero(-0.35, -0.9, 'worried', 0.38, { lookAmp: 0.7 }),
+  // 14 polisi march utuh wajah bebas rompi, kepalan
+  // lurus horizontal selalu melewati di atas tombol
+  14: [marcher('sam', 1.42, -1.82, 'angry', -1),
+    hero(0.02, -1.4, 'worried', 0.38, { ry: 0.35, lookAmp: 0.7 }),
     anak('scared', { tremble: true })],
-  // 15 nenek PROFIL tak bisa menunduk, lengan lurus
-  // setinggi dada melewati di atas tombol rendah
-  15: [w('mrsgreen', 1.18, -2.35, 'scared', 15, -1),
-    hero(-0.14, -0.9, 'worried', 0.38, { lookAmp: 0.75 }),
+  // 15 nenek march tak bisa menunduk, kepalan lurus
+  // setinggi dada di atas cakram, tombol tak terjangkau
+  15: [marcher('mrsgreen', 1.42, -1.82, 'scared', -1),
+    hero(0.02, -1.4, 'worried', 0.38, { ry: 0.35, lookAmp: 0.75 }),
     anak('sad', { tremble: true })],
   // 16 semua warga kaku kebingungan saling berhadapan
   // profil, gerbang tetap terkunci, hero + anak
-  16: [w('sam', 0.35, -2.85, 'sad', 16, 1),
-    w('nina', 1.0, -3.05, 'sad', 16, 1),
-    hero(-0.35, -0.9, 'sad', 0.38, { lookAmp: 0.7, nod: -0.15 }),
+  16: [w('sam', 0.6, -3.0, 'sad', 16, 1),
+    w('nina', 1.2, -3.25, 'sad', 16, 1),
+    hero(-0.2, -0.85, 'sad', 0.38, { lookAmp: 0.7, nod: -0.15 }),
     anak('scared', { tremble: true })],
   // 17 hero sadar: tangan kiri menunjuk KE BAWAH ke
   // tombol rendah dekat, tangan kanan rendah, maya profil
@@ -267,7 +311,9 @@ export const animateCast = (cast: Cast, t: number, seed = 0, shot = 1): Animated
   let px = cast.p[0] + vx * tMove;
   let pz = cast.p[2] + cast.speed * tMove;
   let ry = cast.ry;
-  let stride = v > 0.02 ? smooth(t / 0.3) : 0;
+  // March revisi 2: kaki melangkah penuh walau posisi
+  // nyaris tetap (drift kecil), stride penuh.
+  let stride = cast.march ? smooth(t / 0.3) : v > 0.02 ? smooth(t / 0.3) : 0;
   if (cast.stopAt !== undefined && t > cast.stopAt)
     stride *= 1 - smooth((t - cast.stopAt) / 0.4) * 0.85;
   const dist = v * tMove;
@@ -275,7 +321,7 @@ export const animateCast = (cast: Cast, t: number, seed = 0, shot = 1): Animated
   // Langkah robot PATAH-PATAH: fase langkah dikuantisasi
   // ke kelipatan 0,5 (kaki menyentak antar pose, bukan
   // ayunan mulus); posisi tetap maju pelan-sedang.
-  const phaseRaw = seed * 1.7 + dist / stepLen;
+  const phaseRaw = seed * 1.7 + dist / stepLen + (cast.march ? t * 1.05 : 0);
   const phase = cast.robot ? Math.floor(phaseRaw * 2) / 2 : phaseRaw;
   const trembleX = cast.tremble ? Math.sin(t * 31 + seed * 9) * 0.012 : 0;
   const lookAmp = cast.robot ? 0 : (cast.lookAmp ?? 0.32);
@@ -354,9 +400,12 @@ export const SIGNS: Record<number, Sign[]> = {
   10: [{ p: [0.25, 3.0, -3.3], lines: ['YANG LENTUR', 'TAK MUDAH PATAH'], w: 2.5, bg: '#fff3d6', fg: '#1e8449' }],
   11: [{ p: [-0.7, 2.9, -3.6], lines: ['FESTIVAL TERKUNCI!'], w: 1.9, bg: '#c0392b', fg: '#ffe66d', hang: true }],
   12: [{ p: [0.45, 2.92, -3.6], lines: ['GERBANG TERKUNCI!'], w: 1.9, bg: '#f7c948', fg: '#7e2418', hang: true }],
-  13: [{ p: [-0.7, 2.9, -3.6], lines: ['TOMBOLNYA RENDAH!'], w: 1.9, bg: '#5d6d9e', fg: '#ffffff', hang: true }],
-  14: [{ p: [-0.7, 2.9, -3.6], lines: ['MELEWATI TOMBOL!'], w: 1.85, bg: '#2471a3', fg: '#ffffff', hang: true }],
-  15: [{ p: [-0.7, 2.9, -3.6], lines: ['TAK BISA MENUNDUK!'], w: 1.9, bg: '#46538a', fg: '#ffffff', hang: true }],
+  // REVISI 2: papan krisis digeser kanan + sedikit kecil
+  // agar utuh dalam frame staging renggang aktor kanan
+  // (teks sama persis, tetap terbaca)
+  13: [{ p: [-0.05, 2.9, -3.6], lines: ['TOMBOLNYA RENDAH!'], w: 1.8, bg: '#5d6d9e', fg: '#ffffff', hang: true }],
+  14: [{ p: [-0.05, 2.9, -3.6], lines: ['MELEWATI TOMBOL!'], w: 1.75, bg: '#2471a3', fg: '#ffffff', hang: true }],
+  15: [{ p: [-0.05, 2.9, -3.6], lines: ['TAK BISA MENUNDUK!'], w: 1.8, bg: '#46538a', fg: '#ffffff', hang: true }],
   16: [{ p: [-0.85, 2.95, -3.6], lines: ['SEMUA KAKU!'], w: 1.6, bg: '#46538a', fg: '#ffffff', hang: true }],
   17: [{ p: [-0.62, 2.9, -3.6], lines: ['AKU BISA LENTUR!'], w: 1.9, bg: '#1e8449', fg: '#ffe66d', hang: true }],
   18: [],

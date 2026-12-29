@@ -1,4 +1,8 @@
-// SINEMATOGRAFI episode 12 REVISI 1: kamera lebih dekat
+// SINEMATOGRAFI episode 12 REVISI 2: beat 12 kamera
+// DEKAT fokus anak menangis (radius 3,3 follow 0,5,
+// wajah anak ~52px still), beat 13-15 renggang aktor
+// march sejajar tombol + hero kiri (radius 5,2 tx 0,6).
+// REVISI 1: kamera lebih dekat
 // (cast besar, tanah kosong bawah <=18% KEDUA still),
 // warga profil 3/4 lengan horizontal terbaca; beat 12
 // kamera fokus anak balik gerbang (radius kecil, tx ke
@@ -17,7 +21,7 @@ const t = (az: number, azEnd: number, radius: number, radiusEnd: number,
   fov: 52, roll: 0, follow: 1, tx: 0, ty: 1.5, tz: -0.5, shake: 0.8, ...o,
 });
 export const TAKES: Record<number, Take> = {
-  1: t(-4, 2, 5.05, 4.9, 1.65, 1.59, 'crane', { ty: 1.75, follow: 0.7, tx: 0.18 }),
+  1: t(-4, 2, 5.55, 5.4, 1.72, 1.66, 'crane', { ty: 1.82, follow: 0.7, tx: 0.16 }),
   2: t(4, 0, 5.15, 4.95, 1.72, 1.8, 'dolly', { ty: 1.84, tx: 0.12 }),
   3: t(-3, 0, 6.2, 6.0, 2.1, 2.16, 'dolly', { ty: 2.0, tx: -0.28 }),
   4: t(3, -2, 5.15, 5.0, 1.7, 1.78, 'dolly', { ty: 1.74, tz: -0.55, tx: 0.02, shake: 0.7 }),
@@ -28,10 +32,10 @@ export const TAKES: Record<number, Take> = {
   9: t(-4, 3, 5.0, 4.85, 1.72, 1.8, 'dolly', { ty: 1.74, tx: 0.05, shake: 0.6 }),
   10: t(-4, 3, 5.0, 4.85, 1.68, 1.78, 'crane', { ty: 1.84, tz: -0.7, tx: 0.02 }),
   11: t(-6, -3, 5.75, 5.55, 1.84, 1.89, 'dolly', { ty: 1.84, tz: -0.7, tx: 0.0, shake: 0.7 }),
-  12: t(0, -2, 5.15, 5.0, 1.84, 1.78, 'orbit', { ty: 1.88, tz: -0.9, tx: -0.19, follow: 0.55, shake: 0.6 }),
-  13: t(-6, -3, 5.75, 5.55, 1.85, 1.9, 'push', { ty: 1.84, tz: -0.7, tx: 0.05 }),
-  14: t(-5, -2, 5.85, 5.65, 1.82, 1.78, 'orbit', { ty: 1.86, tz: -0.68, tx: 0.12 }),
-  15: t(-6, -3, 5.8, 5.6, 1.83, 1.8, 'dolly', { ty: 1.84, tz: -0.7, tx: 0.05 }),
+  12: t(0, -2, 3.85, 3.7, 1.84, 1.78, 'orbit', { ty: 1.68, tz: -0.8, tx: -0.22, follow: 0.55, shake: 0.6 }),
+  13: t(-4, -2, 5.75, 5.6, 1.94, 1.9, 'push', { ty: 1.82, tz: -0.7, tx: 0.38 }),
+  14: t(-4, -2, 5.75, 5.6, 1.94, 1.9, 'orbit', { ty: 1.82, tz: -0.7, tx: 0.38 }),
+  15: t(-4, -2, 5.75, 5.6, 1.94, 1.9, 'dolly', { ty: 1.82, tz: -0.7, tx: 0.38 }),
   16: t(-4, -7, 6.05, 5.85, 1.86, 1.9, 'dolly', { ty: 1.9, tz: -0.7, tx: 0.02 }),
   17: t(-6, -3, 5.7, 5.5, 1.78, 1.85, 'dolly', { ty: 1.84, tz: -0.68, tx: 0.05, shake: 0.6 }),
   18: t(-10, -8, 4.15, 4.02, 1.86, 1.8, 'dolly', { ty: 1.48, tz: -0.5, tx: 0.62, follow: 0.85, shake: 0.5 }),
