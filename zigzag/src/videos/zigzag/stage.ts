@@ -114,18 +114,18 @@ export const SHOTS: Record<number, Cast[]> = {
     z('dad', 0.42, -2.1, 'angry')],
   // 3 antre roti zigzag: tiga warga zigzag diagonal
   // renggang, hero lurus kanan
-  3: [z('leo', -0.95, -2.6, 'smile', { zigAmp: 0.26 }),
-    z('maya', -0.25, -2.85, 'grin', { zigAmp: 0.26 }),
-    z('sam', 0.45, -3.1, 'smile', { zigAmp: 0.26 }),
-    hero(1.02, -0.8, 'wow', 0.42, { lookAmp: 0.65 })],
+  3: [z('leo', -0.92, -2.1, 'smile', { zigAmp: 0.26 }),
+    z('maya', -0.22, -2.32, 'grin', { zigAmp: 0.26 }),
+    z('sam', 0.56, -2.54, 'smile', { zigAmp: 0.26 }),
+    hero(1.08, -0.8, 'wow', 0.42, { lookAmp: 0.65 })],
   // 4 tukang roti zigzag tersenyum celemek, hero lurus
-  4: [z('dad', -0.35, -2.1, 'grin'),
+  4: [z('dad', -0.38, -1.95, 'laugh'),
     hero(0.72, -0.9, 'wow', 0.4, { lookAmp: 0.65 })],
   // 5 debat A/B sebelum detik 20: leo zigzag DEKAT
   // kamera + maya zigzag latar + monumen zigzag vs
   // hero lurus kanan panah hijau
-  5: [z('leo', -0.5, -1.95, 'grin', { zigAmp: 0.26 }),
-    z('maya', 0.15, -3.25, 'smile', { zigAmp: 0.28 }),
+  5: [z('leo', -0.5, -1.8, 'grin', { zigAmp: 0.26 }),
+    z('maya', 0.12, -2.85, 'smile', { zigAmp: 0.28 }),
     hero(0.88, -0.9, 'wow', 0.38, { lookAmp: 0.6 })],
   // 6 nenek zigzag menyeberang zebra cross, kendaraan
   // menunggu, hero lurus kanan
@@ -139,34 +139,55 @@ export const SHOTS: Record<number, Cast[]> = {
   // 8 hero lurus sendiri BESAR kiri, leo zigzag latar
   // kanan menonton
   8: [hero(-0.55, -0.95, 'worried', 0.4, { lookAmp: 0.45 }),
-    z('leo', 0.85, -3.05, 'wow', { zigAmp: 0.28 })],
-  // 9 sekolah: guru + teman zigzag tertawa, hero sedih
-  // lurus sendiri kiri
-  9: [z('mrsgreen', -0.05, -2.2, 'laugh', { zigAmp: 0.26 }),
-    z('leo', 0.38, -2.05, 'laugh', { zigAmp: 0.25 }),
+    z('leo', 0.82, -2.5, 'wow', { zigAmp: 0.28 })],
+  // 9 sekolah REVISI 1 veto 2: guru DEWASA mom (BUKAN
+  // mrsgreen nenek rambut putih) BESAR tengah menghadap
+  // kamera 3/4 zigzag (ry berayun -0,57..+0,57), expr
+  // laugh + tangan kanan menunjuk hero + tangan kiri di
+  // perut (tertawa keras terbaca), teman leo renggang
+  // kanan wajah bebas kedua tangan di perut laugh,
+  // hero sedih lurus sendiri kiri; separasi antar
+  // badan >=0,87m (fase zigzag sama, jarak tetap)
+  9: [z('mom', -0.08, -2.05, 'laugh', { zigAmp: 0.26,
+      swing: false, handAmp: 0.03,
+      hands: { l: [0.27, 0.74, 0.3], r: [-0.64, 1.04, 0.26] } }),
+    z('leo', 0.62, -1.78, 'laugh', { zigAmp: 0.25,
+      swing: false, handAmp: 0.03,
+      hands: { l: [0.22, 0.5, 0.27], r: [-0.22, 0.5, 0.27] } }),
     hero(-0.92, -0.85, 'sad', 0.4, { lookAmp: 0.45 })],
   // 10 ibu zigzag kalimat tanaman menghadap hero lurus
-  10: [z('mom', -0.35, -2.15, 'smile'),
+  10: [z('mom', -0.38, -1.98, 'grin'),
     hero(0.72, -0.9, 'neutral', 0.38, { lookAmp: 0.5 })],
   // 11 festival seberang sungai: gerbang terkunci,
   // papan sempit + sungai, anak di dermaga kanan,
   // maya zigzag di dermaga kiri, hero foreground
   11: [hero(-0.85, -0.9, 'wow', 0.4, { lookAmp: 0.7, nod: -0.12 }),
-    z('maya', -0.12, -1.25, 'worried', { zigAmp: 0.25 }),
+    z('maya', -0.05, -1.35, 'worried', { zigAmp: 0.25 }),
     anak('scared', { tremble: true })],
-  // 12 FOKUS anak dermaga kanan MENANGIS: sad+tremble+
-  // kedua tangan mengusap pipi, hero menatap dari
-  // seberang papan, papan bebas oklusi tengah frame
-  12: [hero(-0.55, -1.05, 'worried', 0.36, { ry: 0.55, lookAmp: 0.5, nod: -0.15 }),
-    anak('sad', { tremble: true,
-      hands: { l: [0.36, 0.88, 0.2], r: [-0.36, 0.88, 0.2] } })],
+  // 12 REVISI 1 veto 1 FOKUS anak dermaga MENANGIS:
+  // kamera dekat tx ke anak (takes radius 4,15 follow
+  // 0,45, wajah anak >=50px still 432 pola ep12 rev2),
+  // hero MUNDUR kiri-belakang tepi sungai (-1,18,-1,52
+  // speed 0,18) kecil tidak mendominasi/menutup anak,
+  // anak menghadap kamera ry-0,05 sad+tremble+kepalan
+  // rapat mengusap pipi (x+-0,27 y0,84 depan wajah)
+  // + air mata biru menempel pipi (props), kerucut
+  // digeser dari depan anak (props Bridge)
+  12: [hero(-0.45, -1.64, 'worried', 0.19, { ry: 0.6, lookAmp: 0.4, nod: -0.15 }),
+    anak('sad', { tremble: true, ry: -0.05,
+      hands: { l: [0.27, 0.84, 0.27], r: [-0.27, 0.84, 0.27] } })],
   // 13 papan sempit satu-satunya jalan: maya di ujung
   // papan profil tangan menjaga keseimbangan bergoyang,
   // hero + anak dermaga kanan
-  13: [c('maya', -1.0, PLANK.z, 'worried', 0, { vx: 0, ry: 1.1,
+  // REVISI 1 veto 4: maya 3/4 MENGHADAP KAMERA ry0,32
+  // (bukan profil ry1,1 membelakangi), tangan RENDAH
+  // lebar y0,76 jauh di bawah dagu, wajah bebas
+  // lengan/rambut KEDUA still, hero geser kanan
+  13: [c('maya', -0.82, PLANK.z, 'worried', 0, { vx: 0, ry: 0.32,
       baseY: PLANK.top, wobble: true, tremble: true, handAmp: 0.02,
-      hands: { l: [0.5, 1.08, 0.08], r: [-0.5, 1.08, 0.08] } }),
-    hero(-0.15, -0.9, 'worried', 0.38, { ry: 0.35, lookAmp: 0.7 }),
+      lookAmp: 0, nod: 0,
+      hands: { l: [0.48, 0.76, 0.14], r: [-0.48, 0.76, 0.14] } }),
+    hero(0.25, -0.95, 'worried', 0.38, { ry: 0.3, lookAmp: 0.6 }),
     anak('scared', { tremble: true })],
   // 14 warga zigzag KELUAR papan: maya di air dangkal
   // samping papan tangan terangkat bergoyang, hero +
@@ -179,18 +200,27 @@ export const SHOTS: Record<number, Cast[]> = {
   15: [diAir('sam', 0.35, 'scared'),
     hero(-0.85, -0.9, 'worried', 0.38, { lookAmp: 0.7 }),
     anak('sad', { tremble: true })],
-  // 16 semua warga zigzag kebingungan di tepi sungai,
-  // tak berani menyeberang, hero + anak
-  16: [z('sam', -0.12, -1.8, 'sad', { zigAmp: 0.25 }),
-    z('nina', 0.42, -2.0, 'sad', { zigAmp: 0.25 }),
-    hero(-0.95, -0.85, 'sad', 0.38, { lookAmp: 0.65, nod: -0.12 }),
+  // 16 REVISI 1 veto 3: warga BERDIRI renggang total
+  // di air dangkal samping papan (sam -0,48 / nina
+  // 0,62, separasi badan 1,10m, stride 0 kaki lurus
+  // menapak normal BUKAN menyilang/duduk), pose
+  // kebingungan shrug kedua tangan terangkat samping
+  // + wobble/tremble, wajah terpisah jelas, cipratan
+  // air aman anak tetap; hero kiri, anak kanan
+  16: [c('sam', -0.48, -1.98, 'worried', 0, { vx: 0, ry: 0.12,
+      wobble: true, tremble: true, lookAmp: 0, handAmp: 0.025,
+      hands: { l: [0.58, 1.0, 0.14], r: [-0.58, 1.0, 0.14] } }),
+    c('nina', 0.62, -2.05, 'sad', 0, { vx: 0, ry: -0.1,
+      wobble: true, tremble: true, lookAmp: 0, handAmp: 0.025,
+      hands: { l: [0.58, 1.04, 0.14], r: [-0.58, 1.04, 0.14] } }),
+    hero(-1.1, -0.85, 'sad', 0.38, { lookAmp: 0.6, nod: -0.12 }),
     anak('scared', { tremble: true })],
   // 17 hero sadar menunjuk papan sempit, maya zigzag
   // latar seberang, anak dermaga kanan
   17: [c('kid', 0.28, -0.95, 'wow', 0.38, { vx: 0, ry: 0.35,
       pitch: 0.08, lookAmp: 0.7, nod: -0.15, handAmp: 0.015,
       hands: { l: [0.52, 1.05, 0.3], r: [-0.39, 0.53, 0.08] } }),
-    z('maya', -0.42, -4.0, 'worried', { zigAmp: 0.25 }),
+    z('maya', -0.62, -1.68, 'worried', { zigAmp: 0.25 }),
     anak('scared', { tremble: true })],
   // 18 KLIMAKS hero jalan LURUS di papan sempit profil
   // 3/4 menyeberang kiri->kanan, kaki menapak papan
@@ -211,7 +241,7 @@ export const SHOTS: Record<number, Cast[]> = {
   // 20 dua kubu: kiri tim zigzag, kanan hero tim lurus,
   // gerbang terbuka + papan + sungai latar
   20: [z('leo', -0.85, -1.7, 'grin', { zigAmp: 0.28 }),
-    z('sam', -0.1, -2.95, 'smile', { zigAmp: 0.26 }),
+    z('sam', -0.08, -2.45, 'grin', { zigAmp: 0.26 }),
     hero(0.85, -0.9, 'grin', 0.4, { lookAmp: 0.45 })],
 };
 const smooth = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
@@ -325,7 +355,7 @@ export const SIGNS: Record<number, Sign[]> = {
   9: [{ p: [0.2, 3.0, -3.55], lines: ['SEKOLAH'], w: 1.8, bg: '#2471a3', fg: '#ffffff', post: false }],
   10: [{ p: [0.25, 3.0, -3.3], lines: ['JALAN LURUS', 'SAMPAI DULUAN'], w: 2.5, bg: '#fff3d6', fg: '#1e8449' }],
   11: [{ p: [-0.7, 2.9, -3.6], lines: ['FESTIVAL DI', 'SEBERANG!'], w: 1.9, bg: '#c0392b', fg: '#ffe66d', hang: true }],
-  12: [{ p: [0.45, 2.92, -3.6], lines: ['ANAK DI SEBERANG!'], w: 1.9, bg: '#f7c948', fg: '#7e2418', hang: true }],
+  12: [{ p: [0.72, 2.92, -3.6], lines: ['ANAK DI SEBERANG!'], w: 1.85, bg: '#f7c948', fg: '#7e2418', hang: true }],
   13: [{ p: [-0.05, 2.9, -3.6], lines: ['PAPAN SEMPIT!'], w: 1.8, bg: '#5d6d9e', fg: '#ffffff', hang: true }],
   14: [{ p: [-0.05, 2.9, -3.6], lines: ['KELUAR PAPAN!'], w: 1.75, bg: '#2471a3', fg: '#ffffff', hang: true }],
   15: [{ p: [-0.05, 2.9, -3.6], lines: ['KAKI MASUK AIR!'], w: 1.8, bg: '#46538a', fg: '#ffffff', hang: true }],

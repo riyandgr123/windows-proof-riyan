@@ -265,8 +265,11 @@ const Bridge = ({ live, t }: any) => (
         <Cyl p={[x, -0.02, PLANK.z + 0.2]} r={0.07} h={0.55} color="#6b4a2b" />
       </group>
     ))}
-    <ConeMark p={[-1.5, 0.24, PLANK.z + 0.62]} />
-    <ConeMark p={[1.5, 0.24, PLANK.z + 0.62]} />
+    {/* REVISI 1: kerucut di tepi bank jauh dari anak
+        dermaga kanan (dulu tepat di depan anak
+        menutupi kaki beat 11-17) */}
+    <ConeMark p={[-1.95, 0, -1.42]} />
+    <ConeMark p={[2.25, 0, -1.42]} />
     {/* cipratan di kaki warga di air dangkal */}
     {live.filter((c: any) => c.baseY === 0 && c.p[2] > PLANK.riverZ0
       && c.p[2] < PLANK.riverZ1 && c.who !== 'kid').map((c: any) => (
@@ -388,7 +391,10 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
         <Box p={[0, 1.05, 0]} s={[0.36, 2.1, 0.36]} color="#46538a" />
         <Box p={[0, 2.32, 0]} s={[0.95, 0.16, 0.75]} color="#a63d2f" />
         <Cone p={[0, 1.98, 0.12]} r={0.4} h={0.64} color="#f7c948" rx={Math.PI} />
-        <Ball p={[0, 1.66, 0.12]} r={0.15} color="#e67e22" />
+        {/* REVISI 1: bola oranye anak lonceng BERJANGKAR
+            tangkai silinder ke mulut lonceng */}
+        <Cyl p={[0, 1.72, 0.12]} r={0.035} h={0.34} color="#5d4037" />
+        <Ball p={[0, 1.56, 0.12]} r={0.15} color="#e67e22" />
         <Ball p={[0, 2.58, 0.12]} r={0.22 + Math.sin(t * 10) * 0.04}
           color="#e74c3c" emissive="#ff2d20" />
       </group>
@@ -459,6 +465,15 @@ export const BeatProps = ({ shot, t, live, lit }: any) => {
     case 11: case 12: case 13: case 14: case 15: case 16: case 17:
       return (<>{signs}{marks}
         {bridge}{gate}
+        {/* REVISI 1 veto 1: air mata biru menempel pipi
+            anak menangis beat 12 (bola pipih di pipi,
+            ikut posisi anak dermaga, bukan overlay) */}
+        {shot === 12 && byWho('leo') && (
+          <CastGroup c={byWho('leo')}>
+            <Ball p={[-0.13, 0.76, 0.23]} r={0.055} color="#7fd4ff" sy={1.7} />
+            <Ball p={[0.13, 0.76, 0.23]} r={0.055} color="#7fd4ff" sy={1.7} />
+          </CastGroup>
+        )}
         {shot === 15 && <PoliceVest c={sam} />}
         <Flag p={[-2.15, 0, -3.6]} color="#e74c3c" t={t} i={5} />
         <Flag p={[2.9, 0, -3.6]} color="#f7c948" t={t} i={6} />

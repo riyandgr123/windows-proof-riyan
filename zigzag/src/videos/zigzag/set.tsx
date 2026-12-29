@@ -134,9 +134,11 @@ const Location = ({ shot, f, t, lit, night }: any) => {
           <Ball key={i} p={[dx, 1.55 + Math.sin(f / 6 + i * 2) * 0.14, 0.2]} r={0.13} color="#e8f7ff" />
         ))}
       </group>
-      <group position={[2.55, 0, -4.3]}>
+      {/* REVISI 1: pilar merah hook digeser masuk +
+          palang atas dipendekkan agar UTUH dalam frame */}
+      <group position={[1.7, 0, -4.3]}>
         <Box p={[0, 1.7, 0]} s={[0.34, 3.4, 0.34]} color="#a63d2f" />
-        <Box p={[0, 3.55, 0]} s={[1.5, 0.34, 0.5]} color="#c0392b" />
+        <Box p={[0, 3.55, 0]} s={[0.85, 0.34, 0.5]} color="#c0392b" />
         <Ball p={[0, 3.05, 0.3]} r={0.3} color="#f7c948" emissive="#d4a017" />
       </group>
       <Bunting z={-4.2} y={4.35} f={f} />
@@ -162,14 +164,18 @@ const Location = ({ shot, f, t, lit, night }: any) => {
         {Array.from({ length: 7 }, (_, i) => (
           <Box key={i} p={[-2.1 + i * 0.7, 1.32, 0]} s={[0.7, 0.3, 0.14]} color={i % 2 ? '#ffffff' : '#e74c3c'} />
         ))}
-        <Ball p={[-2.3, 1.78, 0.1]} r={0.17} color="#e74c3c" emissive="#c0392b" />
-        <Ball p={[2.3, 1.78, 0.1]} r={0.17} color="#2ecc71" emissive="#1e8449" />
+        {/* REVISI 1: bola lampu palang BERJANGKAR tangkai
+            ke puncak tiang (dulu melayang di atas tiang) */}
+        <Cyl p={[-2.3, 1.58, 0.1]} r={0.04} h={0.3} color="#2c3e50" />
+        <Cyl p={[2.3, 1.58, 0.1]} r={0.04} h={0.3} color="#2c3e50" />
+        <Ball p={[-2.3, 1.82, 0.1]} r={0.17} color="#e74c3c" emissive="#c0392b" />
+        <Ball p={[2.3, 1.82, 0.1]} r={0.17} color="#2ecc71" emissive="#1e8449" />
       </group>
       <group position={[2.35, 0, -2.2]} rotation={[0, -0.4, 0]}>
         <Box p={[0, 1.05, 0]} s={[1.5, 2.1, 1.3]} color="#d6eaf8" />
         <Box p={[0, 2.3, 0]} s={[1.85, 0.4, 1.6]} color="#2471a3" />
         <Box p={[0, 1.45, 0.68]} s={[1.05, 0.85, 0.08]} color="#dff3ff" />
-        <Ball p={[0, 2.75, 0]} r={0.2} color="#e74c3c" emissive="#c0392b" />
+        <Ball p={[0, 2.62, 0]} r={0.2} color="#e74c3c" emissive="#c0392b" />
       </group>
       <Cones pts={[[-2.75, 2.9], [2.8, 2.2], [-2.9, 0.8]]} />
     </>);
@@ -257,7 +263,7 @@ const Location = ({ shot, f, t, lit, night }: any) => {
     case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 19: return (<>
       {/* taman festival sungai: bunting tinggi, kios tepi jauh,
           pohon taman; sungai+papan+gerbang di props */}
-      <Bunting z={-4.9} y={4.7} f={f} />
+      <Bunting z={-4.9} y={4.15} f={f} />
       <Stall p={[-3.4, 0, -5.2]} color="#e74c3c" ry={0.38} lit={lit} />
       <Stall p={[3.6, 0, -5.2]} color="#3498db" ry={-0.38} lit={lit} />
       <Tree p={[-3.8, 0, -5.0]} s={0.92} /><Tree p={[3.9, 0, -5.0]} s={0.88} />
@@ -268,7 +274,7 @@ const Location = ({ shot, f, t, lit, night }: any) => {
     case 18: return (<>
       {/* KLIMAKS bersih: hero menyeberang papan lurus;
           dekor tepi jauh saja, sungai+papan+gerbang di props */}
-      <Bunting z={-4.8} y={4.7} f={f} />
+      <Bunting z={-4.8} y={4.2} f={f} />
       <Tree p={[-3.3, 0, -4.5]} s={0.92} /><Tree p={[3.3, 0, -4.5]} s={0.88} />
       <Crate p={[-2.9, 0, 2.6]} ry={0.4} />
       <Planter p={[2.9, 0, 1.6]} big />
@@ -329,6 +335,15 @@ export const ZigzagSet = ({ shot, f }: { shot: number; f: number }) => {
       {/* tanah rumput + jalur aspal khas lokasi */}
       <Box p={[0, -0.05, 0]} s={[34, 0.1, 34]} color={ground} />
       {lane && <Box p={[0, 0.01, 0]} s={[5.6, 0.04, 34]} color={lane} />}
+      {/* REVISI 1: garis paving melintang + tepi jalur
+          berjangkar tanah mengisi foreground bawah
+          (tanah kosong polos berkurang, bukan melayang) */}
+      {[1.1, 2.3, 3.5].map((z) => (
+        <Box key={'pave' + z} p={[0, 0.035, z]} s={[5.6, 0.025, 0.2]} color="#b8a888" />
+      ))}
+      {[-2.72, 2.72].map((x) => (
+        <Box key={'edge' + x} p={[x, 0.035, 0]} s={[0.18, 0.025, 34]} color="#ffffff" />
+      ))}
       {shot === 20 && <>
         <Box p={[-1.85, 0.01, 0]} s={[3.7, 0.04, 34]} color="#8d959e" />
         <Box p={[1.85, 0.01, 0]} s={[3.7, 0.04, 34]} color="#69b85c" />
@@ -394,12 +409,15 @@ export const ZigzagSet = ({ shot, f }: { shot: number; f: number }) => {
               // depan masuk siluet torso) + mengikuti
               // pitch torso + baseY papan klimaks —
               // tidak tampak terlepas/melayang
-              const pit = c.pitch + c.lean, up = 0.31, back = 0.23;
+              // REVISI 1: back 0,34 + ukuran lebih besar
+              // agar ransel kuning MENONJOL terlihat di
+              // belakang torso profil klimaks beat 18
+              const pit = c.pitch + c.lean, up = 0.31, back = 0.34;
               const bx = c.p[0] + Math.sin(c.ry) * (Math.sin(pit) * up - back);
               const by = c.baseY + 0.62 + Math.cos(pit) * up
                 + Math.abs(Math.sin(c.phase * Math.PI)) * 0.03;
               const bz = c.p[2] + Math.cos(c.ry) * (Math.sin(pit) * up - back);
-              return <Box p={[bx, by, bz]} s={[0.4, 0.52, 0.22]}
+              return <Box p={[bx, by, bz]} s={[0.44, 0.56, 0.26]}
                 color="#f7c948" ry={c.ry} rx={pit} />;
             })()}
           </group>
